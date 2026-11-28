@@ -330,6 +330,66 @@
     ]
   },
   {
+    "id": "adjective-endings",
+    "dutch_fluency": [
+      "adjective-endings"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which form?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined adjective right?"
+      }
+    ]
+  },
+  {
+    "id": "adjective-after-verb",
+    "dutch_fluency": [
+      "adjective-after-verb"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which form?"
+      }
+    ]
+  },
+  {
+    "id": "graag",
+    "dutch_fluency": [
+      "graag"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "frequency-adverbs",
+    "dutch_fluency": [
+      "frequency-adverbs"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
     "id": "simple-past-regular",
     "dutch_fluency": [
       "simple-past-regular"
