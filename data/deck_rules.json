@@ -1,0 +1,60 @@
+[
+  {
+    "id": "de-or-het",
+    "dutch_fluency": [
+      "de-and-het"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "De or het?"
+      }
+    ]
+  },
+  {
+    "id": "simple-past-regular",
+    "dutch_fluency": [
+      "simple-past-regular"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the verb in the simple past."
+      }
+    ]
+  },
+  {
+    "id": "simple-past-irregular",
+    "dutch_fluency": [
+      "simple-past-irregular"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the verb in the simple past."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined verb right?"
+      }
+    ],
+    "drills": [
+      "irregular-verbs"
+    ]
+  },
+  {
+    "id": "subordinate-clauses",
+    "dutch_fluency": [
+      "subordinate-clauses"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      }
+    ],
+    "drills": [
+      "conjunctions"
+    ]
+  }
+]
