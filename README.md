@@ -1,0 +1,158 @@
+# Dutch Grammar
+
+An Anki deck for practising Dutch grammar by applying each rule to real sentences, and the pipeline that builds it.
+A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadaee/Duolingo-Dutch).
+
+**Status: pilot.** The deck has four rules so far: *de* or *het*, the simple past of regular and of irregular verbs,
+and word order in subordinate clauses, plus drills for the irregular verbs and the subordinating conjunctions.
+
+## The deck
+
+Cards never ask you to recite a rule. Each one gives you a real sentence to change, complete or put in order, and
+shows the rule on the back.
+
+There is one note per grammar rule, with one card for each kind of question the rule is practised with, so a rule is
+checked from several angles. Each card holds up to 100 questions, drawn from different sentences than the rule's other
+cards. Every review shows a different one: the card picks it from the date, the rule and the card, so the front and
+back always agree and you see every question before any repeats. Reviewing a card twice on the same day shows the same
+question.
+
+| Question type | Front | Back |
+|---|---|---|
+| Change the form | a sentence with one word underlined and a box to type its new form | your answer marked right or wrong and the real sentence with the word highlighted |
+| Choose | a sentence with a gap and buttons for the options (*de*, *het*) | the same |
+| Put in order | a sentence with a gap and its missing words shuffled; tap them in order | the same, plus other correct orders where there are any |
+| Find the mistake | a sentence with one word underlined; answer Right or Wrong, and type the correct form if wrong | the real sentence and, if the word was wrong, the correction |
+
+Every back also shows the English translation, the rule as Dutch Fluency explains it in a few sentences, with a More
+button for its pattern, examples, background and common mistakes, and links to the sentence on Tatoeba and the
+rule on Dutch Fluency.
+
+The answers are always real sentences written by native speakers on [Tatoeba](https://tatoeba.org/). Only the
+question is generated, mechanically, and code checks that each one turns back into its sentence and shows the rule.
+For example, the simple-past questions take a real past-tense sentence and put its verb in the present using the
+verb forms in Wiktionary.
+
+### Drills
+
+Where a rule has parts that must be learned word by word, the deck adds drills in the subdeck
+`Dutch Grammar::Forms`, so they can have their own daily limit for new cards. Each rule's reasoning for having drills
+or not is in [docs/rules.md](docs/rules.md).
+
+- **Irregular verbs:** two cards per verb, in the style of Duolingo Dutch. The first shows the infinitive and asks you to
+  type the simple past (*gaan* → *ging*); the second shows the past and asks for the infinitive. The back shows all
+  three forms, the meaning and a real sentence. The second card is left out when two verbs share a past form (*rook*,
+  from *ruiken* and *rieken*). Separable verbs (*weggaan*) are left to the separable-verb rules.
+- **Subordinating conjunctions:** one note per conjunction of the subordinate-clause rule (*dat, omdat, als, toen,
+  terwijl, hoewel, of*). Each shows a real sentence and asks you to choose between the real word order and the same
+  words with the verb moved to second place.
+
+Every drill is tagged with a CEFR level. A verb's level is the first level at which
+[NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/), a word list built from Dutch textbooks for learners, finds it in
+more than one textbook, and never lower than its rule's level. So the irregular verbs start at A2, where the simple
+past is taught: someone aiming for A2 studies `tag:DG::Level::A1 or tag:DG::Level::A2` and gets the 159 most common
+verbs.
+
+The deck doesn't drill the article of every noun: the vocabulary deck
+[Duolingo Dutch](https://github.com/AminFadaee/Duolingo-Dutch) does, with every noun.
+
+The deck teaches the Dutch of the Netherlands: sentences Tatoeba tags as Belgian Dutch are left out.
+
+Notes are tagged with their CEFR level (`DG::Level::A2`), their chapter (`DG::Chapter::Verbs_in_time`) and their rule
+(`DG::Rule::simple-past-irregular`), which a rule shares with its drills.
+
+## Pipeline
+
+| Step | Command | Reads | Writes | Source |
+|---|---|---|---|---|
+| Rules | `rules` | | `rules.json` | [Dutch Fluency Grammar](https://www.dutchfluency.com/grammar): rule list, levels and chapters |
+| Questions | `questions` | `deck_rules.json`, `rules.json` | `questions.json` | Tatoeba, English Wiktionary via [kaikki.org](https://kaikki.org/dictionary/Dutch/), Duolingo Dutch's word list |
+| Drills | `drills` | `deck_rules.json`, `rules.json`, `questions.json` | `drills.json` | the same, and [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/) |
+| Deck | `deck` | all of the above | `build/dutch_grammar.apkg` | |
+
+All data lives in `data/` and is committed, so building the deck only packages it. The built deck in `build/` is not
+committed.
+
+`deck_rules.json` is written by hand. It names the Dutch Fluency rules each note covers, the kinds of question it is
+practised with, each with the instruction shown on its card, and the drills it has. The build fails when it names a rule Dutch Fluency no longer lists, or one whose license is
+no longer CC BY-SA 4.0.
+
+### Rules
+
+Reads Dutch Fluency's Markdown index and each rule's Markdown file, and records its title, CEFR level, chapter, date,
+license, opening paragraph, and its sections *The pattern*, *Examples*, *Why it works this way* and *Watch out*. The
+exercises (*Quick check*, *Use it today*) and the FAQ are left out. The deck converts the Markdown to HTML and drops
+the links.
+
+### Questions
+
+Takes the Tatoeba sentences written by authors who list Dutch as their native language, have an English translation,
+and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them into questions:
+
+- ***De* or *het*:** blanks the article before a singular noun whose article Wiktionary gives, when the sentence
+  agrees with Wiktionary. Sentences where they disagree are listed.
+- **Simple past:** finds a sentence with exactly one simple-past verb and a clear subject, and puts that verb in the
+  present for the same person, using Wiktionary's forms. A verb counts as regular when its past is its stem plus *-te*
+  or *-de*, following 't kofschip. Participles, nouns that look like past forms (*uitgaven*), and past forms that can
+  also be read as a present (*was*, from *wassen*) are skipped.
+- **Finding the mistake in the irregular past:** takes the same kind of sentence and shows it either as it is or with
+  its verb made regular by 't kofschip (*liep* becomes *loopte*), alternating by sentence. A made-up form that happens
+  to be a real word is skipped.
+- **Subordinate clauses:** finds a clause after *dat, omdat, als, toen, terwijl, hoewel* or *of* that starts with its
+  subject and ends with its verbs, and shuffles its words. When the clause ends in *hebben* or *zijn* plus a past
+  participle, both orders are accepted.
+
+Every question must turn back into its sentence; the step and the deck build both check it. Among the questions that
+pass, the step prefers sentences of at least four words made of Duolingo Dutch's vocabulary, and spreads them over as
+many different verbs, nouns or conjunctions as possible.
+
+### Drills
+
+- **Irregular verbs:** every verb whose simple past isn't its stem plus *-te* or *-de* (with an *e* in between for
+  verbs such as *skiën*), that NT2Lex levels at B2 or below, and that isn't separable. *zullen* is left out, because
+  *zou* is taught as "would", and so are words NT2Lex lists as verbs that are really another verb's participle
+  (*gevallen*). Meanings are Wiktionary's first sense. The example sentence is the best simple-past question sentence
+  for that verb, or failing that any sentence where the past form can only belong to that verb; a past form belongs to
+  a separable verb when its particle follows in the sentence (*Hij gaf het op* is *opgeven*). Verbs are ordered by
+  level, then by how often NT2Lex finds them. The step lists the verbs without an example sentence.
+- **Conjunctions:** the clauses the word-order rule uses, for one conjunction at a time, with the finite verb moved
+  to second place as the wrong option. Sentences already used by the rule's own cards are avoided where there are
+  enough others.
+
+### Deck
+
+A note's identity, and with it your progress, comes from its rule ID (`simple-past-regular`), or for a drill, the rule
+and the word (`simple-past-irregular/verb/gaan`, `subordinate-clauses/conjunction/omdat`).
+The step records the notes it built in `note_keys.json` and lists any that disappeared. To rename a rule ID without
+losing progress, map the old key to the new one in `guid_aliases.json`.
+
+## Usage
+
+Requires [uv](https://docs.astral.sh/uv/).
+
+```sh
+uv run dutch-grammar rules
+uv run dutch-grammar questions
+uv run dutch-grammar drills
+uv run dutch-grammar deck
+```
+
+Each step reads the previous step's file, so any step can be rerun on its own. Every command takes `--help`.
+Downloads are cached in `.cache/` (about 300 MB). The questions step takes under a minute.
+
+## Releasing
+
+Releases are built by GitHub Actions from the committed data. Pushing a tag `v<date>` builds `dutch_grammar.apkg` and
+publishes it as a release.
+
+## Development
+
+```sh
+uv run pytest
+```
+
+## License
+
+The code is under the [MIT license](LICENSE). The data is under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as required by its sources; see
+[CREDITS.md](CREDITS.md).
