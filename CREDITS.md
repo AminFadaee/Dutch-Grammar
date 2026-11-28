@@ -1,6 +1,6 @@
 # Credits and data license
 
-The data in `data/` is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Several
+The data in `data/`, audio included, is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Several
 sources below are share-alike, so anything built from it must be shared under the same license with attribution.
 
 Each question in `questions.json`, and on each card, names its Tatoeba sentence and translation and their authors.
@@ -23,6 +23,15 @@ Of NT2Lex, the deck uses only one fact per drilled verb, the first level at whic
 textbook, and its total count to order the drills; none of NT2Lex's own data is included. The authors have been asked
 for permission to include these levels in a CC BY-SA deck. Please cite: A. Tack, T. François, P. Desmet and C. Fairon,
 2018, *NT2Lex: A CEFR-Graded Lexical Resource for Dutch as a Foreign Language Linked to Open Dutch WordNet*, BEA 2018.
+
+## Models
+
+| Model | Used for | License |
+|---|---|---|
+| [Supertone Supertonic 3](https://huggingface.co/Supertone/supertonic-3) | Dutch speech | Model [OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE), SDK MIT |
+
+Supertone claims no rights in audio generated with Supertonic, but its license forbids certain uses of the output
+(its Attachment A, for example disinformation or impersonation). Those restrictions apply to anyone using the audio.
 
 ## Code
 

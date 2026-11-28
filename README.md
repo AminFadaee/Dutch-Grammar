@@ -6,8 +6,9 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 **Get the deck:** download `dutch_grammar.apkg` from the
 [latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
 
-**Status: pilot.** The deck has four rules so far: *de* or *het*, the simple past of regular and of irregular verbs,
-and word order in subordinate clauses, plus drills for the irregular verbs and the subordinating conjunctions.
+**Status: in progress.** The deck has seven rules so far: *de* or *het*, *een*, plurals with *-en* and *-s*, the
+simple past of regular and of irregular verbs, and word order in subordinate clauses, plus drills for the irregular
+verbs and the subordinating conjunctions.
 
 ## The deck
 
@@ -27,7 +28,8 @@ question.
 | Put in order | a sentence with a gap and its missing words shuffled; tap them in order | the same, plus other correct orders where there are any |
 | Find the mistake | a sentence with one word underlined; answer Right or Wrong, and type the correct form if wrong | the real sentence and, if the word was wrong, the correction |
 
-Every back also shows the English translation, the rule as Dutch Fluency explains it in a few sentences, with a More
+Every back plays the real sentence at the press of a button (it never plays on its own), and shows the English
+translation, the rule as Dutch Fluency explains it in a few sentences, with a More
 button for its pattern, examples, background and common mistakes, and links to the sentence on Tatoeba and the
 rule on Dutch Fluency.
 
@@ -71,9 +73,10 @@ Notes are tagged with their CEFR level (`DG::Level::A2`), their chapter (`DG::Ch
 | Rules | `rules` | | `rules.json` | [Dutch Fluency Grammar](https://www.dutchfluency.com/grammar): rule list, levels and chapters |
 | Questions | `questions` | `deck_rules.json`, `rules.json` | `questions.json` | Tatoeba, English Wiktionary via [kaikki.org](https://kaikki.org/dictionary/Dutch/), Duolingo Dutch's word list |
 | Drills | `drills` | `deck_rules.json`, `rules.json`, `questions.json` | `drills.json` | the same, and [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/) |
+| Audio | `audio` | `questions.json`, `drills.json` | `audio.json`, `audio/` | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) |
 | Deck | `deck` | all of the above | `build/dutch_grammar.apkg` | |
 
-All data lives in `data/` and is committed, so building the deck only packages it. The built deck in `build/` is not
+All data lives in `data/` and is committed, audio included, so building the deck only packages it. The built deck in `build/` is not
 committed.
 
 `deck_rules.json` is written by hand. It names the Dutch Fluency rules each note covers, the kinds of question it is
@@ -98,6 +101,14 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
   present for the same person, using Wiktionary's forms. A verb counts as regular when its past is its stem plus *-te*
   or *-de*, following 't kofschip. Participles, nouns that look like past forms (*uitgaven*), and past forms that can
   also be read as a present (*was*, from *wassen*) are skipped.
+- ***een*:** shows half the sentences as they are, and half with one of two mistakes: *een* inserted before a bare
+  plural (*Ik koop een appels*), or dropped before a countable singular after a verb (*Ik heb fiets*), never where
+  Dutch can drop it (after *zijn*, *als*, *zonder* and the like).
+- **Plurals with *-en* and *-s*:** take a plural noun after a word that forces the plural (*twee*, *veel*, *alle*…),
+  sorted into the rule by comparing it with its singular from Wiktionary. One card puts the singular in its place; the
+  other shows the sentence as it is or with a mistake Dutch Fluency lists (*boomen*, *boeks*, *kameren*, *autos*). A
+  made-up mistake is never a real word in Wiktionary nor written by a native speaker in Tatoeba. The questions rotate
+  through the rule's spelling sub-cases (doubled consonant, long vowel, *z* and *v*, *'s*).
 - **Finding the mistake in the irregular past:** takes the same kind of sentence and shows it either as it is or with
   its verb made regular by 't kofschip (*liep* becomes *loopte*), alternating by sentence. A made-up form that happens
   to be a real word is skipped.
@@ -122,6 +133,14 @@ many different verbs, nouns or conjunctions as possible.
   to second place as the wrong option. Sentences already used by the rule's own cards are avoided where there are
   enough others.
 
+### Audio
+
+Speaks every sentence and every drilled word, as Duolingo Dutch does: voice F1 or M1, chosen from a hash of the text,
+and synthesis seeded from the same hash, so the same text always gives the same MP3. Clips are named after a hash of
+their voice and text, so an update only adds the clips whose text changed, and clips no longer used are deleted. The
+deck names the sentence clips with a leading underscore, which keeps Anki's Check Media from deleting them although
+they are only referenced from the questions' data.
+
 ### Deck
 
 A note's identity, and with it your progress, comes from its rule ID (`simple-past-regular`), or for a drill, the rule
@@ -137,6 +156,7 @@ Requires [uv](https://docs.astral.sh/uv/).
 uv run dutch-grammar rules
 uv run dutch-grammar questions
 uv run dutch-grammar drills
+uv run dutch-grammar audio
 uv run dutch-grammar deck
 ```
 
