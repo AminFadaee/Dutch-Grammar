@@ -85,3 +85,4 @@ button.play {
 .conj-play { margin-top: 8px; }
 .response.other { color: var(--accent); }
 .note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+button.play.listen { display: block; margin: 18px auto 8px; width: 64px; height: 64px; font-size: 26px; }

@@ -1,7 +1,5 @@
 (function () {
   var GAP = "___";
-  var DAY = 86400000;
-  var ROLLOVER = 4 * 3600000;
 
   var root = document.getElementById("dg");
   var host = document.getElementById("dg-card");
@@ -12,41 +10,6 @@
   var type = root.getAttribute("data-type");
   var back = root.getAttribute("data-side") === "back";
   var store = window.Persistence && Persistence.isAvailable() ? Persistence : null;
-
-  function hash(text) {
-    var value = 2166136261;
-    for (var i = 0; i < text.length; i++) {
-      value ^= text.charCodeAt(i);
-      value = Math.imul(value, 16777619);
-    }
-    return value >>> 0;
-  }
-
-  function generator(seed) {
-    return function () {
-      seed = (seed + 0x6d2b79f5) | 0;
-      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
-  function today() {
-    var now = new Date();
-    return Math.floor((now.getTime() - now.getTimezoneOffset() * 60000 - ROLLOVER) / DAY);
-  }
-
-  function pick() {
-    var order = questions.map(function (_, index) { return index; });
-    var random = generator(hash(key));
-    for (var i = order.length - 1; i > 0; i--) {
-      var j = Math.floor(random() * (i + 1));
-      var swap = order[i];
-      order[i] = order[j];
-      order[j] = swap;
-    }
-    return order[today() % order.length];
-  }
 
   function element(tag, className, text) {
     var node = document.createElement(tag);
@@ -190,12 +153,41 @@
     return node;
   }
 
+  function playButton(src, className) {
+    var sound = element("audio");
+    sound.src = src;
+    sound.preload = "auto";
+    var play = element("button", className, "▶");
+    play.addEventListener("click", function () { sound.currentTime = 0; sound.play(); });
+    return {button: play, sound: sound};
+  }
+
+  function renderListen(question, save) {
+    if (!question.au) return;
+    var player = playButton(question.au, "play listen");
+    host.appendChild(player.sound);
+    host.appendChild(player.button);
+    var options = element("div", "options");
+    question.o.forEach(function (option) {
+      var button = element("button", "option", option);
+      button.addEventListener("click", function () {
+        Array.prototype.forEach.call(options.children, function (other) { other.classList.remove("chosen"); });
+        button.classList.add("chosen");
+        save(option);
+      });
+      options.appendChild(button);
+    });
+    host.appendChild(options);
+    try { player.sound.play().catch(function () {}); } catch (error) {}
+  }
+
   function renderFront(question, storageKey) {
     var save = function (value) { if (store) store.setItem(storageKey, value); };
     if (type === "change-form") renderTyping(question, save);
     else if (type === "choose") renderChoice(question, save);
     else if (type === "order") renderOrder(question, save);
     else if (type === "find-mistake") renderMistake(question, save);
+    else if (type === "listen") renderListen(question, save);
   }
 
   function prompt(question) {
@@ -205,7 +197,7 @@
   }
 
   function renderBack(question, storageKey) {
-    host.appendChild(prompt(question));
+    if (type !== "listen") host.appendChild(prompt(question));
     var response = store ? store.getItem(storageKey) : null;
     if (type === "find-mistake") {
       if (response && response.choice) host.appendChild(mistakeResponse(question, response));
@@ -225,13 +217,9 @@
     var answer = line(question.t, start, end, element("b", "", question.t.slice(start, end)));
     answer.classList.add("answer");
     if (question.au) {
-      var sound = element("audio");
-      sound.src = question.au;
-      sound.preload = "none";
-      var play = element("button", "play", "▶");
-      play.addEventListener("click", function () { sound.currentTime = 0; sound.play(); });
-      answer.insertBefore(sound, answer.firstChild);
-      answer.insertBefore(play, sound);
+      var player = playButton(question.au, "play");
+      answer.insertBefore(player.sound, answer.firstChild);
+      answer.insertBefore(player.button, player.sound);
     }
     host.appendChild(answer);
     if (type === "find-mistake") {
@@ -247,13 +235,13 @@
       link.href = "https://tatoeba.org/en/sentences/show/" + question.src[0];
       source.insertBefore(link, source.firstChild);
     } else {
-      source.insertBefore(document.createTextNode("Generated from the rule"), source.firstChild);
+      source.insertBefore(document.createTextNode(type === "listen" ? "Words from Wiktionary" : "Generated from the rule"), source.firstChild);
     }
   }
 
   if (!questions.length) return;
-  var index = pick();
-  var storageKey = "dg:" + key + ":" + today() + ":" + index;
+  var index = DutchGrammarDaily.pick(questions.length, key);
+  var storageKey = "dg:" + key + ":" + DutchGrammarDaily.today() + ":" + index;
   if (back) {
     renderBack(questions[index], storageKey);
   } else {

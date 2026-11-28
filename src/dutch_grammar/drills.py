@@ -1,7 +1,8 @@
 import re
 from collections import Counter, defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from random import Random
 
 from dutch_grammar.dutch_fluency import Rule
 from dutch_grammar.lexicon import Clause, Lexicon, Number, Person, Verb
@@ -241,6 +242,7 @@ class GridDrill:
     cells: list[tuple[str, tuple[str, ...]]]
     spoken: str
     rules: tuple[str, ...]
+    letters: tuple[str, ...] = ()
 
 
 NUMBER_GROUPS = (
@@ -340,3 +342,85 @@ def demonstrative_grid(rule: Rule, rule_id: str) -> GridDrill:
             phrases.append(phrase)
     spoken = ". ".join(phrases) + "."
     return GridDrill("demonstratives", "this and that", "Deze, die, dit, dat", "Which word?", rule.level, cells, spoken, (rule_id,))
+
+
+ALPHABET_LINE = re.compile(r"The whole alphabet, out loud: _([^_]+)_")
+Y_LINE = re.compile(r"^- The y is called .*$", re.MULTILINE)
+IJ_ON_THE_PHONE = re.compile(r"_([^_]+)_ means i plus j")
+ALPHABET_GROUPS = ("abcdefg", "hijklmn", "opqrstu", "vwxyz")
+NAME = re.compile(r"[a-z]{3,8}")
+SPELLED_NAMES = 40
+POSTCODES = 30
+SURPRISING_LETTERS = {*"gjqvwxz", "y", "ij"}
+POSTCODE_LETTERS = "ABCDEGHJKLMNPRSTVWXZ"
+POSTCODE_PAIRS_NOT_USED = {"SS", "SD", "SA"}
+
+
+@dataclass(frozen=True)
+class GridSet:
+    title: str
+    cells: list[tuple[str, tuple[str, ...]]]
+    letters: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class RotatingGrid:
+    key: str
+    header: str
+    prompt: str
+    level: str
+    sets: list[GridSet]
+    rules: tuple[str, ...]
+
+
+def letter_names(rule: Rule) -> dict[str, tuple[str, ...]]:
+    names = dict(zip("abcdefghijklmnopqrstuvwxyz", ((name,) for name in ALPHABET_LINE.search(rule.details)[1].split(", ")), strict=True))
+    names["y"] = tuple(dict.fromkeys([*names["y"], *ITALIC.findall(Y_LINE.search(rule.details)[0])]))
+    names["ij"] = (IJ_ON_THE_PHONE.search(rule.details)[1], *names["y"][:1])
+    return names
+
+
+def spelled(word: str) -> tuple[str, ...]:
+    return tuple(re.findall(r"ij|[a-z]", word.lower()))
+
+
+def letter_cells(units: tuple[str, ...], names: dict[str, tuple[str, ...]]) -> list[tuple[str, tuple[str, ...]]]:
+    return [(unit.upper() if unit != "ij" else "IJ", names[unit]) for unit in units]
+
+
+def alphabet_grids(rule: Rule, rule_id: str) -> list[GridDrill]:
+    names = letter_names(rule)
+    return [
+        GridDrill(
+            f"alphabet/{group[0]}-{group[-1]}", f"{group[0].upper()}–{group[-1].upper()}", "The alphabet", "Name the letters",
+            rule.level, letter_cells(tuple(group), names), "", (rule_id,), tuple(group),
+        )
+        for group in ALPHABET_GROUPS
+    ]
+
+
+def spelling_grids(rule: Rule, rule_id: str, lexicon: Lexicon, pairs: Iterable[Pair]) -> list[RotatingGrid]:
+    names = letter_names(rule)
+    seen = Counter(
+        token.text for pair in pairs for token in tokenize(pair.dutch.text)[1:]
+        if token.text in lexicon.given_names and lexicon.parts_of_speech[token.text] == {"name"} and token.lower not in lexicon.parts_of_speech
+    )
+    chosen = [
+        name for name, _ in seen.most_common() if NAME.fullmatch(name.lower()) and set(spelled(name)) & SURPRISING_LETTERS
+    ][:SPELLED_NAMES]
+    random = Random(rule_id)
+    postcodes = []
+    while len(postcodes) < POSTCODES:
+        code = f"{random.randint(1000, 9999)} {random.choice(POSTCODE_LETTERS)}{random.choice(POSTCODE_LETTERS)}"
+        if code[-2:] not in POSTCODE_PAIRS_NOT_USED and code not in postcodes:
+            postcodes.append(code)
+    return [
+        RotatingGrid(
+            "alphabet/names", "Spell a name", "Spell it, letter by letter", rule.level,
+            [GridSet(name, letter_cells(spelled(name), names), spelled(name)) for name in chosen], (rule_id,),
+        ),
+        RotatingGrid(
+            "alphabet/postcodes", "Spell a postcode", "Spell the letters", rule.level,
+            [GridSet(code, letter_cells(spelled(code[-2:]), names), spelled(code[-2:])) for code in postcodes], (rule_id,),
+        ),
+    ]

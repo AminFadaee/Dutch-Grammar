@@ -55,6 +55,8 @@ QUESTIONS = "questions.json"
 DRILLS = "drills.json"
 AUDIO = "audio.json"
 AUDIO_DIR = "audio"
+AUDIO_REVIEWS = "audio_reviews.json"
+LETTERS = "letters.json"
 MEDIA_PREFIX = "dg"
 TATOEBA_SENTENCE = "https://tatoeba.org/en/sentences/show/{}"
 CONJUNCTION_INSTRUCTION = "Choose the word order."
@@ -90,6 +92,7 @@ def side(name: str, type_: QuestionType) -> str:
         + "</div>"
         f'<script type="application/json" id="dg-questions">{{{{{field}}}}}</script>'
         f"<script>\n{template('persistence.js')}\n</script>"
+        f"<script>\n{template('daily.js')}\n</script>"
         f"<script>\n{template('card.js')}\n</script>"
         f"{{{{/{field}}}}}"
     )
@@ -159,13 +162,14 @@ def grid_side(name: str) -> str:
     return (
         f'<div id="dgc" class="dg" data-key="{{{{Key}}}}" data-side="{name}">'
         '<div class="rule">{{Header}}<span class="level">{{Level}}</span></div>'
-        + labelled("{{Prompt}}", '<div class="word">{{Title}}</div>')
+        + labelled("{{Prompt}}", '<div class="word" id="dgc-title">{{Title}}</div>')
         + ('{{TitleAudio}}' if name == "front" else
            '{{#Meaning}}<div class="meaning">{{Meaning}}</div>{{/Meaning}}'
            '{{#TableAudio}}<div class="conj-play">' + PLAYER + '{{TableAudio}}</div>{{/TableAudio}}')
         + '<div id="dgc-grid" class="conj-grid"></div></div>'
         '<script type="application/json" id="dgc-cells">{{Cells}}</script>'
         f"<script>\n{template('persistence.js')}\n</script>"
+        f"<script>\n{template('daily.js')}\n</script>"
         f"<script>\n{template('grid.js')}\n</script>"
     )
 
@@ -193,6 +197,8 @@ GRID_DECKS = {
     Drill.PRONOUNS: (pronouns := DrillDeck(1_764_327_611, f"{FORMS_DECK_NAME}::Pronouns")),
     Drill.DEMONSTRATIVES: pronouns,
     Drill.QUESTION_WORDS: pronouns,
+    Drill.ALPHABET: (alphabet := DrillDeck(1_764_327_612, f"{FORMS_DECK_NAME}::Alphabet")),
+    Drill.SPELLING: alphabet,
 }
 ROTATING_DRILLS = {Drill.CLOCK: ("clock", Prompt(QuestionType.CHANGE_FORM, "Say the time in Dutch."))}
 
@@ -202,6 +208,7 @@ class Built:
     notes: int
     removed: list[str]
     silent: int
+    unreviewed: int
 
 
 class MissingMediaError(FileNotFoundError):
@@ -212,18 +219,34 @@ class MediaLibrary:
     def __init__(self, data_dir: Path, build_dir: Path):
         self.audio_dir = data_dir / AUDIO_DIR
         self.build_dir = build_dir / "media"
-        self.clips = read_json(data_dir / AUDIO, {"clips": {}})["clips"]
+        audio = read_json(data_dir / AUDIO, {"clips": {}})
+        self.clips = audio["clips"]
+        self.careful = audio.get("careful", {})
+        self.approved = set(read_json(data_dir / AUDIO_REVIEWS, {"approved": [], "rejected": {}})["approved"])
         self.files: set[str] = set()
         self.silent: set[str] = set()
+        self.unreviewed: set[str] = set()
+        self.sequences = read_json(data_dir / LETTERS, {"sequences": {}})["sequences"]
 
-    def copy(self, text: str, name: str) -> str:
-        if text not in self.clips:
-            self.silent.add(text)
+    def clip(self, text: str, careful: bool) -> str | None:
+        if not careful:
+            return self.clips.get(text)
+        name = self.careful.get(text)
+        if name and name not in self.approved:
+            self.unreviewed.add(name)
+            return None
+        return name
+
+    def copy(self, text: str, name: str, careful: bool = False) -> str:
+        clip = self.clip(text, careful)
+        if clip is None:
+            if not careful or text not in self.careful:
+                self.silent.add(text)
             return ""
-        source = self.audio_dir / self.clips[text]
+        source = self.audio_dir / clip
         if not source.exists():
             raise MissingMediaError(f"{source} is listed in {AUDIO} but missing")
-        target = self.build_dir / name.format(self.clips[text])
+        target = self.build_dir / name.format(clip)
         if not target.exists():
             self.build_dir.mkdir(parents=True, exist_ok=True)
             target.write_bytes(source.read_bytes())
@@ -233,14 +256,29 @@ class MediaLibrary:
     def sound(self, text: str) -> str:
         return f"[sound:{name}]" if (name := self.copy(text, f"{MEDIA_PREFIX}-{{}}")) else ""
 
-    def player_file(self, text: str) -> str:
-        return self.copy(text, f"_{MEDIA_PREFIX}-{{}}")
+    def player_file(self, text: str, careful: bool = False) -> str:
+        return self.copy(text, f"_{MEDIA_PREFIX}-{{}}", careful)
+
+    def spelled_file(self, letters: list[str]) -> str:
+        clip = self.sequences.get(" ".join(letters))
+        if clip is None:
+            self.silent.add(" ".join(letters))
+            return ""
+        target = self.build_dir / f"_{MEDIA_PREFIX}-{Path(clip).name}"
+        if not target.exists():
+            self.build_dir.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((self.audio_dir / clip).read_bytes())
+        self.files.add(str(target))
+        return target.name
+
+    def spelled(self, letters: list[str]) -> str:
+        return f'<audio src="{name}" preload="none"></audio>' if (name := self.spelled_file(letters)) else ""
 
     def player(self, text: str) -> str:
         return f'<audio src="{name}" preload="none"></audio>' if (name := self.player_file(text)) else ""
 
 
-def card_questions(prompt: Prompt, questions: list[Question], media: MediaLibrary) -> str:
+def card_questions(prompt: Prompt, questions: list[Question], media: MediaLibrary, careful: bool = False) -> str:
     items = [
         {
             "t": question.sentence.text,
@@ -251,10 +289,14 @@ def card_questions(prompt: Prompt, questions: list[Question], media: MediaLibrar
             **({"o": list(question.options)} if question.options else {}),
             **({"w": list(question.words)} if question.words else {}),
             "src": [question.sentence.id, question.sentence.author, question.translation.id, question.translation.author],
-            **({"au": audio} if (audio := media.player_file(question.sentence.text)) else {}),
+            **({"au": audio} if (audio := media.player_file(question.sentence.text, careful)) else {}),
         }
         for question in questions
     ]
+    if prompt.type is QuestionType.LISTEN:
+        items = [item for item in items if "au" in item]
+    if not items:
+        return ""
     return json.dumps({"i": prompt.instruction, "q": items}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
@@ -309,8 +351,14 @@ def grid_note(drill: Drill, item: dict, chapter: str, aliases: dict[str, str], m
         key, title, header, prompt = f"conjugation/{item['infinitive']}", item["infinitive"], "Present tense", "Conjugate"
         title_audio, spoken, meaning = media.sound(item["infinitive"]), table_text(item["cells"]), item["meaning"]
     else:
-        key, title, header, prompt = item["key"], item["title"], item["header"], item["prompt"]
-        title_audio, spoken, meaning = "", item["spoken"], ""
+        key, header, prompt = item["key"], item["header"], item["prompt"]
+        title, title_audio, spoken, meaning = item.get("title", ""), "", item.get("spoken", ""), ""
+    if "sets" in item:
+        cells = {"sets": [{"t": entry["title"], "c": entry["cells"], "au": media.spelled_file(entry["letters"])} for entry in item["sets"]]}
+        table_audio = ""
+    else:
+        cells = item["cells"]
+        table_audio = media.spelled(item["letters"]) if item.get("letters") else media.player(spoken)
     fields = {
         "Title": html.escape(title),
         "Key": key,
@@ -318,9 +366,9 @@ def grid_note(drill: Drill, item: dict, chapter: str, aliases: dict[str, str], m
         "Header": html.escape(header),
         "Prompt": html.escape(prompt),
         "Meaning": html.escape(meaning),
-        "Cells": json.dumps(item["cells"], ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
+        "Cells": json.dumps(cells, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
         "TitleAudio": title_audio,
-        "TableAudio": media.player(spoken),
+        "TableAudio": table_audio,
     }
     tags = [tag(LEVEL_TAGS, item["level"]), tag(CHAPTER_TAGS, chapter), *(tag(RULE_TAGS, rule) for rule in item["rules"])]
     return key, genanki.Note(model=GRID_MODEL, fields=[fields[name] for name in GRID_FIELDS], guid=note_guid(key, aliases), tags=tags)
@@ -347,7 +395,8 @@ are in the Forms subdeck. Notes are tagged with their CEFR level, chapter and ru
 when you import an update.</p>
 <p>Rules, levels and chapters from the {html.escape(CREDIT)} (<a href="{LICENSE_URL}">{LICENSE}</a>); sentences and
 translations from Tatoeba, by the authors named on each sentence's page (CC BY 2.0 FR); verb forms and articles from
-Wiktionary; audio by Supertonic; the levels of the drilled verbs from NT2Lex (Tack, François, Desmet &amp; Fairon, 2018). The explanations are
+Wiktionary; audio by Supertonic, and the letter names recorded by Marcel Coenders, GerardM and Jcwf on Wikimedia Commons
+(CC BY-SA 3.0, CC BY 2.5); the levels of the drilled verbs from NT2Lex (Tack, François, Desmet &amp; Fairon, 2018). The explanations are
 sections of the Dutch Fluency rules, converted from Markdown with their links removed.
 Shared under CC BY-SA 4.0.</p>
 <p>Source code, data and new releases: <a href="{REPOSITORY_URL}">{REPOSITORY_URL.removeprefix("https://")}</a>.</p>
@@ -412,9 +461,10 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     for deck_rule in ordered(deck_rules, rules):
         found = questions.get(deck_rule.id, {})
         cards = {
-            prompt.type: card_questions(prompt, chosen, media)
+            prompt.type: card
             for prompt in deck_rule.prompts
             if (chosen := checked_questions(deck_rule, prompt, found.get(prompt.type.value, [])))
+            and (card := card_questions(prompt, chosen, media, deck_rule.careful_audio))
         }
         if not cards:
             continue
@@ -464,4 +514,4 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     package = genanki.Package([deck, forms, *decks_by_id.values(), *groups.values()])
     package.media_files = sorted(media.files)
     package.write_to_file(output)
-    return Built(len(keys), removed, len(media.silent))
+    return Built(len(keys), removed, len(media.silent), len(media.unreviewed))

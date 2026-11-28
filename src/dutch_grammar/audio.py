@@ -15,12 +15,26 @@ def digest(text: str) -> bytes:
     return hashlib.sha256(text.encode()).digest()
 
 
-def voice_for(text: str) -> str:
-    return VOICES[digest(text)[0] % len(VOICES)]
+@dataclass(frozen=True)
+class Style:
+    name: str
+    voice: str | None
+    steps: int
+    speed: float
 
 
-def file_name(text: str, voice: str) -> str:
-    return f"nl-{digest(f'{voice}:{BITRATE}:{text}').hex()[:16]}.mp3"
+NORMAL = Style("normal", None, 8, 1.05)
+CAREFUL = Style("careful", "F1", 32, 0.9)
+
+
+def voice_for(text: str, style: Style = NORMAL) -> str:
+    return style.voice or VOICES[digest(text)[0] % len(VOICES)]
+
+
+def file_name(text: str, voice: str, style: Style = NORMAL) -> str:
+    if style == NORMAL:
+        return f"nl-{digest(f'{voice}:{BITRATE}:{text}').hex()[:16]}.mp3"
+    return f"nl-{style.name}-{digest(f'{voice}:{style.steps}:{style.speed}:{BITRATE}:{text}').hex()[:16]}.mp3"
 
 
 class Speaker:
@@ -43,14 +57,16 @@ class Speaker:
 
     @cached_property
     def styles(self) -> dict:
-        return {voice: self.engine.get_voice_style(voice_name=voice) for voice in VOICES}
+        return {voice: self.engine.get_voice_style(voice_name=voice) for voice in {*VOICES, CAREFUL.voice}}
 
-    def speak(self, text: str, path: Path) -> None:
+    def speak(self, text: str, path: Path, style: Style = NORMAL) -> None:
         import numpy as np
         import soundfile as sf
 
         np.random.seed(int.from_bytes(digest(text)[:4]))
-        samples, _ = self.engine.synthesize(self.speakable(text), voice_style=self.styles[voice_for(text)], lang=LANGUAGE)
+        samples, _ = self.engine.synthesize(
+            self.speakable(text), voice_style=self.styles[voice_for(text, style)], lang=LANGUAGE, total_steps=style.steps, speed=style.speed,
+        )
         partial = path.with_name(f"{path.name}.part")
         sf.write(
             partial, np.asarray(samples).reshape(-1), self.engine.sample_rate, format="MP3",
@@ -61,28 +77,33 @@ class Speaker:
 
 @dataclass(frozen=True)
 class Built:
-    clips: dict[str, str]
+    clips: dict[str, dict[str, str]]
     spoken: int
 
 
-def build_audio(texts: list[str], directory: Path, speaker: Speaker) -> Built:
+def build_audio(texts: dict[Style, list[str]], directory: Path, speaker: Speaker) -> Built:
     directory.mkdir(parents=True, exist_ok=True)
     clips, spoken = {}, 0
-    for text in dict.fromkeys(texts):
-        clips[text] = file_name(text, voice_for(text))
-        path = directory / clips[text]
-        if not path.exists():
-            speaker.speak(text, path)
-            spoken += 1
-    used = set(clips.values())
+    for style, items in texts.items():
+        clips[style.name] = {}
+        for text in dict.fromkeys(items):
+            name = clips[style.name][text] = file_name(text, voice_for(text, style), style)
+            if not (directory / name).exists():
+                speaker.speak(text, directory / name, style)
+                spoken += 1
+    used = {name for named in clips.values() for name in named.values()}
     for path in directory.glob("*.mp3"):
         if path.name not in used:
             path.unlink()
-    return Built(dict(sorted(clips.items())), spoken)
+    return Built({style: dict(sorted(named.items())) for style, named in clips.items()}, spoken)
 
 
-def texts_to_speak(questions: dict, drills: dict) -> list[str]:
-    texts = [item["sentence"]["text"] for types in questions.values() for items in types.values() for item in items]
+def texts_to_speak(questions: dict, drills: dict, careful_rules: set[str]) -> dict[Style, list[str]]:
+    careful = [item["sentence"]["text"] for rule in careful_rules for items in questions.get(rule, {}).values() for item in items]
+    texts = [
+        item["sentence"]["text"]
+        for rule, types in questions.items() if rule not in careful_rules for items in types.values() for item in items
+    ]
     for built in drills.values():
         for group in ("simple-past", "participles"):
             for item in built.get(group, []):
@@ -96,7 +117,7 @@ def texts_to_speak(questions: dict, drills: dict) -> list[str]:
         for group in ("numbers", "calendar", "pronouns", "demonstratives", "question-words"):
             texts += [grid["spoken"] for grid in built.get(group, [])]
         texts += [item["sentence"]["text"] for item in built.get("clock", [])]
-    return texts
+    return {NORMAL: texts, CAREFUL: careful}
 
 
 def table_text(cells: list) -> str:

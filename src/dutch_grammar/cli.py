@@ -33,7 +33,12 @@ def run_rules(args: argparse.Namespace) -> None:
 
 
 def load_sources(args: argparse.Namespace):
-    from dutch_grammar.lexicon import WIKTIONARY_URL, apply_overrides, build_lexicon, read_entries
+    from dutch_grammar.lexicon import (
+        WIKTIONARY_URL,
+        apply_overrides,
+        build_lexicon,
+        read_entries,
+    )
     from dutch_grammar.sources import download
     from dutch_grammar.tatoeba import URLS, Files, pairs
     from dutch_grammar.vocabulary import DUOLINGO_DUTCH_URL, Vocabulary, read_lemmas
@@ -56,29 +61,83 @@ def load_sources(args: argparse.Namespace):
 
 
 def run_questions(args: argparse.Namespace) -> None:
-    from dutch_grammar.adjectives import AdjectiveEndingQuestions, FrequencyQuestions, LikingQuestions, PredicativeQuestions
+    from dutch_grammar.adjectives import (
+        AdjectiveEndingQuestions,
+        FrequencyQuestions,
+        LikingQuestions,
+        PredicativeQuestions,
+    )
     from dutch_grammar.articles import ArticleQuestions
-    from dutch_grammar.pronouns import (
-        DemonstrativeQuestions, FormalQuestions, ObjectPronounQuestions, PossessiveQuestions, QuestionWordQuestions,
-        StressedPronounQuestions, SubjectPronounQuestions,
-    )
-    from dutch_grammar.small_words import (
-        CalendarQuestions, ClockQuestions, NumberQuestions, PlacePrepositionQuestions, TimePrepositionQuestions, fixed_prepositions,
-    )
     from dutch_grammar.clauses import ClauseQuestions
     from dutch_grammar.deck_rules import check_rules, read_deck_rules, read_rules
+    from dutch_grammar.listening import (
+        LENGTH_CONTRASTS,
+        VOWEL_CONTRASTS,
+        common_words,
+        listening_questions,
+        minimal_pairs,
+    )
     from dutch_grammar.nouns import EenQuestions, PluralEnding, PluralQuestions
+    from dutch_grammar.participles import KofschipQuestions, ParticipleQuestions
     from dutch_grammar.past import MistakeQuestions, PastQuestions, VerbClass
     from dutch_grammar.present import (
-        ImperativeQuestions, IrregularPresentQuestions, JijQuestions, PresentTenseQuestions, StemQuestions,
+        ImperativeQuestions,
+        IrregularPresentQuestions,
+        JijQuestions,
+        PresentTenseQuestions,
+        StemQuestions,
     )
-    from dutch_grammar.questions import OrderIndex, QuestionType, generate, select, to_dict
-    from dutch_grammar.participles import KofschipQuestions, ParticipleQuestions
-    from dutch_grammar.verb_order import Mistake, ModalQuestions, PerfectQuestions, SeparableQuestions
-    from dutch_grammar.word_order import (
-        GeenNietQuestions, InversionQuestions, VerbBracketQuestions, VerbSecondQuestions, WhQuestions, YesNoQuestions,
+    from dutch_grammar.pronouns import (
+        DemonstrativeQuestions,
+        FormalQuestions,
+        ObjectPronounQuestions,
+        PossessiveQuestions,
+        QuestionWordQuestions,
+        StressedPronounQuestions,
+        SubjectPronounQuestions,
+    )
+    from dutch_grammar.questions import (
+        OrderIndex,
+        QuestionType,
+        generate,
+        select,
+        to_dict,
+    )
+    from dutch_grammar.small_words import (
+        CalendarQuestions,
+        ClockQuestions,
+        NumberQuestions,
+        PlacePrepositionQuestions,
+        TimePrepositionQuestions,
+        fixed_prepositions,
+    )
+    from dutch_grammar.spelling import (
+        CapitalQuestions,
+        SpellingQuestions,
+        double_consonants,
+        dropped_n,
+        final_devoicing,
+        g_and_ch,
+        open_closed,
+        schwa_endings,
+        short_long,
+        vowel_combinations,
     )
     from dutch_grammar.text import tokenize
+    from dutch_grammar.verb_order import (
+        Mistake,
+        ModalQuestions,
+        PerfectQuestions,
+        SeparableQuestions,
+    )
+    from dutch_grammar.word_order import (
+        GeenNietQuestions,
+        InversionQuestions,
+        VerbBracketQuestions,
+        VerbSecondQuestions,
+        WhQuestions,
+        YesNoQuestions,
+    )
 
     deck_rules = read_deck_rules(args.deck_rules)
     check_rules(deck_rules, read_rules(args.rules))
@@ -145,20 +204,39 @@ def run_questions(args: argparse.Namespace) -> None:
         ("demonstratives", QuestionType.CHOOSE): DemonstrativeQuestions(lexicon, vocabulary),
         ("demonstratives", QuestionType.FIND_MISTAKE): DemonstrativeQuestions(lexicon, vocabulary, mistakes=True),
         ("question-words", QuestionType.FIND_MISTAKE): QuestionWordQuestions(lexicon, vocabulary),
+        **{
+            (rule, QuestionType.FIND_MISTAKE): SpellingQuestions(lexicon, vocabulary, written, misspell, verbs_only)
+            for rule, misspell, verbs_only in (
+                ("short-long-vowels", short_long, None), ("open-closed-syllables", open_closed, None),
+                ("double-consonants", double_consonants, None), ("vowel-combinations", vowel_combinations, None),
+                ("g-and-ch", g_and_ch, None), ("final-devoicing", final_devoicing, None), ("schwa-and-endings", schwa_endings, dropped_n),
+            )
+        },
+        ("capital-letters", QuestionType.FIND_MISTAKE): CapitalQuestions(lexicon, vocabulary, written),
         ("simple-past-regular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.REGULAR),
         ("simple-past-irregular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR),
         ("simple-past-irregular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary),
         ("subordinate-clauses", QuestionType.ORDER): ClauseQuestions(lexicon),
+    }
+    common = common_words(corpus, lexicon)
+    generated = {
+        ("short-long-vowels", QuestionType.LISTEN): listening_questions(minimal_pairs(common, LENGTH_CONTRASTS), lexicon),
+        ("vowel-combinations", QuestionType.LISTEN): listening_questions(minimal_pairs(common, VOWEL_CONTRASTS), lexicon),
     }
     chosen, rejected = {}, []
     for deck_rule in deck_rules:
         used = set()
         for prompt in deck_rule.prompts:
             name = f"{deck_rule.id}/{prompt.type.value}"
-            if (deck_rule.id, prompt.type) not in generators:
+            if (deck_rule.id, prompt.type) in generated:
+                listed = generated[(deck_rule.id, prompt.type)]
+                found = [question for question in listed if not question.problems()]
+                failed = [f"{question.sentence.text}: {'; '.join(question.problems())}" for question in listed if question.problems()]
+            elif (deck_rule.id, prompt.type) in generators:
+                found, failed = generate(corpus, generators[(deck_rule.id, prompt.type)])
+            else:
                 report(f"No generator for {name}", [])
                 continue
-            found, failed = generate(corpus, generators[(deck_rule.id, prompt.type)])
             picked = [order_index.attested(question) for question in select(found, vocabulary, args.limit, used)]
             used |= {question.sentence.id for question in picked}
             chosen.setdefault(deck_rule.id, {})[prompt.type.value] = picked
@@ -179,12 +257,28 @@ def run_drills(args: argparse.Namespace) -> None:
     from dutch_grammar.clauses import CONJUNCTIONS, OrderChoices
     from dutch_grammar.deck_rules import Drill, check_rules, read_deck_rules, read_rules
     from dutch_grammar.drills import (
-        by_level, calendar_grids, clock_questions, conjugations, demonstrative_grid, examples_by_verb, number_grids, participle_group,
-        pronoun_grids, question_word_grid, simple_past_group,
+        alphabet_grids,
+        by_level,
+        calendar_grids,
+        clock_questions,
+        conjugations,
+        demonstrative_grid,
+        examples_by_verb,
+        number_grids,
+        participle_group,
+        pronoun_grids,
+        question_word_grid,
+        simple_past_group,
+        spelling_grids,
+    )
+    from dutch_grammar.nt2lex import LICENSE as NT2LEX_LICENSE
+    from dutch_grammar.nt2lex import (
+        NT2LEX_URL,
+        VERB_TAG,
+        first_spread_levels,
+        total_frequencies,
     )
     from dutch_grammar.numbers import NumberWords
-    from dutch_grammar.nt2lex import LICENSE as NT2LEX_LICENSE
-    from dutch_grammar.nt2lex import NT2LEX_URL, VERB_TAG, first_spread_levels, total_frequencies
     from dutch_grammar.past import PastQuestions, VerbClass
     from dutch_grammar.questions import generate, select, to_dict
     from dutch_grammar.sources import download
@@ -230,6 +324,13 @@ def run_drills(args: argparse.Namespace) -> None:
             elif drill is Drill.QUESTION_WORDS:
                 grid = question_word_grid(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
+            elif drill is Drill.ALPHABET:
+                grids = alphabet_grids(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in grids]
+            elif drill is Drill.SPELLING:
+                grids = spelling_grids(rules[deck_rule.dutch_fluency[0]], deck_rule.id, lexicon, corpus)
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in grids]
+                print(f"{deck_rule.id}/{drill.value}: {[len(grid.sets) for grid in grids]} names and postcodes", file=sys.stderr)
             elif drill is Drill.CALENDAR:
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in calendar_grids(lexicon, deck_rule.id)]
             elif drill is Drill.CONJUNCTIONS:
@@ -247,19 +348,66 @@ def run_drills(args: argparse.Namespace) -> None:
 
 
 def run_audio(args: argparse.Namespace) -> None:
-    from dutch_grammar.audio import BITRATE, MODEL, VOICES, Speaker, build_audio, texts_to_speak
+    from dutch_grammar.audio import (
+        BITRATE,
+        CAREFUL,
+        MODEL,
+        VOICES,
+        Speaker,
+        build_audio,
+        texts_to_speak,
+    )
+    from dutch_grammar.deck_rules import read_deck_rules
 
+    careful_rules = {rule.id for rule in read_deck_rules(args.deck_rules) if rule.careful_audio}
     texts = texts_to_speak(
         json.loads(args.questions.read_text(encoding="utf-8"))["rules"],
         json.loads(args.drills.read_text(encoding="utf-8"))["rules"],
+        careful_rules,
     )
     speaker = Speaker()
     built = build_audio(texts, args.audio_dir, speaker)
+    tts = {"engine": speaker.name, "model": MODEL, "voices": list(VOICES), "bitrate": BITRATE, "license": "OpenRAIL-M"}
     write_json(args.output, {
-        "sources": {"tts": {"engine": speaker.name, "model": MODEL, "voices": list(VOICES), "bitrate": BITRATE, "license": "OpenRAIL-M"}},
-        "clips": built.clips,
+        "sources": {"tts": tts, "careful": {"voice": CAREFUL.voice, "steps": CAREFUL.steps, "speed": CAREFUL.speed}},
+        "clips": built.clips["normal"],
+        "careful": built.clips["careful"],
     })
-    print(f"{len(built.clips)} clips, {built.spoken} new", file=sys.stderr)
+    print(f"{sum(map(len, built.clips.values()))} clips, {built.spoken} new", file=sys.stderr)
+
+
+def run_letters(args: argparse.Namespace) -> None:
+    from dutch_grammar.letters import build_letters, spelled_sequences
+
+    sequences = spelled_sequences(json.loads(args.drills.read_text(encoding="utf-8"))["rules"])
+    overrides = json.loads(args.overrides.read_text(encoding="utf-8"))
+    built = build_letters(sequences, overrides, args.cache_dir, args.audio_dir)
+    write_json(args.output, {"sources": built.sources, "overrides": overrides, "letters": built.letters, "sequences": built.sequences})
+    print(f"{len(built.letters)} letters, {len(built.sequences)} spelled sequences", file=sys.stderr)
+
+
+def run_review(args: argparse.Namespace) -> None:
+    from dutch_grammar.deck_rules import read_deck_rules
+    from dutch_grammar.review import pending_clips, review_page
+
+    careful_rules = [rule.id for rule in read_deck_rules(args.deck_rules) if rule.careful_audio]
+    reviews = json.loads(args.reviews.read_text(encoding="utf-8")) if args.reviews.exists() else {"approved": [], "rejected": {}}
+    reviewed = {*reviews["approved"], *reviews["rejected"]}
+    clips = json.loads(args.audio.read_text(encoding="utf-8")).get("careful", {})
+    pending = pending_clips(json.loads(args.questions.read_text(encoding="utf-8"))["rules"], careful_rules, clips, reviewed)
+    if args.approve:
+        rejected = {item.clip: item.text for item in pending if item.text in set(args.reject)}
+        unknown = set(args.reject) - set(rejected.values())
+        if unknown:
+            raise SystemExit(f"Not waiting for review: {', '.join(sorted(unknown))}")
+        reviews["approved"] = sorted({*reviews["approved"], *(item.clip for item in pending if item.clip not in rejected)})
+        reviews["rejected"] = dict(sorted({**reviews["rejected"], **rejected}.items()))
+        write_json(args.reviews, reviews)
+        print(f"Approved {len(pending) - len(rejected)}, rejected {len(rejected)}", file=sys.stderr)
+        return
+    args.page.parent.mkdir(parents=True, exist_ok=True)
+    args.page.write_text(review_page(pending, args.audio.parent / "audio", args.page), encoding="utf-8")
+    print(f"{len(pending)} clips to review: {args.page}", file=sys.stderr)
 
 
 def run_deck(args: argparse.Namespace) -> None:
@@ -269,6 +417,8 @@ def run_deck(args: argparse.Namespace) -> None:
     report("Removed since the last build", built.removed)
     if built.silent:
         print(f"Without audio: {built.silent} texts; run the audio step", file=sys.stderr)
+    if built.unreviewed:
+        print(f"Waiting for review: {built.unreviewed} careful clips; run the review step", file=sys.stderr)
     print(f"Wrote {built.notes} notes to {args.output}", file=sys.stderr)
 
 
@@ -301,9 +451,28 @@ def parser() -> argparse.ArgumentParser:
     audio_parser = commands.add_parser("audio", help="speak every sentence and drilled word with Supertonic")
     audio_parser.add_argument("--questions", type=Path, default=DATA / "questions.json")
     audio_parser.add_argument("--drills", type=Path, default=DATA / "drills.json")
+    audio_parser.add_argument("--deck-rules", type=Path, default=DATA / "deck_rules.json")
     audio_parser.add_argument("--output", type=Path, default=DATA / "audio.json")
     audio_parser.add_argument("--audio-dir", type=Path, default=DATA / "audio")
     audio_parser.set_defaults(run=run_audio)
+
+    letters_parser = commands.add_parser("letters", help="fetch the letter names spoken by people from Wikimedia Commons")
+    letters_parser.add_argument("--drills", type=Path, default=DATA / "drills.json")
+    letters_parser.add_argument("--overrides", type=Path, default=DATA / "letter_recordings.json")
+    letters_parser.add_argument("--output", type=Path, default=DATA / "letters.json")
+    letters_parser.add_argument("--audio-dir", type=Path, default=DATA / "audio")
+    letters_parser.add_argument("--cache-dir", type=Path, default=CACHE)
+    letters_parser.set_defaults(run=run_letters)
+
+    review_parser = commands.add_parser("review", help="list the careful clips to approve by ear, or approve them")
+    review_parser.add_argument("--questions", type=Path, default=DATA / "questions.json")
+    review_parser.add_argument("--deck-rules", type=Path, default=DATA / "deck_rules.json")
+    review_parser.add_argument("--audio", type=Path, default=DATA / "audio.json")
+    review_parser.add_argument("--reviews", type=Path, default=DATA / "audio_reviews.json")
+    review_parser.add_argument("--page", type=Path, default=Path("build") / "review.html")
+    review_parser.add_argument("--approve", action="store_true", help="approve every clip on the page except the rejected ones")
+    review_parser.add_argument("--reject", nargs="*", default=[], help="texts whose clips are wrong")
+    review_parser.set_defaults(run=run_review)
 
     deck_parser = commands.add_parser("deck", help="build the Anki package from the committed data")
     deck_parser.add_argument("--data-dir", type=Path, default=DATA)

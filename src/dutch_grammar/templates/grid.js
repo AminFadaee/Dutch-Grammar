@@ -1,6 +1,7 @@
 (function () {
   var root = document.getElementById("dgc");
-  var cells = JSON.parse(document.getElementById("dgc-cells").textContent);
+  var data = JSON.parse(document.getElementById("dgc-cells").textContent);
+  var cells = data;
   var key = "dgc:" + root.getAttribute("data-key");
   var back = root.getAttribute("data-side") === "back";
   var store = window.Persistence && Persistence.isAvailable() ? Persistence : null;
@@ -21,6 +22,23 @@
     if (typeof pycmd === "function") pycmd("ans");
     else if (typeof showAnswer === "function") showAnswer();
     else if (document.activeElement) document.activeElement.blur();
+  }
+
+  if (data.sets) {
+    var chosen = data.sets[DutchGrammarDaily.pick(data.sets.length, root.getAttribute("data-key"))];
+    cells = chosen.c;
+    key += ":" + chosen.t;
+    document.getElementById("dgc-title").textContent = chosen.t;
+    if (back && chosen.au) {
+      var sound = element("audio");
+      sound.src = chosen.au;
+      var play = element("button", "play", "▶");
+      play.addEventListener("click", function () { sound.currentTime = 0; sound.play(); });
+      var holder = element("div", "conj-play");
+      holder.appendChild(play);
+      holder.appendChild(sound);
+      grid.parentNode.insertBefore(holder, grid);
+    }
   }
 
   var answers = back ? (store && store.getItem(key)) || {} : {};

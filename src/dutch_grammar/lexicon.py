@@ -20,6 +20,8 @@ GENDER_ARTICLES = {"m": "de", "f": "de", "c": "de", "p": "de", "mf": "de", "mfby
 
 
 PRONOUN_TABLE_ENTRY = "ik"
+GIVEN_NAME = "given name"
+GLOSSED_PARTS = {"noun", "verb", "adj", "adv", "prep", "pron", "num", "conj", "det", "article"}
 
 
 class Person(Enum):
@@ -117,6 +119,8 @@ class Lexicon:
     numbers: dict[tuple[int, bool], list[str]] = field(default_factory=lambda: defaultdict(list))
     glossed_nouns: dict[str, str] = field(default_factory=dict)
     pronoun_table: list[tuple[str, frozenset[str]]] = field(default_factory=list)
+    glosses: dict[str, str] = field(default_factory=dict)
+    given_names: set[str] = field(default_factory=set)
 
     def add_verb(self, verb: Verb) -> None:
         self.verbs[verb.infinitive].append(verb)
@@ -266,6 +270,10 @@ def build_lexicon(entries: Iterable[dict]) -> Lexicon:
                 (form["form"], frozenset(form["tags"])) for form in entry.get("forms", []) if "personal" in form.get("tags", [])
             ]
         gloss = first_gloss(entry)
+        if gloss and pos in GLOSSED_PARTS:
+            lexicon.glosses.setdefault(word, gloss)
+        if gloss and pos == "name" and GIVEN_NAME in gloss:
+            lexicon.given_names.add(word)
         found = english_number(gloss) if pos in NUMBER_PARTS and gloss else None
         if found and (pos == "num") != found[1] and word not in lexicon.numbers[found]:
             lexicon.numbers[found].append(word)

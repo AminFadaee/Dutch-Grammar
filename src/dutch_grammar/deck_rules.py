@@ -22,6 +22,8 @@ class Drill(Enum):
     PRONOUNS = "pronouns"
     DEMONSTRATIVES = "demonstratives"
     QUESTION_WORDS = "question-words"
+    ALPHABET = "alphabet"
+    SPELLING = "spelling"
 
 
 @dataclass(frozen=True)
@@ -36,6 +38,7 @@ class DeckRule:
     dutch_fluency: tuple[str, ...]
     prompts: tuple[Prompt, ...]
     drills: tuple[Drill, ...] = ()
+    careful_audio: bool = False
 
 
 def read_deck_rules(path: Path) -> list[DeckRule]:
@@ -45,6 +48,7 @@ def read_deck_rules(path: Path) -> list[DeckRule]:
             tuple(item["dutch_fluency"]),
             tuple(Prompt(QuestionType(prompt["type"]), prompt["instruction"]) for prompt in item["questions"]),
             tuple(Drill(drill) for drill in item.get("drills", [])),
+            item.get("audio") == "careful",
         )
         for item in json.loads(path.read_text(encoding="utf-8"))
     ]
