@@ -1,15 +1,21 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 
-from dutch_grammar.lexicon import Clause, Lexicon, Number
+from dutch_grammar.lexicon import Clause, Lexicon, Number, Person
 from dutch_grammar.nt2lex import LEVELS
 from dutch_grammar.past import DETERMINERS, NOT_SIMPLE_PAST, VerbClass, sentence_lemma, verb_class
+from dutch_grammar.present import is_regular_present, jij_forms
 from dutch_grammar.questions import MIN_PREFERRED_WORDS, MAX_WORDS, Question, rank_key
 from dutch_grammar.tatoeba import Pair, Sentence
 from dutch_grammar.text import tokenize
 from dutch_grammar.vocabulary import Vocabulary
 
 HIGHEST_LEVEL = "B2"
+FIRST_LEVEL = "A1"
+DIAERESES = {"ë", "ï", "ü", "ö"}
+ZIJN_HEBBEN = frozenset({"zijn", "hebben"})
+IRREGULAR_PRESENT = frozenset({"gaan", "doen", "staan", "slaan", "komen", "willen", "kunnen", "zullen", "mogen"})
+MODALS = frozenset({"kunnen", "moeten", "willen", "mogen", "zullen"})
 
 
 @dataclass(frozen=True)
@@ -119,3 +125,50 @@ def by_level(drills: list[VerbDrill]) -> dict[str, int]:
     for drill in drills:
         counts[drill.level] += 1
     return dict(sorted(counts.items()))
+
+
+@dataclass(frozen=True)
+class Conjugation:
+    infinitive: str
+    meaning: str
+    level: str
+    frequency: int
+    cells: list[tuple[str, tuple[str, ...]]]
+    rules: tuple[str, ...]
+
+
+def conjugation_cells(verb) -> list[tuple[str, tuple[str, ...]]]:
+    return [
+        ("ik", verb.present_forms(Person.FIRST)),
+        ("jij", jij_forms(verb)),
+        ("u", verb.present_forms(Person.FORMAL)),
+        ("hij/zij/het", verb.present_forms(Person.THIRD)),
+        ("wij/jullie/zij", verb.present_forms(Person.PLURAL)),
+    ]
+
+
+def conjugation_rules(infinitive: str, rule: str) -> tuple[str, ...]:
+    rules = [rule]
+    if infinitive in ZIJN_HEBBEN:
+        rules.append("zijn-and-hebben")
+    if infinitive in IRREGULAR_PRESENT:
+        rules.append("irregular-present")
+    if infinitive in MODALS:
+        rules.append("modal-verbs")
+    return tuple(rules)
+
+
+def conjugations(lexicon: Lexicon, levels: dict[str, str], frequencies: dict[str, int], rule: str) -> list[Conjugation]:
+    found = []
+    for word, level in levels.items():
+        verbs = lexicon.verbs.get(word)
+        if not verbs or verbs[0].particle or LEVELS.index(level) > LEVELS.index(HIGHEST_LEVEL):
+            continue
+        verb = verbs[0]
+        cells = conjugation_cells(verb)
+        if not all(forms for _, forms in cells):
+            continue
+        if level != FIRST_LEVEL and (is_regular_present(verb) or DIAERESES & set(word)):
+            continue
+        found.append(Conjugation(word, lexicon.meanings.get(word, ""), level, frequencies.get(word, 0), cells, conjugation_rules(word, rule)))
+    return sorted(found, key=lambda item: (LEVELS.index(item.level), -item.frequency, item.infinitive))

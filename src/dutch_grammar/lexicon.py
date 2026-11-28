@@ -44,6 +44,7 @@ PAST_TAGS = {
     frozenset({"past", "plural"}): Number.PLURAL,
 }
 PARTICIPLE_TAGS = frozenset({"participle", "past"})
+IMPERATIVE_TAGS = frozenset({"imperative", "present", "singular"})
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,11 @@ class Verb:
     present: dict[tuple[Person, Clause], str]
     past: dict[tuple[Number, Clause], str]
     participle: str | None
+    alternatives: dict[tuple[Person, Clause], tuple[str, ...]] = field(default_factory=dict)
+    imperative: str | None = None
+
+    def present_forms(self, person: Person, clause: Clause = Clause.MAIN) -> tuple[str, ...]:
+        return self.alternatives.get((person, clause), ())
 
     def present_form(self, person: Person, clause: Clause) -> str | None:
         return self.present.get((person, clause))
@@ -151,16 +157,21 @@ def parse_verb(entry: dict) -> Verb | None:
         (template_["args"].get("sep") for template_ in entry.get("inflection_templates", []) if template_["name"] == template),
         None,
     )
-    present, past, participle = {}, {}, None
+    present, past, participle, imperative = {}, {}, None, None
+    alternatives = defaultdict(list)
     for form in first_table(entry.get("forms", [])):
         tags = set(form.get("tags", []))
+        core = frozenset(tags - CLAUSE_TAGS)
+        if core == IMPERATIVE_TAGS and imperative is None:
+            imperative = form["form"].split()[0]
         if tags & EXCLUDED_FORM_TAGS:
             continue
         word = form["form"].split()[0]
-        core = frozenset(tags - CLAUSE_TAGS)
         for clause in clauses_of(tags):
             if (person := PRESENT_TAGS.get(core)) is not None:
                 present.setdefault((person, clause), word)
+                if word not in alternatives[(person, clause)]:
+                    alternatives[(person, clause)].append(word)
                 if person is Person.SECOND:
                     inverted = present.get((Person.SECOND, clause), word).removesuffix("t")
                     if word == inverted:
@@ -174,7 +185,8 @@ def parse_verb(entry: dict) -> Verb | None:
             present[(Person.SECOND_INVERTED, clause)] = present[(Person.FIRST, clause)]
     if not present or not past:
         return None
-    return Verb(entry["word"], template, particle, present, past, participle)
+    frozen = {key: tuple(words) for key, words in alternatives.items()}
+    return Verb(entry["word"], template, particle, present, past, participle, frozen, imperative)
 
 
 def noun_articles(entry: dict) -> set[str]:

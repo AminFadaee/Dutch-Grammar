@@ -15,6 +15,7 @@ class StaleRuleError(ValueError):
 class Drill(Enum):
     IRREGULAR_VERBS = "irregular-verbs"
     CONJUNCTIONS = "conjunctions"
+    CONJUGATION = "conjugation"
 
 
 @dataclass(frozen=True)

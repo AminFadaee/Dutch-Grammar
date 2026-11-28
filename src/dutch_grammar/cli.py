@@ -8,6 +8,8 @@ DATA = Path("data")
 CACHE = Path(".cache")
 BUILD = Path("build")
 QUESTIONS_PER_RULE = 100
+ZIJN_HEBBEN = frozenset({"zijn", "hebben"})
+IRREGULAR = frozenset({"gaan", "doen", "staan", "slaan", "komen", "willen", "kunnen", "zullen", "mogen"})
 
 
 def write_json(path: Path, data: object) -> None:
@@ -56,7 +58,11 @@ def run_questions(args: argparse.Namespace) -> None:
     from dutch_grammar.deck_rules import check_rules, read_deck_rules, read_rules
     from dutch_grammar.nouns import EenQuestions, PluralEnding, PluralQuestions
     from dutch_grammar.past import MistakeQuestions, PastQuestions, VerbClass
+    from dutch_grammar.present import (
+        ImperativeQuestions, IrregularPresentQuestions, JijQuestions, PresentTenseQuestions, StemQuestions,
+    )
     from dutch_grammar.questions import QuestionType, generate, select, to_dict
+    from dutch_grammar.verb_order import ModalQuestions, SeparableQuestions
     from dutch_grammar.text import tokenize
 
     deck_rules = read_deck_rules(args.deck_rules)
@@ -71,6 +77,21 @@ def run_questions(args: argparse.Namespace) -> None:
         ("plurals-en", QuestionType.FIND_MISTAKE): PluralQuestions(lexicon, PluralEnding.EN, mistakes=True, written=written),
         ("plurals-s", QuestionType.CHANGE_FORM): PluralQuestions(lexicon, PluralEnding.S, mistakes=False),
         ("plurals-s", QuestionType.FIND_MISTAKE): PluralQuestions(lexicon, PluralEnding.S, mistakes=True, written=written),
+        ("verb-stem", QuestionType.CHANGE_FORM): StemQuestions(lexicon, vocabulary, mistakes=False),
+        ("verb-stem", QuestionType.FIND_MISTAKE): StemQuestions(lexicon, vocabulary, mistakes=True, written=written),
+        ("present-tense", QuestionType.CHANGE_FORM): PresentTenseQuestions(lexicon, vocabulary, mistakes=False),
+        ("present-tense", QuestionType.FIND_MISTAKE): PresentTenseQuestions(lexicon, vocabulary, mistakes=True),
+        ("jij-inversion", QuestionType.CHOOSE): JijQuestions(lexicon, vocabulary),
+        ("zijn-and-hebben", QuestionType.CHANGE_FORM): IrregularPresentQuestions(lexicon, vocabulary, ZIJN_HEBBEN, mistakes=False),
+        ("zijn-and-hebben", QuestionType.FIND_MISTAKE): IrregularPresentQuestions(lexicon, vocabulary, ZIJN_HEBBEN, mistakes=True, written=written),
+        ("irregular-present", QuestionType.CHANGE_FORM): IrregularPresentQuestions(lexicon, vocabulary, IRREGULAR, mistakes=False),
+        ("irregular-present", QuestionType.FIND_MISTAKE): IrregularPresentQuestions(lexicon, vocabulary, IRREGULAR, mistakes=True, written=written),
+        ("modal-verbs", QuestionType.ORDER): ModalQuestions(lexicon, vocabulary, mistakes=False),
+        ("modal-verbs", QuestionType.FIND_MISTAKE): ModalQuestions(lexicon, vocabulary, mistakes=True),
+        ("separable-verbs", QuestionType.ORDER): SeparableQuestions(lexicon, vocabulary, mistakes=False),
+        ("separable-verbs", QuestionType.FIND_MISTAKE): SeparableQuestions(lexicon, vocabulary, mistakes=True),
+        ("imperative", QuestionType.CHANGE_FORM): ImperativeQuestions(lexicon, vocabulary, mistakes=False),
+        ("imperative", QuestionType.FIND_MISTAKE): ImperativeQuestions(lexicon, vocabulary, mistakes=True),
         ("simple-past-regular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.REGULAR),
         ("simple-past-irregular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR),
         ("simple-past-irregular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary),
@@ -104,7 +125,7 @@ def run_questions(args: argparse.Namespace) -> None:
 def run_drills(args: argparse.Namespace) -> None:
     from dutch_grammar.clauses import CONJUNCTIONS, OrderChoices
     from dutch_grammar.deck_rules import Drill, check_rules, read_deck_rules, read_rules
-    from dutch_grammar.drills import by_level, examples_by_verb, verb_drills
+    from dutch_grammar.drills import by_level, conjugations, examples_by_verb, verb_drills
     from dutch_grammar.nt2lex import LICENSE as NT2LEX_LICENSE
     from dutch_grammar.nt2lex import NT2LEX_URL, VERB_TAG, first_spread_levels, total_frequencies
     from dutch_grammar.past import PastQuestions, VerbClass
@@ -131,6 +152,10 @@ def run_drills(args: argparse.Namespace) -> None:
                 print(f"{deck_rule.id}/{drill.value}: {len(verbs)} verbs {by_level(verbs)}", file=sys.stderr)
                 report("Without an example sentence", [verb.infinitive for verb in verbs if not verb.example])
                 report("Without a reverse card (past shared with another verb)", [verb.infinitive for verb in verbs if not verb.reverse])
+            elif drill is Drill.CONJUGATION:
+                verbs = conjugations(lexicon, levels, frequencies, deck_rule.id)
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(verb) for verb in verbs]
+                print(f"{deck_rule.id}/{drill.value}: {len(verbs)} verbs {by_level(verbs)}", file=sys.stderr)
             elif drill is Drill.CONJUNCTIONS:
                 conjunctions = {}
                 for conjunction in CONJUNCTIONS:
@@ -146,7 +171,7 @@ def run_drills(args: argparse.Namespace) -> None:
 
 
 def run_audio(args: argparse.Namespace) -> None:
-    from dutch_grammar.audio import MODEL, VOICES, Speaker, build_audio, texts_to_speak
+    from dutch_grammar.audio import BITRATE, MODEL, VOICES, Speaker, build_audio, texts_to_speak
 
     texts = texts_to_speak(
         json.loads(args.questions.read_text(encoding="utf-8"))["rules"],
@@ -155,7 +180,7 @@ def run_audio(args: argparse.Namespace) -> None:
     speaker = Speaker()
     built = build_audio(texts, args.audio_dir, speaker)
     write_json(args.output, {
-        "sources": {"tts": {"engine": speaker.name, "model": MODEL, "voices": list(VOICES), "license": "OpenRAIL-M"}},
+        "sources": {"tts": {"engine": speaker.name, "model": MODEL, "voices": list(VOICES), "bitrate": BITRATE, "license": "OpenRAIL-M"}},
         "clips": built.clips,
     })
     print(f"{len(built.clips)} clips, {built.spoken} new", file=sys.stderr)

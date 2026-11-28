@@ -7,6 +7,8 @@ from pathlib import Path
 MODEL = "supertonic-3"
 LANGUAGE = "nl"
 VOICES = ("F1", "M1")
+BITRATE = "40k"
+COMPRESSION_LEVELS = {"40k": 0.96}
 
 
 def digest(text: str) -> bytes:
@@ -18,7 +20,7 @@ def voice_for(text: str) -> str:
 
 
 def file_name(text: str, voice: str) -> str:
-    return f"nl-{digest(f'{voice}:{text}').hex()[:16]}.mp3"
+    return f"nl-{digest(f'{voice}:{BITRATE}:{text}').hex()[:16]}.mp3"
 
 
 class Speaker:
@@ -49,7 +51,12 @@ class Speaker:
 
         np.random.seed(int.from_bytes(digest(text)[:4]))
         samples, _ = self.engine.synthesize(self.speakable(text), voice_style=self.styles[voice_for(text)], lang=LANGUAGE)
-        sf.write(path, np.asarray(samples).reshape(-1), self.engine.sample_rate, format="MP3")
+        partial = path.with_name(f"{path.name}.part")
+        sf.write(
+            partial, np.asarray(samples).reshape(-1), self.engine.sample_rate, format="MP3",
+            bitrate_mode="CONSTANT", compression_level=COMPRESSION_LEVELS[BITRATE],
+        )
+        partial.replace(path)
 
 
 @dataclass(frozen=True)
@@ -83,4 +90,10 @@ def texts_to_speak(questions: dict, drills: dict) -> list[str]:
                 texts.append(verb["example"]["sentence"]["text"])
         for items in built.get("conjunctions", {}).values():
             texts += [item["sentence"]["text"] for item in items]
+        for verb in built.get("conjugation", []):
+            texts += [verb["infinitive"], table_text(verb["cells"])]
     return texts
+
+
+def table_text(cells: list) -> str:
+    return ", ".join(f"{person.split('/')[0]} {forms[0]}" for person, forms in cells) + "."

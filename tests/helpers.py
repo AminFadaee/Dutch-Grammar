@@ -8,6 +8,7 @@ def verb(word: str, template: str, present: list[str], past: tuple[str, str], pa
     forms = [{"form": template, "tags": ["inflection-template"]}]
     forms += [{"form": first, "tags": ["first-person", "present", "singular"]}]
     forms += [{"form": form, "tags": ["present", "second-person", "singular"]} for form in [second, *rest[:-2]]]
+    forms += [{"form": second, "tags": ["formal", "present", "second-person", "singular"]}]
     forms += [
         {"form": rest[-2], "tags": ["present", "singular", "third-person"]},
         {"form": rest[-1], "tags": ["plural", "present"]},

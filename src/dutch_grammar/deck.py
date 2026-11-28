@@ -6,6 +6,7 @@ from pathlib import Path
 
 import genanki
 
+from dutch_grammar.audio import table_text
 from dutch_grammar.deck_rules import DeckRule, Drill, Prompt, check_rules, read_deck_rules, read_rules
 from dutch_grammar.dutch_fluency import CREDIT, LICENSE, LICENSE_URL, Rule
 from dutch_grammar.markdown import to_html
@@ -17,6 +18,10 @@ DECK_ID = 1_764_327_601
 MODEL_ID = 1_764_327_602
 FORMS_DECK_ID = 1_764_327_603
 VERB_MODEL_ID = 1_764_327_604
+CONJUGATION_DECK_ID = 1_764_327_605
+CONJUGATION_MODEL_ID = 1_764_327_606
+CONJUGATION_DECK_NAME = f"{FORMS_DECK_NAME}::Conjugation"
+CONJUGATION_FIELDS = ("Infinitive", "Key", "Level", "Meaning", "Cells", "InfinitiveAudio", "TableAudio")
 GUID_NAMESPACE = "dutch-grammar"
 REPOSITORY_URL = "https://github.com/AminFadaee/Dutch-Grammar"
 LEVELS = ("A1", "A2", "B1", "B2", "C1")
@@ -132,6 +137,31 @@ VERB_MODEL = genanki.Model(
 )
 
 
+def conjugation_side(name: str) -> str:
+    return (
+        f'<div id="dgc" class="dg" data-key="{{{{Key}}}}" data-side="{name}">'
+        '<div class="rule">Present tense<span class="level">{{Level}}</span></div>'
+        + labelled("Conjugate", '<div class="word">{{Infinitive}}</div>')
+        + ('{{InfinitiveAudio}}' if name == "front" else
+           '{{#Meaning}}<div class="meaning">{{Meaning}}</div>{{/Meaning}}'
+           '{{#TableAudio}}<div class="conj-play">' + PLAYER + '{{TableAudio}}</div>{{/TableAudio}}')
+        + '<div id="dgc-grid" class="conj-grid"></div></div>'
+        '<script type="application/json" id="dgc-cells">{{Cells}}</script>'
+        f"<script>\n{template('persistence.js')}\n</script>"
+        f"<script>\n{template('conjugation.js')}\n</script>"
+    )
+
+
+CONJUGATION_MODEL = genanki.Model(
+    CONJUGATION_MODEL_ID,
+    f"{DECK_NAME} conjugation",
+    fields=[{"name": name} for name in CONJUGATION_FIELDS],
+    templates=[{"name": "Present tense", "qfmt": conjugation_side("front"), "afmt": conjugation_side("back")}],
+    css=template("card.css"),
+    sort_field_index=0,
+)
+
+
 @dataclass(frozen=True)
 class Built:
     notes: int
@@ -240,6 +270,22 @@ def conjunction_note(
     return key, genanki.Note(model=MODEL, fields=fields, guid=note_guid(key, aliases), tags=tags)
 
 
+def conjugation_note(verb: dict, chapter: str, aliases: dict[str, str], media: MediaLibrary) -> tuple[str, genanki.Note]:
+    key = f"conjugation/{verb['infinitive']}"
+    cells = json.dumps(verb["cells"], ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    fields = {
+        "Infinitive": html.escape(verb["infinitive"]),
+        "Key": key,
+        "Level": verb["level"],
+        "Meaning": html.escape(verb["meaning"]),
+        "Cells": cells,
+        "InfinitiveAudio": media.sound(verb["infinitive"]),
+        "TableAudio": media.player(table_text(verb["cells"])),
+    }
+    tags = [tag(LEVEL_TAGS, verb["level"]), tag(CHAPTER_TAGS, chapter), *(tag(RULE_TAGS, rule) for rule in verb["rules"])]
+    return key, genanki.Note(model=CONJUGATION_MODEL, fields=[fields[name] for name in CONJUGATION_FIELDS], guid=note_guid(key, aliases), tags=tags)
+
+
 def explanation(rules: list[Rule]) -> str:
     summary = "".join(to_html(rule.summary) for rule in rules)
     details = "".join(to_html(rule.details) for rule in rules if rule.details)
@@ -319,6 +365,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     media = MediaLibrary(data_dir, build_dir)
     deck = genanki.Deck(DECK_ID, DECK_NAME, description())
     forms = genanki.Deck(FORMS_DECK_ID, FORMS_DECK_NAME)
+    conjugation = genanki.Deck(CONJUGATION_DECK_ID, CONJUGATION_DECK_NAME)
     keys = []
     for deck_rule in ordered(deck_rules, rules):
         found = questions.get(deck_rule.id, {})
@@ -350,11 +397,16 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
             note.due = len(keys)
             forms.add_note(note)
             keys.append(key)
+        for verb in built.get(Drill.CONJUGATION.value, []):
+            key, note = conjugation_note(verb, sources[0].chapter, aliases, media)
+            note.due = len(keys)
+            conjugation.add_note(note)
+            keys.append(key)
     recorded = read_json(data_dir / NOTE_KEYS, [])
     removed = [key for key in recorded if key not in keys and key not in aliases]
     (data_dir / NOTE_KEYS).write_text(json.dumps(sorted(set(recorded) | set(keys)), indent=2) + "\n", encoding="utf-8")
     build_dir.mkdir(parents=True, exist_ok=True)
-    package = genanki.Package([deck, forms])
+    package = genanki.Package([deck, forms, conjugation])
     package.media_files = sorted(media.files)
     package.write_to_file(output)
     return Built(len(keys), removed, len(media.silent))

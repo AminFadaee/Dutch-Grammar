@@ -72,3 +72,14 @@ button.play {
   font-size: 14px; line-height: 1; padding: 6px 9px; margin-right: 8px; border-radius: 50%;
   border: 1px solid var(--line); background: transparent; color: var(--accent); cursor: pointer; vertical-align: 3px;
 }
+.conj-grid { display: inline-block; text-align: left; margin-top: 14px; }
+.conj-row { display: flex; align-items: center; gap: 12px; margin: 6px 0; font-size: 20px; }
+.conj-person { width: 8.5em; text-align: right; color: var(--muted); font-size: 17px; }
+.conj-input {
+  width: 8em; font-size: 20px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px;
+  background: transparent; color: var(--text);
+}
+.conj-form .right { color: var(--right); }
+.conj-form .wrong { color: var(--wrong); }
+.conj-correct { color: var(--text); }
+.conj-play { margin-top: 8px; }
