@@ -146,3 +146,14 @@ def test_drill_kinds_are_distinct():
     from dutch_grammar.deck_rules import Drill
     assert len(set(Drill)) == len(Drill.__members__)
     assert Drill.SIMPLE_PAST != Drill.PARTICIPLES
+
+
+def test_rotating_drill_notes_keep_their_keys(tmp_path):
+    from dutch_grammar.deck import rotating_note, MediaLibrary
+    from dutch_grammar.deck_rules import DeckRule
+    from dutch_grammar.dutch_fluency import Rule
+    item = question("Hij is moe, omdat ik ziek ben.", "Hij is moe, omdat ___.", (18, 21), ("ik ziek ben",), options=("ik ziek ben", "ik ben ziek"))
+    rule = Rule(**RULE)
+    deck_rule = DeckRule("subordinate-clauses", ("simple-past-regular",), ())
+    key, _ = rotating_note(deck_rule, [rule], "subordinate-clauses/conjunction/omdat", "omdat", Prompt(QuestionType.CHOOSE, "Choose."), [to_dict(item)], {}, MediaLibrary(tmp_path, tmp_path))
+    assert key == "subordinate-clauses/conjunction/omdat"

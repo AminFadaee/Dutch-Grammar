@@ -279,12 +279,11 @@ def form_note(drill: Drill, item: dict, rules: dict[str, Rule], aliases: dict[st
 
 
 def rotating_note(
-    deck_rule: DeckRule, sources: list[Rule], name: str, prompt: Prompt, items: list[dict], aliases: dict[str, str], media: MediaLibrary,
+    deck_rule: DeckRule, sources: list[Rule], key: str, name: str, prompt: Prompt, items: list[dict], aliases: dict[str, str], media: MediaLibrary,
 ) -> tuple[str, genanki.Note] | None:
     chosen = checked_questions(deck_rule, prompt, items)
     if not chosen:
         return None
-    key = f"{deck_rule.id}/{name}"
     first = sources[0]
     cards = {prompt.type: card_questions(prompt, chosen, media)}
     fields = [
@@ -429,11 +428,13 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
         conjunction_prompt = Prompt(QuestionType.CHOOSE, CONJUNCTION_INSTRUCTION)
         notes = [
             note for conjunction, items in built.get(Drill.CONJUNCTIONS.value, {}).items()
-            if (note := rotating_note(deck_rule, sources, conjunction, conjunction_prompt, items, aliases, media))
+            if (note := rotating_note(
+                deck_rule, sources, f"{deck_rule.id}/conjunction/{conjunction}", conjunction, conjunction_prompt, items, aliases, media,
+            ))
         ]
         notes += [
             note for drill, (name, prompt) in ROTATING_DRILLS.items()
-            if (note := rotating_note(deck_rule, sources, name, prompt, built.get(drill.value, []), aliases, media))
+            if (note := rotating_note(deck_rule, sources, f"{deck_rule.id}/{name}", name, prompt, built.get(drill.value, []), aliases, media))
         ]
         for key, note in notes:
             note.due = len(keys)
