@@ -12989,6 +12989,282 @@
         }
       ]
     },
+    "subject-pronouns": {
+      "pronouns": [
+        {
+          "key": "pronouns/objective",
+          "title": "object pronouns",
+          "header": "Object pronouns",
+          "prompt": "Object form",
+          "level": "A1",
+          "cells": [
+            [
+              "ik",
+              [
+                "mij",
+                "me"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "jou",
+                "je"
+              ]
+            ],
+            [
+              "u",
+              [
+                "u"
+              ]
+            ],
+            [
+              "hij",
+              [
+                "hem"
+              ]
+            ],
+            [
+              "zij (she)",
+              [
+                "haar"
+              ]
+            ],
+            [
+              "het",
+              [
+                "het"
+              ]
+            ],
+            [
+              "wij",
+              [
+                "ons"
+              ]
+            ],
+            [
+              "jullie",
+              [
+                "jullie",
+                "je"
+              ]
+            ],
+            [
+              "zij (they)",
+              [
+                "hen",
+                "hun",
+                "ze"
+              ]
+            ]
+          ],
+          "spoken": "ik, mij. jij, jou. u, u. hij, hem. zij, haar. het, het. wij, ons. jullie, jullie. zij, hen.",
+          "rules": [
+            "subject-pronouns"
+          ]
+        },
+        {
+          "key": "pronouns/possessive",
+          "title": "possessive pronouns",
+          "header": "Possessive pronouns",
+          "prompt": "Before a noun",
+          "level": "A1",
+          "cells": [
+            [
+              "ik",
+              [
+                "mijn"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "jouw",
+                "je"
+              ]
+            ],
+            [
+              "u",
+              [
+                "uw"
+              ]
+            ],
+            [
+              "hij",
+              [
+                "zijn"
+              ]
+            ],
+            [
+              "zij (she)",
+              [
+                "haar"
+              ]
+            ],
+            [
+              "het",
+              [
+                "zijn"
+              ]
+            ],
+            [
+              "wij",
+              [
+                "ons",
+                "onze"
+              ]
+            ],
+            [
+              "jullie",
+              [
+                "jullie",
+                "je"
+              ]
+            ],
+            [
+              "zij (they)",
+              [
+                "hun"
+              ]
+            ]
+          ],
+          "spoken": "ik, mijn. jij, jouw. u, uw. hij, zijn. zij, haar. het, zijn. wij, ons. jullie, jullie. zij, hun.",
+          "rules": [
+            "subject-pronouns"
+          ]
+        }
+      ]
+    },
+    "demonstratives": {
+      "demonstratives": [
+        {
+          "key": "demonstratives",
+          "title": "this and that",
+          "header": "Deze, die, dit, dat",
+          "prompt": "Which word?",
+          "level": "A1",
+          "cells": [
+            [
+              "de stoel, close",
+              [
+                "deze"
+              ]
+            ],
+            [
+              "de stoel, far",
+              [
+                "die"
+              ]
+            ],
+            [
+              "het raam, close",
+              [
+                "dit"
+              ]
+            ],
+            [
+              "het raam, far",
+              [
+                "dat"
+              ]
+            ],
+            [
+              "stoelen, close",
+              [
+                "deze"
+              ]
+            ],
+            [
+              "ramen, close",
+              [
+                "deze"
+              ]
+            ],
+            [
+              "stoelen, far",
+              [
+                "die"
+              ]
+            ],
+            [
+              "ramen, far",
+              [
+                "die"
+              ]
+            ]
+          ],
+          "spoken": "deze stoel. die stoel. dit raam. dat raam. deze stoelen. deze ramen. die stoelen. die ramen.",
+          "rules": [
+            "demonstratives"
+          ]
+        }
+      ]
+    },
+    "question-words": {
+      "question-words": [
+        {
+          "key": "question-words",
+          "title": "question words",
+          "header": "Question words",
+          "prompt": "In Dutch",
+          "level": "A1",
+          "cells": [
+            [
+              "who",
+              [
+                "wie"
+              ]
+            ],
+            [
+              "what",
+              [
+                "wat"
+              ]
+            ],
+            [
+              "where",
+              [
+                "waar"
+              ]
+            ],
+            [
+              "when",
+              [
+                "wanneer"
+              ]
+            ],
+            [
+              "how",
+              [
+                "hoe"
+              ]
+            ],
+            [
+              "why",
+              [
+                "waarom"
+              ]
+            ],
+            [
+              "how much, how many",
+              [
+                "hoeveel"
+              ]
+            ],
+            [
+              "which",
+              [
+                "welke"
+              ]
+            ]
+          ],
+          "spoken": "wie. wat. waar. wanneer. hoe. waarom. hoeveel. welke.",
+          "rules": [
+            "question-words"
+          ]
+        }
+      ]
+    },
     "simple-past-irregular": {
       "simple-past": [
         {

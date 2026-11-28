@@ -463,6 +463,103 @@
     ]
   },
   {
+    "id": "subject-pronouns",
+    "dutch_fluency": [
+      "subject-pronouns"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ],
+    "drills": [
+      "pronouns"
+    ]
+  },
+  {
+    "id": "stressed-unstressed",
+    "dutch_fluency": [
+      "stressed-unstressed"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "u-or-jij",
+    "dutch_fluency": [
+      "u-or-jij"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "object-pronouns",
+    "dutch_fluency": [
+      "object-pronouns"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which pronoun?"
+      }
+    ]
+  },
+  {
+    "id": "possessive-pronouns",
+    "dutch_fluency": [
+      "possessive-pronouns"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which word?"
+      }
+    ]
+  },
+  {
+    "id": "demonstratives",
+    "dutch_fluency": [
+      "demonstratives"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which word?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ],
+    "drills": [
+      "demonstratives"
+    ]
+  },
+  {
+    "id": "question-words",
+    "dutch_fluency": [
+      "question-words"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ],
+    "drills": [
+      "question-words"
+    ]
+  },
+  {
     "id": "simple-past-regular",
     "dutch_fluency": [
       "simple-past-regular"
