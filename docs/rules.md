@@ -118,8 +118,9 @@ plays the infinitive, the back the whole table. In `Dutch Grammar::Forms::Conjug
 Known noise: *evolueren*, *gamen* and *beogen* are regular, but their spelling defeats the vowel check, so they appear
 as irregular at B1 and B2.
 
-Uncertain: Wiktionary lists *u is* next to *u bent* for *zijn*, and the grid accepts both. Dutch Fluency gives only *u
-bent*; I believe *u is* is Belgian or old-fashioned.
+Decided: *u is* is removed from the forms Wiktionary gives for *zijn* (only *u bent*), through `data/form_overrides.json`.
+The build fails if Wiktionary stops listing it, so the override can't go stale unnoticed. Known noise (*evolueren*,
+*gamen*, *beogen*) is accepted.
 
 ## Finding the stem of a verb (A1)
 
@@ -219,6 +220,79 @@ A command is a sentence that starts with the bare stem, has no subject after it 
 and whose second word isn't a singular verb (*Melk wordt zuur* isn't a command). Where Dutch has two stems (*snij*,
 *snijd*) both are accepted. Commands on signs in the infinitive (*Niet roken*) are left out. Of 100, 94 are bare stems,
 5 polite and 1 or 2 *wees*: that's how often Tatoeba has them.
+
+## Verbs in time (A1): how the four rules divide the work
+
+| Rule | Tests | Leaves to the others |
+|---|---|---|
+| The perfect tense | where the auxiliary and the participle go, and the auxiliary's form | building the participle; *hebben* or *zijn* (A2) |
+| Regular past participles | *ge-* plus the stem plus an ending | choosing *t* or *d* |
+| 't kofschip | choosing *t*/*d* and *te*/*de* | |
+| The future with *gaan* | *gaan* plus an infinitive at the end, without *te* | |
+
+Dutch Fluency's inversion mistakes (*Gisteren ik heb gewerkt*, *Morgen ik werk thuis*) and *Gaat jij* belong to rules
+of their own, so they don't appear here. Participles without *ge-* (*betaald*), of separable verbs (*opgebeld*) and
+irregular ones (*gegeten*) are A2 rules; these cards use only regular verbs that take *ge-*.
+
+A perfect-tense sentence counts only when it has a present-tense form of the auxiliary the participle's verb takes in
+Wiktionary (*ben gegaan*, *heb gewerkt*): that keeps out adjectives (*is verliefd*), the passive (*was gefascineerd*)
+and the past perfect (*had gewenst*, a B1 rule).
+
+## Simple past and past participles (standalone groups)
+
+**Built**, on the same pattern as the conjugation group: every A1 verb, and above A1 only the verbs that don't
+follow the rules. A drill's level is never below its rule's.
+
+| Group | Card | Verbs | Level |
+|---|---|---|---|
+| **Simple past** (`Forms::Simple past`) | infinitive → past singular; irregular verbs also past → infinitive | 44 regular A1 verbs, 210 irregular | A2 or the verb's |
+| **Past participles** (`Forms::Past participles`) | infinitive → participle; the back shows the auxiliary (*heeft gegeten*, *is gegaan*) | 38 regular A1 verbs, 5 A1 verbs without *ge-* (*betaald*), 244 irregular | regular A1; without *ge-* and irregular A2 or the verb's |
+
+The simple past group replaces the earlier irregular-past drills. The auxiliary is shown, not asked: choosing
+*hebben* or *zijn* is an A2 rule and gets its own card then. Notes are tagged with their own rule and with
+`perfect-tense` and `hebben-or-zijn` (participles). Separable verbs are left out, as is any "verb" NT2Lex lists that is
+really another verb's participle. 34 simple pasts and 143 participles have no example sentence; for participles a
+sentence must be a real perfect (as above), which rarer verbs lack in Tatoeba.
+
+The simple-past *rules* (A2) were built in the pilot, before the per-rule review. Their review, including the sub-case
+spread decided for the regular past, comes with the A2 *Verbs in time* round.
+
+## The perfect tense (A1)
+
+**Built: two cards.** Its drills are the past participle group below.
+
+1. **Put in order:** a short sentence with a form of *hebben* or *zijn* and a participle at the end, the words after
+   the subject shuffled: *Ik* ___ [*pasta*, *heb*, *gekookt*] → *heb pasta gekookt*.
+2. **Find the mistake:** with Dutch Fluency's mistakes: the participle before the object (*heb gekookt pasta*), the
+   auxiliary missing (*Sanne gisteren gewerkt*), the wrong person (*Bas heb gewerkt*).
+
+## Regular past participles (A1)
+
+**Built: two cards.** Its A1 verbs are in the past participle group.
+
+1. **Change the form:** a real perfect-tense sentence, the infinitive in place of a regular participle:
+   *Ik heb vandaag* [*werken*] → *gewerkt*.
+2. **Find the mistake:** with Dutch Fluency's mistakes: the stem not kept (*gemakt*), a doubled *t* (*gewachtt*).
+
+Rotated through: plain *-t*, plain *-d*, stem already ending in *t* or *d* (*gewacht*, *geantwoord*), *v*/*z* in the
+infinitive (*geleefd*, *gereisd*).
+
+## 't kofschip: choosing t or d (A1)
+
+**Built: one card, choose.** A real sentence with a regular participle or simple past, the form blanked, and
+buttons for it and the same form with the other ending: *gewoond*/*gewoont*, *werkte*/*werkde*, *leefde*/*leefte*,
+*wachtte*/*wachte*. Rotated through the same sub-cases as above, for both participles and simple pasts.
+
+## Talking about the future with gaan (A1)
+
+**Built: two cards. No drills.**
+
+1. **Put in order:** *Ik* ___ [*kopen*, *ga*, *een fiets*] → *ga een fiets kopen*.
+2. **Find the mistake:** with Dutch Fluency's mistakes: *te* before the infinitive (*Het gaat te regenen*), the
+   infinitive before the object (*Ik ga kopen een fiets*).
+
+The present tense with a time word (*Morgen werk ik thuis*) isn't asked: whether a sentence is about the future can't
+be checked from its form.
 
 ## The simple past of regular verbs (A2)
 

@@ -6,9 +6,10 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 **Get the deck:** download `dutch_grammar.apkg` from the
 [latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
 
-**Status: in progress.** The deck has fifteen rules so far: the nouns and verbs-now chapters of A1 (*de* or *het*,
-*een*, plurals, the stem, the present tense, *zijn* and *hebben*, irregular verbs, modals, separable verbs, the
-imperative), the simple past and subordinate clauses, plus drills for irregular verbs, conjugation and conjunctions.
+**Status: in progress.** The deck has nineteen rules so far: the A1 chapters on nouns, verbs now and verbs in time
+(*de* or *het*, *een*, plurals, the stem, the present tense, *zijn* and *hebben*, irregular verbs, modals, separable
+verbs, the imperative, the perfect tense, participles, 't kofschip, the future with *gaan*), the simple past and
+subordinate clauses, plus drills for conjugation, the simple past, past participles and conjunctions.
 
 ## The deck
 
@@ -44,10 +45,12 @@ Where a rule has parts that must be learned word by word, the deck adds drills i
 `Dutch Grammar::Forms`, so they can have their own daily limit for new cards. Each rule's reasoning for having drills
 or not is in [docs/rules.md](docs/rules.md).
 
-- **Irregular verbs:** two cards per verb, in the style of Duolingo Dutch. The first shows the infinitive and asks you to
-  type the simple past (*gaan* → *ging*); the second shows the past and asks for the infinitive. The back shows all
-  three forms, the meaning and a real sentence. The second card is left out when two verbs share a past form (*rook*,
-  from *ruiken* and *rieken*). Separable verbs (*weggaan*) are left to the separable-verb rules.
+- **Simple past** (`Forms::Simple past`): the infinitive, and you type the past (*gaan* → *ging*); irregular verbs also
+  the other way round (*ging* → *gaan*), unless two verbs share the past (*rook*, from *ruiken* and *rieken*). The back
+  shows the forms, the meaning and a real sentence. Every A1 verb, and from A2 up only the irregular ones.
+- **Past participles** (`Forms::Past participles`): the infinitive, and you type the participle (*eten* → *gegeten*);
+  the back shows it with its auxiliary (*heeft gegeten*, *is gegaan*). Every A1 verb, and from A2 up only the
+  irregular ones.
 - **Conjugation:** one card per verb with a box for each person of the present tense (*ik*, *jij*, *u*,
   *hij/zij/het*, *wij/jullie/zij*), marked box by box on the back. Every A1 verb, and from A2 up only the verbs whose
   present doesn't follow the rules. In its own subdeck, `Dutch Grammar::Forms::Conjugation`, tagged with every rule
@@ -58,9 +61,8 @@ or not is in [docs/rules.md](docs/rules.md).
 
 Every drill is tagged with a CEFR level. A verb's level is the first level at which
 [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/), a word list built from Dutch textbooks for learners, finds it in
-more than one textbook, and never lower than its rule's level. So the irregular verbs start at A2, where the simple
-past is taught: someone aiming for A2 studies `tag:DG::Level::A1 or tag:DG::Level::A2` and gets the 159 most common
-verbs.
+more than one textbook, and never lower than its rule's level: the simple past drills start at A2, where the simple
+past is taught. Someone aiming for A2 studies `tag:DG::Level::A1 or tag:DG::Level::A2`.
 
 The deck doesn't drill the article of every noun: the vocabulary deck
 [Duolingo Dutch](https://github.com/AminFadaee/Duolingo-Dutch) does, with every noun.
@@ -82,6 +84,9 @@ Notes are tagged with their CEFR level (`DG::Level::A2`), their chapter (`DG::Ch
 
 All data lives in `data/` and is committed, audio included, so building the deck only packages it. The built deck in `build/` is not
 committed.
+
+`form_overrides.json` removes forms Wiktionary lists that the deck shouldn't accept (*u is*, next to *u bent*). The
+build fails when Wiktionary no longer lists a form it removes.
 
 `deck_rules.json` is written by hand. It names the Dutch Fluency rules each note covers, the kinds of question it is
 practised with, each with the instruction shown on its card, and the drills it has. The build fails when it names a rule Dutch Fluency no longer lists, or one whose license is
@@ -124,6 +129,14 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
   *op bellen* after a modal).
 - **The imperative:** a sentence that starts with a bare stem, polite *u* form or *wees*, with no subject after it and
   no question mark, asked from the infinitive or shown with a mistake (*Komt binnen*, *Kom u binnen*, *Ben stil*).
+- **The perfect tense and participles:** a sentence counts only when a present-tense form of the auxiliary the
+  participle's verb takes in Wiktionary comes before it (*ben gegaan*, *heb gewerkt*), which keeps out adjectives,
+  the passive and the past perfect. Short perfect sentences are shuffled or shown with Dutch Fluency's mistakes (the
+  participle before the object, the auxiliary missing or in the wrong person); regular participles are asked from the
+  infinitive or shown with a mistake (*gemakt*, *gewachtt*); 't kofschip offers a regular participle or simple past
+  next to the same form with the other ending (*gewoond*/*gewoont*, *werkte*/*werkde*).
+- **The future with *gaan*:** like modal verbs, with *gaan* plus an infinitive, and Dutch Fluency's two mistakes
+  (*gaat te regenen*, *ga kopen een fiets*).
 - **Finding the mistake in the irregular past:** takes the same kind of sentence and shows it either as it is or with
   its verb made regular by 't kofschip (*liep* becomes *loopte*), alternating by sentence. A made-up form that happens
   to be a real word is skipped.
@@ -137,8 +150,9 @@ many different verbs, nouns or conjunctions as possible.
 
 ### Drills
 
-- **Irregular verbs:** every verb whose simple past isn't its stem plus *-te* or *-de* (with an *e* in between for
-  verbs such as *skiën*), that NT2Lex levels at B2 or below, and that isn't separable. *zullen* is left out, because
+- **Simple past and past participles:** every A1 verb, and above A1 the verbs that don't follow the rules: a simple
+  past that isn't the stem plus *-te* or *-de* (with an *e* in between for verbs such as *skiën*), or a participle that
+  isn't *ge-* plus the stem plus *t* or *d* (with or without *ge-*), up to B2 in NT2Lex. Separable verbs are left out. *zullen* is left out, because
   *zou* is taught as "would", and so are words NT2Lex lists as verbs that are really another verb's participle
   (*gevallen*). Meanings are Wiktionary's first sense. The example sentence is the best simple-past question sentence
   for that verb, or failing that any sentence where the past form can only belong to that verb; a past form belongs to
