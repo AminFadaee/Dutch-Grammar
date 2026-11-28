@@ -56,6 +56,7 @@ def load_sources(args: argparse.Namespace):
 
 
 def run_questions(args: argparse.Namespace) -> None:
+    from dutch_grammar.adjectives import AdjectiveEndingQuestions, FrequencyQuestions, LikingQuestions, PredicativeQuestions
     from dutch_grammar.articles import ArticleQuestions
     from dutch_grammar.clauses import ClauseQuestions
     from dutch_grammar.deck_rules import check_rules, read_deck_rules, read_rules
@@ -116,6 +117,13 @@ def run_questions(args: argparse.Namespace) -> None:
         ("wh-questions", QuestionType.FIND_MISTAKE): WhQuestions(lexicon, vocabulary, mistakes=True),
         ("verb-bracket", QuestionType.ORDER): VerbBracketQuestions(lexicon, vocabulary),
         ("geen-or-niet", QuestionType.CHOOSE): GeenNietQuestions(lexicon, vocabulary),
+        ("adjective-endings", QuestionType.CHOOSE): AdjectiveEndingQuestions(lexicon, vocabulary),
+        ("adjective-endings", QuestionType.FIND_MISTAKE): AdjectiveEndingQuestions(lexicon, vocabulary, mistakes=True),
+        ("adjective-after-verb", QuestionType.CHOOSE): PredicativeQuestions(lexicon, vocabulary),
+        ("graag", QuestionType.ORDER): LikingQuestions(lexicon, vocabulary),
+        ("graag", QuestionType.FIND_MISTAKE): LikingQuestions(lexicon, vocabulary, mistakes=True),
+        ("frequency-adverbs", QuestionType.ORDER): FrequencyQuestions(lexicon, vocabulary),
+        ("frequency-adverbs", QuestionType.FIND_MISTAKE): FrequencyQuestions(lexicon, vocabulary, mistakes=True),
         ("simple-past-regular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.REGULAR),
         ("simple-past-irregular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR),
         ("simple-past-irregular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary),

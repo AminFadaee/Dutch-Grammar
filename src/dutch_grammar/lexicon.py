@@ -88,6 +88,12 @@ class Reading:
     number: Number | None = None
 
 
+@dataclass(frozen=True)
+class Adjective:
+    base: str
+    inflected: str
+
+
 @dataclass
 class Lexicon:
     verbs: dict[str, list[Verb]] = field(default_factory=lambda: defaultdict(list))
@@ -101,6 +107,7 @@ class Lexicon:
     meanings: dict[str, str] = field(default_factory=dict)
     noun_plurals: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
     singulars: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
+    adjectives: dict[str, list[Adjective]] = field(default_factory=lambda: defaultdict(list))
 
     def add_verb(self, verb: Verb) -> None:
         self.verbs[verb.infinitive].append(verb)
@@ -192,6 +199,18 @@ def parse_verb(entry: dict) -> Verb | None:
     return Verb(entry["word"], template, particle, present, past, participle, frozen, imperative, tuple(AUXILIARY.findall(auxiliary)))
 
 
+BASE_TAGS = frozenset({"adverbial", "positive", "predicative"})
+INFLECTED_TAGS = frozenset({"definite", "positive"})
+
+
+def parse_adjective(entry: dict) -> Adjective | None:
+    forms = {frozenset(form.get("tags", [])): form["form"] for form in reversed(entry.get("forms", []))}
+    base, inflected = forms.get(BASE_TAGS), forms.get(INFLECTED_TAGS)
+    if not base or not inflected or base == inflected or " " in base + inflected or "-" in (base, inflected):
+        return None
+    return Adjective(base, inflected)
+
+
 def noun_articles(entry: dict) -> set[str]:
     for template in entry.get("head_templates", []):
         if template["name"] == "nl-noun":
@@ -239,6 +258,10 @@ def build_lexicon(entries: Iterable[dict]) -> Lexicon:
                 if form.get("tags") == ["plural"] and " " not in form["form"]:
                     lexicon.noun_plurals[word].add(form["form"])
                     lexicon.singulars[form["form"]].add(word)
+        elif pos == "adj" and (adjective := parse_adjective(entry)):
+            for form in (adjective.base, adjective.inflected):
+                if adjective not in lexicon.adjectives[form]:
+                    lexicon.adjectives[form].append(adjective)
         elif pos == "verb" and (verb := parse_verb(entry)):
             lexicon.add_verb(verb)
             if gloss := first_gloss(entry):

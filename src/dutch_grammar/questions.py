@@ -156,9 +156,9 @@ def from_dict(item: dict) -> Question:
 
 class OrderIndex:
     def __init__(self, pairs: Iterable[Pair]):
-        self.texts = defaultdict(set)
+        self.texts = defaultdict(dict)
         for pair in pairs:
-            self.texts[sorted_words(pair.dutch.text)].add(pair.dutch.text)
+            self.texts[sorted_words(pair.dutch.text)][pair.dutch.text] = meaning(pair.translation.text)
 
     def attested(self, question: Question) -> Question:
         if not question.words:
@@ -167,13 +167,20 @@ class OrderIndex:
         prefix, suffix = question.question[:start], question.question[end:]
         words = sorted(word.lower() for word in question.words)
         found = []
-        for text in sorted(self.texts.get(sorted_words(question.sentence.text), ())):
+        same = self.texts.get(sorted_words(question.sentence.text), {})
+        for text in sorted(same):
             if text == question.sentence.text or not text.startswith(prefix) or not text.endswith(suffix):
+                continue
+            if same[text] != meaning(question.translation.text):
                 continue
             middle = text[len(prefix):len(text) - len(suffix)]
             if sorted(middle.lower().split()) == words and middle not in question.accept:
                 found.append(middle)
         return dataclasses.replace(question, accept=(*question.accept, *found)) if found else question
+
+
+def meaning(translation: str) -> str:
+    return " ".join(word.lower() for word in translation.replace(",", " ").split()).strip(".!?")
 
 
 def sorted_words(text: str) -> tuple[str, ...]:

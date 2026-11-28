@@ -5,6 +5,7 @@ from dutch_grammar.questions import OrderIndex
 from dutch_grammar.word_order import (
     GeenNietQuestions, InversionQuestions, VerbBracketQuestions, VerbSecondQuestions, WhQuestions, YesNoQuestions,
 )
+from dutch_grammar.tatoeba import Pair, Sentence
 from helpers import ENTRIES, noun, pair, plural_of, verb, vocabulary
 
 EXTRA = [
@@ -99,7 +100,13 @@ def test_geen_or_niet_skips_contrasts_with_maar(words):
     assert GeenNietQuestions(words, known(words))(pair("Het is niet koud maar warm.")) is None
 
 
-def test_another_native_order_of_the_same_words_is_accepted(words):
-    question = InversionQuestions(words, known(words))(pair("Morgen werk ik hier.", 1))
-    index = OrderIndex([pair("Morgen werk ik hier.", 1), pair("Morgen ik werk hier.", 5), pair("Ik werk morgen hier.", 7)])
-    assert index.attested(question).accept == ("werk ik hier", "ik werk hier")
+def with_translation(text: str, id_: int, translation: str) -> Pair:
+    return Pair(Sentence(id_, text, "a"), Sentence(id_ + 1000, translation, "b"))
+
+
+def test_another_native_order_with_the_same_meaning_is_accepted(words):
+    question = InversionQuestions(words, known(words))(with_translation("Morgen werk ik hier.", 1, "I work here tomorrow."))
+    same = OrderIndex([with_translation("Morgen ik werk hier.", 5, "I work here tomorrow")])
+    different = OrderIndex([with_translation("Morgen ik werk hier.", 5, "Tomorrow, I work here.")])
+    assert same.attested(question).accept == ("werk ik hier", "ik werk hier")
+    assert different.attested(question).accept == ("werk ik hier",)
