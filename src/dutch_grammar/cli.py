@@ -396,6 +396,7 @@ def run_review(args: argparse.Namespace) -> None:
     clips = json.loads(args.audio.read_text(encoding="utf-8")).get("careful", {})
     pending = pending_clips(json.loads(args.questions.read_text(encoding="utf-8"))["rules"], careful_rules, clips, reviewed)
     if args.approve:
+        pending = pending[:args.first] if args.first else pending
         rejected = {item.clip: item.text for item in pending if item.text in set(args.reject)}
         unknown = set(args.reject) - set(rejected.values())
         if unknown:
@@ -464,7 +465,7 @@ def parser() -> argparse.ArgumentParser:
     letters_parser.add_argument("--cache-dir", type=Path, default=CACHE)
     letters_parser.set_defaults(run=run_letters)
 
-    review_parser = commands.add_parser("review", help="list the careful clips to approve by ear, or approve them")
+    review_parser = commands.add_parser("review", help="list the listening clips to approve by ear, or approve them")
     review_parser.add_argument("--questions", type=Path, default=DATA / "questions.json")
     review_parser.add_argument("--deck-rules", type=Path, default=DATA / "deck_rules.json")
     review_parser.add_argument("--audio", type=Path, default=DATA / "audio.json")
@@ -472,6 +473,7 @@ def parser() -> argparse.ArgumentParser:
     review_parser.add_argument("--page", type=Path, default=Path("build") / "review.html")
     review_parser.add_argument("--approve", action="store_true", help="approve every clip on the page except the rejected ones")
     review_parser.add_argument("--reject", nargs="*", default=[], help="texts whose clips are wrong")
+    review_parser.add_argument("--first", type=int, help="approve only the first this many clips on the page")
     review_parser.set_defaults(run=run_review)
 
     deck_parser = commands.add_parser("deck", help="build the Anki package from the committed data")

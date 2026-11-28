@@ -4,6 +4,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+LISTEN = "listen"
+
+
 @dataclass(frozen=True)
 class Pending:
     rule: str
@@ -15,13 +18,15 @@ class Pending:
 def pending_clips(questions: dict, careful_rules: list[str], clips: dict[str, str], reviewed: set[str]) -> list[Pending]:
     found = {}
     for rule in careful_rules:
-        for kind, items in sorted(questions.get(rule, {}).items(), key=lambda item: item[0] != "listen"):
+        for kind, items in questions.get(rule, {}).items():
+            if kind != LISTEN:
+                continue
             for item in items:
                 text = item["sentence"]["text"]
                 clip = clips.get(text)
                 if clip and clip not in reviewed and clip not in found:
                     found[clip] = Pending(rule, kind, text, clip)
-    return sorted(found.values(), key=lambda pending: pending.kind != "listen")
+    return list(found.values())
 
 
 def review_page(pending: list[Pending], audio_dir: Path, page: Path) -> str:

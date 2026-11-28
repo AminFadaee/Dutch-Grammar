@@ -222,23 +222,25 @@ class MediaLibrary:
         audio = read_json(data_dir / AUDIO, {"clips": {}})
         self.clips = audio["clips"]
         self.careful = audio.get("careful", {})
-        self.approved = set(read_json(data_dir / AUDIO_REVIEWS, {"approved": [], "rejected": {}})["approved"])
+        reviews = read_json(data_dir / AUDIO_REVIEWS, {"approved": [], "rejected": {}})
+        self.approved, self.rejected = set(reviews["approved"]), set(reviews["rejected"])
         self.files: set[str] = set()
         self.silent: set[str] = set()
         self.unreviewed: set[str] = set()
         self.sequences = read_json(data_dir / LETTERS, {"sequences": {}})["sequences"]
 
-    def clip(self, text: str, careful: bool) -> str | None:
+    def clip(self, text: str, careful: bool, gated: bool) -> str | None:
         if not careful:
             return self.clips.get(text)
         name = self.careful.get(text)
-        if name and name not in self.approved:
-            self.unreviewed.add(name)
+        if name and gated and name not in self.approved:
+            if name not in self.rejected:
+                self.unreviewed.add(name)
             return None
         return name
 
-    def copy(self, text: str, name: str, careful: bool = False) -> str:
-        clip = self.clip(text, careful)
+    def copy(self, text: str, name: str, careful: bool = False, gated: bool = False) -> str:
+        clip = self.clip(text, careful, gated)
         if clip is None:
             if not careful or text not in self.careful:
                 self.silent.add(text)
@@ -256,8 +258,8 @@ class MediaLibrary:
     def sound(self, text: str) -> str:
         return f"[sound:{name}]" if (name := self.copy(text, f"{MEDIA_PREFIX}-{{}}")) else ""
 
-    def player_file(self, text: str, careful: bool = False) -> str:
-        return self.copy(text, f"_{MEDIA_PREFIX}-{{}}", careful)
+    def player_file(self, text: str, careful: bool = False, gated: bool = False) -> str:
+        return self.copy(text, f"_{MEDIA_PREFIX}-{{}}", careful, gated)
 
     def spelled_file(self, letters: list[str]) -> str:
         clip = self.sequences.get(" ".join(letters))
@@ -279,6 +281,7 @@ class MediaLibrary:
 
 
 def card_questions(prompt: Prompt, questions: list[Question], media: MediaLibrary, careful: bool = False) -> str:
+    listening = prompt.type is QuestionType.LISTEN
     items = [
         {
             "t": question.sentence.text,
@@ -289,11 +292,11 @@ def card_questions(prompt: Prompt, questions: list[Question], media: MediaLibrar
             **({"o": list(question.options)} if question.options else {}),
             **({"w": list(question.words)} if question.words else {}),
             "src": [question.sentence.id, question.sentence.author, question.translation.id, question.translation.author],
-            **({"au": audio} if (audio := media.player_file(question.sentence.text, careful)) else {}),
+            **({"au": audio} if (audio := media.player_file(question.sentence.text, careful, listening)) else {}),
         }
         for question in questions
     ]
-    if prompt.type is QuestionType.LISTEN:
+    if listening:
         items = [item for item in items if "au" in item]
     if not items:
         return ""
