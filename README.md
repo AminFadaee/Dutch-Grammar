@@ -28,14 +28,25 @@ question.
 | Put in order | a sentence with a gap and its missing words shuffled; tap them in order | the same; an order known to be correct is marked ✓, any other order of the right words ≈ with the original to compare |
 | Choose | a sentence with a gap and buttons for the options (*de*/*het*, *werk*/*werkt*) | the same |
 | Find the mistake | a sentence with one word underlined; answer Right or Wrong, and type the correct form if wrong | the real sentence and, if the word was wrong, the correction |
+| Listen | a play button and two words that differ in one sound (*man*/*maan*); press play and choose | your choice marked, and the word with its meaning |
 
-Every back plays the real sentence at the press of a button (it never plays on its own), and shows the English
+<p>
+  <img src="docs/samples/choose.webp" width="49%" alt="Choose card: de or het in Pas op de hond!">
+  <img src="docs/samples/change-form.webp" width="49%" alt="Change the form card: roept becomes riep">
+  <img src="docs/samples/order.webp" width="49%" alt="Put in order card: Ik mag niet roken">
+  <img src="docs/samples/find-mistake.webp" width="49%" alt="Find the mistake card: een oud auto corrected to oude">
+  <img src="docs/samples/listen.webp" width="49%" alt="Listen card: man or maan">
+</p>
+
+Every back plays the real sentence at the press of a button (audio never plays on its own), and shows the English
 translation, the rule as Dutch Fluency explains it in a few sentences, with a More
 button for its pattern, examples, background and common mistakes, and links to the sentence on Tatoeba and the
 rule on Dutch Fluency.
 
-The answers are always real sentences written by native speakers on [Tatoeba](https://tatoeba.org/). Only the
-question is generated, mechanically, and code checks that each one turns back into its sentence and shows the rule.
+The answers are real sentences written by native speakers on [Tatoeba](https://tatoeba.org/). Only the question is
+generated, mechanically, and code checks that each one turns back into its sentence and shows the rule. The exceptions
+are labelled on the card: the clock drill, made from Dutch Fluency's rule for telling the time, and the listening
+cards, which play single words from Wiktionary.
 For example, the simple-past questions take a real past-tense sentence and put its verb in the present using the
 verb forms in Wiktionary.
 
@@ -44,6 +55,11 @@ verb forms in Wiktionary.
 Where a rule has parts that must be learned word by word, the deck adds drills in the subdeck
 `Dutch Grammar::Forms`, so they can have their own daily limit for new cards. Each rule's reasoning for having drills
 or not is in [docs/rules.md](docs/rules.md).
+
+<p>
+  <img src="docs/samples/conjugation.webp" width="49%" alt="Conjugation grid for zijn">
+  <img src="docs/samples/spelling.webp" width="49%" alt="Spell a name card for Lodewijk">
+</p>
 
 - **Simple past** (`Forms::Simple past`): the infinitive, and you type the past (*gaan* → *ging*); irregular verbs also
   the other way round (*ging* → *gaan*), unless two verbs share the past (*rook*, from *ruiken* and *rieken*). The back
@@ -235,6 +251,8 @@ uv run dutch-grammar letters
 uv run dutch-grammar review
 uv run dutch-grammar deck
 ```
+
+`uv run dutch-grammar samples` renders the sample cards in this README from the built deck (it needs Chrome).
 
 Each step reads the previous step's file, so any step can be rerun on its own. Every command takes `--help`.
 Downloads are cached in `.cache/` (about 300 MB). The questions step takes under a minute.
