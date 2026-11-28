@@ -178,7 +178,6 @@
       options.appendChild(button);
     });
     host.appendChild(options);
-    try { player.sound.play().catch(function () {}); } catch (error) {}
   }
 
   function renderFront(question, storageKey) {

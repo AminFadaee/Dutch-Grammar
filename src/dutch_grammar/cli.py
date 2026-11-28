@@ -411,6 +411,12 @@ def run_review(args: argparse.Namespace) -> None:
     print(f"{len(pending)} clips to review: {args.page}", file=sys.stderr)
 
 
+def run_samples(args: argparse.Namespace) -> None:
+    from dutch_grammar.samples import render_samples
+
+    render_samples(args.package, args.output_dir)
+
+
 def run_deck(args: argparse.Namespace) -> None:
     from dutch_grammar.deck import build_deck
 
@@ -475,6 +481,11 @@ def parser() -> argparse.ArgumentParser:
     review_parser.add_argument("--reject", nargs="*", default=[], help="texts whose clips are wrong")
     review_parser.add_argument("--first", type=int, help="approve only the first this many clips on the page")
     review_parser.set_defaults(run=run_review)
+
+    samples_parser = commands.add_parser("samples", help="render sample cards for the README (needs Chrome)")
+    samples_parser.add_argument("--package", type=Path, default=Path("build") / "dutch_grammar.apkg")
+    samples_parser.add_argument("--output-dir", type=Path, default=Path("docs") / "samples")
+    samples_parser.set_defaults(run=run_samples)
 
     deck_parser = commands.add_parser("deck", help="build the Anki package from the committed data")
     deck_parser.add_argument("--data-dir", type=Path, default=DATA)
