@@ -36,6 +36,4551 @@
     }
   },
   "rules": {
+    "present-tense": {
+      "conjugation": [
+        {
+          "infinitive": "zijn",
+          "meaning": "to be, to exist",
+          "level": "A1",
+          "frequency": 11321,
+          "cells": [
+            [
+              "ik",
+              [
+                "ben"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "bent"
+              ]
+            ],
+            [
+              "u",
+              [
+                "bent",
+                "is"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "is"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "zijn"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "zijn-and-hebben"
+          ]
+        },
+        {
+          "infinitive": "hebben",
+          "meaning": "to have, to possess, own, hold",
+          "level": "A1",
+          "frequency": 4461,
+          "cells": [
+            [
+              "ik",
+              [
+                "heb"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "hebt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "hebt",
+                "heeft"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "heeft"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "hebben"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "zijn-and-hebben"
+          ]
+        },
+        {
+          "infinitive": "zeggen",
+          "meaning": "to say, tell",
+          "level": "A1",
+          "frequency": 3044,
+          "cells": [
+            [
+              "ik",
+              [
+                "zeg"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "zegt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "zegt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "zegt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "zeggen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "kunnen",
+          "meaning": "can, to be able to",
+          "level": "A1",
+          "frequency": 2451,
+          "cells": [
+            [
+              "ik",
+              [
+                "kan"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "kunt",
+                "kan"
+              ]
+            ],
+            [
+              "u",
+              [
+                "kunt",
+                "kan"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "kan"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "kunnen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "irregular-present",
+            "modal-verbs"
+          ]
+        },
+        {
+          "infinitive": "gaan",
+          "meaning": "to go, to move from one place to another",
+          "level": "A1",
+          "frequency": 2420,
+          "cells": [
+            [
+              "ik",
+              [
+                "ga"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "gaat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "gaat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "gaat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "gaan"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "irregular-present"
+          ]
+        },
+        {
+          "infinitive": "worden",
+          "meaning": "to become, to get, to grow, to turn",
+          "level": "A1",
+          "frequency": 1823,
+          "cells": [
+            [
+              "ik",
+              [
+                "word"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "wordt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "wordt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "wordt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "worden"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "moeten",
+          "meaning": "to be necessary, to be required",
+          "level": "A1",
+          "frequency": 1703,
+          "cells": [
+            [
+              "ik",
+              [
+                "moet"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "moet"
+              ]
+            ],
+            [
+              "u",
+              [
+                "moet"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "moet"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "moeten"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "modal-verbs"
+          ]
+        },
+        {
+          "infinitive": "komen",
+          "meaning": "to come",
+          "level": "A1",
+          "frequency": 1601,
+          "cells": [
+            [
+              "ik",
+              [
+                "kom"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "komt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "komt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "komt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "komen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "irregular-present"
+          ]
+        },
+        {
+          "infinitive": "zullen",
+          "meaning": "used to form the future tense of a verb, together with an infinitive; will, going to",
+          "level": "A1",
+          "frequency": 1477,
+          "cells": [
+            [
+              "ik",
+              [
+                "zal"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "zult",
+                "zal"
+              ]
+            ],
+            [
+              "u",
+              [
+                "zult",
+                "zal"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "zal"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "zullen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "irregular-present",
+            "modal-verbs"
+          ]
+        },
+        {
+          "infinitive": "willen",
+          "meaning": "to want, desire",
+          "level": "A1",
+          "frequency": 1390,
+          "cells": [
+            [
+              "ik",
+              [
+                "wil"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "wilt",
+                "wil"
+              ]
+            ],
+            [
+              "u",
+              [
+                "wilt",
+                "wil"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "wil"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "willen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "irregular-present",
+            "modal-verbs"
+          ]
+        },
+        {
+          "infinitive": "zien",
+          "meaning": "to see",
+          "level": "A1",
+          "frequency": 1311,
+          "cells": [
+            [
+              "ik",
+              [
+                "zie"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "ziet"
+              ]
+            ],
+            [
+              "u",
+              [
+                "ziet"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "ziet"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "zien"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "doen",
+          "meaning": "to do",
+          "level": "A1",
+          "frequency": 1254,
+          "cells": [
+            [
+              "ik",
+              [
+                "doe"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "doet"
+              ]
+            ],
+            [
+              "u",
+              [
+                "doet"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "doet"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "doen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "irregular-present"
+          ]
+        },
+        {
+          "infinitive": "kijken",
+          "meaning": "to look",
+          "level": "A1",
+          "frequency": 1000,
+          "cells": [
+            [
+              "ik",
+              [
+                "kijk"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "kijkt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "kijkt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "kijkt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "kijken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "vinden",
+          "meaning": "to find (after searching)",
+          "level": "A1",
+          "frequency": 977,
+          "cells": [
+            [
+              "ik",
+              [
+                "vind"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "vindt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "vindt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "vindt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "vinden"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "staan",
+          "meaning": "to stand, to be upright",
+          "level": "A1",
+          "frequency": 948,
+          "cells": [
+            [
+              "ik",
+              [
+                "sta"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "staat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "staat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "staat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "staan"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "irregular-present"
+          ]
+        },
+        {
+          "infinitive": "vragen",
+          "meaning": "to ask (a question)",
+          "level": "A1",
+          "frequency": 854,
+          "cells": [
+            [
+              "ik",
+              [
+                "vraag"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "vraagt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "vraagt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "vraagt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "vragen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "denken",
+          "meaning": "to think",
+          "level": "A1",
+          "frequency": 852,
+          "cells": [
+            [
+              "ik",
+              [
+                "denk"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "denkt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "denkt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "denkt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "denken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "maken",
+          "meaning": "to make, create, prepare",
+          "level": "A1",
+          "frequency": 838,
+          "cells": [
+            [
+              "ik",
+              [
+                "maak"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "maakt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "maakt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "maakt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "maken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "zitten",
+          "meaning": "to sit",
+          "level": "A1",
+          "frequency": 830,
+          "cells": [
+            [
+              "ik",
+              [
+                "zit"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "zit"
+              ]
+            ],
+            [
+              "u",
+              [
+                "zit"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "zit"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "zitten"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "weten",
+          "meaning": "to know (knowledge), to be aware of something",
+          "level": "A1",
+          "frequency": 827,
+          "cells": [
+            [
+              "ik",
+              [
+                "weet"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "weet"
+              ]
+            ],
+            [
+              "u",
+              [
+                "weet"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "weet"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "weten"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "lopen",
+          "meaning": "to run, go fast on one's own legs",
+          "level": "A1",
+          "frequency": 766,
+          "cells": [
+            [
+              "ik",
+              [
+                "loop"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "loopt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "loopt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "loopt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "lopen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "geven",
+          "meaning": "to give",
+          "level": "A1",
+          "frequency": 606,
+          "cells": [
+            [
+              "ik",
+              [
+                "geef"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "geeft"
+              ]
+            ],
+            [
+              "u",
+              [
+                "geeft"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "geeft"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "geven"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "krijgen",
+          "meaning": "to get, to receive, to come into possession of (anything ranging from concrete to abstract inputs such as news, gift, punishment, et cetera)",
+          "level": "A1",
+          "frequency": 585,
+          "cells": [
+            [
+              "ik",
+              [
+                "krijg"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "krijgt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "krijgt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "krijgt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "krijgen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "laten",
+          "meaning": "to leave, to cause to remain in the same position or state",
+          "level": "A1",
+          "frequency": 540,
+          "cells": [
+            [
+              "ik",
+              [
+                "laat"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "laat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "laat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "laat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "laten"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "horen",
+          "meaning": "to hear",
+          "level": "A1",
+          "frequency": 523,
+          "cells": [
+            [
+              "ik",
+              [
+                "hoor"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "hoort"
+              ]
+            ],
+            [
+              "u",
+              [
+                "hoort"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "hoort"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "horen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "houden",
+          "meaning": "to keep, preserve",
+          "level": "A1",
+          "frequency": 486,
+          "cells": [
+            [
+              "ik",
+              [
+                "hou",
+                "houd"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "houdt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "houdt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "houdt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "houden"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "liggen",
+          "meaning": "to lie; to be lying down",
+          "level": "A1",
+          "frequency": 460,
+          "cells": [
+            [
+              "ik",
+              [
+                "lig"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "ligt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "ligt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "ligt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "liggen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "blijven",
+          "meaning": "to stay, to remain",
+          "level": "A1",
+          "frequency": 456,
+          "cells": [
+            [
+              "ik",
+              [
+                "blijf"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "blijft"
+              ]
+            ],
+            [
+              "u",
+              [
+                "blijft"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "blijft"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "blijven"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "vertellen",
+          "meaning": "to tell",
+          "level": "A1",
+          "frequency": 441,
+          "cells": [
+            [
+              "ik",
+              [
+                "vertel"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "vertelt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "vertelt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "vertelt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "vertellen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "beginnen",
+          "meaning": "to begin",
+          "level": "A1",
+          "frequency": 399,
+          "cells": [
+            [
+              "ik",
+              [
+                "begin"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "begint"
+              ]
+            ],
+            [
+              "u",
+              [
+                "begint"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "begint"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "beginnen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "eten",
+          "meaning": "to eat",
+          "level": "A1",
+          "frequency": 364,
+          "cells": [
+            [
+              "ik",
+              [
+                "eet"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "eet"
+              ]
+            ],
+            [
+              "u",
+              [
+                "eet"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "eet"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "eten"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "mogen",
+          "meaning": "to be allowed",
+          "level": "A1",
+          "frequency": 361,
+          "cells": [
+            [
+              "ik",
+              [
+                "mag"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "mag"
+              ]
+            ],
+            [
+              "u",
+              [
+                "mag"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "mag"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "mogen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "irregular-present",
+            "modal-verbs"
+          ]
+        },
+        {
+          "infinitive": "nemen",
+          "meaning": "to take, to take hold of, to grasp or grab",
+          "level": "A1",
+          "frequency": 358,
+          "cells": [
+            [
+              "ik",
+              [
+                "neem"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "neemt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "neemt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "neemt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "nemen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "werken",
+          "meaning": "to work, labour",
+          "level": "A1",
+          "frequency": 326,
+          "cells": [
+            [
+              "ik",
+              [
+                "werk"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "werkt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "werkt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "werkt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "werken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "volgen",
+          "meaning": "to follow (go after)",
+          "level": "A1",
+          "frequency": 298,
+          "cells": [
+            [
+              "ik",
+              [
+                "volg"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "volgt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "volgt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "volgt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "volgen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "kennen",
+          "meaning": "to know (a person, a thing), be acquainted with, to have knowledge of the properties of a particular person, object or concept, through personal experience, teaching, practice, or habit; to be familiar with",
+          "level": "A1",
+          "frequency": 288,
+          "cells": [
+            [
+              "ik",
+              [
+                "ken"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "kent"
+              ]
+            ],
+            [
+              "u",
+              [
+                "kent"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "kent"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "kennen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "praten",
+          "meaning": "to talk",
+          "level": "A1",
+          "frequency": 286,
+          "cells": [
+            [
+              "ik",
+              [
+                "praat"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "praat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "praat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "praat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "praten"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "wonen",
+          "meaning": "to live (in a certain place)",
+          "level": "A1",
+          "frequency": 272,
+          "cells": [
+            [
+              "ik",
+              [
+                "woon"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "woont"
+              ]
+            ],
+            [
+              "u",
+              [
+                "woont"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "woont"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "wonen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "schrijven",
+          "meaning": "to write",
+          "level": "A1",
+          "frequency": 268,
+          "cells": [
+            [
+              "ik",
+              [
+                "schrijf"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "schrijft"
+              ]
+            ],
+            [
+              "u",
+              [
+                "schrijft"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "schrijft"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "schrijven"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "zoeken",
+          "meaning": "to search",
+          "level": "A1",
+          "frequency": 262,
+          "cells": [
+            [
+              "ik",
+              [
+                "zoek"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "zoekt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "zoekt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "zoekt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "zoeken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "leren",
+          "meaning": "to learn, to study",
+          "level": "A1",
+          "frequency": 258,
+          "cells": [
+            [
+              "ik",
+              [
+                "leer"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "leert"
+              ]
+            ],
+            [
+              "u",
+              [
+                "leert"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "leert"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "leren"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "lezen",
+          "meaning": "to read",
+          "level": "A1",
+          "frequency": 256,
+          "cells": [
+            [
+              "ik",
+              [
+                "lees"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "leest"
+              ]
+            ],
+            [
+              "u",
+              [
+                "leest"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "leest"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "lezen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "pakken",
+          "meaning": "to grab, to take",
+          "level": "A1",
+          "frequency": 252,
+          "cells": [
+            [
+              "ik",
+              [
+                "pak"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "pakt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "pakt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "pakt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "pakken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "spreken",
+          "meaning": "to speak",
+          "level": "A1",
+          "frequency": 238,
+          "cells": [
+            [
+              "ik",
+              [
+                "spreek"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "spreekt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "spreekt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "spreekt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "spreken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "lachen",
+          "meaning": "to laugh",
+          "level": "A1",
+          "frequency": 236,
+          "cells": [
+            [
+              "ik",
+              [
+                "lach"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "lacht"
+              ]
+            ],
+            [
+              "u",
+              [
+                "lacht"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "lacht"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "lachen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "vallen",
+          "meaning": "to fall, to tumble",
+          "level": "A1",
+          "frequency": 215,
+          "cells": [
+            [
+              "ik",
+              [
+                "val"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "valt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "valt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "valt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "vallen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "brengen",
+          "meaning": "to bring, to carry",
+          "level": "A1",
+          "frequency": 213,
+          "cells": [
+            [
+              "ik",
+              [
+                "breng"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "brengt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "brengt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "brengt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "brengen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "trekken",
+          "meaning": "to pull, to draw",
+          "level": "A1",
+          "frequency": 211,
+          "cells": [
+            [
+              "ik",
+              [
+                "trek"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "trekt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "trekt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "trekt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "trekken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "helpen",
+          "meaning": "to help",
+          "level": "A1",
+          "frequency": 210,
+          "cells": [
+            [
+              "ik",
+              [
+                "help"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "helpt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "helpt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "helpt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "helpen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "antwoorden",
+          "meaning": "to answer, reply",
+          "level": "A1",
+          "frequency": 204,
+          "cells": [
+            [
+              "ik",
+              [
+                "antwoord"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "antwoordt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "antwoordt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "antwoordt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "antwoorden"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "begrijpen",
+          "meaning": "to understand (concepts, ideas), to comprehend, to grasp",
+          "level": "A1",
+          "frequency": 202,
+          "cells": [
+            [
+              "ik",
+              [
+                "begrijp"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "begrijpt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "begrijpt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "begrijpt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "begrijpen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "gebruiken",
+          "meaning": "to use",
+          "level": "A1",
+          "frequency": 200,
+          "cells": [
+            [
+              "ik",
+              [
+                "gebruik"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "gebruikt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "gebruikt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "gebruikt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "gebruiken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "drinken",
+          "meaning": "to drink, consume a liquid",
+          "level": "A1",
+          "frequency": 195,
+          "cells": [
+            [
+              "ik",
+              [
+                "drink"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "drinkt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "drinkt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "drinkt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "drinken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "lijken",
+          "meaning": "to seem, appear",
+          "level": "A1",
+          "frequency": 191,
+          "cells": [
+            [
+              "ik",
+              [
+                "lijk"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "lijkt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "lijkt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "lijkt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "lijken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "betalen",
+          "meaning": "to pay",
+          "level": "A1",
+          "frequency": 190,
+          "cells": [
+            [
+              "ik",
+              [
+                "betaal"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "betaalt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "betaalt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "betaalt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "betalen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "slapen",
+          "meaning": "to sleep",
+          "level": "A1",
+          "frequency": 183,
+          "cells": [
+            [
+              "ik",
+              [
+                "slaap"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "slaapt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "slaapt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "slaapt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "slapen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "heten",
+          "meaning": "to be named; to have as name; to be called",
+          "level": "A1",
+          "frequency": 177,
+          "cells": [
+            [
+              "ik",
+              [
+                "heet"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "heet"
+              ]
+            ],
+            [
+              "u",
+              [
+                "heet"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "heet"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "heten"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "wachten",
+          "meaning": "to wait",
+          "level": "A1",
+          "frequency": 176,
+          "cells": [
+            [
+              "ik",
+              [
+                "wacht"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "wacht"
+              ]
+            ],
+            [
+              "u",
+              [
+                "wacht"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "wacht"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "wachten"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "leggen",
+          "meaning": "to lay (to place in a lying position)",
+          "level": "A1",
+          "frequency": 171,
+          "cells": [
+            [
+              "ik",
+              [
+                "leg"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "legt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "legt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "legt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "leggen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "kopen",
+          "meaning": "to buy, purchase",
+          "level": "A1",
+          "frequency": 158,
+          "cells": [
+            [
+              "ik",
+              [
+                "koop"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "koopt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "koopt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "koopt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "kopen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "spelen",
+          "meaning": "to play",
+          "level": "A1",
+          "frequency": 158,
+          "cells": [
+            [
+              "ik",
+              [
+                "speel"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "speelt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "speelt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "speelt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "spelen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "rijden",
+          "meaning": "to ride",
+          "level": "A1",
+          "frequency": 157,
+          "cells": [
+            [
+              "ik",
+              [
+                "rij",
+                "rijd"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "rijdt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "rijdt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "rijdt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "rijden"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "zetten",
+          "meaning": "to set, to put",
+          "level": "A1",
+          "frequency": 157,
+          "cells": [
+            [
+              "ik",
+              [
+                "zet"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "zet"
+              ]
+            ],
+            [
+              "u",
+              [
+                "zet"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "zet"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "zetten"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "trouwen",
+          "meaning": "to marry",
+          "level": "A1",
+          "frequency": 143,
+          "cells": [
+            [
+              "ik",
+              [
+                "trouw"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "trouwt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "trouwt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "trouwt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "trouwen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "leven",
+          "meaning": "to live",
+          "level": "A1",
+          "frequency": 139,
+          "cells": [
+            [
+              "ik",
+              [
+                "leef"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "leeft"
+              ]
+            ],
+            [
+              "u",
+              [
+                "leeft"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "leeft"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "leven"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "huilen",
+          "meaning": "to cry, to weep",
+          "level": "A1",
+          "frequency": 133,
+          "cells": [
+            [
+              "ik",
+              [
+                "huil"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "huilt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "huilt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "huilt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "huilen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "luisteren",
+          "meaning": "to listen",
+          "level": "A1",
+          "frequency": 127,
+          "cells": [
+            [
+              "ik",
+              [
+                "luister"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "luistert"
+              ]
+            ],
+            [
+              "u",
+              [
+                "luistert"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "luistert"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "luisteren"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "passen",
+          "meaning": "to fit (have the right size)",
+          "level": "A1",
+          "frequency": 122,
+          "cells": [
+            [
+              "ik",
+              [
+                "pas"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "past"
+              ]
+            ],
+            [
+              "u",
+              [
+                "past"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "past"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "passen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "stoppen",
+          "meaning": "to stop, to halt",
+          "level": "A1",
+          "frequency": 120,
+          "cells": [
+            [
+              "ik",
+              [
+                "stop"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "stopt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "stopt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "stopt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "stoppen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "bellen",
+          "meaning": "to ring, like using a bell",
+          "level": "A1",
+          "frequency": 108,
+          "cells": [
+            [
+              "ik",
+              [
+                "bel"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "belt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "belt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "belt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "bellen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "schreeuwen",
+          "meaning": "to yell; to bellow; to shout; to talk loudly",
+          "level": "A1",
+          "frequency": 101,
+          "cells": [
+            [
+              "ik",
+              [
+                "schreeuw"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "schreeuwt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "schreeuwt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "schreeuwt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "schreeuwen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "rennen",
+          "meaning": "to run, to move fast",
+          "level": "A1",
+          "frequency": 98,
+          "cells": [
+            [
+              "ik",
+              [
+                "ren"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "rent"
+              ]
+            ],
+            [
+              "u",
+              [
+                "rent"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "rent"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "rennen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "sturen",
+          "meaning": "to steer, guide",
+          "level": "A1",
+          "frequency": 92,
+          "cells": [
+            [
+              "ik",
+              [
+                "stuur"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "stuurt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "stuurt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "stuurt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "sturen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "dragen",
+          "meaning": "to carry",
+          "level": "A1",
+          "frequency": 89,
+          "cells": [
+            [
+              "ik",
+              [
+                "draag"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "draagt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "draagt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "draagt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "dragen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "stappen",
+          "meaning": "to march",
+          "level": "A1",
+          "frequency": 86,
+          "cells": [
+            [
+              "ik",
+              [
+                "stap"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "stapt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "stapt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "stapt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "stappen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "verkopen",
+          "meaning": "to sell",
+          "level": "A1",
+          "frequency": 81,
+          "cells": [
+            [
+              "ik",
+              [
+                "verkoop"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "verkoopt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "verkoopt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "verkoopt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "verkopen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "vertrekken",
+          "meaning": "to depart, to leave",
+          "level": "A1",
+          "frequency": 79,
+          "cells": [
+            [
+              "ik",
+              [
+                "vertrek"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "vertrekt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "vertrekt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "vertrekt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "vertrekken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "duren",
+          "meaning": "to take, last (a certain time)",
+          "level": "A1",
+          "frequency": 77,
+          "cells": [
+            [
+              "ik",
+              [
+                "duur"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "duurt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "duurt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "duurt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "duren"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "gooien",
+          "meaning": "to throw",
+          "level": "A1",
+          "frequency": 74,
+          "cells": [
+            [
+              "ik",
+              [
+                "gooi"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "gooit"
+              ]
+            ],
+            [
+              "u",
+              [
+                "gooit"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "gooit"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "gooien"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "danken",
+          "meaning": "to thank",
+          "level": "A1",
+          "frequency": 68,
+          "cells": [
+            [
+              "ik",
+              [
+                "dank"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "dankt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "dankt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "dankt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "danken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "dansen",
+          "meaning": "to dance",
+          "level": "A1",
+          "frequency": 67,
+          "cells": [
+            [
+              "ik",
+              [
+                "dans"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "danst"
+              ]
+            ],
+            [
+              "u",
+              [
+                "danst"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "danst"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "dansen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "kosten",
+          "meaning": "to cost",
+          "level": "A1",
+          "frequency": 63,
+          "cells": [
+            [
+              "ik",
+              [
+                "kost"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "kost"
+              ]
+            ],
+            [
+              "u",
+              [
+                "kost"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "kost"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "kosten"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "zwemmen",
+          "meaning": "to swim",
+          "level": "A1",
+          "frequency": 58,
+          "cells": [
+            [
+              "ik",
+              [
+                "zwem"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "zwemt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "zwemt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "zwemt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "zwemmen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "fietsen",
+          "meaning": "to ride or cycle a bicycle, to bike",
+          "level": "A1",
+          "frequency": 48,
+          "cells": [
+            [
+              "ik",
+              [
+                "fiets"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "fietst"
+              ]
+            ],
+            [
+              "u",
+              [
+                "fietst"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "fietst"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "fietsen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "studeren",
+          "meaning": "to study (to take part in organized education)",
+          "level": "A1",
+          "frequency": 46,
+          "cells": [
+            [
+              "ik",
+              [
+                "studeer"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "studeert"
+              ]
+            ],
+            [
+              "u",
+              [
+                "studeert"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "studeert"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "studeren"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "regenen",
+          "meaning": "to rain, to precipitate",
+          "level": "A1",
+          "frequency": 45,
+          "cells": [
+            [
+              "ik",
+              [
+                "regen"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "regent"
+              ]
+            ],
+            [
+              "u",
+              [
+                "regent"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "regent"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "regenen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "schijnen",
+          "meaning": "to shine",
+          "level": "A1",
+          "frequency": 34,
+          "cells": [
+            [
+              "ik",
+              [
+                "schijn"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "schijnt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "schijnt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "schijnt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "schijnen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "glimlachen",
+          "meaning": "to smile",
+          "level": "A1",
+          "frequency": 33,
+          "cells": [
+            [
+              "ik",
+              [
+                "glimlach"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "glimlacht"
+              ]
+            ],
+            [
+              "u",
+              [
+                "glimlacht"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "glimlacht"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "glimlachen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "wassen",
+          "meaning": "to wash, to clean",
+          "level": "A1",
+          "frequency": 31,
+          "cells": [
+            [
+              "ik",
+              [
+                "was"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "wast"
+              ]
+            ],
+            [
+              "u",
+              [
+                "wast"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "wast"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "wassen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "bedanken",
+          "meaning": "to thank",
+          "level": "A1",
+          "frequency": 28,
+          "cells": [
+            [
+              "ik",
+              [
+                "bedank"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "bedankt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "bedankt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "bedankt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "bedanken"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "blaffen",
+          "meaning": "to bark, like a canine and certain others species",
+          "level": "A1",
+          "frequency": 22,
+          "cells": [
+            [
+              "ik",
+              [
+                "blaf"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "blaft"
+              ]
+            ],
+            [
+              "u",
+              [
+                "blaft"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "blaft"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "blaffen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "besturen",
+          "meaning": "to steer",
+          "level": "A1",
+          "frequency": 13,
+          "cells": [
+            [
+              "ik",
+              [
+                "bestuur"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "bestuurt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "bestuurt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "bestuurt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "besturen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "bestaan",
+          "meaning": "to exist, to be",
+          "level": "A2",
+          "frequency": 165,
+          "cells": [
+            [
+              "ik",
+              [
+                "besta"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "bestaat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "bestaat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "bestaat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "bestaan"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "slaan",
+          "meaning": "to hit, to slap",
+          "level": "A2",
+          "frequency": 157,
+          "cells": [
+            [
+              "ik",
+              [
+                "sla"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "slaat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "slaat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "slaat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "slaan"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense",
+            "irregular-present"
+          ]
+        },
+        {
+          "infinitive": "ontstaan",
+          "meaning": "to arise, to come into being",
+          "level": "A2",
+          "frequency": 41,
+          "cells": [
+            [
+              "ik",
+              [
+                "ontsta"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "ontstaat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "ontstaat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "ontstaat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "ontstaan"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "snijden",
+          "meaning": "to cut",
+          "level": "A2",
+          "frequency": 23,
+          "cells": [
+            [
+              "ik",
+              [
+                "snij",
+                "snijd"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "snijdt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "snijdt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "snijdt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "snijden"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "verstaan",
+          "meaning": "to understand (language, words), to hear clearly",
+          "level": "A2",
+          "frequency": 21,
+          "cells": [
+            [
+              "ik",
+              [
+                "versta"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "verstaat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "verstaat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "verstaat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "verstaan"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "glijden",
+          "meaning": "to slide",
+          "level": "A2",
+          "frequency": 16,
+          "cells": [
+            [
+              "ik",
+              [
+                "glij",
+                "glijd"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "glijdt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "glijdt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "glijdt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "glijden"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "verslaan",
+          "meaning": "to defeat",
+          "level": "A2",
+          "frequency": 15,
+          "cells": [
+            [
+              "ik",
+              [
+                "versla"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "verslaat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "verslaat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "verslaat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "verslaan"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "onderhouden",
+          "meaning": "to maintain, to keep in good condition",
+          "level": "A2",
+          "frequency": 12,
+          "cells": [
+            [
+              "ik",
+              [
+                "onderhou",
+                "onderhoud"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "onderhoudt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "onderhoudt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "onderhoudt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "onderhouden"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "ontslaan",
+          "meaning": "to discharge, to let go, to free of one's duties",
+          "level": "A2",
+          "frequency": 11,
+          "cells": [
+            [
+              "ik",
+              [
+                "ontsla"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "ontslaat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "ontslaat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "ontslaat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "ontslaan"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "onthouden",
+          "meaning": "to keep in mind, to remember",
+          "level": "A2",
+          "frequency": 8,
+          "cells": [
+            [
+              "ik",
+              [
+                "onthou",
+                "onthoud"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "onthoudt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "onthoudt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "onthoudt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "onthouden"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "ondergaan",
+          "meaning": "to undergo, endure",
+          "level": "A2",
+          "frequency": 6,
+          "cells": [
+            [
+              "ik",
+              [
+                "onderga"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "ondergaat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "ondergaat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "ondergaat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "ondergaan"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "voldoen",
+          "meaning": "to satisfy, to meet",
+          "level": "B1",
+          "frequency": 18,
+          "cells": [
+            [
+              "ik",
+              [
+                "voldoe"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "voldoet"
+              ]
+            ],
+            [
+              "u",
+              [
+                "voldoet"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "voldoet"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "voldoen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "behouden",
+          "meaning": "to save, keep",
+          "level": "B1",
+          "frequency": 11,
+          "cells": [
+            [
+              "ik",
+              [
+                "behou",
+                "behoud"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "behoudt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "behoudt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "behoudt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "behouden"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "voorzien",
+          "meaning": "to provide, to supply (optionally [with van ‘with’])",
+          "level": "B1",
+          "frequency": 6,
+          "cells": [
+            [
+              "ik",
+              [
+                "voorzie"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "voorziet"
+              ]
+            ],
+            [
+              "u",
+              [
+                "voorziet"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "voorziet"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "voorzien"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "evolueren",
+          "meaning": "to evolve, to develop gradually or in stages",
+          "level": "B1",
+          "frequency": 3,
+          "cells": [
+            [
+              "ik",
+              [
+                "evolueer"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "evolueert"
+              ]
+            ],
+            [
+              "u",
+              [
+                "evolueert"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "evolueert"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "evolueren"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "vergaan",
+          "meaning": "to rot, to perish, to expire",
+          "level": "B2",
+          "frequency": 6,
+          "cells": [
+            [
+              "ik",
+              [
+                "verga"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "vergaat"
+              ]
+            ],
+            [
+              "u",
+              [
+                "vergaat"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "vergaat"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "vergaan"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "gamen",
+          "meaning": "to play a video game",
+          "level": "B2",
+          "frequency": 5,
+          "cells": [
+            [
+              "ik",
+              [
+                "game"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "gamet"
+              ]
+            ],
+            [
+              "u",
+              [
+                "gamet"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "gamet"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "gamen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        },
+        {
+          "infinitive": "beogen",
+          "meaning": "to intend, aim, seek (have as a goal)",
+          "level": "B2",
+          "frequency": 2,
+          "cells": [
+            [
+              "ik",
+              [
+                "beoog"
+              ]
+            ],
+            [
+              "jij",
+              [
+                "beoogt"
+              ]
+            ],
+            [
+              "u",
+              [
+                "beoogt"
+              ]
+            ],
+            [
+              "hij/zij/het",
+              [
+                "beoogt"
+              ]
+            ],
+            [
+              "wij/jullie/zij",
+              [
+                "beogen"
+              ]
+            ]
+          ],
+          "rules": [
+            "present-tense"
+          ]
+        }
+      ]
+    },
     "simple-past-irregular": {
       "irregular-verbs": [
         {

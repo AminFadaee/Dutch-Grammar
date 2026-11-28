@@ -12,6 +12,177 @@
     ]
   },
   {
+    "id": "een",
+    "dutch_fluency": [
+      "een"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "plurals-en",
+    "dutch_fluency": [
+      "plural-en"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the noun in the plural."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined plural right?"
+      }
+    ]
+  },
+  {
+    "id": "plurals-s",
+    "dutch_fluency": [
+      "plural-s"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the noun in the plural."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined plural right?"
+      }
+    ]
+  },
+  {
+    "id": "verb-stem",
+    "dutch_fluency": [
+      "verb-stem"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the verb in the ik form."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined verb right?"
+      }
+    ]
+  },
+  {
+    "id": "present-tense",
+    "dutch_fluency": [
+      "present-tense"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the verb in the present tense."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined verb right?"
+      }
+    ],
+    "drills": [
+      "conjugation"
+    ]
+  },
+  {
+    "id": "jij-inversion",
+    "dutch_fluency": [
+      "jij-inversion"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which form?"
+      }
+    ]
+  },
+  {
+    "id": "zijn-and-hebben",
+    "dutch_fluency": [
+      "zijn-and-hebben"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the verb in the present tense."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined verb right?"
+      }
+    ]
+  },
+  {
+    "id": "irregular-present",
+    "dutch_fluency": [
+      "irregular-present"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the verb in the present tense."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined verb right?"
+      }
+    ]
+  },
+  {
+    "id": "modal-verbs",
+    "dutch_fluency": [
+      "modal-verbs"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "separable-verbs",
+    "dutch_fluency": [
+      "separable-verbs"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "imperative",
+    "dutch_fluency": [
+      "imperative"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Make it a command."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined verb right?"
+      }
+    ]
+  },
+  {
     "id": "simple-past-regular",
     "dutch_fluency": [
       "simple-past-regular"
