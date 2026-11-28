@@ -257,7 +257,8 @@ countable is lexical, but that's the A2 rule *Countable and uncountable nouns*, 
 
 **Ordering cards and correct alternatives (all rules).** A card accepts an order as right (✓) when a rule guarantees
 it (an auxiliary and participle swapped at the end) or a native-speaker sentence on Tatoeba has the same words in that
-order, with the same end punctuation and the card's fixed words. Any other order of the right words gets a neutral ≈,
+order, with the same end punctuation, the card's fixed words and the same English translation (so *liever vlees dan
+vis* isn't accepted for *liever vis dan vlees*). Any other order of the right words gets a neutral ≈,
 "a different order from the original sentence", with the original shown to compare; only missing words get ✗. The
 code can't know whether another order is correct, so the learner judges. This lets ordering cards use longer
 sentences.
@@ -309,6 +310,51 @@ words in the middle), rotating through the three endings: infinitive, participle
 **Built: one card, choose,** rotated through *geen* for *een*, *geen* before a plural or uncountable noun, *niet* with a
 verb, an adjective, or a noun with *de*/*het*/*mijn*. Sentences with *maar* are left out: contrasts (*niet leraar maar
 dokter*) put *niet* before a bare noun.
+
+## Adjectives and adverbs (A1)
+
+No drills in this chapter. Likely standalone group at A2: **adjective forms** (spelling changes such as *groot* →
+*grote*, *wit* → *witte*, *lief* → *lieve*, plus comparatives and superlatives), on the same pattern as the verb
+groups. Adjective forms come from Wiktionary (the base and inflected forms); adjectives whose two forms are the same
+(*oranje*, *houten*) are an A2 rule and are left out. A word counts as an adjective only when it isn't also a verb form
+or a preposition (*vertrouwde*, *naar*), and the noun after it only when it's never anything but a noun (*goed* and
+*thuis* are also nouns).
+
+## Adjective endings: when to add -e (A1)
+
+**Built: two cards.**
+
+1. **Choose:** the real form or the other one, both spelled correctly, so only the *-e* is tested.
+2. **Find the mistake:** the real sentence, or the same with the other form (*een grote huis*, *mijn klein huis*).
+
+Rotated through Dutch Fluency's cases, 25 each: *de*-word, plural, *het*-word after *het*/*dit*/*dat*/a possessive, and
+*het*-word after *een*/*geen*/*elk*… or with no article. The no-article case counts only right after a verb
+(*Ik drink koud water*) and with a word that is never an adverb, so *gewoon geluk* ("just luck") isn't read as an
+adjective. A sentence is used only when its real form is what the rule predicts.
+
+## Adjectives after zijn, worden and blijven (A1)
+
+**Built: one card, choose**, half adjectives after the verb (*De soep is warm*, no *-e*) and half Dutch Fluency's
+contrast case, an adjective before a noun in the same kind of sentence (*Het is een koude dag*); otherwise the answer
+would always be "no *-e*". The linking verb (*zijn*, *worden*, *blijven*, *lijken*) must be in second place, after a
+pronoun, a name or an article and noun, so possessive *zijn* (*zijn nationale vlag*) isn't taken for the verb.
+
+## Graag (A1)
+
+**Built: two cards.** Covers *graag* and *liever*, as the rule does.
+
+1. **Put in order:** *Ik* ___ [*graag*, *zwem*, …], and questions (*Fiets je graag?*).
+2. **Find the mistake:** *graag* before the verb (*Ik graag zwem*), the verb left out (*Ik graag koffie*, only when a
+   noun follows), *meer graag* for *liever*.
+
+## Altijd, vaak, soms, nooit (A1)
+
+**Built: two cards.** The six frequency words the rule lists: *altijd*, *meestal*, *vaak*, *soms*, *zelden*, *nooit*.
+
+1. **Put in order:** *Ik* ___ [*het*, *altijd*, *vergeet*], rotating sentences with and without a short pronoun
+   (only about 12 of 100 have one; that's what Tatoeba offers).
+2. **Find the mistake:** the pronoun after the frequency word (*Ik vergeet altijd het*), *nooit* with *niet* (*Ik
+   vergeet nooit niet iets*), the frequency word before the verb (*Ik altijd ben moe*).
 
 ## Simple past and past participles (standalone groups)
 

@@ -6,8 +6,8 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 **Get the deck:** download `dutch_grammar.apkg` from the
 [latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
 
-**Status: in progress.** The deck has twenty-five rules so far: the A1 chapters on nouns, verbs now, verbs in time and
-word order, the simple past and subordinate clauses, plus drills for conjugation, the simple past, past participles
+**Status: in progress.** The deck has twenty-nine rules so far: the A1 chapters on nouns, verbs now, verbs in time,
+word order, and adjectives and adverbs, the simple past and subordinate clauses, plus drills for conjugation, the simple past, past participles
 and conjunctions.
 
 ## The deck
@@ -137,9 +137,17 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
 - **Word order** (verb second, inversion, questions, the verb bracket): real sentences whose words after a fixed start
   are shuffled, or shown with one of Dutch Fluency's mistakes (*Ik vaak fiets*, *Morgen ik ga*, *Doe je hier werken?*,
   *Wanneer de les begint?*). An ordering card accepts the original order, orders a rule guarantees, and orders a
-  native speaker wrote elsewhere on Tatoeba with the same words; it marks any other order with ≈.
+  native speaker wrote elsewhere on Tatoeba with the same words and the same translation; it marks any other order
+  with ≈.
 - ***Geen* or *niet*:** the real word blanked, with both as options, rotated through the rule's cases; sentences with
   *maar* are left out.
+- **Adjectives:** an adjective (base and inflected form from Wiktionary) right between a determiner and a noun, sorted
+  into Dutch Fluency's cases by the noun's article and the word before it, and used only when the sentence's form is
+  what the rule predicts; or an adjective after *zijn*, *worden*, *blijven* or *lijken*. Both forms are offered, or the
+  other one shown as a mistake.
+- ***Graag* and frequency words:** short sentences with *graag*, *liever* or one of *altijd, meestal, vaak, soms, zelden,
+  nooit* after the verb, shuffled or shown with Dutch Fluency's mistakes (*Ik graag zwem*, *Ik vergeet altijd het*,
+  *nooit niet*).
 - **The future with *gaan*:** like modal verbs, with *gaan* plus an infinitive, and Dutch Fluency's two mistakes
   (*gaat te regenen*, *ga kopen een fiets*).
 - **Finding the mistake in the irregular past:** takes the same kind of sentence and shows it either as it is or with
