@@ -6,10 +6,9 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 **Get the deck:** download `dutch_grammar.apkg` from the
 [latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
 
-**Status: in progress.** The deck has nineteen rules so far: the A1 chapters on nouns, verbs now and verbs in time
-(*de* or *het*, *een*, plurals, the stem, the present tense, *zijn* and *hebben*, irregular verbs, modals, separable
-verbs, the imperative, the perfect tense, participles, 't kofschip, the future with *gaan*), the simple past and
-subordinate clauses, plus drills for conjugation, the simple past, past participles and conjunctions.
+**Status: in progress.** The deck has twenty-five rules so far: the A1 chapters on nouns, verbs now, verbs in time and
+word order, the simple past and subordinate clauses, plus drills for conjugation, the simple past, past participles
+and conjunctions.
 
 ## The deck
 
@@ -25,7 +24,7 @@ question.
 | Question type | Front | Back |
 |---|---|---|
 | Change the form | a sentence with one word underlined and a box to type its new form | your answer marked right or wrong and the real sentence with the word highlighted |
-| Put in order | a sentence with a gap and its missing words shuffled; tap them in order | the same, plus other correct orders where there are any |
+| Put in order | a sentence with a gap and its missing words shuffled; tap them in order | the same; an order known to be correct is marked ✓, any other order of the right words ≈ with the original to compare |
 | Choose | a sentence with a gap and buttons for the options (*de*/*het*, *werk*/*werkt*) | the same |
 | Find the mistake | a sentence with one word underlined; answer Right or Wrong, and type the correct form if wrong | the real sentence and, if the word was wrong, the correction |
 
@@ -135,6 +134,12 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
   participle before the object, the auxiliary missing or in the wrong person); regular participles are asked from the
   infinitive or shown with a mistake (*gemakt*, *gewachtt*); 't kofschip offers a regular participle or simple past
   next to the same form with the other ending (*gewoond*/*gewoont*, *werkte*/*werkde*).
+- **Word order** (verb second, inversion, questions, the verb bracket): real sentences whose words after a fixed start
+  are shuffled, or shown with one of Dutch Fluency's mistakes (*Ik vaak fiets*, *Morgen ik ga*, *Doe je hier werken?*,
+  *Wanneer de les begint?*). An ordering card accepts the original order, orders a rule guarantees, and orders a
+  native speaker wrote elsewhere on Tatoeba with the same words; it marks any other order with ≈.
+- ***Geen* or *niet*:** the real word blanked, with both as options, rotated through the rule's cases; sentences with
+  *maar* are left out.
 - **The future with *gaan*:** like modal verbs, with *gaan* plus an infinitive, and Dutch Fluency's two mistakes
   (*gaat te regenen*, *ga kopen een fiets*).
 - **Finding the mistake in the irregular past:** takes the same kind of sentence and shows it either as it is or with

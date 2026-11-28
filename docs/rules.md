@@ -20,6 +20,16 @@ Decisions that apply to the deck as a whole:
   every card, and the words on drill cards. Never on the front, where it would give the answer away. Rules that would
   benefit from a dedicated listening card are noted below.
 
+## Later
+
+Things deliberately left for the end of the build:
+
+- **Missing example sentences:** some drills have no example sentence because Tatoeba lacks one (34 simple pasts and
+  143 participles so far; each `drills` run lists them). To fill at the end, from another source or written for the
+  deck, labelled as such on the card.
+- **Size:** the package is checked against AnkiWeb's 100 MB limit at the end. The fallbacks are audio only on the
+  Forms drills, or fewer questions per card.
+
 ## De or het (A1)
 
 **Decided: no drills.** The article belongs to each noun, so a drill would be one card per noun, which would bloat the
@@ -237,6 +247,68 @@ irregular ones (*gegeten*) are A2 rules; these cards use only regular verbs that
 A perfect-tense sentence counts only when it has a present-tense form of the auxiliary the participle's verb takes in
 Wiktionary (*ben gegaan*, *heb gewerkt*): that keeps out adjectives (*is verliefd*), the passive (*was gefascineerd*)
 and the past perfect (*had gewenst*, a B1 rule).
+
+## Word order (A1): how the six rules divide the work
+
+These rules are about position: the *-t* dropping (*Werkt jij*) belongs to *Werk jij?*, and the infinitive,
+participle or particle at the end to the modal, perfect and separable rules. What's left is position one and two,
+the verb first in questions, and *geen* or *niet*. No drills: none of it is word by word. Whether a noun is
+countable is lexical, but that's the A2 rule *Countable and uncountable nouns*, a possible standalone group then.
+
+**Ordering cards and correct alternatives (all rules).** A card accepts an order as right (✓) when a rule guarantees
+it (an auxiliary and participle swapped at the end) or a native-speaker sentence on Tatoeba has the same words in that
+order, with the same end punctuation and the card's fixed words. Any other order of the right words gets a neutral ≈,
+"a different order from the original sentence", with the original shown to compare; only missing words get ✗. The
+code can't know whether another order is correct, so the learner judges. This lets ordering cards use longer
+sentences.
+
+## Verb second: the golden rule (A1)
+
+**Built: one card, choose the order.** The real order or Dutch Fluency's mistake: an adverb before the verb (*Ik fiets
+vaak* / *Ik vaak fiets*; *ook*, *altijd*, *soms*…, only words that are always adverbs, and not *er*-words, which have
+their own rules), or inversion after *want* (*want het regent* / *want regent het*).
+
+## Inversion: Morgen ga ik (A1)
+
+**Built: two cards.**
+
+1. **Put in order:** the first element fixed, the rest shuffled: *Morgen* ___ [*ik*, *ga*, *naar Utrecht*].
+2. **Find the mistake:** the subject before the verb (*Morgen ik ga*), the subject left out (*Morgen ga naar de markt*).
+
+The first element must start with an adverb or a preposition (*Morgen*, *Toen*, *Vol met woede*), never an article or
+a subject, and the subject right after the verb a pronoun or a name.
+
+## Yes or no questions: the verb comes first (A1)
+
+**Built: two cards.**
+
+1. **Put in order:** *___?* [*hij*, *hier*, *woont*]. The first chip is shown in lower case, so its capital doesn't
+   give it away.
+2. **Find the mistake:** the English "do" helper (*Doe je hier werken?* for *Werk je hier?*), with *doen* in the
+   subject's form. Only simple one-verb questions qualify.
+
+Spoken Dutch also asks questions in statement order with rising intonation (*Hij woont hier?*); the card teaches the
+rule's order, and such an answer gets the neutral ≈.
+
+## Questions with a question word (A1)
+
+**Built: two cards.**
+
+1. **Put in order:** the question word fixed (*Waar* ___?). *Welk*, *welke* and *hoeveel* keep their noun (*Welke bus*),
+   and a preposition stays with *wie* (*Met wie*), as one block. Rotated through the question words.
+2. **Find the mistake:** the verb at the end (*Wanneer de les begint?*), *wat* with a preposition (*Wat wacht je op?*
+   for *Waar wacht je op?*), the preposition after *wie* (*Wie praat je met?*).
+
+## The verb bracket (A1)
+
+**Built: one card, put in order,** with longer sentences than the modal, perfect and separable cards (two to four
+words in the middle), rotating through the three endings: infinitive, participle, particle.
+
+## Geen or niet? (A1)
+
+**Built: one card, choose,** rotated through *geen* for *een*, *geen* before a plural or uncountable noun, *niet* with a
+verb, an adjective, or a noun with *de*/*het*/*mijn*. Sentences with *maar* are left out: contrasts (*niet leraar maar
+dokter*) put *niet* before a bare noun.
 
 ## Simple past and past participles (standalone groups)
 
