@@ -1,0 +1,277 @@
+{
+  "sources": {
+    "a": {
+      "title": "Nl-a.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Nl-a.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-a.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "GerardM"
+    },
+    "b": {
+      "title": "Nl-b.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Nl-b.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-b.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "c": {
+      "title": "Nl-c.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Nl-c.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-c.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "d": {
+      "title": "Nl-d.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Nl-d.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-d.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "e": {
+      "title": "Nl-e.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Nl-e.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-e.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "f": {
+      "title": "Nl-f.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Nl-f.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-f.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "marcel coenders"
+    },
+    "g": {
+      "title": "Nl-g.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Nl-g.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-g.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "h": {
+      "title": "Nl-h.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Nl-h.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-h.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "i": {
+      "title": "Nl-i.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Nl-i.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-i.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "marcel coenders"
+    },
+    "j": {
+      "title": "Nl-j.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Nl-j.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-j.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "marcel coenders"
+    },
+    "k": {
+      "title": "Nl-K.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Nl-K.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-K.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "l": {
+      "title": "Nl-L.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Nl-L.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-L.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "m": {
+      "title": "Nl-M.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Nl-M.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-M.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "n": {
+      "title": "Nl-n.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Nl-n.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-n.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "marcel coenders"
+    },
+    "o": {
+      "title": "Nl-o.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Nl-o.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-o.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Jcwf"
+    },
+    "p": {
+      "title": "Nl-p.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Nl-p.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-p.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "marcel coenders"
+    },
+    "q": {
+      "title": "Nl-q.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Nl-q.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-q.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "marcel coenders"
+    },
+    "r": {
+      "title": "Nl-r.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Nl-r.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-r.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "marcel coenders"
+    },
+    "s": {
+      "title": "Nl-es.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Nl-es.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-es.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "t": {
+      "title": "Nl-T.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Nl-T.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-T.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "u": {
+      "title": "Nl-u.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Nl-u.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-u.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "GerardM"
+    },
+    "v": {
+      "title": "Nl-v.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Nl-v.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-v.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "w": {
+      "title": "Nl-w.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Nl-w.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-w.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "marcel coenders"
+    },
+    "x": {
+      "title": "Nl-X.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Nl-X.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-X.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Marcel coenders"
+    },
+    "y": {
+      "title": "Nl-y.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Nl-y.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-y.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": "marcel coenders"
+    },
+    "z": {
+      "title": "Nl-z.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Nl-z.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-z.ogg",
+      "license": "CC BY-SA 3.0",
+      "artist": ""
+    },
+    "ij": {
+      "title": "Nl-ij.ogg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Nl-ij.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nl-ij.ogg",
+      "license": "CC BY 2.5",
+      "artist": "GerardM"
+    }
+  },
+  "overrides": {
+    "s": {
+      "file": "Nl-es.ogg",
+      "reason": "Nl-s.ogg is the sound s hissed, not the letter's name es (heard on 2026-11-28)"
+    }
+  },
+  "letters": {
+    "a": "letters/nl-letter-6a697f3b7995217b.mp3",
+    "b": "letters/nl-letter-873ff3dad16ee50b.mp3",
+    "c": "letters/nl-letter-a2cb7ed819621cd7.mp3",
+    "d": "letters/nl-letter-cdc3a45c7fe50f65.mp3",
+    "e": "letters/nl-letter-7214a554aa521158.mp3",
+    "f": "letters/nl-letter-cb03e709b4aec88d.mp3",
+    "g": "letters/nl-letter-f2eba35a3be8e2d2.mp3",
+    "h": "letters/nl-letter-645d551c0852e58b.mp3",
+    "i": "letters/nl-letter-8a94134443b1b75d.mp3",
+    "j": "letters/nl-letter-ae0477736115f579.mp3",
+    "k": "letters/nl-letter-f7244dbdc48fc2fb.mp3",
+    "l": "letters/nl-letter-d1039409e7b45f0c.mp3",
+    "m": "letters/nl-letter-133caf7edde6b770.mp3",
+    "n": "letters/nl-letter-5b03b59cedd03c78.mp3",
+    "o": "letters/nl-letter-8c2b305a07099d03.mp3",
+    "p": "letters/nl-letter-7d5c7bdf37c57250.mp3",
+    "q": "letters/nl-letter-5b92b4a420007ebc.mp3",
+    "r": "letters/nl-letter-0b2581b1be0ee8d9.mp3",
+    "s": "letters/nl-letter-2dff3c4129320152.mp3",
+    "t": "letters/nl-letter-81601063944dc0fc.mp3",
+    "u": "letters/nl-letter-7c13dc03301ea294.mp3",
+    "v": "letters/nl-letter-cdb1d70312944b1d.mp3",
+    "w": "letters/nl-letter-ad50527b467f311c.mp3",
+    "x": "letters/nl-letter-ed2e5f72a0eb75bd.mp3",
+    "y": "letters/nl-letter-2e419f6d9898aec6.mp3",
+    "z": "letters/nl-letter-ea7ba615464fcfb4.mp3",
+    "ij": "letters/nl-letter-4f2c20dc38e54434.mp3"
+  },
+  "sequences": {
+    "a b c d e f g": "letters/nl-spelled-26449f156b27a7c4.mp3",
+    "a l e x": "letters/nl-spelled-41fed9727097288b.mp3",
+    "b d": "letters/nl-spelled-bd2cda23c2616fc9.mp3",
+    "b h": "letters/nl-spelled-c6b90944795169f2.mp3",
+    "c b": "letters/nl-spelled-de04e13f9554d4e7.mp3",
+    "c m": "letters/nl-spelled-606a078e6051d43f.mp3",
+    "c w": "letters/nl-spelled-59fa4a6523b69735.mp3",
+    "c x": "letters/nl-spelled-97d8308e19a3aeda.mp3",
+    "d z": "letters/nl-spelled-7f3dc0668ba65c39.mp3",
+    "e a": "letters/nl-spelled-e520b64cbda3b080.mp3",
+    "e d g a r": "letters/nl-spelled-384edecc4e7d20cc.mp3",
+    "h d": "letters/nl-spelled-675587e2edd8f3b7.mp3",
+    "h i j k l m n": "letters/nl-spelled-02ad3bf706cf1b5b.mp3",
+    "j a n i n e": "letters/nl-spelled-9bf09982560b1772.mp3",
+    "j b": "letters/nl-spelled-c7eebbb53f174bfd.mp3",
+    "j d": "letters/nl-spelled-6d413e6da2561d87.mp3",
+    "j h": "letters/nl-spelled-74ee01f8241013b1.mp3",
+    "j o h a n": "letters/nl-spelled-c7fec1ffcc02484a.mp3",
+    "j o h n": "letters/nl-spelled-13510a8a9093f6d2.mp3",
+    "j u l i a": "letters/nl-spelled-a5fa8eae4acc5b23.mp3",
+    "k x": "letters/nl-spelled-42923503058c4883.mp3",
+    "l j": "letters/nl-spelled-f999030baa950afd.mp3",
+    "l o d e w ij k": "letters/nl-spelled-f46c39f71351103b.mp3",
+    "m a r i e t j e": "letters/nl-spelled-5ab26381070bfb09.mp3",
+    "m a x": "letters/nl-spelled-8b079e8049a54b83.mp3",
+    "m t": "letters/nl-spelled-709e586f215bd39a.mp3",
+    "m w": "letters/nl-spelled-34ad4e7cabb89340.mp3",
+    "n a t a s j a": "letters/nl-spelled-873ad4b304f4ec76.mp3",
+    "n w": "letters/nl-spelled-8746d928a47da296.mp3",
+    "o p q r s t u": "letters/nl-spelled-5a36801ef851683b.mp3",
+    "p b": "letters/nl-spelled-718b42dfef56e2d6.mp3",
+    "s v": "letters/nl-spelled-a37ea928b7c82f1d.mp3",
+    "s v e n": "letters/nl-spelled-19128d334d0fd965.mp3",
+    "t l": "letters/nl-spelled-2491462eeb4bdc3c.mp3",
+    "t w": "letters/nl-spelled-3a981e75379e81ea.mp3",
+    "t x": "letters/nl-spelled-49850d35bd5b8350.mp3",
+    "v e r a": "letters/nl-spelled-96559a2ae68929c4.mp3",
+    "v e r o n i k a": "letters/nl-spelled-c2c2207278b9e4f5.mp3",
+    "v w x y z": "letters/nl-spelled-9624524592ae2f75.mp3",
+    "v x": "letters/nl-spelled-1078742705e1a662.mp3",
+    "w a r d": "letters/nl-spelled-ba2a3787d100550f.mp3",
+    "w x": "letters/nl-spelled-14359506015f8a1b.mp3",
+    "x a": "letters/nl-spelled-19daac8dd618463c.mp3",
+    "x b": "letters/nl-spelled-0ac80092a87502b3.mp3",
+    "x k": "letters/nl-spelled-129fde1119434339.mp3",
+    "z m": "letters/nl-spelled-b0bff044f3ede72a.mp3",
+    "z r": "letters/nl-spelled-9f6c1a8fdea04f16.mp3"
+  }
+}

@@ -11441,7 +11441,8 @@
           "spoken": "een, twee, drie, vier, vijf, zes, zeven, acht, negen, tien.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/cardinals/11–19",
@@ -11508,7 +11509,8 @@
           "spoken": "elf, twaalf, dertien, veertien, vijftien, zestien, zeventien, achttien, negentien.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/cardinals/20–29",
@@ -11581,7 +11583,8 @@
           "spoken": "twintig, eenentwintig, tweeëntwintig, drieëntwintig, vierentwintig, vijfentwintig, zesentwintig, zevenentwintig, achtentwintig, negenentwintig.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/cardinals/30–39",
@@ -11654,7 +11657,8 @@
           "spoken": "dertig, eenendertig, tweeëndertig, drieëndertig, vierendertig, vijfendertig, zesendertig, zevenendertig, achtendertig, negenendertig.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/cardinals/40–49",
@@ -11727,7 +11731,8 @@
           "spoken": "veertig, eenenveertig, tweeënveertig, drieënveertig, vierenveertig, vijfenveertig, zesenveertig, zevenenveertig, achtenveertig, negenenveertig.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/cardinals/50–59",
@@ -11800,7 +11805,8 @@
           "spoken": "vijftig, eenenvijftig, tweeënvijftig, drieënvijftig, vierenvijftig, vijfenvijftig, zesenvijftig, zevenenvijftig, achtenvijftig, negenenvijftig.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/cardinals/60–69",
@@ -11873,7 +11879,8 @@
           "spoken": "zestig, eenenzestig, tweeënzestig, drieënzestig, vierenzestig, vijfenzestig, zesenzestig, zevenenzestig, achtenzestig, negenenzestig.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/cardinals/70–79",
@@ -11946,7 +11953,8 @@
           "spoken": "zeventig, eenenzeventig, tweeënzeventig, drieënzeventig, vierenzeventig, vijfenzeventig, zesenzeventig, zevenenzeventig, achtenzeventig, negenenzeventig.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/cardinals/80–89",
@@ -12019,7 +12027,8 @@
           "spoken": "tachtig, eenentachtig, tweeëntachtig, drieëntachtig, vierentachtig, vijfentachtig, zesentachtig, zevenentachtig, achtentachtig, negenentachtig.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/cardinals/90–99",
@@ -12092,7 +12101,8 @@
           "spoken": "negentig, eenennegentig, tweeënnegentig, drieënnegentig, vierennegentig, vijfennegentig, zesennegentig, zevenennegentig, achtennegentig, negenennegentig.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/cardinals/100 and 1000",
@@ -12117,7 +12127,8 @@
           "spoken": "honderd, duizend.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/ordinals/1–10",
@@ -12190,7 +12201,8 @@
           "spoken": "eerste, tweede, derde, vierde, vijfde, zesde, zevende, achtste, negende, tiende.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/ordinals/11–19",
@@ -12257,7 +12269,8 @@
           "spoken": "elfde, twaalfde, dertiende, veertiende, vijftiende, zestiende, zeventiende, achttiende, negentiende.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/ordinals/20–29",
@@ -12330,7 +12343,8 @@
           "spoken": "twintigste, eenentwintigste, tweeëntwintigste, drieëntwintigste, vierentwintigste, vijfentwintigste, zesentwintigste, zevenentwintigste, achtentwintigste, negenentwintigste.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/ordinals/30–39",
@@ -12403,7 +12417,8 @@
           "spoken": "dertigste, eenendertigste, tweeëndertigste, drieëndertigste, vierendertigste, vijfendertigste, zesendertigste, zevenendertigste, achtendertigste, negenendertigste.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/ordinals/40–49",
@@ -12476,7 +12491,8 @@
           "spoken": "veertigste, eenenveertigste, tweeënveertigste, drieënveertigste, vierenveertigste, vijfenveertigste, zesenveertigste, zevenenveertigste, achtenveertigste, negenenveertigste.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/ordinals/50–59",
@@ -12549,7 +12565,8 @@
           "spoken": "vijftigste, eenenvijftigste, tweeënvijftigste, drieënvijftigste, vierenvijftigste, vijfenvijftigste, zesenvijftigste, zevenenvijftigste, achtenvijftigste, negenenvijftigste.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/ordinals/60–69",
@@ -12622,7 +12639,8 @@
           "spoken": "zestigste, eenenzestigste, tweeënzestigste, drieënzestigste, vierenzestigste, vijfenzestigste, zesenzestigste, zevenenzestigste, achtenzestigste, negenenzestigste.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/ordinals/70–79",
@@ -12695,7 +12713,8 @@
           "spoken": "zeventigste, eenenzeventigste, tweeënzeventigste, drieënzeventigste, vierenzeventigste, vijfenzeventigste, zesenzeventigste, zevenenzeventigste, achtenzeventigste, negenenzeventigste.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/ordinals/80–89",
@@ -12768,7 +12787,8 @@
           "spoken": "tachtigste, eenentachtigste, tweeëntachtigste, drieëntachtigste, vierentachtigste, vijfentachtigste, zesentachtigste, zevenentachtigste, achtentachtigste, negenentachtigste.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "numbers/ordinals/90–99",
@@ -12841,7 +12861,8 @@
           "spoken": "negentigste, eenennegentigste, tweeënnegentigste, drieënnegentigste, vierennegentigste, vijfennegentigste, zesennegentigste, zevenennegentigste, achtennegentigste, negenennegentigste.",
           "rules": [
             "numbers"
-          ]
+          ],
+          "letters": []
         }
       ]
     },
@@ -12900,7 +12921,8 @@
           "spoken": "maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag, zondag.",
           "rules": [
             "days-months-dates"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "calendar/months",
@@ -12985,7 +13007,8 @@
           "spoken": "januari, februari, maart, april, mei, juni, juli, augustus, september, oktober, november, december.",
           "rules": [
             "days-months-dates"
-          ]
+          ],
+          "letters": []
         }
       ]
     },
@@ -13061,7 +13084,8 @@
           "spoken": "ik, mij. jij, jou. u, u. hij, hem. zij, haar. het, het. wij, ons. jullie, jullie. zij, hen.",
           "rules": [
             "subject-pronouns"
-          ]
+          ],
+          "letters": []
         },
         {
           "key": "pronouns/possessive",
@@ -13131,7 +13155,8 @@
           "spoken": "ik, mijn. jij, jouw. u, uw. hij, zijn. zij, haar. het, zijn. wij, ons. jullie, jullie. zij, hun.",
           "rules": [
             "subject-pronouns"
-          ]
+          ],
+          "letters": []
         }
       ]
     },
@@ -13196,7 +13221,8 @@
           "spoken": "deze stoel. die stoel. dit raam. dat raam. deze stoelen. deze ramen. die stoelen. die ramen.",
           "rules": [
             "demonstratives"
-          ]
+          ],
+          "letters": []
         }
       ]
     },
@@ -13261,6 +13287,1526 @@
           "spoken": "wie. wat. waar. wanneer. hoe. waarom. hoeveel. welke.",
           "rules": [
             "question-words"
+          ],
+          "letters": []
+        }
+      ]
+    },
+    "alphabet": {
+      "alphabet": [
+        {
+          "key": "alphabet/a-g",
+          "title": "A–G",
+          "header": "The alphabet",
+          "prompt": "Name the letters",
+          "level": "A1",
+          "cells": [
+            [
+              "A",
+              [
+                "aa"
+              ]
+            ],
+            [
+              "B",
+              [
+                "bee"
+              ]
+            ],
+            [
+              "C",
+              [
+                "cee"
+              ]
+            ],
+            [
+              "D",
+              [
+                "dee"
+              ]
+            ],
+            [
+              "E",
+              [
+                "ee"
+              ]
+            ],
+            [
+              "F",
+              [
+                "ef"
+              ]
+            ],
+            [
+              "G",
+              [
+                "gee"
+              ]
+            ]
+          ],
+          "spoken": "",
+          "rules": [
+            "alphabet"
+          ],
+          "letters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ]
+        },
+        {
+          "key": "alphabet/h-n",
+          "title": "H–N",
+          "header": "The alphabet",
+          "prompt": "Name the letters",
+          "level": "A1",
+          "cells": [
+            [
+              "H",
+              [
+                "haa"
+              ]
+            ],
+            [
+              "I",
+              [
+                "ie"
+              ]
+            ],
+            [
+              "J",
+              [
+                "jee"
+              ]
+            ],
+            [
+              "K",
+              [
+                "kaa"
+              ]
+            ],
+            [
+              "L",
+              [
+                "el"
+              ]
+            ],
+            [
+              "M",
+              [
+                "em"
+              ]
+            ],
+            [
+              "N",
+              [
+                "en"
+              ]
+            ]
+          ],
+          "spoken": "",
+          "rules": [
+            "alphabet"
+          ],
+          "letters": [
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n"
+          ]
+        },
+        {
+          "key": "alphabet/o-u",
+          "title": "O–U",
+          "header": "The alphabet",
+          "prompt": "Name the letters",
+          "level": "A1",
+          "cells": [
+            [
+              "O",
+              [
+                "oo"
+              ]
+            ],
+            [
+              "P",
+              [
+                "pee"
+              ]
+            ],
+            [
+              "Q",
+              [
+                "kuu"
+              ]
+            ],
+            [
+              "R",
+              [
+                "er"
+              ]
+            ],
+            [
+              "S",
+              [
+                "es"
+              ]
+            ],
+            [
+              "T",
+              [
+                "tee"
+              ]
+            ],
+            [
+              "U",
+              [
+                "uu"
+              ]
+            ]
+          ],
+          "spoken": "",
+          "rules": [
+            "alphabet"
+          ],
+          "letters": [
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u"
+          ]
+        },
+        {
+          "key": "alphabet/v-z",
+          "title": "V–Z",
+          "header": "The alphabet",
+          "prompt": "Name the letters",
+          "level": "A1",
+          "cells": [
+            [
+              "V",
+              [
+                "vee"
+              ]
+            ],
+            [
+              "W",
+              [
+                "wee"
+              ]
+            ],
+            [
+              "X",
+              [
+                "iks"
+              ]
+            ],
+            [
+              "Y",
+              [
+                "ij",
+                "Griekse ij",
+                "ypsilon"
+              ]
+            ],
+            [
+              "Z",
+              [
+                "zet"
+              ]
+            ]
+          ],
+          "spoken": "",
+          "rules": [
+            "alphabet"
+          ],
+          "letters": [
+            "v",
+            "w",
+            "x",
+            "y",
+            "z"
+          ]
+        }
+      ],
+      "spelling": [
+        {
+          "key": "alphabet/names",
+          "header": "Spell a name",
+          "prompt": "Spell it, letter by letter",
+          "level": "A1",
+          "sets": [
+            {
+              "title": "John",
+              "cells": [
+                [
+                  "J",
+                  [
+                    "jee"
+                  ]
+                ],
+                [
+                  "O",
+                  [
+                    "oo"
+                  ]
+                ],
+                [
+                  "H",
+                  [
+                    "haa"
+                  ]
+                ],
+                [
+                  "N",
+                  [
+                    "en"
+                  ]
+                ]
+              ],
+              "letters": [
+                "j",
+                "o",
+                "h",
+                "n"
+              ]
+            },
+            {
+              "title": "Johan",
+              "cells": [
+                [
+                  "J",
+                  [
+                    "jee"
+                  ]
+                ],
+                [
+                  "O",
+                  [
+                    "oo"
+                  ]
+                ],
+                [
+                  "H",
+                  [
+                    "haa"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ],
+                [
+                  "N",
+                  [
+                    "en"
+                  ]
+                ]
+              ],
+              "letters": [
+                "j",
+                "o",
+                "h",
+                "a",
+                "n"
+              ]
+            },
+            {
+              "title": "Julia",
+              "cells": [
+                [
+                  "J",
+                  [
+                    "jee"
+                  ]
+                ],
+                [
+                  "U",
+                  [
+                    "uu"
+                  ]
+                ],
+                [
+                  "L",
+                  [
+                    "el"
+                  ]
+                ],
+                [
+                  "I",
+                  [
+                    "ie"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ]
+              ],
+              "letters": [
+                "j",
+                "u",
+                "l",
+                "i",
+                "a"
+              ]
+            },
+            {
+              "title": "Alex",
+              "cells": [
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ],
+                [
+                  "L",
+                  [
+                    "el"
+                  ]
+                ],
+                [
+                  "E",
+                  [
+                    "ee"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "iks"
+                  ]
+                ]
+              ],
+              "letters": [
+                "a",
+                "l",
+                "e",
+                "x"
+              ]
+            },
+            {
+              "title": "Edgar",
+              "cells": [
+                [
+                  "E",
+                  [
+                    "ee"
+                  ]
+                ],
+                [
+                  "D",
+                  [
+                    "dee"
+                  ]
+                ],
+                [
+                  "G",
+                  [
+                    "gee"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ],
+                [
+                  "R",
+                  [
+                    "er"
+                  ]
+                ]
+              ],
+              "letters": [
+                "e",
+                "d",
+                "g",
+                "a",
+                "r"
+              ]
+            },
+            {
+              "title": "Lodewijk",
+              "cells": [
+                [
+                  "L",
+                  [
+                    "el"
+                  ]
+                ],
+                [
+                  "O",
+                  [
+                    "oo"
+                  ]
+                ],
+                [
+                  "D",
+                  [
+                    "dee"
+                  ]
+                ],
+                [
+                  "E",
+                  [
+                    "ee"
+                  ]
+                ],
+                [
+                  "W",
+                  [
+                    "wee"
+                  ]
+                ],
+                [
+                  "IJ",
+                  [
+                    "lange ij",
+                    "ij"
+                  ]
+                ],
+                [
+                  "K",
+                  [
+                    "kaa"
+                  ]
+                ]
+              ],
+              "letters": [
+                "l",
+                "o",
+                "d",
+                "e",
+                "w",
+                "ij",
+                "k"
+              ]
+            },
+            {
+              "title": "Veronika",
+              "cells": [
+                [
+                  "V",
+                  [
+                    "vee"
+                  ]
+                ],
+                [
+                  "E",
+                  [
+                    "ee"
+                  ]
+                ],
+                [
+                  "R",
+                  [
+                    "er"
+                  ]
+                ],
+                [
+                  "O",
+                  [
+                    "oo"
+                  ]
+                ],
+                [
+                  "N",
+                  [
+                    "en"
+                  ]
+                ],
+                [
+                  "I",
+                  [
+                    "ie"
+                  ]
+                ],
+                [
+                  "K",
+                  [
+                    "kaa"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ]
+              ],
+              "letters": [
+                "v",
+                "e",
+                "r",
+                "o",
+                "n",
+                "i",
+                "k",
+                "a"
+              ]
+            },
+            {
+              "title": "Max",
+              "cells": [
+                [
+                  "M",
+                  [
+                    "em"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "iks"
+                  ]
+                ]
+              ],
+              "letters": [
+                "m",
+                "a",
+                "x"
+              ]
+            },
+            {
+              "title": "Ward",
+              "cells": [
+                [
+                  "W",
+                  [
+                    "wee"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ],
+                [
+                  "R",
+                  [
+                    "er"
+                  ]
+                ],
+                [
+                  "D",
+                  [
+                    "dee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "w",
+                "a",
+                "r",
+                "d"
+              ]
+            },
+            {
+              "title": "Janine",
+              "cells": [
+                [
+                  "J",
+                  [
+                    "jee"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ],
+                [
+                  "N",
+                  [
+                    "en"
+                  ]
+                ],
+                [
+                  "I",
+                  [
+                    "ie"
+                  ]
+                ],
+                [
+                  "N",
+                  [
+                    "en"
+                  ]
+                ],
+                [
+                  "E",
+                  [
+                    "ee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "j",
+                "a",
+                "n",
+                "i",
+                "n",
+                "e"
+              ]
+            },
+            {
+              "title": "Vera",
+              "cells": [
+                [
+                  "V",
+                  [
+                    "vee"
+                  ]
+                ],
+                [
+                  "E",
+                  [
+                    "ee"
+                  ]
+                ],
+                [
+                  "R",
+                  [
+                    "er"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ]
+              ],
+              "letters": [
+                "v",
+                "e",
+                "r",
+                "a"
+              ]
+            },
+            {
+              "title": "Natasja",
+              "cells": [
+                [
+                  "N",
+                  [
+                    "en"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ],
+                [
+                  "T",
+                  [
+                    "tee"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ],
+                [
+                  "S",
+                  [
+                    "es"
+                  ]
+                ],
+                [
+                  "J",
+                  [
+                    "jee"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ]
+              ],
+              "letters": [
+                "n",
+                "a",
+                "t",
+                "a",
+                "s",
+                "j",
+                "a"
+              ]
+            },
+            {
+              "title": "Sven",
+              "cells": [
+                [
+                  "S",
+                  [
+                    "es"
+                  ]
+                ],
+                [
+                  "V",
+                  [
+                    "vee"
+                  ]
+                ],
+                [
+                  "E",
+                  [
+                    "ee"
+                  ]
+                ],
+                [
+                  "N",
+                  [
+                    "en"
+                  ]
+                ]
+              ],
+              "letters": [
+                "s",
+                "v",
+                "e",
+                "n"
+              ]
+            },
+            {
+              "title": "Marietje",
+              "cells": [
+                [
+                  "M",
+                  [
+                    "em"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ],
+                [
+                  "R",
+                  [
+                    "er"
+                  ]
+                ],
+                [
+                  "I",
+                  [
+                    "ie"
+                  ]
+                ],
+                [
+                  "E",
+                  [
+                    "ee"
+                  ]
+                ],
+                [
+                  "T",
+                  [
+                    "tee"
+                  ]
+                ],
+                [
+                  "J",
+                  [
+                    "jee"
+                  ]
+                ],
+                [
+                  "E",
+                  [
+                    "ee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "m",
+                "a",
+                "r",
+                "i",
+                "e",
+                "t",
+                "j",
+                "e"
+              ]
+            }
+          ],
+          "rules": [
+            "alphabet"
+          ]
+        },
+        {
+          "key": "alphabet/postcodes",
+          "header": "Spell a postcode",
+          "prompt": "Spell the letters",
+          "level": "A1",
+          "sets": [
+            {
+              "title": "8171 KX",
+              "cells": [
+                [
+                  "K",
+                  [
+                    "kaa"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "iks"
+                  ]
+                ]
+              ],
+              "letters": [
+                "k",
+                "x"
+              ]
+            },
+            {
+              "title": "8124 VX",
+              "cells": [
+                [
+                  "V",
+                  [
+                    "vee"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "iks"
+                  ]
+                ]
+              ],
+              "letters": [
+                "v",
+                "x"
+              ]
+            },
+            {
+              "title": "3311 NW",
+              "cells": [
+                [
+                  "N",
+                  [
+                    "en"
+                  ]
+                ],
+                [
+                  "W",
+                  [
+                    "wee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "n",
+                "w"
+              ]
+            },
+            {
+              "title": "9435 WX",
+              "cells": [
+                [
+                  "W",
+                  [
+                    "wee"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "iks"
+                  ]
+                ]
+              ],
+              "letters": [
+                "w",
+                "x"
+              ]
+            },
+            {
+              "title": "7915 XB",
+              "cells": [
+                [
+                  "X",
+                  [
+                    "iks"
+                  ]
+                ],
+                [
+                  "B",
+                  [
+                    "bee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "x",
+                "b"
+              ]
+            },
+            {
+              "title": "7938 EA",
+              "cells": [
+                [
+                  "E",
+                  [
+                    "ee"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ]
+              ],
+              "letters": [
+                "e",
+                "a"
+              ]
+            },
+            {
+              "title": "6678 LJ",
+              "cells": [
+                [
+                  "L",
+                  [
+                    "el"
+                  ]
+                ],
+                [
+                  "J",
+                  [
+                    "jee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "l",
+                "j"
+              ]
+            },
+            {
+              "title": "6703 ZR",
+              "cells": [
+                [
+                  "Z",
+                  [
+                    "zet"
+                  ]
+                ],
+                [
+                  "R",
+                  [
+                    "er"
+                  ]
+                ]
+              ],
+              "letters": [
+                "z",
+                "r"
+              ]
+            },
+            {
+              "title": "8685 CM",
+              "cells": [
+                [
+                  "C",
+                  [
+                    "cee"
+                  ]
+                ],
+                [
+                  "M",
+                  [
+                    "em"
+                  ]
+                ]
+              ],
+              "letters": [
+                "c",
+                "m"
+              ]
+            },
+            {
+              "title": "1166 TL",
+              "cells": [
+                [
+                  "T",
+                  [
+                    "tee"
+                  ]
+                ],
+                [
+                  "L",
+                  [
+                    "el"
+                  ]
+                ]
+              ],
+              "letters": [
+                "t",
+                "l"
+              ]
+            },
+            {
+              "title": "4349 TX",
+              "cells": [
+                [
+                  "T",
+                  [
+                    "tee"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "iks"
+                  ]
+                ]
+              ],
+              "letters": [
+                "t",
+                "x"
+              ]
+            },
+            {
+              "title": "4058 ZM",
+              "cells": [
+                [
+                  "Z",
+                  [
+                    "zet"
+                  ]
+                ],
+                [
+                  "M",
+                  [
+                    "em"
+                  ]
+                ]
+              ],
+              "letters": [
+                "z",
+                "m"
+              ]
+            },
+            {
+              "title": "6958 MT",
+              "cells": [
+                [
+                  "M",
+                  [
+                    "em"
+                  ]
+                ],
+                [
+                  "T",
+                  [
+                    "tee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "m",
+                "t"
+              ]
+            },
+            {
+              "title": "8980 CW",
+              "cells": [
+                [
+                  "C",
+                  [
+                    "cee"
+                  ]
+                ],
+                [
+                  "W",
+                  [
+                    "wee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "c",
+                "w"
+              ]
+            },
+            {
+              "title": "1897 XK",
+              "cells": [
+                [
+                  "X",
+                  [
+                    "iks"
+                  ]
+                ],
+                [
+                  "K",
+                  [
+                    "kaa"
+                  ]
+                ]
+              ],
+              "letters": [
+                "x",
+                "k"
+              ]
+            },
+            {
+              "title": "6923 SV",
+              "cells": [
+                [
+                  "S",
+                  [
+                    "es"
+                  ]
+                ],
+                [
+                  "V",
+                  [
+                    "vee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "s",
+                "v"
+              ]
+            },
+            {
+              "title": "1448 XA",
+              "cells": [
+                [
+                  "X",
+                  [
+                    "iks"
+                  ]
+                ],
+                [
+                  "A",
+                  [
+                    "aa"
+                  ]
+                ]
+              ],
+              "letters": [
+                "x",
+                "a"
+              ]
+            },
+            {
+              "title": "6110 MW",
+              "cells": [
+                [
+                  "M",
+                  [
+                    "em"
+                  ]
+                ],
+                [
+                  "W",
+                  [
+                    "wee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "m",
+                "w"
+              ]
+            },
+            {
+              "title": "4769 CB",
+              "cells": [
+                [
+                  "C",
+                  [
+                    "cee"
+                  ]
+                ],
+                [
+                  "B",
+                  [
+                    "bee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "c",
+                "b"
+              ]
+            },
+            {
+              "title": "9343 HD",
+              "cells": [
+                [
+                  "H",
+                  [
+                    "haa"
+                  ]
+                ],
+                [
+                  "D",
+                  [
+                    "dee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "h",
+                "d"
+              ]
+            },
+            {
+              "title": "4709 PB",
+              "cells": [
+                [
+                  "P",
+                  [
+                    "pee"
+                  ]
+                ],
+                [
+                  "B",
+                  [
+                    "bee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "p",
+                "b"
+              ]
+            },
+            {
+              "title": "9465 XK",
+              "cells": [
+                [
+                  "X",
+                  [
+                    "iks"
+                  ]
+                ],
+                [
+                  "K",
+                  [
+                    "kaa"
+                  ]
+                ]
+              ],
+              "letters": [
+                "x",
+                "k"
+              ]
+            },
+            {
+              "title": "3676 JD",
+              "cells": [
+                [
+                  "J",
+                  [
+                    "jee"
+                  ]
+                ],
+                [
+                  "D",
+                  [
+                    "dee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "j",
+                "d"
+              ]
+            },
+            {
+              "title": "4740 CX",
+              "cells": [
+                [
+                  "C",
+                  [
+                    "cee"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "iks"
+                  ]
+                ]
+              ],
+              "letters": [
+                "c",
+                "x"
+              ]
+            },
+            {
+              "title": "6112 TW",
+              "cells": [
+                [
+                  "T",
+                  [
+                    "tee"
+                  ]
+                ],
+                [
+                  "W",
+                  [
+                    "wee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "t",
+                "w"
+              ]
+            },
+            {
+              "title": "7730 JB",
+              "cells": [
+                [
+                  "J",
+                  [
+                    "jee"
+                  ]
+                ],
+                [
+                  "B",
+                  [
+                    "bee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "j",
+                "b"
+              ]
+            },
+            {
+              "title": "5440 DZ",
+              "cells": [
+                [
+                  "D",
+                  [
+                    "dee"
+                  ]
+                ],
+                [
+                  "Z",
+                  [
+                    "zet"
+                  ]
+                ]
+              ],
+              "letters": [
+                "d",
+                "z"
+              ]
+            },
+            {
+              "title": "2194 JH",
+              "cells": [
+                [
+                  "J",
+                  [
+                    "jee"
+                  ]
+                ],
+                [
+                  "H",
+                  [
+                    "haa"
+                  ]
+                ]
+              ],
+              "letters": [
+                "j",
+                "h"
+              ]
+            },
+            {
+              "title": "2986 BH",
+              "cells": [
+                [
+                  "B",
+                  [
+                    "bee"
+                  ]
+                ],
+                [
+                  "H",
+                  [
+                    "haa"
+                  ]
+                ]
+              ],
+              "letters": [
+                "b",
+                "h"
+              ]
+            },
+            {
+              "title": "4797 BD",
+              "cells": [
+                [
+                  "B",
+                  [
+                    "bee"
+                  ]
+                ],
+                [
+                  "D",
+                  [
+                    "dee"
+                  ]
+                ]
+              ],
+              "letters": [
+                "b",
+                "d"
+              ]
+            }
+          ],
+          "rules": [
+            "alphabet"
           ]
         }
       ]

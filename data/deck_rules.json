@@ -560,6 +560,129 @@
     ]
   },
   {
+    "id": "alphabet",
+    "dutch_fluency": [
+      "alphabet"
+    ],
+    "questions": [],
+    "drills": [
+      "alphabet",
+      "spelling"
+    ]
+  },
+  {
+    "id": "short-long-vowels",
+    "dutch_fluency": [
+      "short-long-vowels"
+    ],
+    "questions": [
+      {
+        "type": "listen",
+        "instruction": "Which word do you hear?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined word spelled right?"
+      }
+    ],
+    "audio": "careful"
+  },
+  {
+    "id": "open-closed-syllables",
+    "dutch_fluency": [
+      "open-closed-syllables"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined word spelled right?"
+      }
+    ],
+    "audio": "careful"
+  },
+  {
+    "id": "double-consonants",
+    "dutch_fluency": [
+      "double-consonants"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined word spelled right?"
+      }
+    ],
+    "audio": "careful"
+  },
+  {
+    "id": "vowel-combinations",
+    "dutch_fluency": [
+      "vowel-combinations"
+    ],
+    "questions": [
+      {
+        "type": "listen",
+        "instruction": "Which word do you hear?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined word spelled right?"
+      }
+    ],
+    "audio": "careful"
+  },
+  {
+    "id": "g-and-ch",
+    "dutch_fluency": [
+      "g-and-ch"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined word spelled right?"
+      }
+    ],
+    "audio": "careful"
+  },
+  {
+    "id": "final-devoicing",
+    "dutch_fluency": [
+      "final-devoicing"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined word spelled right?"
+      }
+    ],
+    "audio": "careful"
+  },
+  {
+    "id": "schwa-and-endings",
+    "dutch_fluency": [
+      "schwa-and-endings"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined word spelled right?"
+      }
+    ],
+    "audio": "careful"
+  },
+  {
+    "id": "capital-letters",
+    "dutch_fluency": [
+      "capital-letters"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined word spelled right?"
+      }
+    ],
+    "audio": "careful"
+  },
+  {
     "id": "simple-past-regular",
     "dutch_fluency": [
       "simple-past-regular"
