@@ -68,3 +68,7 @@ input#typeans {
 }
 code#typeans { font-family: inherit; font-size: 22px; }
 .sentence + .translation { margin-top: 4px; }
+button.play {
+  font-size: 14px; line-height: 1; padding: 6px 9px; margin-right: 8px; border-radius: 50%;
+  border: 1px solid var(--line); background: transparent; color: var(--accent); cursor: pointer; vertical-align: 3px;
+}

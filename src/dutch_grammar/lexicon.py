@@ -89,6 +89,8 @@ class Lexicon:
     presents: dict[str, list[Reading]] = field(default_factory=lambda: defaultdict(list))
     participles: dict[str, list[Verb]] = field(default_factory=lambda: defaultdict(list))
     meanings: dict[str, str] = field(default_factory=dict)
+    noun_plurals: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
+    singulars: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
 
     def add_verb(self, verb: Verb) -> None:
         self.verbs[verb.infinitive].append(verb)
@@ -218,6 +220,10 @@ def build_lexicon(entries: Iterable[dict]) -> Lexicon:
             continue
         if pos == "noun":
             lexicon.articles[word] |= noun_articles(entry)
+            for form in entry.get("forms", []):
+                if form.get("tags") == ["plural"] and " " not in form["form"]:
+                    lexicon.noun_plurals[word].add(form["form"])
+                    lexicon.singulars[form["form"]].add(word)
         elif pos == "verb" and (verb := parse_verb(entry)):
             lexicon.add_verb(verb)
             if gloss := first_gloss(entry):

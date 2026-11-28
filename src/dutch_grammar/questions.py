@@ -1,4 +1,5 @@
 from collections import defaultdict
+from itertools import zip_longest
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from enum import Enum
@@ -93,7 +94,14 @@ def select(questions: list[Question], vocabulary: Vocabulary, limit: int, used: 
     fresh = [question for question in questions if question.sentence.id not in used]
     if len(fresh) >= limit:
         questions = fresh
+    if all(question.correct is None for question in questions):
+        return round_robin(questions, vocabulary, limit)
+    wrong = round_robin([question for question in questions if question.correct is False], vocabulary, limit // 2)
+    right = round_robin([question for question in questions if question.correct], vocabulary, limit - len(wrong))
+    return right + wrong
 
+
+def round_robin(questions: list[Question], vocabulary: Vocabulary, limit: int) -> list[Question]:
     def rank(question: Question) -> tuple:
         return rank_key(question, vocabulary)
 
@@ -101,6 +109,10 @@ def select(questions: list[Question], vocabulary: Vocabulary, limit: int, used: 
     for question in sorted(questions, key=rank):
         groups[question.group].append(question)
     queues = sorted(groups.values(), key=lambda group: rank(group[0]))
+    by_pattern = defaultdict(list)
+    for queue in queues:
+        by_pattern[queue[0].facts.get("pattern", "")].append(queue)
+    queues = [queue for batch in zip_longest(*by_pattern.values()) for queue in batch if queue]
     chosen = []
     while queues and len(chosen) < limit:
         for queue in queues:

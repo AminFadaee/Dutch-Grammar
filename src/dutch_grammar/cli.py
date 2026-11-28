@@ -54,15 +54,23 @@ def run_questions(args: argparse.Namespace) -> None:
     from dutch_grammar.articles import ArticleQuestions
     from dutch_grammar.clauses import ClauseQuestions
     from dutch_grammar.deck_rules import check_rules, read_deck_rules, read_rules
+    from dutch_grammar.nouns import EenQuestions, PluralEnding, PluralQuestions
     from dutch_grammar.past import MistakeQuestions, PastQuestions, VerbClass
     from dutch_grammar.questions import QuestionType, generate, select, to_dict
+    from dutch_grammar.text import tokenize
 
     deck_rules = read_deck_rules(args.deck_rules)
     check_rules(deck_rules, read_rules(args.rules))
     lexicon, vocabulary, corpus, sources = load_sources(args)
     articles = ArticleQuestions(lexicon)
+    written = frozenset(token.lower for pair in corpus for token in tokenize(pair.dutch.text))
     generators = {
         ("de-or-het", QuestionType.CHOOSE): articles,
+        ("een", QuestionType.FIND_MISTAKE): EenQuestions(lexicon, vocabulary),
+        ("plurals-en", QuestionType.CHANGE_FORM): PluralQuestions(lexicon, PluralEnding.EN, mistakes=False),
+        ("plurals-en", QuestionType.FIND_MISTAKE): PluralQuestions(lexicon, PluralEnding.EN, mistakes=True, written=written),
+        ("plurals-s", QuestionType.CHANGE_FORM): PluralQuestions(lexicon, PluralEnding.S, mistakes=False),
+        ("plurals-s", QuestionType.FIND_MISTAKE): PluralQuestions(lexicon, PluralEnding.S, mistakes=True, written=written),
         ("simple-past-regular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.REGULAR),
         ("simple-past-irregular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR),
         ("simple-past-irregular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary),
@@ -137,11 +145,29 @@ def run_drills(args: argparse.Namespace) -> None:
     })
 
 
+def run_audio(args: argparse.Namespace) -> None:
+    from dutch_grammar.audio import MODEL, VOICES, Speaker, build_audio, texts_to_speak
+
+    texts = texts_to_speak(
+        json.loads(args.questions.read_text(encoding="utf-8"))["rules"],
+        json.loads(args.drills.read_text(encoding="utf-8"))["rules"],
+    )
+    speaker = Speaker()
+    built = build_audio(texts, args.audio_dir, speaker)
+    write_json(args.output, {
+        "sources": {"tts": {"engine": speaker.name, "model": MODEL, "voices": list(VOICES), "license": "OpenRAIL-M"}},
+        "clips": built.clips,
+    })
+    print(f"{len(built.clips)} clips, {built.spoken} new", file=sys.stderr)
+
+
 def run_deck(args: argparse.Namespace) -> None:
     from dutch_grammar.deck import build_deck
 
     built = build_deck(args.data_dir, args.build_dir, args.output)
     report("Removed since the last build", built.removed)
+    if built.silent:
+        print(f"Without audio: {built.silent} texts; run the audio step", file=sys.stderr)
     print(f"Wrote {built.notes} notes to {args.output}", file=sys.stderr)
 
 
@@ -170,6 +196,13 @@ def parser() -> argparse.ArgumentParser:
     drills_parser.add_argument("--limit", type=int, default=QUESTIONS_PER_RULE)
     drills_parser.add_argument("--cache-dir", type=Path, default=CACHE)
     drills_parser.set_defaults(run=run_drills)
+
+    audio_parser = commands.add_parser("audio", help="speak every sentence and drilled word with Supertonic")
+    audio_parser.add_argument("--questions", type=Path, default=DATA / "questions.json")
+    audio_parser.add_argument("--drills", type=Path, default=DATA / "drills.json")
+    audio_parser.add_argument("--output", type=Path, default=DATA / "audio.json")
+    audio_parser.add_argument("--audio-dir", type=Path, default=DATA / "audio")
+    audio_parser.set_defaults(run=run_audio)
 
     deck_parser = commands.add_parser("deck", help="build the Anki package from the committed data")
     deck_parser.add_argument("--data-dir", type=Path, default=DATA)

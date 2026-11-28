@@ -19,6 +19,10 @@ def verb(word: str, template: str, present: list[str], past: tuple[str, str], pa
     return {"word": word, "pos": "verb", "senses": [{"glosses": [word]}], "forms": forms, "inflection_templates": [{"name": template, "args": args}]}
 
 
+def plural_of(plural: str, singular: str) -> dict:
+    return {"word": plural, "pos": "noun", "senses": [{"form_of": [{"word": singular}], "glosses": [f"plural of {singular}"]}]}
+
+
 def noun(word: str, gender: str, plural: str) -> dict:
     return {
         "word": word, "pos": "noun", "senses": [{"glosses": [word]}],

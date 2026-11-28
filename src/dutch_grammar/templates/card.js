@@ -217,6 +217,15 @@
     var end = start + question.a[0].length;
     var answer = line(question.t, start, end, element("b", "", question.t.slice(start, end)));
     answer.classList.add("answer");
+    if (question.au) {
+      var sound = element("audio");
+      sound.src = question.au;
+      sound.preload = "none";
+      var play = element("button", "play", "▶");
+      play.addEventListener("click", function () { sound.currentTime = 0; sound.play(); });
+      answer.insertBefore(sound, answer.firstChild);
+      answer.insertBefore(play, sound);
+    }
     host.appendChild(answer);
     if (type === "find-mistake") {
       var shown = question.q.slice(question.s[0], question.s[1]);

@@ -4,7 +4,7 @@ import zipfile
 
 import pytest
 
-from dutch_grammar.deck import FIELDS, build_deck, card_questions
+from dutch_grammar.deck import FIELDS, MediaLibrary, MissingMediaError, build_deck, card_questions
 from dutch_grammar.deck_rules import Prompt, StaleRuleError
 from dutch_grammar.dutch_fluency import DETAIL_SECTIONS, LicenseError, Listing, front_matter, opening_paragraph, parse_index, sections, to_rule
 from dutch_grammar.markdown import to_html
@@ -82,9 +82,30 @@ def test_a_rule_dutch_fluency_dropped_fails_the_build(tmp_path):
         build_deck(tmp_path, tmp_path / "build", tmp_path / "build" / "deck.apkg")
 
 
-def test_question_text_cannot_close_the_script_tag():
+def test_question_text_cannot_close_the_script_tag(tmp_path):
     item = question("</script>a", "</script>b", (9, 10), ("a",))
-    assert "</" not in card_questions(Prompt(QuestionType.CHANGE_FORM, "Go."), [item])
+    assert "</" not in card_questions(Prompt(QuestionType.CHANGE_FORM, "Go."), [item], MediaLibrary(tmp_path, tmp_path))
+
+
+def test_a_sentence_carries_its_audio_with_a_name_check_media_keeps(tmp_path):
+    write_data(tmp_path)
+    (tmp_path / "audio").mkdir()
+    (tmp_path / "audio" / "nl-1.mp3").write_bytes(b"mp3")
+    (tmp_path / "audio.json").write_text(json.dumps({"clips": {"Ik werkte.": "nl-1.mp3"}}))
+    built = build_deck(tmp_path, tmp_path / "build", tmp_path / "build" / "deck.apkg")
+    [(_, flds)] = notes(tmp_path / "build" / "deck.apkg")
+    fields = dict(zip(FIELDS, flds.split("\x1f")))
+    assert json.loads(fields["ChangeForm"])["q"][0]["au"] == "_dg-nl-1.mp3"
+    assert built.silent == 0
+    with zipfile.ZipFile(tmp_path / "build" / "deck.apkg") as archive:
+        assert json.loads(archive.read("media")) == {"0": "_dg-nl-1.mp3"}
+
+
+def test_a_listed_clip_that_is_missing_fails_the_build(tmp_path):
+    write_data(tmp_path)
+    (tmp_path / "audio.json").write_text(json.dumps({"clips": {"Ik werkte.": "nl-1.mp3"}}))
+    with pytest.raises(MissingMediaError):
+        build_deck(tmp_path, tmp_path / "build", tmp_path / "build" / "deck.apkg")
 
 
 PAGE = """---
