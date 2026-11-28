@@ -183,6 +183,69 @@
     ]
   },
   {
+    "id": "perfect-tense",
+    "dutch_fluency": [
+      "perfect-tense"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ],
+    "drills": [
+      "participles"
+    ]
+  },
+  {
+    "id": "regular-participles",
+    "dutch_fluency": [
+      "regular-participles"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the verb in the past participle."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined participle right?"
+      }
+    ]
+  },
+  {
+    "id": "t-kofschip",
+    "dutch_fluency": [
+      "t-kofschip"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which spelling?"
+      }
+    ]
+  },
+  {
+    "id": "future-gaan",
+    "dutch_fluency": [
+      "future-gaan"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
     "id": "simple-past-regular",
     "dutch_fluency": [
       "simple-past-regular"
@@ -210,7 +273,7 @@
       }
     ],
     "drills": [
-      "irregular-verbs"
+      "simple-past"
     ]
   },
   {

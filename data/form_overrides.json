@@ -1,0 +1,5 @@
+{
+  "remove_present_forms": {
+    "zijn": {"formal": ["is"]}
+  }
+}
