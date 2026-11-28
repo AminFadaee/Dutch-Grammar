@@ -20,6 +20,14 @@ Decisions that apply to the deck as a whole:
   every card, and the words on drill cards. Never on the front, where it would give the answer away. Rules that would
   benefit from a dedicated listening card are noted below.
 
+## Lessons
+
+`DG::Lesson::NNN_<rule>` numbers the rules in Dutch Fluency's order, for learners who want to go one rule at a time.
+Only A1 has lessons so far (001–047); A2 continues from 048 in its round. A drill note goes to a lesson by rule: of the
+rules it is tagged with, the most specific (*present tense* and *perfect tense* are umbrellas, used only when nothing
+more specific applies), and only at that rule's level. So the 81 regular A1 verbs are in the present tense lesson,
+*zijn* and *hebben* in theirs, and A2–B2 conjugations, A2+ participles and all simple past forms wait for their levels.
+
 ## Later
 
 Things deliberately left for the end of the build:

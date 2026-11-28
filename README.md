@@ -80,6 +80,13 @@ The deck teaches the Dutch of the Netherlands: sentences Tatoeba tags as Belgian
 Notes are tagged with their CEFR level (`DG::Level::A2`), their chapter (`DG::Chapter::Verbs_in_time`) and their rule
 (`DG::Rule::simple-past-irregular`), which a rule shares with its drills.
 
+To learn the rules in order, use the lessons: `DG::Lesson::001_alphabet` to `DG::Lesson::047_days-months-dates` cover A1,
+one rule each, in Dutch Fluency's order. Suspend everything, then unsuspend a lesson at a time (`tag:DG::Lesson::022*`).
+A lesson holds its rule and the drills that practise exactly that rule at that level: lesson 022 (the present tense)
+has the conjugation of 81 regular verbs, lesson 024 (*zijn* and *hebben*) those two verbs. A drill that belongs to
+several rules goes to the most specific one, and drills above the lesson's level wait for their own level's lessons.
+Lessons for A2 and up come with those levels.
+
 ## Pipeline
 
 | Step | Command | Reads | Writes | Source |
