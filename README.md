@@ -89,15 +89,15 @@ Notes are tagged with their CEFR level (`DG::Level::A2`), their chapter (`DG::Ch
 | Drills | `drills` | `deck_rules.json`, `rules.json`, `questions.json` | `drills.json` | the same, and [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/) |
 | Audio | `audio` | `questions.json`, `drills.json`, `deck_rules.json` | `audio.json`, `audio/` | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) |
 | Letters | `letters` | `drills.json`, `letter_recordings.json` | `letters.json`, `audio/letters/` | [Wikimedia Commons](https://commons.wikimedia.org/): Wiktionary's recordings of the letter names |
-| Review | `review` | `questions.json`, `audio.json` | `build/review.html`; with `--approve`, `audio_reviews.json` | your ears |
+| Review | `review` | `questions.json`, `audio.json` | `build/review.html`; with `--approve`, `audio_reviews.json` | your ears, for the listening words |
 | Deck | `deck` | all of the above | `build/dutch_grammar.apkg` | |
 
 All data lives in `data/` and is committed, audio included, so building the deck only packages it. The built deck in `build/` is not
 committed.
 
 The rules marked `"audio": "careful"` in `deck_rules.json` (sounds and spelling) are spoken more slowly and at higher
-quality, and their clips ship only once approved by ear: `review` writes a page of the clips not yet heard, and
-`review --approve --reject "<text>" …` approves the rest and records the rejected ones.
+quality. Their listening words ship only once approved by ear: `review` writes a page of the words not yet heard, and
+`review --approve [--first N] --reject "<word>" …` approves those heard and records the rejected ones.
 
 `form_overrides.json` removes forms Wiktionary lists that the deck shouldn't accept (*u is*, next to *u bent*). The
 build fails when Wiktionary no longer lists a form it removes.
@@ -171,8 +171,8 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
   *Wat tijd* and *Wie heet*; and choices between a form and its look-alike (*hem*/*hij*, *jouw*/*jou*, *deze*/*dit*).
 - **Sounds and spelling:** listening cards (hear a word, choose it from a pair such as *man*/*maan* or *tuin*/*toen*),
   and the spelling mistakes Dutch Fluency warns about, made in real sentences: *boomen*, *ziten*, *mein*, *zecht*,
-  *hont*, *aardug*, *nederlands*. A misspelling is never another real word. Every clip in this chapter is spoken more
-  carefully and approved by ear before it ships.
+  *hont*, *aardug*, *nederlands*. A misspelling is never another real word. This chapter's audio is spoken more
+  carefully, and every listening word is approved by ear before it ships.
 - **The future with *gaan*:** like modal verbs, with *gaan* plus an infinitive, and Dutch Fluency's two mistakes
   (*gaat te regenen*, *ga kopen een fiets*).
 - **Finding the mistake in the irregular past:** takes the same kind of sentence and shows it either as it is or with

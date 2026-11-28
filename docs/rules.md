@@ -470,10 +470,12 @@ This chapter is about how Dutch sounds and how that is written, so its audio has
 
 - **Careful audio:** every sentence and word of these rules is spoken by one voice (F1) at higher quality and a little
   slower (32 steps, 0.9×), chosen by ear from samples.
-- **Approved by ear:** each of these clips must be approved before it ships. `dutch-grammar review` writes
-  `build/review.html` with every clip not yet heard, the listening words first; `dutch-grammar review --approve
-  --reject "<text>" …` approves the rest and records the rejected ones in `data/audio_reviews.json`. A listening card
-  without an approved clip is left out; other cards go without audio rather than with an unchecked clip.
+- **Listening words approved by ear:** a listening card tests the sound itself, so each of its words must be approved
+  before it ships (the sentences on the other cards only play on the back, so careful TTS is enough there).
+  `dutch-grammar review` writes `build/review.html` with every word not yet heard; `dutch-grammar review --approve
+  [--first N] --reject "<word>" …` approves those heard and records the rejected ones in `data/audio_reviews.json`.
+  A word without an approved clip is left out of its card. Rejected so far: *knoop* (no *k*) and *speel* (a flat,
+  Belgian-sounding *ee*).
 - **Letters spoken by people:** the names of the letters are Wiktionary's recordings on Wikimedia Commons, not TTS
   (Supertonic read the *c* the English way). `dutch-grammar letters` fetches them, trims the silence, brings them to the
   loudness of the rest of the deck, and joins them for spelled names. `Nl-s.ogg` is the hissed sound, not the name *es*,
