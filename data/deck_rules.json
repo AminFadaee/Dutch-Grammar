@@ -390,6 +390,79 @@
     ]
   },
   {
+    "id": "place-prepositions",
+    "dutch_fluency": [
+      "place-prepositions"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which preposition?"
+      }
+    ]
+  },
+  {
+    "id": "time-prepositions",
+    "dutch_fluency": [
+      "time-prepositions"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Om, op or in?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "telling-time",
+    "dutch_fluency": [
+      "telling-time"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Say the time in Dutch."
+      }
+    ],
+    "drills": [
+      "clock"
+    ]
+  },
+  {
+    "id": "numbers",
+    "dutch_fluency": [
+      "numbers"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Write the number in words."
+      }
+    ],
+    "drills": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "days-months-dates",
+    "dutch_fluency": [
+      "days-months-dates"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ],
+    "drills": [
+      "calendar"
+    ]
+  },
+  {
     "id": "simple-past-regular",
     "dutch_fluency": [
       "simple-past-regular"

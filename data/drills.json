@@ -11049,6 +11049,1946 @@
         }
       ]
     },
+    "telling-time": {
+      "clock": [
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is één uur.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 1:00.",
+            "author": ""
+          },
+          "question": "Het is 1:00.",
+          "span": [
+            7,
+            11
+          ],
+          "accept": [
+            "één uur",
+            "een uur"
+          ],
+          "group": ":00",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":00"
+          }
+        },
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is vijf over zes.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 6:05.",
+            "author": ""
+          },
+          "question": "Het is 6:05.",
+          "span": [
+            7,
+            11
+          ],
+          "accept": [
+            "vijf over zes"
+          ],
+          "group": ":05",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":05"
+          }
+        },
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is tien over elf.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 11:10.",
+            "author": ""
+          },
+          "question": "Het is 11:10.",
+          "span": [
+            7,
+            12
+          ],
+          "accept": [
+            "tien over elf"
+          ],
+          "group": ":10",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":10"
+          }
+        },
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is kwart over vier.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 4:15.",
+            "author": ""
+          },
+          "question": "Het is 4:15.",
+          "span": [
+            7,
+            11
+          ],
+          "accept": [
+            "kwart over vier"
+          ],
+          "group": ":15",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":15"
+          }
+        },
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is tien voor half tien.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 9:20.",
+            "author": ""
+          },
+          "question": "Het is 9:20.",
+          "span": [
+            7,
+            11
+          ],
+          "accept": [
+            "tien voor half tien",
+            "twintig over negen"
+          ],
+          "group": ":20",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":20"
+          }
+        },
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is vijf voor half drie.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 2:25.",
+            "author": ""
+          },
+          "question": "Het is 2:25.",
+          "span": [
+            7,
+            11
+          ],
+          "accept": [
+            "vijf voor half drie"
+          ],
+          "group": ":25",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":25"
+          }
+        },
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is half acht.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 7:30.",
+            "author": ""
+          },
+          "question": "Het is 7:30.",
+          "span": [
+            7,
+            11
+          ],
+          "accept": [
+            "half acht"
+          ],
+          "group": ":30",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":30"
+          }
+        },
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is vijf over half een.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 12:35.",
+            "author": ""
+          },
+          "question": "Het is 12:35.",
+          "span": [
+            7,
+            12
+          ],
+          "accept": [
+            "vijf over half een"
+          ],
+          "group": ":35",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":35"
+          }
+        },
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is tien over half zes.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 5:40.",
+            "author": ""
+          },
+          "question": "Het is 5:40.",
+          "span": [
+            7,
+            11
+          ],
+          "accept": [
+            "tien over half zes",
+            "twintig voor zes"
+          ],
+          "group": ":40",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":40"
+          }
+        },
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is kwart voor elf.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 10:45.",
+            "author": ""
+          },
+          "question": "Het is 10:45.",
+          "span": [
+            7,
+            12
+          ],
+          "accept": [
+            "kwart voor elf"
+          ],
+          "group": ":45",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":45"
+          }
+        },
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is tien voor vier.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 3:50.",
+            "author": ""
+          },
+          "question": "Het is 3:50.",
+          "span": [
+            7,
+            11
+          ],
+          "accept": [
+            "tien voor vier"
+          ],
+          "group": ":50",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":50"
+          }
+        },
+        {
+          "sentence": {
+            "id": 0,
+            "text": "Het is vijf voor negen.",
+            "author": ""
+          },
+          "translation": {
+            "id": 0,
+            "text": "It's 8:55.",
+            "author": ""
+          },
+          "question": "Het is 8:55.",
+          "span": [
+            7,
+            11
+          ],
+          "accept": [
+            "vijf voor negen"
+          ],
+          "group": ":55",
+          "options": [],
+          "words": [],
+          "facts": {
+            "pattern": ":55"
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "numbers": [
+        {
+          "key": "numbers/cardinals/1–10",
+          "title": "1–10",
+          "header": "Numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "1",
+              [
+                "een"
+              ]
+            ],
+            [
+              "2",
+              [
+                "twee"
+              ]
+            ],
+            [
+              "3",
+              [
+                "drie"
+              ]
+            ],
+            [
+              "4",
+              [
+                "vier"
+              ]
+            ],
+            [
+              "5",
+              [
+                "vijf"
+              ]
+            ],
+            [
+              "6",
+              [
+                "zes"
+              ]
+            ],
+            [
+              "7",
+              [
+                "zeven"
+              ]
+            ],
+            [
+              "8",
+              [
+                "acht"
+              ]
+            ],
+            [
+              "9",
+              [
+                "negen"
+              ]
+            ],
+            [
+              "10",
+              [
+                "tien"
+              ]
+            ]
+          ],
+          "spoken": "een, twee, drie, vier, vijf, zes, zeven, acht, negen, tien.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/cardinals/11–19",
+          "title": "11–19",
+          "header": "Numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "11",
+              [
+                "elf"
+              ]
+            ],
+            [
+              "12",
+              [
+                "twaalf"
+              ]
+            ],
+            [
+              "13",
+              [
+                "dertien"
+              ]
+            ],
+            [
+              "14",
+              [
+                "veertien"
+              ]
+            ],
+            [
+              "15",
+              [
+                "vijftien"
+              ]
+            ],
+            [
+              "16",
+              [
+                "zestien"
+              ]
+            ],
+            [
+              "17",
+              [
+                "zeventien"
+              ]
+            ],
+            [
+              "18",
+              [
+                "achttien"
+              ]
+            ],
+            [
+              "19",
+              [
+                "negentien"
+              ]
+            ]
+          ],
+          "spoken": "elf, twaalf, dertien, veertien, vijftien, zestien, zeventien, achttien, negentien.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/cardinals/20–29",
+          "title": "20–29",
+          "header": "Numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "20",
+              [
+                "twintig"
+              ]
+            ],
+            [
+              "21",
+              [
+                "eenentwintig"
+              ]
+            ],
+            [
+              "22",
+              [
+                "tweeëntwintig"
+              ]
+            ],
+            [
+              "23",
+              [
+                "drieëntwintig"
+              ]
+            ],
+            [
+              "24",
+              [
+                "vierentwintig"
+              ]
+            ],
+            [
+              "25",
+              [
+                "vijfentwintig"
+              ]
+            ],
+            [
+              "26",
+              [
+                "zesentwintig"
+              ]
+            ],
+            [
+              "27",
+              [
+                "zevenentwintig"
+              ]
+            ],
+            [
+              "28",
+              [
+                "achtentwintig"
+              ]
+            ],
+            [
+              "29",
+              [
+                "negenentwintig"
+              ]
+            ]
+          ],
+          "spoken": "twintig, eenentwintig, tweeëntwintig, drieëntwintig, vierentwintig, vijfentwintig, zesentwintig, zevenentwintig, achtentwintig, negenentwintig.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/cardinals/30–39",
+          "title": "30–39",
+          "header": "Numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "30",
+              [
+                "dertig"
+              ]
+            ],
+            [
+              "31",
+              [
+                "eenendertig"
+              ]
+            ],
+            [
+              "32",
+              [
+                "tweeëndertig"
+              ]
+            ],
+            [
+              "33",
+              [
+                "drieëndertig"
+              ]
+            ],
+            [
+              "34",
+              [
+                "vierendertig"
+              ]
+            ],
+            [
+              "35",
+              [
+                "vijfendertig"
+              ]
+            ],
+            [
+              "36",
+              [
+                "zesendertig"
+              ]
+            ],
+            [
+              "37",
+              [
+                "zevenendertig"
+              ]
+            ],
+            [
+              "38",
+              [
+                "achtendertig"
+              ]
+            ],
+            [
+              "39",
+              [
+                "negenendertig"
+              ]
+            ]
+          ],
+          "spoken": "dertig, eenendertig, tweeëndertig, drieëndertig, vierendertig, vijfendertig, zesendertig, zevenendertig, achtendertig, negenendertig.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/cardinals/40–49",
+          "title": "40–49",
+          "header": "Numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "40",
+              [
+                "veertig"
+              ]
+            ],
+            [
+              "41",
+              [
+                "eenenveertig"
+              ]
+            ],
+            [
+              "42",
+              [
+                "tweeënveertig"
+              ]
+            ],
+            [
+              "43",
+              [
+                "drieënveertig"
+              ]
+            ],
+            [
+              "44",
+              [
+                "vierenveertig"
+              ]
+            ],
+            [
+              "45",
+              [
+                "vijfenveertig"
+              ]
+            ],
+            [
+              "46",
+              [
+                "zesenveertig"
+              ]
+            ],
+            [
+              "47",
+              [
+                "zevenenveertig"
+              ]
+            ],
+            [
+              "48",
+              [
+                "achtenveertig"
+              ]
+            ],
+            [
+              "49",
+              [
+                "negenenveertig"
+              ]
+            ]
+          ],
+          "spoken": "veertig, eenenveertig, tweeënveertig, drieënveertig, vierenveertig, vijfenveertig, zesenveertig, zevenenveertig, achtenveertig, negenenveertig.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/cardinals/50–59",
+          "title": "50–59",
+          "header": "Numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "50",
+              [
+                "vijftig"
+              ]
+            ],
+            [
+              "51",
+              [
+                "eenenvijftig"
+              ]
+            ],
+            [
+              "52",
+              [
+                "tweeënvijftig"
+              ]
+            ],
+            [
+              "53",
+              [
+                "drieënvijftig"
+              ]
+            ],
+            [
+              "54",
+              [
+                "vierenvijftig"
+              ]
+            ],
+            [
+              "55",
+              [
+                "vijfenvijftig"
+              ]
+            ],
+            [
+              "56",
+              [
+                "zesenvijftig"
+              ]
+            ],
+            [
+              "57",
+              [
+                "zevenenvijftig"
+              ]
+            ],
+            [
+              "58",
+              [
+                "achtenvijftig"
+              ]
+            ],
+            [
+              "59",
+              [
+                "negenenvijftig"
+              ]
+            ]
+          ],
+          "spoken": "vijftig, eenenvijftig, tweeënvijftig, drieënvijftig, vierenvijftig, vijfenvijftig, zesenvijftig, zevenenvijftig, achtenvijftig, negenenvijftig.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/cardinals/60–69",
+          "title": "60–69",
+          "header": "Numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "60",
+              [
+                "zestig"
+              ]
+            ],
+            [
+              "61",
+              [
+                "eenenzestig"
+              ]
+            ],
+            [
+              "62",
+              [
+                "tweeënzestig"
+              ]
+            ],
+            [
+              "63",
+              [
+                "drieënzestig"
+              ]
+            ],
+            [
+              "64",
+              [
+                "vierenzestig"
+              ]
+            ],
+            [
+              "65",
+              [
+                "vijfenzestig"
+              ]
+            ],
+            [
+              "66",
+              [
+                "zesenzestig"
+              ]
+            ],
+            [
+              "67",
+              [
+                "zevenenzestig"
+              ]
+            ],
+            [
+              "68",
+              [
+                "achtenzestig"
+              ]
+            ],
+            [
+              "69",
+              [
+                "negenenzestig"
+              ]
+            ]
+          ],
+          "spoken": "zestig, eenenzestig, tweeënzestig, drieënzestig, vierenzestig, vijfenzestig, zesenzestig, zevenenzestig, achtenzestig, negenenzestig.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/cardinals/70–79",
+          "title": "70–79",
+          "header": "Numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "70",
+              [
+                "zeventig"
+              ]
+            ],
+            [
+              "71",
+              [
+                "eenenzeventig"
+              ]
+            ],
+            [
+              "72",
+              [
+                "tweeënzeventig"
+              ]
+            ],
+            [
+              "73",
+              [
+                "drieënzeventig"
+              ]
+            ],
+            [
+              "74",
+              [
+                "vierenzeventig"
+              ]
+            ],
+            [
+              "75",
+              [
+                "vijfenzeventig"
+              ]
+            ],
+            [
+              "76",
+              [
+                "zesenzeventig"
+              ]
+            ],
+            [
+              "77",
+              [
+                "zevenenzeventig"
+              ]
+            ],
+            [
+              "78",
+              [
+                "achtenzeventig"
+              ]
+            ],
+            [
+              "79",
+              [
+                "negenenzeventig"
+              ]
+            ]
+          ],
+          "spoken": "zeventig, eenenzeventig, tweeënzeventig, drieënzeventig, vierenzeventig, vijfenzeventig, zesenzeventig, zevenenzeventig, achtenzeventig, negenenzeventig.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/cardinals/80–89",
+          "title": "80–89",
+          "header": "Numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "80",
+              [
+                "tachtig"
+              ]
+            ],
+            [
+              "81",
+              [
+                "eenentachtig"
+              ]
+            ],
+            [
+              "82",
+              [
+                "tweeëntachtig"
+              ]
+            ],
+            [
+              "83",
+              [
+                "drieëntachtig"
+              ]
+            ],
+            [
+              "84",
+              [
+                "vierentachtig"
+              ]
+            ],
+            [
+              "85",
+              [
+                "vijfentachtig"
+              ]
+            ],
+            [
+              "86",
+              [
+                "zesentachtig"
+              ]
+            ],
+            [
+              "87",
+              [
+                "zevenentachtig"
+              ]
+            ],
+            [
+              "88",
+              [
+                "achtentachtig"
+              ]
+            ],
+            [
+              "89",
+              [
+                "negenentachtig"
+              ]
+            ]
+          ],
+          "spoken": "tachtig, eenentachtig, tweeëntachtig, drieëntachtig, vierentachtig, vijfentachtig, zesentachtig, zevenentachtig, achtentachtig, negenentachtig.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/cardinals/90–99",
+          "title": "90–99",
+          "header": "Numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "90",
+              [
+                "negentig"
+              ]
+            ],
+            [
+              "91",
+              [
+                "eenennegentig"
+              ]
+            ],
+            [
+              "92",
+              [
+                "tweeënnegentig"
+              ]
+            ],
+            [
+              "93",
+              [
+                "drieënnegentig"
+              ]
+            ],
+            [
+              "94",
+              [
+                "vierennegentig"
+              ]
+            ],
+            [
+              "95",
+              [
+                "vijfennegentig"
+              ]
+            ],
+            [
+              "96",
+              [
+                "zesennegentig"
+              ]
+            ],
+            [
+              "97",
+              [
+                "zevenennegentig"
+              ]
+            ],
+            [
+              "98",
+              [
+                "achtennegentig"
+              ]
+            ],
+            [
+              "99",
+              [
+                "negenennegentig"
+              ]
+            ]
+          ],
+          "spoken": "negentig, eenennegentig, tweeënnegentig, drieënnegentig, vierennegentig, vijfennegentig, zesennegentig, zevenennegentig, achtennegentig, negenennegentig.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/cardinals/100 and 1000",
+          "title": "100 and 1000",
+          "header": "Numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "100",
+              [
+                "honderd"
+              ]
+            ],
+            [
+              "1000",
+              [
+                "duizend"
+              ]
+            ]
+          ],
+          "spoken": "honderd, duizend.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/ordinals/1–10",
+          "title": "1–10e",
+          "header": "Ordinal numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "1e",
+              [
+                "eerste"
+              ]
+            ],
+            [
+              "2e",
+              [
+                "tweede"
+              ]
+            ],
+            [
+              "3e",
+              [
+                "derde"
+              ]
+            ],
+            [
+              "4e",
+              [
+                "vierde"
+              ]
+            ],
+            [
+              "5e",
+              [
+                "vijfde"
+              ]
+            ],
+            [
+              "6e",
+              [
+                "zesde"
+              ]
+            ],
+            [
+              "7e",
+              [
+                "zevende"
+              ]
+            ],
+            [
+              "8e",
+              [
+                "achtste"
+              ]
+            ],
+            [
+              "9e",
+              [
+                "negende"
+              ]
+            ],
+            [
+              "10e",
+              [
+                "tiende"
+              ]
+            ]
+          ],
+          "spoken": "eerste, tweede, derde, vierde, vijfde, zesde, zevende, achtste, negende, tiende.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/ordinals/11–19",
+          "title": "11–19e",
+          "header": "Ordinal numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "11e",
+              [
+                "elfde"
+              ]
+            ],
+            [
+              "12e",
+              [
+                "twaalfde"
+              ]
+            ],
+            [
+              "13e",
+              [
+                "dertiende"
+              ]
+            ],
+            [
+              "14e",
+              [
+                "veertiende"
+              ]
+            ],
+            [
+              "15e",
+              [
+                "vijftiende"
+              ]
+            ],
+            [
+              "16e",
+              [
+                "zestiende"
+              ]
+            ],
+            [
+              "17e",
+              [
+                "zeventiende"
+              ]
+            ],
+            [
+              "18e",
+              [
+                "achttiende"
+              ]
+            ],
+            [
+              "19e",
+              [
+                "negentiende"
+              ]
+            ]
+          ],
+          "spoken": "elfde, twaalfde, dertiende, veertiende, vijftiende, zestiende, zeventiende, achttiende, negentiende.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/ordinals/20–29",
+          "title": "20–29e",
+          "header": "Ordinal numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "20e",
+              [
+                "twintigste"
+              ]
+            ],
+            [
+              "21e",
+              [
+                "eenentwintigste"
+              ]
+            ],
+            [
+              "22e",
+              [
+                "tweeëntwintigste"
+              ]
+            ],
+            [
+              "23e",
+              [
+                "drieëntwintigste"
+              ]
+            ],
+            [
+              "24e",
+              [
+                "vierentwintigste"
+              ]
+            ],
+            [
+              "25e",
+              [
+                "vijfentwintigste"
+              ]
+            ],
+            [
+              "26e",
+              [
+                "zesentwintigste"
+              ]
+            ],
+            [
+              "27e",
+              [
+                "zevenentwintigste"
+              ]
+            ],
+            [
+              "28e",
+              [
+                "achtentwintigste"
+              ]
+            ],
+            [
+              "29e",
+              [
+                "negenentwintigste"
+              ]
+            ]
+          ],
+          "spoken": "twintigste, eenentwintigste, tweeëntwintigste, drieëntwintigste, vierentwintigste, vijfentwintigste, zesentwintigste, zevenentwintigste, achtentwintigste, negenentwintigste.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/ordinals/30–39",
+          "title": "30–39e",
+          "header": "Ordinal numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "30e",
+              [
+                "dertigste"
+              ]
+            ],
+            [
+              "31e",
+              [
+                "eenendertigste"
+              ]
+            ],
+            [
+              "32e",
+              [
+                "tweeëndertigste"
+              ]
+            ],
+            [
+              "33e",
+              [
+                "drieëndertigste"
+              ]
+            ],
+            [
+              "34e",
+              [
+                "vierendertigste"
+              ]
+            ],
+            [
+              "35e",
+              [
+                "vijfendertigste"
+              ]
+            ],
+            [
+              "36e",
+              [
+                "zesendertigste"
+              ]
+            ],
+            [
+              "37e",
+              [
+                "zevenendertigste"
+              ]
+            ],
+            [
+              "38e",
+              [
+                "achtendertigste"
+              ]
+            ],
+            [
+              "39e",
+              [
+                "negenendertigste"
+              ]
+            ]
+          ],
+          "spoken": "dertigste, eenendertigste, tweeëndertigste, drieëndertigste, vierendertigste, vijfendertigste, zesendertigste, zevenendertigste, achtendertigste, negenendertigste.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/ordinals/40–49",
+          "title": "40–49e",
+          "header": "Ordinal numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "40e",
+              [
+                "veertigste"
+              ]
+            ],
+            [
+              "41e",
+              [
+                "eenenveertigste"
+              ]
+            ],
+            [
+              "42e",
+              [
+                "tweeënveertigste"
+              ]
+            ],
+            [
+              "43e",
+              [
+                "drieënveertigste"
+              ]
+            ],
+            [
+              "44e",
+              [
+                "vierenveertigste"
+              ]
+            ],
+            [
+              "45e",
+              [
+                "vijfenveertigste"
+              ]
+            ],
+            [
+              "46e",
+              [
+                "zesenveertigste"
+              ]
+            ],
+            [
+              "47e",
+              [
+                "zevenenveertigste"
+              ]
+            ],
+            [
+              "48e",
+              [
+                "achtenveertigste"
+              ]
+            ],
+            [
+              "49e",
+              [
+                "negenenveertigste"
+              ]
+            ]
+          ],
+          "spoken": "veertigste, eenenveertigste, tweeënveertigste, drieënveertigste, vierenveertigste, vijfenveertigste, zesenveertigste, zevenenveertigste, achtenveertigste, negenenveertigste.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/ordinals/50–59",
+          "title": "50–59e",
+          "header": "Ordinal numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "50e",
+              [
+                "vijftigste"
+              ]
+            ],
+            [
+              "51e",
+              [
+                "eenenvijftigste"
+              ]
+            ],
+            [
+              "52e",
+              [
+                "tweeënvijftigste"
+              ]
+            ],
+            [
+              "53e",
+              [
+                "drieënvijftigste"
+              ]
+            ],
+            [
+              "54e",
+              [
+                "vierenvijftigste"
+              ]
+            ],
+            [
+              "55e",
+              [
+                "vijfenvijftigste"
+              ]
+            ],
+            [
+              "56e",
+              [
+                "zesenvijftigste"
+              ]
+            ],
+            [
+              "57e",
+              [
+                "zevenenvijftigste"
+              ]
+            ],
+            [
+              "58e",
+              [
+                "achtenvijftigste"
+              ]
+            ],
+            [
+              "59e",
+              [
+                "negenenvijftigste"
+              ]
+            ]
+          ],
+          "spoken": "vijftigste, eenenvijftigste, tweeënvijftigste, drieënvijftigste, vierenvijftigste, vijfenvijftigste, zesenvijftigste, zevenenvijftigste, achtenvijftigste, negenenvijftigste.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/ordinals/60–69",
+          "title": "60–69e",
+          "header": "Ordinal numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "60e",
+              [
+                "zestigste"
+              ]
+            ],
+            [
+              "61e",
+              [
+                "eenenzestigste"
+              ]
+            ],
+            [
+              "62e",
+              [
+                "tweeënzestigste"
+              ]
+            ],
+            [
+              "63e",
+              [
+                "drieënzestigste"
+              ]
+            ],
+            [
+              "64e",
+              [
+                "vierenzestigste"
+              ]
+            ],
+            [
+              "65e",
+              [
+                "vijfenzestigste"
+              ]
+            ],
+            [
+              "66e",
+              [
+                "zesenzestigste"
+              ]
+            ],
+            [
+              "67e",
+              [
+                "zevenenzestigste"
+              ]
+            ],
+            [
+              "68e",
+              [
+                "achtenzestigste"
+              ]
+            ],
+            [
+              "69e",
+              [
+                "negenenzestigste"
+              ]
+            ]
+          ],
+          "spoken": "zestigste, eenenzestigste, tweeënzestigste, drieënzestigste, vierenzestigste, vijfenzestigste, zesenzestigste, zevenenzestigste, achtenzestigste, negenenzestigste.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/ordinals/70–79",
+          "title": "70–79e",
+          "header": "Ordinal numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "70e",
+              [
+                "zeventigste"
+              ]
+            ],
+            [
+              "71e",
+              [
+                "eenenzeventigste"
+              ]
+            ],
+            [
+              "72e",
+              [
+                "tweeënzeventigste"
+              ]
+            ],
+            [
+              "73e",
+              [
+                "drieënzeventigste"
+              ]
+            ],
+            [
+              "74e",
+              [
+                "vierenzeventigste"
+              ]
+            ],
+            [
+              "75e",
+              [
+                "vijfenzeventigste"
+              ]
+            ],
+            [
+              "76e",
+              [
+                "zesenzeventigste"
+              ]
+            ],
+            [
+              "77e",
+              [
+                "zevenenzeventigste"
+              ]
+            ],
+            [
+              "78e",
+              [
+                "achtenzeventigste"
+              ]
+            ],
+            [
+              "79e",
+              [
+                "negenenzeventigste"
+              ]
+            ]
+          ],
+          "spoken": "zeventigste, eenenzeventigste, tweeënzeventigste, drieënzeventigste, vierenzeventigste, vijfenzeventigste, zesenzeventigste, zevenenzeventigste, achtenzeventigste, negenenzeventigste.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/ordinals/80–89",
+          "title": "80–89e",
+          "header": "Ordinal numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "80e",
+              [
+                "tachtigste"
+              ]
+            ],
+            [
+              "81e",
+              [
+                "eenentachtigste"
+              ]
+            ],
+            [
+              "82e",
+              [
+                "tweeëntachtigste"
+              ]
+            ],
+            [
+              "83e",
+              [
+                "drieëntachtigste"
+              ]
+            ],
+            [
+              "84e",
+              [
+                "vierentachtigste"
+              ]
+            ],
+            [
+              "85e",
+              [
+                "vijfentachtigste"
+              ]
+            ],
+            [
+              "86e",
+              [
+                "zesentachtigste"
+              ]
+            ],
+            [
+              "87e",
+              [
+                "zevenentachtigste"
+              ]
+            ],
+            [
+              "88e",
+              [
+                "achtentachtigste"
+              ]
+            ],
+            [
+              "89e",
+              [
+                "negenentachtigste"
+              ]
+            ]
+          ],
+          "spoken": "tachtigste, eenentachtigste, tweeëntachtigste, drieëntachtigste, vierentachtigste, vijfentachtigste, zesentachtigste, zevenentachtigste, achtentachtigste, negenentachtigste.",
+          "rules": [
+            "numbers"
+          ]
+        },
+        {
+          "key": "numbers/ordinals/90–99",
+          "title": "90–99e",
+          "header": "Ordinal numbers",
+          "prompt": "Write in words",
+          "level": "A1",
+          "cells": [
+            [
+              "90e",
+              [
+                "negentigste"
+              ]
+            ],
+            [
+              "91e",
+              [
+                "eenennegentigste"
+              ]
+            ],
+            [
+              "92e",
+              [
+                "tweeënnegentigste"
+              ]
+            ],
+            [
+              "93e",
+              [
+                "drieënnegentigste"
+              ]
+            ],
+            [
+              "94e",
+              [
+                "vierennegentigste"
+              ]
+            ],
+            [
+              "95e",
+              [
+                "vijfennegentigste"
+              ]
+            ],
+            [
+              "96e",
+              [
+                "zesennegentigste"
+              ]
+            ],
+            [
+              "97e",
+              [
+                "zevenennegentigste"
+              ]
+            ],
+            [
+              "98e",
+              [
+                "achtennegentigste"
+              ]
+            ],
+            [
+              "99e",
+              [
+                "negenennegentigste"
+              ]
+            ]
+          ],
+          "spoken": "negentigste, eenennegentigste, tweeënnegentigste, drieënnegentigste, vierennegentigste, vijfennegentigste, zesennegentigste, zevenennegentigste, achtennegentigste, negenennegentigste.",
+          "rules": [
+            "numbers"
+          ]
+        }
+      ]
+    },
+    "days-months-dates": {
+      "calendar": [
+        {
+          "key": "calendar/days",
+          "title": "days of the week",
+          "header": "Days of the week",
+          "prompt": "In Dutch",
+          "level": "A1",
+          "cells": [
+            [
+              "Monday",
+              [
+                "maandag"
+              ]
+            ],
+            [
+              "Tuesday",
+              [
+                "dinsdag"
+              ]
+            ],
+            [
+              "Wednesday",
+              [
+                "woensdag"
+              ]
+            ],
+            [
+              "Thursday",
+              [
+                "donderdag"
+              ]
+            ],
+            [
+              "Friday",
+              [
+                "vrijdag"
+              ]
+            ],
+            [
+              "Saturday",
+              [
+                "zaterdag"
+              ]
+            ],
+            [
+              "Sunday",
+              [
+                "zondag"
+              ]
+            ]
+          ],
+          "spoken": "maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag, zondag.",
+          "rules": [
+            "days-months-dates"
+          ]
+        },
+        {
+          "key": "calendar/months",
+          "title": "months",
+          "header": "Months",
+          "prompt": "In Dutch",
+          "level": "A1",
+          "cells": [
+            [
+              "January",
+              [
+                "januari"
+              ]
+            ],
+            [
+              "February",
+              [
+                "februari"
+              ]
+            ],
+            [
+              "March",
+              [
+                "maart"
+              ]
+            ],
+            [
+              "April",
+              [
+                "april"
+              ]
+            ],
+            [
+              "May",
+              [
+                "mei"
+              ]
+            ],
+            [
+              "June",
+              [
+                "juni"
+              ]
+            ],
+            [
+              "July",
+              [
+                "juli"
+              ]
+            ],
+            [
+              "August",
+              [
+                "augustus"
+              ]
+            ],
+            [
+              "September",
+              [
+                "september"
+              ]
+            ],
+            [
+              "October",
+              [
+                "oktober"
+              ]
+            ],
+            [
+              "November",
+              [
+                "november"
+              ]
+            ],
+            [
+              "December",
+              [
+                "december"
+              ]
+            ]
+          ],
+          "spoken": "januari, februari, maart, april, mei, juni, juli, augustus, september, oktober, november, december.",
+          "rules": [
+            "days-months-dates"
+          ]
+        }
+      ]
+    },
     "simple-past-irregular": {
       "simple-past": [
         {
