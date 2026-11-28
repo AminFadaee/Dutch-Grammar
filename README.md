@@ -6,10 +6,10 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 **Get the deck:** download `dutch_grammar.apkg` from the
 [latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
 
-**Status: in progress.** Forty-one rules so far: the A1 chapters on nouns, verbs now, verbs in time, word order,
-adjectives and adverbs, small words and pronouns, plus the simple past and subordinate clauses from A2, with drills for
-conjugation, the simple past, past participles, conjunctions, numbers, the calendar, the clock and pronouns. Still to
-come at A1: sounds and spelling.
+**Status: in progress.** A1 is complete: all 47 rules on nouns, verbs now, verbs in time, word order, adjectives and
+adverbs, small words, pronouns, and sounds and spelling (Dutch Fluency's three study-advice pages are left out), plus
+three A2 rules, the simple past (two) and subordinate clauses, with drills for conjugation, the simple past, past participles,
+conjunctions, numbers, the calendar, the clock, pronouns and the alphabet.
 
 ## The deck
 
@@ -59,6 +59,8 @@ or not is in [docs/rules.md](docs/rules.md).
   decade, and the same for ordinals) and of the days and months.
 - **Pronouns** (`Forms::Pronouns`): grids of the object and possessive pronoun for each person (from Wiktionary's
   pronoun table), *deze/die/dit/dat* and the question words (from Dutch Fluency's own lists).
+- **Alphabet** (`Forms::Alphabet`): grids of the letter names, and two cards that rotate daily: spell a name, and spell
+  the letters of a postcode. The letter names are recordings of people, from Wikimedia Commons.
 - **Clock:** one note that rotates through each shape of clock time (*:00* to *:55*), with both readings accepted where
   Dutch has two.
 - **Subordinating conjunctions:** one note per conjunction of the subordinate-clause rule (*dat, omdat, als, toen,
@@ -85,11 +87,17 @@ Notes are tagged with their CEFR level (`DG::Level::A2`), their chapter (`DG::Ch
 | Rules | `rules` | | `rules.json` | [Dutch Fluency Grammar](https://www.dutchfluency.com/grammar): rule list, levels and chapters |
 | Questions | `questions` | `deck_rules.json`, `rules.json` | `questions.json` | Tatoeba, English Wiktionary via [kaikki.org](https://kaikki.org/dictionary/Dutch/), Duolingo Dutch's word list |
 | Drills | `drills` | `deck_rules.json`, `rules.json`, `questions.json` | `drills.json` | the same, and [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/) |
-| Audio | `audio` | `questions.json`, `drills.json` | `audio.json`, `audio/` | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) |
+| Audio | `audio` | `questions.json`, `drills.json`, `deck_rules.json` | `audio.json`, `audio/` | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) |
+| Letters | `letters` | `drills.json`, `letter_recordings.json` | `letters.json`, `audio/letters/` | [Wikimedia Commons](https://commons.wikimedia.org/): Wiktionary's recordings of the letter names |
+| Review | `review` | `questions.json`, `audio.json` | `build/review.html`; with `--approve`, `audio_reviews.json` | your ears |
 | Deck | `deck` | all of the above | `build/dutch_grammar.apkg` | |
 
 All data lives in `data/` and is committed, audio included, so building the deck only packages it. The built deck in `build/` is not
 committed.
+
+The rules marked `"audio": "careful"` in `deck_rules.json` (sounds and spelling) are spoken more slowly and at higher
+quality, and their clips ship only once approved by ear: `review` writes a page of the clips not yet heard, and
+`review --approve --reject "<text>" …` approves the rest and records the rejected ones.
 
 `form_overrides.json` removes forms Wiktionary lists that the deck shouldn't accept (*u is*, next to *u bent*). The
 build fails when Wiktionary no longer lists a form it removes.
@@ -161,6 +169,10 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
 - **Pronouns:** Dutch Fluency's mistakes, made in real sentences: a dropped subject, *Ik* or *U* with a capital, *me*
   for *mijn*, *jij* as an object, *je* where the stress needs *jou*, *Zijn u* and *Heb u*, *u* for *uw*, *dit fiets*,
   *Wat tijd* and *Wie heet*; and choices between a form and its look-alike (*hem*/*hij*, *jouw*/*jou*, *deze*/*dit*).
+- **Sounds and spelling:** listening cards (hear a word, choose it from a pair such as *man*/*maan* or *tuin*/*toen*),
+  and the spelling mistakes Dutch Fluency warns about, made in real sentences: *boomen*, *ziten*, *mein*, *zecht*,
+  *hont*, *aardug*, *nederlands*. A misspelling is never another real word. Every clip in this chapter is spoken more
+  carefully and approved by ear before it ships.
 - **The future with *gaan*:** like modal verbs, with *gaan* plus an infinitive, and Dutch Fluency's two mistakes
   (*gaat te regenen*, *ga kopen een fiets*).
 - **Finding the mistake in the irregular past:** takes the same kind of sentence and shows it either as it is or with
@@ -212,6 +224,8 @@ uv run dutch-grammar rules
 uv run dutch-grammar questions
 uv run dutch-grammar drills
 uv run dutch-grammar audio
+uv run dutch-grammar letters
+uv run dutch-grammar review
 uv run dutch-grammar deck
 ```
 

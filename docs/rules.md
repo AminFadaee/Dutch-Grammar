@@ -464,6 +464,87 @@ conjunction), and where the sentence doesn't follow the rule.
    The word order and the *t* after *jij* are on the word order and present tense cards.
 2. **Grid** (`Forms::Pronouns`): English → Dutch from Dutch Fluency's list. *Welk* and *welke* are their own rule at A2.
 
+## Sounds and spelling (A1)
+
+This chapter is about how Dutch sounds and how that is written, so its audio has to be right, not merely good enough:
+
+- **Careful audio:** every sentence and word of these rules is spoken by one voice (F1) at higher quality and a little
+  slower (32 steps, 0.9×), chosen by ear from samples.
+- **Approved by ear:** each of these clips must be approved before it ships. `dutch-grammar review` writes
+  `build/review.html` with every clip not yet heard, the listening words first; `dutch-grammar review --approve
+  --reject "<text>" …` approves the rest and records the rejected ones in `data/audio_reviews.json`. A listening card
+  without an approved clip is left out; other cards go without audio rather than with an unchecked clip.
+- **Letters spoken by people:** the names of the letters are Wiktionary's recordings on Wikimedia Commons, not TTS
+  (Supertonic read the *c* the English way). `dutch-grammar letters` fetches them, trims the silence, brings them to the
+  loudness of the rest of the deck, and joins them for spelled names. `Nl-s.ogg` is the hissed sound, not the name *es*,
+  so `data/letter_recordings.json` swaps in `Nl-es.ogg`; the step fails if a listed file disappears from Commons.
+
+Every misspelling on these cards is checked against the data: it must not be a word in Wiktionary or anywhere in the
+native-speaker Tatoeba sentences, so a "mistake" is never another real word.
+
+## The Dutch alphabet and how to spell your name (A1)
+
+**Built: drills only** (`Forms::Alphabet`); there is no rule to apply in a sentence.
+
+1. **Letter grids:** *A–G*, *H–N*, *O–U*, *V–Z*, a box per letter, with the names from Dutch Fluency's alphabet line.
+   For *y*, Dutch Fluency's three names are accepted: *ij*, *Griekse ij*, *ypsilon*.
+2. **Spell a name:** one card that rotates daily through 14 names, a box per letter, *ij* as one (*lange ij* or *ij*).
+   The names are Wiktionary's given names that native speakers use on Tatoeba (not as the first word, and not also a
+   word, such as *Toon*), with at least one of the letters Dutch Fluency calls surprising (*g, j, q, v, w, x, z*), *y*
+   or *ij*.
+3. **Spell a postcode:** one card rotating through 30 generated postcodes, spelling the two letters. They follow the
+   format on Dutch Wikipedia: four digits from 1000, two letters, never *SA*, *SD* or *SS*, and none of the letters
+   that are almost never used (*F, I, O, Q, U, Y*).
+
+The back plays the spelled answer from the people's recordings. The capital *IJ* is on the capital letters card.
+
+## Short and long vowels (A1)
+
+**Built: two cards.**
+
+1. **Listen:** hear a word and choose it from a pair that differs only in a vowel's length (*man*/*maan*,
+   *zon*/*zoon*, *vis*/*vies*). Pairs are found by rule among the words native speakers use at least 20 times on
+   Tatoeba and Wiktionary knows; a final single *e* is the neutral *uh*, so *me*/*mee* is left out. 60 questions.
+2. **Find the mistake:** *ee* for *ie* and *oo* for *oe* (the English spellings of those sounds), and *a*, *o*, *u*
+   doubled or undoubled in a closed syllable (*grag*, *koom*).
+
+## Why maan becomes manen: open and closed syllables (A1)
+
+**Built: one card, find the mistake:** two letters in an open syllable (*boomen*, *taafel*) or one in a closed one
+(*lop*, *vandag*). Only *a*, *o* and *u*: a single *e* is often the neutral *uh*.
+
+## Doubling consonants after a short vowel (A1)
+
+**Built: one card, find the mistake:** the consonant not doubled (*ziten*, *koffie* → *kofie*), or doubled at the end
+of a one-syllable word (*will*, *stoppt*). Only after a stressed vowel, so not *zeggenn*.
+
+## ui, eu, ij, ei, ou, au, oe, ie (A1)
+
+**Built: two cards.**
+
+1. **Listen:** a pair that differs in the vowel sound (*tuin*/*toen*, *goud*/*goed*, *bier*/*beer*, *kijk*/*keek*).
+   62 questions.
+2. **Find the mistake:** the other spelling of the same sound (*mein*, *blouw*, *haudt*), and *u* for *oe* (*stul*).
+
+## The Dutch g and ch (A1)
+
+**Built: one card, find the mistake:** *ch* for a *g* before *-t* (*zecht*), *sk* for *sch* (*skool*), *ies* for *isch*
+(*typies*, *praktiese*).
+
+## Why d sounds like t at the end of a word (A1)
+
+**Built: one card, find the mistake:** *t* for a final *d* (*hont*, *gezegt*), *p* for a final *b* (*hep*).
+
+## The neutral e and the endings -en, -ig and -lijk (A1)
+
+**Built: one card, find the mistake:** *-ug* for *-ig*, *-luk* for *-lijk*, *eigelijk* for *eigenlijk*, and the *n* of
+*-en* dropped (*lope*).
+
+## Capital letters (A1)
+
+**Built: one card, find the mistake:** a language or name without its capital (*nederlands*), an ordinary noun with one
+(*Fiets*), and *Ij* for *IJ*. Days and months are on the dates card, the polite *u* on the *u or jij* card.
+
 ## Simple past and past participles (standalone groups)
 
 **Built**, on the same pattern as the conjugation group: every A1 verb, and above A1 only the verbs that don't
