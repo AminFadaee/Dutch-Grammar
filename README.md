@@ -6,9 +6,10 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 **Get the deck:** download `dutch_grammar.apkg` from the
 [latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
 
-**Status: in progress.** A1 is complete: thirty-four rules across nouns, verbs now, verbs in time, word order,
+**Status: in progress.** Thirty-four rules so far: the A1 chapters on nouns, verbs now, verbs in time, word order,
 adjectives and adverbs, and small words, plus the simple past and subordinate clauses from A2, with drills for
-conjugation, the simple past, past participles, conjunctions, numbers, the calendar and the clock.
+conjugation, the simple past, past participles, conjunctions, numbers, the calendar and the clock. Still to come at A1:
+pronouns, and sounds and spelling.
 
 ## The deck
 
