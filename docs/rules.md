@@ -356,6 +356,60 @@ pronoun, a name or an article and noun, so possessive *zijn* (*zijn nationale vl
 2. **Find the mistake:** the pronoun after the frequency word (*Ik vergeet altijd het*), *nooit* with *niet* (*Ik
    vergeet nooit niet iets*), the frequency word before the verb (*Ik altijd ben moe*).
 
+## Small words (A1)
+
+Fixed prepositions (*wachten op*, *trots op*) start at B1 in Dutch Fluency and get a standalone group of preposition
+pairs then; the fixed place pairs found here (*op school*, *aan de muur*) can join it.
+
+Two kinds of card in this chapter have no real sentence behind them, because there is none to be real: the clock card
+(answers from Dutch Fluency's rule for telling the time) and the number grids (from Wiktionary's number words). They are
+labelled "Generated from the rule" or come from Wiktionary, and rotate or group many items on one card so they don't
+bloat the deck.
+
+## In, op, aan, bij: where things are (A1)
+
+**Built: one card, choose** from the four, only where the noun and its preposition are a fixed pair: native speakers
+on Tatoeba use that preposition with that noun at least 90% of the time, in at least 5 sentences. Elsewhere several
+answers could be right with different meanings (*in*/*op de tafel*). Of 100: 47 *in*, 47 *op*, 4 *aan*, 2 *bij*; few
+nouns pass the bar with *aan* and *bij*.
+
+## Om, op, in: talking about time (A1)
+
+**Built: two cards.** Sorted by what follows: a clock time (*om*), a day or a date (*op*), a month, a season or a
+year (*in*). Days and months are recognised from Wiktionary's nouns glossed with their English names.
+
+1. **Choose:** *om*, *op* or *in*, a third each.
+2. **Find the mistake:** the wrong one of the three (*op half drie*, *in 9 juli*, *op augustus*), or the article
+   dropped before a season (*in zomer*). Not yet: *van … naar* for *van … tot*, and *s'avonds*.
+
+## Telling the time: half drie means 2:30 (A1)
+
+**Built: one card and a rotating drill.**
+
+1. **Change the form:** a real sentence with its clock time shown as digits: *De school begint om* [*8:30*] → *half
+   negen*. Only times whose Dutch the rule produces from the digits; both readings are accepted where there are two.
+   Mostly whole and half hours (that's what Tatoeba has).
+2. **Clock drill** (`Forms`): one note rotating through the twelve shapes of time (*:00, :05 … :55*), each once, at a
+   different hour: *Het is* [*5:40*] → *tien over half zes* or *twintig voor zes*.
+
+## Numbers: eenentwintig, not twenty-one (A1)
+
+**Built: one card and grid drills.**
+
+1. **Change the form:** a real sentence with a written number, shown as digits (*Hij was pas* [*49*] *jaar oud*).
+2. **Grids** (`Forms::Numbers`): one card per group, a box per number: 1–10, 11–19, 20–29 … 90–99, 100 and 1000, and
+   the same for ordinals (*1e*–*10e*…). Numbers from 21 up and ordinals from 20 up are built by the rule (unit + *en* +
+   ten, *ën* after *twee*/*drie*, ordinal + *-ste*) and checked against Wiktionary wherever it has the word; the
+   `drills` step lists any disagreement (none so far).
+
+## Days, months and dates (A1)
+
+**Built: one card and two grids.**
+
+1. **Find the mistake:** a capital (*op Maandag*), the date in English order (*op mei 12*), *op* with a month or *in*
+   with a date (*op juni*, *in 5 mei*).
+2. **Grids** (`Forms::Calendar`): the days and the months, from their English names.
+
 ## Simple past and past participles (standalone groups)
 
 **Built**, on the same pattern as the conjugation group: every A1 verb, and above A1 only the verbs that don't

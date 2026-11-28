@@ -6,9 +6,9 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 **Get the deck:** download `dutch_grammar.apkg` from the
 [latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
 
-**Status: in progress.** The deck has twenty-nine rules so far: the A1 chapters on nouns, verbs now, verbs in time,
-word order, and adjectives and adverbs, the simple past and subordinate clauses, plus drills for conjugation, the simple past, past participles
-and conjunctions.
+**Status: in progress.** A1 is complete: thirty-four rules across nouns, verbs now, verbs in time, word order,
+adjectives and adverbs, and small words, plus the simple past and subordinate clauses from A2, with drills for
+conjugation, the simple past, past participles, conjunctions, numbers, the calendar and the clock.
 
 ## The deck
 
@@ -54,6 +54,10 @@ or not is in [docs/rules.md](docs/rules.md).
   *hij/zij/het*, *wij/jullie/zij*), marked box by box on the back. Every A1 verb, and from A2 up only the verbs whose
   present doesn't follow the rules. In its own subdeck, `Dutch Grammar::Forms::Conjugation`, tagged with every rule
   it belongs to.
+- **Numbers and the calendar** (`Forms::Numbers`, `Forms::Calendar`): grids of numbers in groups (1–10, 11–19, each
+  decade, and the same for ordinals) and of the days and months.
+- **Clock:** one note that rotates through each shape of clock time (*:00* to *:55*), with both readings accepted where
+  Dutch has two.
 - **Subordinating conjunctions:** one note per conjunction of the subordinate-clause rule (*dat, omdat, als, toen,
   terwijl, hoewel, of*). Each shows a real sentence and asks you to choose between the real word order and the same
   words with the verb moved to second place.
@@ -148,6 +152,9 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
 - ***Graag* and frequency words:** short sentences with *graag*, *liever* or one of *altijd, meestal, vaak, soms, zelden,
   nooit* after the verb, shuffled or shown with Dutch Fluency's mistakes (*Ik graag zwem*, *Ik vergeet altijd het*,
   *nooit niet*).
+- **Small words:** prepositions of place only where the noun and preposition are a fixed pair in the data (90% of
+  native uses); *om*/*op*/*in* sorted by the clock time, date, day, month, season or year that follows; clock times and
+  written numbers shown as digits to put back into Dutch; and Dutch Fluency's mistakes with days, months and dates.
 - **The future with *gaan*:** like modal verbs, with *gaan* plus an infinitive, and Dutch Fluency's two mistakes
   (*gaat te regenen*, *ga kopen een fiets*).
 - **Finding the mistake in the irregular past:** takes the same kind of sentence and shows it either as it is or with
