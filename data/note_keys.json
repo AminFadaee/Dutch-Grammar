@@ -112,7 +112,9 @@
   "de-or-het",
   "een",
   "future-gaan",
+  "geen-or-niet",
   "imperative",
+  "inversion",
   "irregular-present",
   "jij-inversion",
   "modal-verbs",
@@ -674,6 +676,10 @@
   "subordinate-clauses/conjunction/terwijl",
   "subordinate-clauses/conjunction/toen",
   "t-kofschip",
+  "verb-bracket",
+  "verb-second",
   "verb-stem",
+  "wh-questions",
+  "yes-no-questions",
   "zijn-and-hebben"
 ]

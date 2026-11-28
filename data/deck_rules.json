@@ -246,6 +246,90 @@
     ]
   },
   {
+    "id": "verb-second",
+    "dutch_fluency": [
+      "verb-second"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which word order?"
+      }
+    ]
+  },
+  {
+    "id": "inversion",
+    "dutch_fluency": [
+      "inversion"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "yes-no-questions",
+    "dutch_fluency": [
+      "yes-no-questions"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the question right?"
+      }
+    ]
+  },
+  {
+    "id": "wh-questions",
+    "dutch_fluency": [
+      "wh-questions"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the question right?"
+      }
+    ]
+  },
+  {
+    "id": "verb-bracket",
+    "dutch_fluency": [
+      "verb-bracket"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      }
+    ]
+  },
+  {
+    "id": "geen-or-niet",
+    "dutch_fluency": [
+      "geen-or-niet"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Geen or niet?"
+      }
+    ]
+  },
+  {
     "id": "simple-past-regular",
     "dutch_fluency": [
       "simple-past-regular"
