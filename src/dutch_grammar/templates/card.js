@@ -63,6 +63,12 @@
     return question.a.some(function (answer) { return normalized(answer) === normalized(response); });
   }
 
+  function sameWords(response, question) {
+    if (!question.w) return false;
+    var sorted = function (words) { return words.map(function (word) { return word.toLowerCase(); }).sort().join(" "); };
+    return sorted(normalized(response).split(" ")) === sorted(question.w);
+  }
+
   function line(text, start, end, middle) {
     var node = element("div", "sentence");
     node.appendChild(document.createTextNode(text.slice(0, start)));
@@ -204,11 +210,12 @@
     if (type === "find-mistake") {
       if (response && response.choice) host.appendChild(mistakeResponse(question, response));
     } else if (response) {
-      var verdict = correct(response, question);
-      var yours = element("div", "response " + (verdict ? "right" : "wrong"));
-      yours.appendChild(element("span", "mark", verdict ? "✓ " : "✗ "));
+      var verdict = correct(response, question) ? "right" : sameWords(response, question) ? "other" : "wrong";
+      var yours = element("div", "response " + verdict);
+      yours.appendChild(element("span", "mark", {right: "✓ ", other: "≈ ", wrong: "✗ "}[verdict]));
       yours.appendChild(document.createTextNode(response));
       host.appendChild(yours);
+      if (verdict === "other") host.appendChild(element("div", "note", "A different order from the original sentence. Compare it with the sentence below."));
     }
     var divider = element("hr");
     divider.id = "answer";

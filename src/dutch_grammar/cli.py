@@ -64,9 +64,12 @@ def run_questions(args: argparse.Namespace) -> None:
     from dutch_grammar.present import (
         ImperativeQuestions, IrregularPresentQuestions, JijQuestions, PresentTenseQuestions, StemQuestions,
     )
-    from dutch_grammar.questions import QuestionType, generate, select, to_dict
+    from dutch_grammar.questions import OrderIndex, QuestionType, generate, select, to_dict
     from dutch_grammar.participles import KofschipQuestions, ParticipleQuestions
     from dutch_grammar.verb_order import Mistake, ModalQuestions, PerfectQuestions, SeparableQuestions
+    from dutch_grammar.word_order import (
+        GeenNietQuestions, InversionQuestions, VerbBracketQuestions, VerbSecondQuestions, WhQuestions, YesNoQuestions,
+    )
     from dutch_grammar.text import tokenize
 
     deck_rules = read_deck_rules(args.deck_rules)
@@ -74,6 +77,7 @@ def run_questions(args: argparse.Namespace) -> None:
     lexicon, vocabulary, corpus, sources = load_sources(args)
     articles = ArticleQuestions(lexicon)
     written = frozenset(token.lower for pair in corpus for token in tokenize(pair.dutch.text))
+    order_index = OrderIndex(corpus)
     generators = {
         ("de-or-het", QuestionType.CHOOSE): articles,
         ("een", QuestionType.FIND_MISTAKE): EenQuestions(lexicon, vocabulary),
@@ -103,6 +107,15 @@ def run_questions(args: argparse.Namespace) -> None:
         ("t-kofschip", QuestionType.CHOOSE): KofschipQuestions(lexicon, vocabulary),
         ("future-gaan", QuestionType.ORDER): ModalQuestions(lexicon, vocabulary, mistakes=False, verbs=GAAN),
         ("future-gaan", QuestionType.FIND_MISTAKE): ModalQuestions(lexicon, vocabulary, mistakes=True, verbs=GAAN, kinds=(Mistake.TE, Mistake.BEFORE_OBJECT)),
+        ("verb-second", QuestionType.CHOOSE): VerbSecondQuestions(lexicon, vocabulary),
+        ("inversion", QuestionType.ORDER): InversionQuestions(lexicon, vocabulary),
+        ("inversion", QuestionType.FIND_MISTAKE): InversionQuestions(lexicon, vocabulary, mistakes=True),
+        ("yes-no-questions", QuestionType.ORDER): YesNoQuestions(lexicon, vocabulary),
+        ("yes-no-questions", QuestionType.FIND_MISTAKE): YesNoQuestions(lexicon, vocabulary, mistakes=True),
+        ("wh-questions", QuestionType.ORDER): WhQuestions(lexicon, vocabulary),
+        ("wh-questions", QuestionType.FIND_MISTAKE): WhQuestions(lexicon, vocabulary, mistakes=True),
+        ("verb-bracket", QuestionType.ORDER): VerbBracketQuestions(lexicon, vocabulary),
+        ("geen-or-niet", QuestionType.CHOOSE): GeenNietQuestions(lexicon, vocabulary),
         ("simple-past-regular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.REGULAR),
         ("simple-past-irregular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR),
         ("simple-past-irregular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary),
@@ -117,7 +130,7 @@ def run_questions(args: argparse.Namespace) -> None:
                 report(f"No generator for {name}", [])
                 continue
             found, failed = generate(corpus, generators[(deck_rule.id, prompt.type)])
-            picked = select(found, vocabulary, args.limit, used)
+            picked = [order_index.attested(question) for question in select(found, vocabulary, args.limit, used)]
             used |= {question.sentence.id for question in picked}
             chosen.setdefault(deck_rule.id, {})[prompt.type.value] = picked
             rejected += [f"{name}: {item}" for item in failed]
@@ -174,7 +187,7 @@ def run_drills(args: argparse.Namespace) -> None:
                 conjunctions = {}
                 for conjunction in CONJUNCTIONS:
                     found, failed = generate(corpus, OrderChoices(lexicon, conjunction))
-                    picked = select(found, vocabulary, args.limit, used)
+                    picked = [order_index.attested(question) for question in select(found, vocabulary, args.limit, used)]
                     conjunctions[conjunction] = [to_dict(question) for question in picked]
                     report(f"{deck_rule.id}/{conjunction}: {len(found)} candidates, kept {len(picked)}; failed their checks", failed)
                 built.setdefault(deck_rule.id, {})[drill.value] = conjunctions

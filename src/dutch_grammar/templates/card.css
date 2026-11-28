@@ -83,3 +83,5 @@ button.play {
 .conj-form .wrong { color: var(--wrong); }
 .conj-correct { color: var(--text); }
 .conj-play { margin-top: 8px; }
+.response.other { color: var(--accent); }
+.note { font-size: 13px; color: var(--muted); margin-top: 4px; }

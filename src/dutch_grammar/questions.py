@@ -1,8 +1,9 @@
+import dataclasses
 from collections import defaultdict
-from itertools import zip_longest
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from enum import Enum
+from itertools import zip_longest
 
 from dutch_grammar.tatoeba import Pair, Sentence
 from dutch_grammar.text import replace, tokenize
@@ -56,9 +57,10 @@ class Question:
         if self.options and not any(same(answer, option) for answer in self.accept for option in self.options):
             found.append("no option is the answer")
         if self.words:
-            if any(sorted(answer.split()) != sorted(self.words) for answer in self.accept):
+            words = sorted(word.lower() for word in self.words)
+            if any(sorted(answer.lower().split()) != words for answer in self.accept):
                 found.append("the words don't make up every accepted answer")
-            if " ".join(self.words) in self.accept:
+            if " ".join(self.words).lower() in {answer.lower() for answer in self.accept}:
                 found.append("the words are already in an accepted order")
         return found
 
@@ -150,3 +152,29 @@ def from_dict(item: dict) -> Question:
         item.get("facts", {}),
         item.get("correct"),
     )
+
+
+class OrderIndex:
+    def __init__(self, pairs: Iterable[Pair]):
+        self.texts = defaultdict(set)
+        for pair in pairs:
+            self.texts[sorted_words(pair.dutch.text)].add(pair.dutch.text)
+
+    def attested(self, question: Question) -> Question:
+        if not question.words:
+            return question
+        start, end = question.span
+        prefix, suffix = question.question[:start], question.question[end:]
+        words = sorted(word.lower() for word in question.words)
+        found = []
+        for text in sorted(self.texts.get(sorted_words(question.sentence.text), ())):
+            if text == question.sentence.text or not text.startswith(prefix) or not text.endswith(suffix):
+                continue
+            middle = text[len(prefix):len(text) - len(suffix)]
+            if sorted(middle.lower().split()) == words and middle not in question.accept:
+                found.append(middle)
+        return dataclasses.replace(question, accept=(*question.accept, *found)) if found else question
+
+
+def sorted_words(text: str) -> tuple[str, ...]:
+    return (*sorted(token.lower for token in tokenize(text)), text.rstrip()[-1:])
