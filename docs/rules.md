@@ -410,6 +410,60 @@ year (*in*). Days and months are recognised from Wiktionary's nouns glossed with
    with a date (*op juni*, *in 5 mei*).
 2. **Grids** (`Forms::Calendar`): the days and the months, from their English names.
 
+## Pronouns (A1)
+
+The cards test the form, never the choice that depends on what the speaker means: whether to stress *jij*, whether
+*zij* is one person or more, *hem* or *het* for a thing. Those can't be judged from the sentence alone. Where a mistake
+is made by changing a word, its group is the word next to it, so each kind of mistake is spread over many sentences.
+
+**Pronoun tables** (`Forms::Pronouns`): two grids, a box per person (*ik, jij, u, hij, zij* (she)*, het, wij, jullie,
+zij* (they)), for the object form and for the form before a noun. Built from Wiktionary's Dutch pronoun table, keeping
+the written forms (stressed and unstressed) and leaving out the spoken ones with an apostrophe (*m'n*, *'m*). Both forms
+are accepted where there are two (*mij*/*me*; *hen*/*hun*/*ze*).
+
+## Subject pronouns: ik, jij, hij, zij (A1)
+
+**Built: one card, find the mistake:** the subject dropped (*Werkt hier.*) or *ik* with a capital mid-sentence. Not
+asked: *jij* for a group, and *zij is*/*zij zijn*, where both are right depending on who is meant.
+
+## Jij or je? Stressed and unstressed pronouns (A1)
+
+**Built: one card, find the mistake:** *me* for *mijn* (*Dit is me fiets*), *je* where a preposition ends the sentence
+and the stress falls on *jou* (*met je.*), and *jij* as the object (*Ik zie jij morgen*).
+
+## U or jij: formal and informal you (A1)
+
+**Built: one card, find the mistake:** the verb with *u* (*Zijn u klaar?*; *Heb u*, *U kom*: the *jij* form with its
+*t*), *u* for *uw*, and a capital *U* mid-sentence.
+
+## Object pronouns: me, je, hem, haar (A1)
+
+**Built: one card, choose** the object form or the subject form, after a preposition or after the verb (*Ik bel* ___:
+*haar*/*zij*). Not before a noun, where *haar* and *ons* are possessives.
+
+## Possessive pronouns: mijn, jouw, zijn, haar (A1)
+
+**Built: one card, choose** between the possessive and its look-alike: *jouw*/*jou*, *uw*/*u*, *mijn*/*me*. *Ons* or
+*onze* is its own rule at A2.
+
+## Deze, die, dit, dat (A1)
+
+**Built: two cards and a grid.** The noun's article and number decide: *deze*/*die* for de-words and plurals,
+*dit*/*dat* for het-words. Skipped where *die* or *dat* follows a noun, a verb or a comma (a relative pronoun or the
+conjunction), and where the sentence doesn't follow the rule.
+
+1. **Choose** within the same distance (*deze*/*dit*, *die*/*dat*).
+2. **Find the mistake:** the other one of the pair (*dit fiets*, *dat boeken*).
+3. **Grid** (`Forms::Pronouns`): Dutch Fluency's own list (*de stoel, close → deze*…).
+
+## Question words: wie, wat, waar, wanneer, hoe, waarom (A1)
+
+**Built: one card and a grid.**
+
+1. **Find the mistake:** *Wat tijd* for *Hoe laat*, *Wie heet* for *Hoe heet*, *Welke* before a singular het-word.
+   The word order and the *t* after *jij* are on the word order and present tense cards.
+2. **Grid** (`Forms::Pronouns`): English → Dutch from Dutch Fluency's list. *Welk* and *welke* are their own rule at A2.
+
 ## Simple past and past participles (standalone groups)
 
 **Built**, on the same pattern as the conjugation group: every A1 verb, and above A1 only the verbs that don't

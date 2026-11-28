@@ -6,10 +6,10 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 **Get the deck:** download `dutch_grammar.apkg` from the
 [latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
 
-**Status: in progress.** Thirty-four rules so far: the A1 chapters on nouns, verbs now, verbs in time, word order,
-adjectives and adverbs, and small words, plus the simple past and subordinate clauses from A2, with drills for
-conjugation, the simple past, past participles, conjunctions, numbers, the calendar and the clock. Still to come at A1:
-pronouns, and sounds and spelling.
+**Status: in progress.** Forty-one rules so far: the A1 chapters on nouns, verbs now, verbs in time, word order,
+adjectives and adverbs, small words and pronouns, plus the simple past and subordinate clauses from A2, with drills for
+conjugation, the simple past, past participles, conjunctions, numbers, the calendar, the clock and pronouns. Still to
+come at A1: sounds and spelling.
 
 ## The deck
 
@@ -57,6 +57,8 @@ or not is in [docs/rules.md](docs/rules.md).
   it belongs to.
 - **Numbers and the calendar** (`Forms::Numbers`, `Forms::Calendar`): grids of numbers in groups (1–10, 11–19, each
   decade, and the same for ordinals) and of the days and months.
+- **Pronouns** (`Forms::Pronouns`): grids of the object and possessive pronoun for each person (from Wiktionary's
+  pronoun table), *deze/die/dit/dat* and the question words (from Dutch Fluency's own lists).
 - **Clock:** one note that rotates through each shape of clock time (*:00* to *:55*), with both readings accepted where
   Dutch has two.
 - **Subordinating conjunctions:** one note per conjunction of the subordinate-clause rule (*dat, omdat, als, toen,
@@ -156,6 +158,9 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
 - **Small words:** prepositions of place only where the noun and preposition are a fixed pair in the data (90% of
   native uses); *om*/*op*/*in* sorted by the clock time, date, day, month, season or year that follows; clock times and
   written numbers shown as digits to put back into Dutch; and Dutch Fluency's mistakes with days, months and dates.
+- **Pronouns:** Dutch Fluency's mistakes, made in real sentences: a dropped subject, *Ik* or *U* with a capital, *me*
+  for *mijn*, *jij* as an object, *je* where the stress needs *jou*, *Zijn u* and *Heb u*, *u* for *uw*, *dit fiets*,
+  *Wat tijd* and *Wie heet*; and choices between a form and its look-alike (*hem*/*hij*, *jouw*/*jou*, *deze*/*dit*).
 - **The future with *gaan*:** like modal verbs, with *gaan* plus an infinitive, and Dutch Fluency's two mistakes
   (*gaat te regenen*, *ga kopen een fiets*).
 - **Finding the mistake in the irregular past:** takes the same kind of sentence and shows it either as it is or with
