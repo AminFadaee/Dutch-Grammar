@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from dutch_grammar.lexicon import Clause, Lexicon, Number, Person, Verb
 from dutch_grammar.nt2lex import LEVELS
+from dutch_grammar.numbers import DAYS, MONTHS, NumberWords, clock_drill_times, dutch_times
 from dutch_grammar.participles import ParticipleKind, participle_kind, perfect_auxiliary
 from dutch_grammar.past import DETERMINERS, NOT_SIMPLE_PAST, VerbClass, sentence_lemma, verb_class
 from dutch_grammar.present import is_regular_present, jij_forms
@@ -214,3 +215,63 @@ def conjugations(lexicon: Lexicon, levels: dict[str, str], frequencies: dict[str
             continue
         found.append(Conjugation(word, lexicon.meanings.get(word, ""), level, frequencies.get(word, 0), cells, conjugation_rules(word, rule)))
     return sorted(found, key=lambda item: (LEVELS.index(item.level), -item.frequency, item.infinitive))
+
+
+@dataclass(frozen=True)
+class GridDrill:
+    key: str
+    title: str
+    header: str
+    prompt: str
+    level: str
+    cells: list[tuple[str, tuple[str, ...]]]
+    spoken: str
+    rules: tuple[str, ...]
+
+
+NUMBER_GROUPS = (
+    ("1–10", range(1, 11)), ("11–19", range(11, 20)), *((f"{tens}–{tens + 9}", range(tens, tens + 10)) for tens in range(20, 100, 10)),
+)
+
+
+def number_grids(words: NumberWords, rule: str) -> list[GridDrill]:
+    grids = []
+    for ordinal in (False, True):
+        groups = [*NUMBER_GROUPS, *(() if ordinal else (("100 and 1000", (100, 1000)),))]
+        for title, values in groups:
+            cells = [
+                (f"{value}e" if ordinal else str(value), (word,))
+                for value in values
+                if (word := words.ordinal(value) if ordinal else words.cardinal(value))
+            ]
+            kind = "ordinals" if ordinal else "cardinals"
+            grids.append(GridDrill(
+                f"numbers/{kind}/{title}", f"{title}{'e' if ordinal else ''}", "Ordinal numbers" if ordinal else "Numbers",
+                "Write in words", FIRST_LEVEL, cells, ", ".join(forms[0] for _, forms in cells) + ".", (rule,),
+            ))
+    return grids
+
+
+def calendar_grids(lexicon: Lexicon, rule: str) -> list[GridDrill]:
+    grids = []
+    for key, header, names in (("days", "Days of the week", DAYS), ("months", "Months", MONTHS)):
+        cells = [(name, (lexicon.glossed_nouns[name],)) for name in names if name in lexicon.glossed_nouns]
+        grids.append(GridDrill(
+            f"calendar/{key}", header.lower(), header, "In Dutch", FIRST_LEVEL, cells,
+            ", ".join(forms[0] for _, forms in cells) + ".", (rule,),
+        ))
+    return grids
+
+
+def clock_questions() -> list[Question]:
+    questions = []
+    for time in clock_drill_times():
+        readings = dutch_times(time)
+        sentence = Sentence(0, f"Het is {readings[0]}.", "")
+        question = f"Het is {time.digits}."
+        start = len("Het is ")
+        questions.append(Question(
+            sentence, Sentence(0, f"It's {time.digits}.", ""), question, (start, start + len(time.digits)), readings,
+            f":{time.minute:02d}", facts={"pattern": f":{time.minute:02d}"},
+        ))
+    return questions

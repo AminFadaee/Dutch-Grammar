@@ -18,10 +18,8 @@ DECK_ID = 1_764_327_601
 MODEL_ID = 1_764_327_602
 FORMS_DECK_ID = 1_764_327_603
 FORM_MODEL_ID = 1_764_327_604
-CONJUGATION_DECK_ID = 1_764_327_605
-CONJUGATION_MODEL_ID = 1_764_327_606
-CONJUGATION_DECK_NAME = f"{FORMS_DECK_NAME}::Conjugation"
-CONJUGATION_FIELDS = ("Infinitive", "Key", "Level", "Meaning", "Cells", "InfinitiveAudio", "TableAudio")
+GRID_MODEL_ID = 1_764_327_606
+GRID_FIELDS = ("Title", "Key", "Level", "Header", "Prompt", "Meaning", "Cells", "TitleAudio", "TableAudio")
 GUID_NAMESPACE = "dutch-grammar"
 REPOSITORY_URL = "https://github.com/AminFadaee/Dutch-Grammar"
 LEVELS = ("A1", "A2", "B1", "B2", "C1")
@@ -150,29 +148,43 @@ FORM_GROUPS = {
 }
 
 
-def conjugation_side(name: str) -> str:
+def grid_side(name: str) -> str:
     return (
         f'<div id="dgc" class="dg" data-key="{{{{Key}}}}" data-side="{name}">'
-        '<div class="rule">Present tense<span class="level">{{Level}}</span></div>'
-        + labelled("Conjugate", '<div class="word">{{Infinitive}}</div>')
-        + ('{{InfinitiveAudio}}' if name == "front" else
+        '<div class="rule">{{Header}}<span class="level">{{Level}}</span></div>'
+        + labelled("{{Prompt}}", '<div class="word">{{Title}}</div>')
+        + ('{{TitleAudio}}' if name == "front" else
            '{{#Meaning}}<div class="meaning">{{Meaning}}</div>{{/Meaning}}'
            '{{#TableAudio}}<div class="conj-play">' + PLAYER + '{{TableAudio}}</div>{{/TableAudio}}')
         + '<div id="dgc-grid" class="conj-grid"></div></div>'
         '<script type="application/json" id="dgc-cells">{{Cells}}</script>'
         f"<script>\n{template('persistence.js')}\n</script>"
-        f"<script>\n{template('conjugation.js')}\n</script>"
+        f"<script>\n{template('grid.js')}\n</script>"
     )
 
 
-CONJUGATION_MODEL = genanki.Model(
-    CONJUGATION_MODEL_ID,
-    f"{DECK_NAME} conjugation",
-    fields=[{"name": name} for name in CONJUGATION_FIELDS],
-    templates=[{"name": "Present tense", "qfmt": conjugation_side("front"), "afmt": conjugation_side("back")}],
+GRID_MODEL = genanki.Model(
+    GRID_MODEL_ID,
+    f"{DECK_NAME} grid",
+    fields=[{"name": name} for name in GRID_FIELDS],
+    templates=[{"name": "Grid", "qfmt": grid_side("front"), "afmt": grid_side("back")}],
     css=template("card.css"),
     sort_field_index=0,
 )
+
+
+@dataclass(frozen=True)
+class DrillDeck:
+    deck_id: int
+    deck_name: str
+
+
+GRID_DECKS = {
+    Drill.CONJUGATION: DrillDeck(1_764_327_605, f"{FORMS_DECK_NAME}::Conjugation"),
+    Drill.NUMBERS: DrillDeck(1_764_327_609, f"{FORMS_DECK_NAME}::Numbers"),
+    Drill.CALENDAR: DrillDeck(1_764_327_610, f"{FORMS_DECK_NAME}::Calendar"),
+}
+ROTATING_DRILLS = {Drill.CLOCK: ("clock", Prompt(QuestionType.CHANGE_FORM, "Say the time in Dutch."))}
 
 
 @dataclass(frozen=True)
@@ -266,38 +278,43 @@ def form_note(drill: Drill, item: dict, rules: dict[str, Rule], aliases: dict[st
     return key, genanki.Note(model=FORM_MODEL, fields=[fields[name] for name in FORM_FIELDS], guid=note_guid(key, aliases), tags=tags)
 
 
-def conjunction_note(
-    deck_rule: DeckRule, sources: list[Rule], conjunction: str, items: list[dict], aliases: dict[str, str], media: MediaLibrary,
+def rotating_note(
+    deck_rule: DeckRule, sources: list[Rule], name: str, prompt: Prompt, items: list[dict], aliases: dict[str, str], media: MediaLibrary,
 ) -> tuple[str, genanki.Note] | None:
-    prompt = Prompt(QuestionType.CHOOSE, CONJUNCTION_INSTRUCTION)
     chosen = checked_questions(deck_rule, prompt, items)
     if not chosen:
         return None
-    key = f"{deck_rule.id}/conjunction/{conjunction}"
+    key = f"{deck_rule.id}/{name}"
     first = sources[0]
-    cards = {QuestionType.CHOOSE: card_questions(prompt, chosen, media)}
+    cards = {prompt.type: card_questions(prompt, chosen, media)}
     fields = [
-        f"{html.escape(first.title)} · <i>{html.escape(conjunction)}</i>", key, first.level, first.chapter,
+        f"{html.escape(first.title)} · <i>{html.escape(name)}</i>", key, first.level, first.chapter,
         explanation(sources), rule_source(sources), *(cards.get(type_, "") for type_ in CARD_NAMES),
     ]
     tags = [tag(LEVEL_TAGS, first.level), tag(CHAPTER_TAGS, first.chapter), tag(RULE_TAGS, deck_rule.id)]
     return key, genanki.Note(model=MODEL, fields=fields, guid=note_guid(key, aliases), tags=tags)
 
 
-def conjugation_note(verb: dict, chapter: str, aliases: dict[str, str], media: MediaLibrary) -> tuple[str, genanki.Note]:
-    key = f"conjugation/{verb['infinitive']}"
-    cells = json.dumps(verb["cells"], ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+def grid_note(drill: Drill, item: dict, chapter: str, aliases: dict[str, str], media: MediaLibrary) -> tuple[str, genanki.Note]:
+    if drill is Drill.CONJUGATION:
+        key, title, header, prompt = f"conjugation/{item['infinitive']}", item["infinitive"], "Present tense", "Conjugate"
+        title_audio, spoken, meaning = media.sound(item["infinitive"]), table_text(item["cells"]), item["meaning"]
+    else:
+        key, title, header, prompt = item["key"], item["title"], item["header"], item["prompt"]
+        title_audio, spoken, meaning = "", item["spoken"], ""
     fields = {
-        "Infinitive": html.escape(verb["infinitive"]),
+        "Title": html.escape(title),
         "Key": key,
-        "Level": verb["level"],
-        "Meaning": html.escape(verb["meaning"]),
-        "Cells": cells,
-        "InfinitiveAudio": media.sound(verb["infinitive"]),
-        "TableAudio": media.player(table_text(verb["cells"])),
+        "Level": item["level"],
+        "Header": html.escape(header),
+        "Prompt": html.escape(prompt),
+        "Meaning": html.escape(meaning),
+        "Cells": json.dumps(item["cells"], ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
+        "TitleAudio": title_audio,
+        "TableAudio": media.player(spoken),
     }
-    tags = [tag(LEVEL_TAGS, verb["level"]), tag(CHAPTER_TAGS, chapter), *(tag(RULE_TAGS, rule) for rule in verb["rules"])]
-    return key, genanki.Note(model=CONJUGATION_MODEL, fields=[fields[name] for name in CONJUGATION_FIELDS], guid=note_guid(key, aliases), tags=tags)
+    tags = [tag(LEVEL_TAGS, item["level"]), tag(CHAPTER_TAGS, chapter), *(tag(RULE_TAGS, rule) for rule in item["rules"])]
+    return key, genanki.Note(model=GRID_MODEL, fields=[fields[name] for name in GRID_FIELDS], guid=note_guid(key, aliases), tags=tags)
 
 
 def explanation(rules: list[Rule]) -> str:
@@ -379,7 +396,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     media = MediaLibrary(data_dir, build_dir)
     deck = genanki.Deck(DECK_ID, DECK_NAME, description())
     forms = genanki.Deck(FORMS_DECK_ID, FORMS_DECK_NAME)
-    conjugation = genanki.Deck(CONJUGATION_DECK_ID, CONJUGATION_DECK_NAME)
+    grid_decks = {drill: genanki.Deck(group.deck_id, group.deck_name) for drill, group in GRID_DECKS.items()}
     groups = {drill: genanki.Deck(group.deck_id, group.deck_name) for drill, group in FORM_GROUPS.items()}
     keys = []
     for deck_rule in ordered(deck_rules, rules):
@@ -409,24 +426,30 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
                 note.due = len(keys)
                 groups[drill].add_note(note)
                 keys.append(key)
+        conjunction_prompt = Prompt(QuestionType.CHOOSE, CONJUNCTION_INSTRUCTION)
         notes = [
             note for conjunction, items in built.get(Drill.CONJUNCTIONS.value, {}).items()
-            if (note := conjunction_note(deck_rule, sources, conjunction, items, aliases, media))
+            if (note := rotating_note(deck_rule, sources, conjunction, conjunction_prompt, items, aliases, media))
+        ]
+        notes += [
+            note for drill, (name, prompt) in ROTATING_DRILLS.items()
+            if (note := rotating_note(deck_rule, sources, name, prompt, built.get(drill.value, []), aliases, media))
         ]
         for key, note in notes:
             note.due = len(keys)
             forms.add_note(note)
             keys.append(key)
-        for verb in built.get(Drill.CONJUGATION.value, []):
-            key, note = conjugation_note(verb, sources[0].chapter, aliases, media)
-            note.due = len(keys)
-            conjugation.add_note(note)
-            keys.append(key)
+        for drill in GRID_DECKS:
+            for item in built.get(drill.value, []):
+                key, note = grid_note(drill, item, sources[0].chapter, aliases, media)
+                note.due = len(keys)
+                grid_decks[drill].add_note(note)
+                keys.append(key)
     recorded = read_json(data_dir / NOTE_KEYS, [])
     removed = [key for key in recorded if key not in keys and key not in aliases]
     (data_dir / NOTE_KEYS).write_text(json.dumps(sorted(set(recorded) | set(keys)), indent=2) + "\n", encoding="utf-8")
     build_dir.mkdir(parents=True, exist_ok=True)
-    package = genanki.Package([deck, forms, conjugation, *groups.values()])
+    package = genanki.Package([deck, forms, *grid_decks.values(), *groups.values()])
     package.media_files = sorted(media.files)
     package.write_to_file(output)
     return Built(len(keys), removed, len(media.silent))

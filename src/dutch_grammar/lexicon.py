@@ -3,14 +3,17 @@ import re
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
+
+from dutch_grammar.numbers import english_number, plain_gloss
 from enum import Enum
 from pathlib import Path
 
 WIKTIONARY_URL = "https://kaikki.org/dictionary/Dutch/kaikki.org-dictionary-Dutch.jsonl"
-RARE_SENSE_TAGS = {"archaic", "obsolete", "dated", "rare"}
+RARE_SENSE_TAGS = {"archaic", "obsolete", "dated", "rare", "dialectal", "regional"}
 EXCLUDED_FORM_TAGS = {"Flanders", "archaic", "colloquial", "subjunctive", "imperative", "majestic", "dated", "obsolete"}
 CLAUSE_TAGS = {"main-clause", "subordinate-clause"}
 TEMPLATE_MARKER = "inflection-template"
+NUMBER_PARTS = {"num", "adj"}
 HEBBEN_DEFAULT_TEMPLATES = {"nl-conj-wk", "nl-conj-wk-cht", "nl-conj-st"}
 AUXILIARY = re.compile(r"hebben|zijn")
 GENDER_ARTICLES = {"m": "de", "f": "de", "c": "de", "p": "de", "mf": "de", "mfbysense": "de", "n": "het"}
@@ -108,6 +111,8 @@ class Lexicon:
     noun_plurals: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
     singulars: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
     adjectives: dict[str, list[Adjective]] = field(default_factory=lambda: defaultdict(list))
+    numbers: dict[tuple[int, bool], list[str]] = field(default_factory=lambda: defaultdict(list))
+    glossed_nouns: dict[str, str] = field(default_factory=dict)
 
     def add_verb(self, verb: Verb) -> None:
         self.verbs[verb.infinitive].append(verb)
@@ -252,6 +257,12 @@ def build_lexicon(entries: Iterable[dict]) -> Lexicon:
                 lexicon.plurals.add(form["form"])
         if is_rare(entry):
             continue
+        gloss = first_gloss(entry)
+        if pos in NUMBER_PARTS and gloss and (found := english_number(gloss)) and (pos == "num") != found[1]:
+            if word not in lexicon.numbers[found]:
+                lexicon.numbers[found].append(word)
+        if pos == "noun" and gloss:
+            lexicon.glossed_nouns.setdefault(plain_gloss(gloss), word)
         if pos == "noun":
             lexicon.articles[word] |= noun_articles(entry)
             for form in entry.get("forms", []):

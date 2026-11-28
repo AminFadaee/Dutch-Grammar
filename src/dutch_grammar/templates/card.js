@@ -242,9 +242,13 @@
     }
     host.appendChild(element("div", "translation", question.e));
     var source = document.getElementById("dg-source");
-    var link = element("a", "", "Tatoeba");
-    link.href = "https://tatoeba.org/en/sentences/show/" + question.src[0];
-    source.insertBefore(link, source.firstChild);
+    if (question.src[0]) {
+      var link = element("a", "", "Tatoeba");
+      link.href = "https://tatoeba.org/en/sentences/show/" + question.src[0];
+      source.insertBefore(link, source.firstChild);
+    } else {
+      source.insertBefore(document.createTextNode("Generated from the rule"), source.firstChild);
+    }
   }
 
   if (!questions.length) return;

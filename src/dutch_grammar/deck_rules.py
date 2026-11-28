@@ -16,6 +16,9 @@ class Drill(Enum):
     PARTICIPLES = "participles"
     CONJUNCTIONS = "conjunctions"
     CONJUGATION = "conjugation"
+    CLOCK = "clock"
+    NUMBERS = "numbers"
+    CALENDAR = "calendar"
 
 
 @dataclass(frozen=True)
