@@ -6,9 +6,9 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 **Get the deck:** download `dutch_grammar.apkg` from the
 [latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
 
-**Status: in progress.** The deck has seven rules so far: *de* or *het*, *een*, plurals with *-en* and *-s*, the
-simple past of regular and of irregular verbs, and word order in subordinate clauses, plus drills for the irregular
-verbs and the subordinating conjunctions.
+**Status: in progress.** The deck has fifteen rules so far: the nouns and verbs-now chapters of A1 (*de* or *het*,
+*een*, plurals, the stem, the present tense, *zijn* and *hebben*, irregular verbs, modals, separable verbs, the
+imperative), the simple past and subordinate clauses, plus drills for irregular verbs, conjugation and conjunctions.
 
 ## The deck
 
@@ -24,8 +24,8 @@ question.
 | Question type | Front | Back |
 |---|---|---|
 | Change the form | a sentence with one word underlined and a box to type its new form | your answer marked right or wrong and the real sentence with the word highlighted |
-| Choose | a sentence with a gap and buttons for the options (*de*, *het*) | the same |
 | Put in order | a sentence with a gap and its missing words shuffled; tap them in order | the same, plus other correct orders where there are any |
+| Choose | a sentence with a gap and buttons for the options (*de*/*het*, *werk*/*werkt*) | the same |
 | Find the mistake | a sentence with one word underlined; answer Right or Wrong, and type the correct form if wrong | the real sentence and, if the word was wrong, the correction |
 
 Every back plays the real sentence at the press of a button (it never plays on its own), and shows the English
@@ -48,6 +48,10 @@ or not is in [docs/rules.md](docs/rules.md).
   type the simple past (*gaan* → *ging*); the second shows the past and asks for the infinitive. The back shows all
   three forms, the meaning and a real sentence. The second card is left out when two verbs share a past form (*rook*,
   from *ruiken* and *rieken*). Separable verbs (*weggaan*) are left to the separable-verb rules.
+- **Conjugation:** one card per verb with a box for each person of the present tense (*ik*, *jij*, *u*,
+  *hij/zij/het*, *wij/jullie/zij*), marked box by box on the back. Every A1 verb, and from A2 up only the verbs whose
+  present doesn't follow the rules. In its own subdeck, `Dutch Grammar::Forms::Conjugation`, tagged with every rule
+  it belongs to.
 - **Subordinating conjunctions:** one note per conjunction of the subordinate-clause rule (*dat, omdat, als, toen,
   terwijl, hoewel, of*). Each shows a real sentence and asks you to choose between the real word order and the same
   words with the verb moved to second place.
@@ -109,6 +113,17 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
   other shows the sentence as it is or with a mistake Dutch Fluency lists (*boomen*, *boeks*, *kameren*, *autos*). A
   made-up mistake is never a real word in Wiktionary nor written by a native speaker in Tatoeba. The questions rotate
   through the rule's spelling sub-cases (doubled consonant, long vowel, *z* and *v*, *'s*).
+- **The present tense** (stem, endings, *zijn* and *hebben*, the irregular verbs): find a present-tense verb whose
+  subject the sentence shows, and either put the infinitive in its place or make one of the mistakes Dutch Fluency
+  lists (*Ik lop*, *Hij vind*, *Hij wilt*, *Bent jij*). Each rule takes only its own verbs: the stem rule the *ik*
+  form, the present tense the regular verbs, the others their own lists.
+- ***Werk jij?***: a verb right before its subject, with buttons for the form with and without *t*, mixing *jij*, other
+  subjects, and *je* meaning "your" (*Werkt je broer?*).
+- **Modal and separable verbs:** short main clauses (subject, verb, one or two words, infinitive or particle) whose
+  words after the subject are shuffled, or shown with a mistake Dutch Fluency lists (*wil te fietsen*, *Ik opbel je*,
+  *op bellen* after a modal).
+- **The imperative:** a sentence that starts with a bare stem, polite *u* form or *wees*, with no subject after it and
+  no question mark, asked from the infinitive or shown with a mistake (*Komt binnen*, *Kom u binnen*, *Ben stil*).
 - **Finding the mistake in the irregular past:** takes the same kind of sentence and shows it either as it is or with
   its verb made regular by 't kofschip (*liep* becomes *loopte*), alternating by sentence. A made-up form that happens
   to be a real word is skipped.
