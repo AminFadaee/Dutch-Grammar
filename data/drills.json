@@ -13083,7 +13083,7 @@
           ],
           "spoken": "ik, mij. jij, jou. u, u. hij, hem. zij, haar. het, het. wij, ons. jullie, jullie. zij, hen.",
           "rules": [
-            "subject-pronouns"
+            "object-pronouns"
           ],
           "letters": []
         },
@@ -13154,7 +13154,7 @@
           ],
           "spoken": "ik, mijn. jij, jouw. u, uw. hij, zijn. zij, haar. het, zijn. wij, ons. jullie, jullie. zij, hun.",
           "rules": [
-            "subject-pronouns"
+            "possessive-pronouns"
           ],
           "letters": []
         }
