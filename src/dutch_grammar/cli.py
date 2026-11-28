@@ -317,7 +317,7 @@ def run_drills(args: argparse.Namespace) -> None:
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in number_grids(words, deck_rule.id)]
                 report("Numbers where the rule and Wiktionary disagree", words.conflicts)
             elif drill is Drill.PRONOUNS:
-                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in pronoun_grids(lexicon, deck_rule.id)]
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in pronoun_grids(lexicon)]
             elif drill is Drill.DEMONSTRATIVES:
                 grid = demonstrative_grid(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]

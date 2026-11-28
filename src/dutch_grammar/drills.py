@@ -298,7 +298,10 @@ PRONOUN_ROWS = (
     ("hij", {"masculine", "third-person"}), ("zij (she)", {"feminine", "third-person"}), ("het", {"neuter", "third-person"}),
     ("wij", {"first-person", "plural"}), ("jullie", {"second-person", "plural"}), ("zij (they)", {"third-person", "plural"}),
 )
-PRONOUN_CASES = (("objective", "Object pronouns", "Object form"), ("possessive", "Possessive pronouns", "Before a noun"))
+PRONOUN_CASES = (
+    ("objective", "Object pronouns", "Object form", "object-pronouns"),
+    ("possessive", "Possessive pronouns", "Before a noun", "possessive-pronouns"),
+)
 NOT_TABLE_FORMS = {"predicative", "reflexive", "archaic", "genitive"}
 LIST_ITEM = re.compile(r"^- _(?P<word>[\w ]+)_ \((?P<gloss>[^)]+)\)", re.MULTILINE)
 DEMONSTRATIVE_ITEM = re.compile(r"^- (?:_(?P<noun>(?:de|het) \w+)_|plural), (?P<distance>close|far): (?P<forms>.+?) \(", re.MULTILINE)
@@ -309,9 +312,9 @@ def spoken_cells(cells: list[tuple[str, tuple[str, ...]]]) -> str:
     return ". ".join(f"{label.split(' (')[0]}, {forms[0]}" for label, forms in cells) + "."
 
 
-def pronoun_grids(lexicon: Lexicon, rule: str) -> list[GridDrill]:
+def pronoun_grids(lexicon: Lexicon) -> list[GridDrill]:
     grids = []
-    for case, header, prompt in PRONOUN_CASES:
+    for case, header, prompt, rule in PRONOUN_CASES:
         cells = []
         for label, tags in PRONOUN_ROWS:
             forms = []

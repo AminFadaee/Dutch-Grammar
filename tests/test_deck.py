@@ -157,3 +157,19 @@ def test_rotating_drill_notes_keep_their_keys(tmp_path):
     deck_rule = DeckRule("subordinate-clauses", ("simple-past-regular",), ())
     key, _ = rotating_note(deck_rule, [rule], "subordinate-clauses/conjunction/omdat", "omdat", Prompt(QuestionType.CHOOSE, "Choose."), [to_dict(item)], {}, MediaLibrary(tmp_path, tmp_path))
     assert key == "subordinate-clauses/conjunction/omdat"
+
+
+def test_a_form_goes_to_its_most_specific_lesson_at_its_own_level():
+    from dutch_grammar.deck import Lessons
+    from dutch_grammar.deck_rules import DeckRule
+    from dutch_grammar.dutch_fluency import Rule
+
+    def rule(slug, level):
+        return Rule(slug, slug, level, "Verbs now", "2026-01-01", "CC BY-SA 4.0", "summary", "")
+
+    rules = {slug: rule(slug, level) for slug, level in [("present-tense", "A1"), ("zijn-and-hebben", "A1"), ("simple-past", "A2")]}
+    lessons = Lessons([DeckRule(slug, (slug,), ()) for slug in rules], rules)
+    assert lessons.tags(["present-tense", "zijn-and-hebben"], "A1") == ["DG::Lesson::002_zijn-and-hebben"]
+    assert lessons.tags(["present-tense"], "A1") == ["DG::Lesson::001_present-tense"]
+    assert lessons.tags(["present-tense"], "A2") == []
+    assert lessons.tags(["simple-past"], "A2") == []

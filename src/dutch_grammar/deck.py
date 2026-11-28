@@ -42,6 +42,9 @@ CARD_NAMES = {
 LEVEL_TAGS = "DG::Level::"
 CHAPTER_TAGS = "DG::Chapter::"
 RULE_TAGS = "DG::Rule::"
+LESSON_TAGS = "DG::Lesson::"
+LESSON_LEVELS = ("A1",)
+UMBRELLA_RULES = {"present-tense", "perfect-tense"}
 
 
 def type_field(type_: QuestionType) -> str:
@@ -394,7 +397,8 @@ def description() -> str:
 <p>One note per rule, with a card for each kind of question that rule is practised with, each card holding up to 100
 questions; every review shows a different one. Drills for what must be learned word by word, such as irregular verbs,
 are in the Forms subdeck. Notes are tagged with their CEFR level, chapter and rule: to study up to A2, use
-<code>tag:DG::Level::A1 or tag:DG::Level::A2</code>. For the article of every noun, see the Duolingo Dutch deck. Suspend cards rather than deleting them, because deleted cards come back
+<code>tag:DG::Level::A1 or tag:DG::Level::A2</code>. To go rule by rule, suspend everything and unsuspend one lesson
+at a time: <code>tag:DG::Lesson::001*</code>, then 002, and so on. For the article of every noun, see the Duolingo Dutch deck. Suspend cards rather than deleting them, because deleted cards come back
 when you import an update.</p>
 <p>Rules, levels and chapters from the {html.escape(CREDIT)} (<a href="{LICENSE_URL}">{LICENSE}</a>); sentences and
 translations from Tatoeba, by the authors named on each sentence's page (CC BY 2.0 FR); verb forms and articles from
@@ -426,6 +430,21 @@ def note_guid(key: str, aliases: dict[str, str]) -> str:
 
 def read_json(path: Path, default: object) -> object:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+class Lessons:
+    def __init__(self, deck_rules: list[DeckRule], rules: dict[str, Rule]):
+        numbered = [rule for rule in ordered(deck_rules, rules) if rules[rule.dutch_fluency[0]].level in LESSON_LEVELS]
+        self.numbers = {rule.id: number for number, rule in enumerate(numbered, 1)}
+        self.levels = {rule.id: rules[rule.dutch_fluency[0]].level for rule in numbered}
+
+    def tags(self, rule_ids: list[str], level: str) -> list[str]:
+        found = [rule for rule in rule_ids if rule in self.numbers and self.levels[rule] == level]
+        specific = [rule for rule in found if rule not in UMBRELLA_RULES] or found
+        if not specific:
+            return []
+        rule = min(specific, key=self.numbers.__getitem__)
+        return [f"{LESSON_TAGS}{self.numbers[rule]:03d}_{rule}"]
 
 
 def ordered(deck_rules: list[DeckRule], rules: dict[str, Rule]) -> list[DeckRule]:
@@ -460,6 +479,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     decks_by_id = {group.deck_id: genanki.Deck(group.deck_id, group.deck_name) for group in GRID_DECKS.values()}
     grid_decks = {drill: decks_by_id[group.deck_id] for drill, group in GRID_DECKS.items()}
     groups = {drill: genanki.Deck(group.deck_id, group.deck_name) for drill, group in FORM_GROUPS.items()}
+    lessons = Lessons(deck_rules, rules)
     keys = []
     for deck_rule in ordered(deck_rules, rules):
         found = questions.get(deck_rule.id, {})
@@ -478,6 +498,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
             *(cards.get(type_, "") for type_ in CARD_NAMES),
         ]
         tags = [tag(LEVEL_TAGS, first.level), tag(CHAPTER_TAGS, first.chapter), tag(RULE_TAGS, deck_rule.id)]
+        tags += lessons.tags([deck_rule.id], first.level)
         deck.add_note(genanki.Note(model=MODEL, fields=fields, guid=note_guid(deck_rule.id, aliases), tags=tags, due=len(keys)))
         keys.append(deck_rule.id)
     for deck_rule in ordered(deck_rules, rules):
@@ -486,6 +507,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
         for drill in FORM_GROUPS:
             for item in built.get(drill.value, []):
                 key, note = form_note(drill, item, rules, aliases, media)
+                note.tags += lessons.tags(item["rules"], item["level"])
                 note.due = len(keys)
                 groups[drill].add_note(note)
                 keys.append(key)
@@ -501,12 +523,14 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
             if (note := rotating_note(deck_rule, sources, f"{deck_rule.id}/{name}", name, prompt, built.get(drill.value, []), aliases, media))
         ]
         for key, note in notes:
+            note.tags += lessons.tags([deck_rule.id], sources[0].level)
             note.due = len(keys)
             forms.add_note(note)
             keys.append(key)
         for drill in GRID_DECKS:
             for item in built.get(drill.value, []):
                 key, note = grid_note(drill, item, sources[0].chapter, aliases, media)
+                note.tags += lessons.tags(item["rules"], item["level"])
                 note.due = len(keys)
                 grid_decks[drill].add_note(note)
                 keys.append(key)

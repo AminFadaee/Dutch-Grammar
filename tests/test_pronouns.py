@@ -98,7 +98,8 @@ def test_possessives_and_conjunctions_are_not_asked(words, make, text):
 
 
 def test_pronoun_tables_come_from_wiktionary(words):
-    objects, possessives = pronoun_grids(words, "subject-pronouns")
+    objects, possessives = pronoun_grids(words)
+    assert (objects.rules, possessives.rules) == (("object-pronouns",), ("possessive-pronouns",))
     assert dict(objects.cells) == {"ik": ("mij", "me"), "u": ("u",), "zij (they)": ("hen", "hun", "ze")}
     assert dict(possessives.cells) == {"ik": ("mijn",)}
 
