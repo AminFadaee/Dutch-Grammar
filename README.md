@@ -3,6 +3,9 @@
 An Anki deck for practising Dutch grammar by applying each rule to real sentences, and the pipeline that builds it.
 A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadaee/Duolingo-Dutch).
 
+**Get the deck:** download `dutch_grammar.apkg` from the
+[latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
+
 **Status: pilot.** The deck has four rules so far: *de* or *het*, the simple past of regular and of irregular verbs,
 and word order in subordinate clauses, plus drills for the irregular verbs and the subordinating conjunctions.
 

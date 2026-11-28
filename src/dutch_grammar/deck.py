@@ -18,6 +18,7 @@ MODEL_ID = 1_764_327_602
 FORMS_DECK_ID = 1_764_327_603
 VERB_MODEL_ID = 1_764_327_604
 GUID_NAMESPACE = "dutch-grammar"
+REPOSITORY_URL = "https://github.com/AminFadaee/Dutch-Grammar"
 LEVELS = ("A1", "A2", "B1", "B2", "C1")
 CARD_NAMES = {
     QuestionType.CHANGE_FORM: "Change the form",
@@ -210,6 +211,7 @@ translations from Tatoeba, by the authors named on each sentence's page (CC BY 2
 Wiktionary; the levels of the drilled verbs from NT2Lex (Tack, François, Desmet &amp; Fairon, 2018). The explanations are
 sections of the Dutch Fluency rules, converted from Markdown with their links removed.
 Shared under CC BY-SA 4.0.</p>
+<p>Source code, data and new releases: <a href="{REPOSITORY_URL}">{REPOSITORY_URL.removeprefix("https://")}</a>.</p>
 """
 
 
