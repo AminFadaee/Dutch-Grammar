@@ -7,7 +7,14 @@ from pathlib import Path
 import genanki
 
 from dutch_grammar.audio import table_text
-from dutch_grammar.deck_rules import DeckRule, Drill, Prompt, check_rules, read_deck_rules, read_rules
+from dutch_grammar.deck_rules import (
+    DeckRule,
+    Drill,
+    Prompt,
+    check_rules,
+    read_deck_rules,
+    read_rules,
+)
 from dutch_grammar.dutch_fluency import CREDIT, LICENSE, LICENSE_URL, Rule
 from dutch_grammar.markdown import to_html
 from dutch_grammar.questions import Question, QuestionType, from_dict
@@ -183,6 +190,9 @@ GRID_DECKS = {
     Drill.CONJUGATION: DrillDeck(1_764_327_605, f"{FORMS_DECK_NAME}::Conjugation"),
     Drill.NUMBERS: DrillDeck(1_764_327_609, f"{FORMS_DECK_NAME}::Numbers"),
     Drill.CALENDAR: DrillDeck(1_764_327_610, f"{FORMS_DECK_NAME}::Calendar"),
+    Drill.PRONOUNS: (pronouns := DrillDeck(1_764_327_611, f"{FORMS_DECK_NAME}::Pronouns")),
+    Drill.DEMONSTRATIVES: pronouns,
+    Drill.QUESTION_WORDS: pronouns,
 }
 ROTATING_DRILLS = {Drill.CLOCK: ("clock", Prompt(QuestionType.CHANGE_FORM, "Say the time in Dutch."))}
 
@@ -395,7 +405,8 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     media = MediaLibrary(data_dir, build_dir)
     deck = genanki.Deck(DECK_ID, DECK_NAME, description())
     forms = genanki.Deck(FORMS_DECK_ID, FORMS_DECK_NAME)
-    grid_decks = {drill: genanki.Deck(group.deck_id, group.deck_name) for drill, group in GRID_DECKS.items()}
+    decks_by_id = {group.deck_id: genanki.Deck(group.deck_id, group.deck_name) for group in GRID_DECKS.values()}
+    grid_decks = {drill: decks_by_id[group.deck_id] for drill, group in GRID_DECKS.items()}
     groups = {drill: genanki.Deck(group.deck_id, group.deck_name) for drill, group in FORM_GROUPS.items()}
     keys = []
     for deck_rule in ordered(deck_rules, rules):
@@ -450,7 +461,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     removed = [key for key in recorded if key not in keys and key not in aliases]
     (data_dir / NOTE_KEYS).write_text(json.dumps(sorted(set(recorded) | set(keys)), indent=2) + "\n", encoding="utf-8")
     build_dir.mkdir(parents=True, exist_ok=True)
-    package = genanki.Package([deck, forms, *grid_decks.values(), *groups.values()])
+    package = genanki.Package([deck, forms, *decks_by_id.values(), *groups.values()])
     package.media_files = sorted(media.files)
     package.write_to_file(output)
     return Built(len(keys), removed, len(media.silent))

@@ -58,6 +58,10 @@ def load_sources(args: argparse.Namespace):
 def run_questions(args: argparse.Namespace) -> None:
     from dutch_grammar.adjectives import AdjectiveEndingQuestions, FrequencyQuestions, LikingQuestions, PredicativeQuestions
     from dutch_grammar.articles import ArticleQuestions
+    from dutch_grammar.pronouns import (
+        DemonstrativeQuestions, FormalQuestions, ObjectPronounQuestions, PossessiveQuestions, QuestionWordQuestions,
+        StressedPronounQuestions, SubjectPronounQuestions,
+    )
     from dutch_grammar.small_words import (
         CalendarQuestions, ClockQuestions, NumberQuestions, PlacePrepositionQuestions, TimePrepositionQuestions, fixed_prepositions,
     )
@@ -133,6 +137,14 @@ def run_questions(args: argparse.Namespace) -> None:
         ("telling-time", QuestionType.CHANGE_FORM): ClockQuestions(lexicon, vocabulary),
         ("numbers", QuestionType.CHANGE_FORM): NumberQuestions(lexicon, vocabulary),
         ("days-months-dates", QuestionType.FIND_MISTAKE): CalendarQuestions(lexicon, vocabulary),
+        ("subject-pronouns", QuestionType.FIND_MISTAKE): SubjectPronounQuestions(lexicon, vocabulary),
+        ("stressed-unstressed", QuestionType.FIND_MISTAKE): StressedPronounQuestions(lexicon, vocabulary),
+        ("u-or-jij", QuestionType.FIND_MISTAKE): FormalQuestions(lexicon, vocabulary),
+        ("object-pronouns", QuestionType.CHOOSE): ObjectPronounQuestions(lexicon, vocabulary),
+        ("possessive-pronouns", QuestionType.CHOOSE): PossessiveQuestions(lexicon, vocabulary),
+        ("demonstratives", QuestionType.CHOOSE): DemonstrativeQuestions(lexicon, vocabulary),
+        ("demonstratives", QuestionType.FIND_MISTAKE): DemonstrativeQuestions(lexicon, vocabulary, mistakes=True),
+        ("question-words", QuestionType.FIND_MISTAKE): QuestionWordQuestions(lexicon, vocabulary),
         ("simple-past-regular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.REGULAR),
         ("simple-past-irregular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR),
         ("simple-past-irregular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary),
@@ -167,7 +179,8 @@ def run_drills(args: argparse.Namespace) -> None:
     from dutch_grammar.clauses import CONJUNCTIONS, OrderChoices
     from dutch_grammar.deck_rules import Drill, check_rules, read_deck_rules, read_rules
     from dutch_grammar.drills import (
-        by_level, calendar_grids, clock_questions, conjugations, examples_by_verb, number_grids, participle_group, simple_past_group,
+        by_level, calendar_grids, clock_questions, conjugations, demonstrative_grid, examples_by_verb, number_grids, participle_group,
+        pronoun_grids, question_word_grid, simple_past_group,
     )
     from dutch_grammar.numbers import NumberWords
     from dutch_grammar.nt2lex import LICENSE as NT2LEX_LICENSE
@@ -209,6 +222,14 @@ def run_drills(args: argparse.Namespace) -> None:
                 words = NumberWords(lexicon.numbers)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in number_grids(words, deck_rule.id)]
                 report("Numbers where the rule and Wiktionary disagree", words.conflicts)
+            elif drill is Drill.PRONOUNS:
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in pronoun_grids(lexicon, deck_rule.id)]
+            elif drill is Drill.DEMONSTRATIVES:
+                grid = demonstrative_grid(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
+            elif drill is Drill.QUESTION_WORDS:
+                grid = question_word_grid(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
             elif drill is Drill.CALENDAR:
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in calendar_grids(lexicon, deck_rule.id)]
             elif drill is Drill.CONJUNCTIONS:

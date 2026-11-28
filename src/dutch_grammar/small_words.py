@@ -3,7 +3,14 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable
 
 from dutch_grammar.lexicon import Lexicon
-from dutch_grammar.numbers import CLOCK_PHRASE, DAYS, MONTHS, NumberWords, dutch_times, parse_clock
+from dutch_grammar.numbers import (
+    CLOCK_PHRASE,
+    DAYS,
+    MONTHS,
+    NumberWords,
+    dutch_times,
+    parse_clock,
+)
 from dutch_grammar.past import DETERMINERS
 from dutch_grammar.questions import Question
 from dutch_grammar.tatoeba import Pair

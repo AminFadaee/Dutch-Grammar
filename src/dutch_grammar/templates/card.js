@@ -236,7 +236,7 @@
     host.appendChild(answer);
     if (type === "find-mistake") {
       var shown = question.q.slice(question.s[0], question.s[1]);
-      host.appendChild(element("div", "also", shown === question.a[0] ? "The verb was right." : shown + " → " + question.a[0]));
+      host.appendChild(element("div", "also", shown === question.a[0] ? "No mistake here." : shown + " → " + question.a[0]));
     } else if (question.a.length > 1) {
       host.appendChild(element("div", "also", "Also correct: " + question.a.slice(1).join(" · ")));
     }

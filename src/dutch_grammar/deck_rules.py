@@ -19,6 +19,9 @@ class Drill(Enum):
     CLOCK = "clock"
     NUMBERS = "numbers"
     CALENDAR = "calendar"
+    PRONOUNS = "pronouns"
+    DEMONSTRATIVES = "demonstratives"
+    QUESTION_WORDS = "question-words"
 
 
 @dataclass(frozen=True)

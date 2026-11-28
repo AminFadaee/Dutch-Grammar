@@ -1,14 +1,28 @@
+import re
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from dutch_grammar.dutch_fluency import Rule
 from dutch_grammar.lexicon import Clause, Lexicon, Number, Person, Verb
 from dutch_grammar.nt2lex import LEVELS
-from dutch_grammar.numbers import DAYS, MONTHS, NumberWords, clock_drill_times, dutch_times
+from dutch_grammar.numbers import (
+    DAYS,
+    MONTHS,
+    NumberWords,
+    clock_drill_times,
+    dutch_times,
+)
 from dutch_grammar.participles import ParticipleKind, participle_kind, perfect_auxiliary
-from dutch_grammar.past import DETERMINERS, NOT_SIMPLE_PAST, VerbClass, sentence_lemma, verb_class
+from dutch_grammar.past import (
+    DETERMINERS,
+    NOT_SIMPLE_PAST,
+    VerbClass,
+    sentence_lemma,
+    verb_class,
+)
 from dutch_grammar.present import is_regular_present, jij_forms
-from dutch_grammar.questions import MIN_PREFERRED_WORDS, MAX_WORDS, Question, rank_key
+from dutch_grammar.questions import MAX_WORDS, MIN_PREFERRED_WORDS, Question, rank_key
 from dutch_grammar.tatoeba import Pair, Sentence
 from dutch_grammar.text import Token, tokenize
 from dutch_grammar.vocabulary import Vocabulary
@@ -275,3 +289,54 @@ def clock_questions() -> list[Question]:
             f":{time.minute:02d}", facts={"pattern": f":{time.minute:02d}"},
         ))
     return questions
+
+
+PRONOUN_ROWS = (
+    ("ik", {"first-person", "singular"}), ("jij", {"second-person", "singular"}), ("u", {"second-person", "formal"}),
+    ("hij", {"masculine", "third-person"}), ("zij (she)", {"feminine", "third-person"}), ("het", {"neuter", "third-person"}),
+    ("wij", {"first-person", "plural"}), ("jullie", {"second-person", "plural"}), ("zij (they)", {"third-person", "plural"}),
+)
+PRONOUN_CASES = (("objective", "Object pronouns", "Object form"), ("possessive", "Possessive pronouns", "Before a noun"))
+NOT_TABLE_FORMS = {"predicative", "reflexive", "archaic", "genitive"}
+LIST_ITEM = re.compile(r"^- _(?P<word>[\w ]+)_ \((?P<gloss>[^)]+)\)", re.MULTILINE)
+DEMONSTRATIVE_ITEM = re.compile(r"^- (?:_(?P<noun>(?:de|het) \w+)_|plural), (?P<distance>close|far): (?P<forms>.+?) \(", re.MULTILINE)
+ITALIC = re.compile(r"_([^_]+)_")
+
+
+def spoken_cells(cells: list[tuple[str, tuple[str, ...]]]) -> str:
+    return ". ".join(f"{label.split(' (')[0]}, {forms[0]}" for label, forms in cells) + "."
+
+
+def pronoun_grids(lexicon: Lexicon, rule: str) -> list[GridDrill]:
+    grids = []
+    for case, header, prompt in PRONOUN_CASES:
+        cells = []
+        for label, tags in PRONOUN_ROWS:
+            forms = []
+            for form, form_tags in lexicon.pronoun_table:
+                if case not in form_tags or not tags <= form_tags or form_tags & NOT_TABLE_FORMS:
+                    continue
+                if ("formal" in form_tags) != ("formal" in tags) or form == "-" or "'" in form or form in forms:
+                    continue
+                forms.append(form)
+            if forms:
+                cells.append((label, tuple(forms)))
+        grids.append(GridDrill(f"pronouns/{case}", header.lower(), header, prompt, FIRST_LEVEL, cells, spoken_cells(cells), (rule,)))
+    return grids
+
+
+def question_word_grid(rule: Rule, rule_id: str) -> GridDrill:
+    cells = [(match["gloss"], (match["word"],)) for match in LIST_ITEM.finditer(rule.details.split("## Examples")[0])]
+    spoken = ". ".join(forms[0] for _, forms in cells) + "."
+    return GridDrill("question-words", "question words", "Question words", "In Dutch", rule.level, cells, spoken, (rule_id,))
+
+
+def demonstrative_grid(rule: Rule, rule_id: str) -> GridDrill:
+    cells, phrases = [], []
+    for match in DEMONSTRATIVE_ITEM.finditer(rule.details.split("## Examples")[0]):
+        for phrase in ITALIC.findall(match["forms"]):
+            demonstrative, noun = phrase.split(" ", 1)
+            cells.append((f"{match['noun'] or noun}, {match['distance']}", (demonstrative,)))
+            phrases.append(phrase)
+    spoken = ". ".join(phrases) + "."
+    return GridDrill("demonstratives", "this and that", "Deze, die, dit, dat", "Which word?", rule.level, cells, spoken, (rule_id,))
