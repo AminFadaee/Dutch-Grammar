@@ -1,7 +1,8 @@
 import re
+from enum import Enum
 
 from dutch_grammar.clauses import shuffle
-from dutch_grammar.lexicon import Clause, Lexicon, Verb
+from dutch_grammar.lexicon import Clause, Lexicon, Person, Verb
 from dutch_grammar.past import DETERMINERS, SUBJECTS
 from dutch_grammar.questions import GAP, Question
 from dutch_grammar.tatoeba import Pair
@@ -9,6 +10,7 @@ from dutch_grammar.text import Token, replace, tokenize
 from dutch_grammar.vocabulary import Vocabulary
 
 MODALS = frozenset({"kunnen", "moeten", "willen", "mogen", "zullen"})
+PERFECT_AUXILIARIES = frozenset({"hebben", "zijn"})
 ARTICLES = DETERMINERS | {"het"}
 SENTENCE_END = re.compile(r"^[.!?]?$")
 MAX_MIDDLE = 2
@@ -65,27 +67,75 @@ class VerbOrder:
         )
 
 
+class Mistake(Enum):
+    TE = "te"
+    BEFORE_OBJECT = "before the object"
+    STEM = "stem"
+
+
 class ModalQuestions(VerbOrder):
+    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, mistakes: bool, verbs: frozenset[str] = MODALS, kinds: tuple[Mistake, ...] = tuple(Mistake)):
+        super().__init__(lexicon, vocabulary, mistakes)
+        self.verbs = verbs
+        self.kinds = kinds
+
     def __call__(self, pair: Pair) -> Question | None:
         text = pair.dutch.text
         tokens = tokenize(text)
         if len(tokens) < 4 or not plain(text, tokens) or not self.subject(tokens[0]):
             return None
         modal, middle, infinitive = tokens[1], tokens[2:-1], tokens[-1]
-        modals = {reading.verb.infinitive for reading in self.lexicon.presents.get(modal.lower, [])} & MODALS
+        modals = {reading.verb.infinitive for reading in self.lexicon.presents.get(modal.lower, [])} & self.verbs
         verbs = self.lexicon.verbs.get(infinitive.lower)
         if len(modals) != 1 or not verbs or infinitive.lower not in self.vocabulary.lemmas or not self.middle_ok(middle):
             return None
         facts = {"modal": modals.pop(), "verb": infinitive.lower}
         if not self.mistakes:
             return self.order(pair, tokens[1:], facts["verb"], facts)
-        kind = pair.dutch.id // 2 % 3
+        middle_text = phrase(text, middle)
+        wrongs = {
+            Mistake.TE: f"{modal.text} {middle_text} te {infinitive.text}",
+            Mistake.BEFORE_OBJECT: f"{modal.text} {infinitive.text} {middle_text}",
+            Mistake.STEM: f"{modal.text} {middle_text} {verbs[0].stem}" if verbs[0].stem != infinitive.lower else None,
+        }
+        kind = self.kinds[pair.dutch.id // 2 % len(self.kinds)]
+        return self.mistake(pair, tokens[1:], wrongs[kind] or wrongs[Mistake.TE], facts["verb"], facts)
+
+
+class PerfectQuestions(VerbOrder):
+    def __call__(self, pair: Pair) -> Question | None:
+        text = pair.dutch.text
+        tokens = tokenize(text)
+        if len(tokens) < 4 or not plain(text, tokens) or not self.subject(tokens[0]):
+            return None
+        auxiliary, middle, participle = tokens[1], tokens[2:-1], tokens[-1]
+        auxiliaries = {reading.verb.infinitive: reading for reading in self.lexicon.presents.get(auxiliary.lower, []) if reading.verb.infinitive in PERFECT_AUXILIARIES}
+        verbs = {verb.infinitive: verb for verb in self.lexicon.participles.get(participle.lower, []) if verb.infinitive in self.vocabulary.lemmas}
+        if len(auxiliaries) != 1 or len(verbs) != 1 or not self.middle_ok(middle):
+            return None
+        reading = next(iter(auxiliaries.values()))
+        if reading.verb.infinitive not in next(iter(verbs.values())).auxiliaries:
+            return None
+        facts = {"auxiliary": reading.verb.infinitive, "verb": next(iter(verbs))}
+        if not self.mistakes:
+            return self.order(pair, tokens[1:], facts["verb"], facts)
+        middle_text = phrase(text, middle)
+        wrong_person = self.wrong_person(tokens[0], auxiliary.lower, reading.verb)
         wrongs = [
-            f"{modal.text} {phrase(text, middle)} te {infinitive.text}",
-            f"{modal.text} {infinitive.text} {phrase(text, middle)}",
-            f"{modal.text} {phrase(text, middle)} {verbs[0].stem}" if verbs[0].stem != infinitive.lower else None,
+            f"{auxiliary.text} {participle.text} {middle_text}",
+            f"{middle_text} {participle.text}",
+            f"{wrong_person} {middle_text} {participle.text}" if wrong_person else None,
         ]
-        return self.mistake(pair, tokens[1:], wrongs[kind] or wrongs[0], facts["verb"], facts)
+        wrong = wrongs[pair.dutch.id // 2 % len(wrongs)] or wrongs[0]
+        return self.mistake(pair, tokens[1:], wrong, facts["verb"], facts)
+
+    def wrong_person(self, subject: Token, form: str, auxiliary: Verb) -> str | None:
+        first, third = auxiliary.present_form(Person.FIRST, Clause.MAIN), auxiliary.present_form(Person.THIRD, Clause.MAIN)
+        if subject.lower == "ik" and form == first:
+            return third
+        if (subject.lower in ("hij", "het") or self.subject(subject) and subject.lower not in SUBJECTS) and form == third:
+            return first
+        return None
 
 
 class SeparableQuestions(VerbOrder):

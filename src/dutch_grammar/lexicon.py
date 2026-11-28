@@ -1,4 +1,5 @@
 import json
+import re
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
@@ -10,6 +11,8 @@ RARE_SENSE_TAGS = {"archaic", "obsolete", "dated", "rare"}
 EXCLUDED_FORM_TAGS = {"Flanders", "archaic", "colloquial", "subjunctive", "imperative", "majestic", "dated", "obsolete"}
 CLAUSE_TAGS = {"main-clause", "subordinate-clause"}
 TEMPLATE_MARKER = "inflection-template"
+HEBBEN_DEFAULT_TEMPLATES = {"nl-conj-wk", "nl-conj-wk-cht", "nl-conj-st"}
+AUXILIARY = re.compile(r"hebben|zijn")
 GENDER_ARTICLES = {"m": "de", "f": "de", "c": "de", "p": "de", "mf": "de", "mfbysense": "de", "n": "het"}
 
 
@@ -57,6 +60,7 @@ class Verb:
     participle: str | None
     alternatives: dict[tuple[Person, Clause], tuple[str, ...]] = field(default_factory=dict)
     imperative: str | None = None
+    auxiliaries: tuple[str, ...] = ()
 
     def present_forms(self, person: Person, clause: Clause = Clause.MAIN) -> tuple[str, ...]:
         return self.alternatives.get((person, clause), ())
@@ -153,10 +157,9 @@ def parse_verb(entry: dict) -> Verb | None:
     template = conjugation_template(entry)
     if template is None:
         return None
-    particle = next(
-        (template_["args"].get("sep") for template_ in entry.get("inflection_templates", []) if template_["name"] == template),
-        None,
-    )
+    args = next((template_["args"] for template_ in entry.get("inflection_templates", []) if template_["name"] == template), {})
+    particle = args.get("sep")
+    auxiliary = args.get("aux") or ("hebben" if template in HEBBEN_DEFAULT_TEMPLATES else "")
     present, past, participle, imperative = {}, {}, None, None
     alternatives = defaultdict(list)
     for form in first_table(entry.get("forms", [])):
@@ -186,7 +189,7 @@ def parse_verb(entry: dict) -> Verb | None:
     if not present or not past:
         return None
     frozen = {key: tuple(words) for key, words in alternatives.items()}
-    return Verb(entry["word"], template, particle, present, past, participle, frozen, imperative)
+    return Verb(entry["word"], template, particle, present, past, participle, frozen, imperative, tuple(AUXILIARY.findall(auxiliary)))
 
 
 def noun_articles(entry: dict) -> set[str]:
@@ -241,3 +244,23 @@ def build_lexicon(entries: Iterable[dict]) -> Lexicon:
             if gloss := first_gloss(entry):
                 lexicon.meanings.setdefault(word, gloss)
     return lexicon
+
+
+class StaleOverrideError(ValueError):
+    pass
+
+
+def apply_overrides(lexicon: Lexicon, overrides: dict) -> None:
+    stale = []
+    for infinitive, persons in overrides.get("remove_present_forms", {}).items():
+        verbs = lexicon.verbs.get(infinitive)
+        for person_name, forms in persons.items():
+            key = (Person(person_name), Clause.MAIN)
+            current = verbs[0].alternatives.get(key, ()) if verbs else ()
+            missing = [form for form in forms if form not in current]
+            if missing:
+                stale.append(f"{infinitive} {person_name}: Wiktionary no longer lists {', '.join(missing)}")
+                continue
+            verbs[0].alternatives[key] = tuple(form for form in current if form not in forms)
+    if stale:
+        raise StaleOverrideError("Overrides that no longer apply:\n" + "\n".join(stale))

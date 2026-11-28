@@ -1,7 +1,7 @@
 import pytest
 
 from dutch_grammar.clauses import OrderChoices
-from dutch_grammar.drills import irregular_verbs, verb_drills
+from dutch_grammar.drills import simple_past_group
 from dutch_grammar.lexicon import build_lexicon
 from dutch_grammar.nt2lex import first_spread_levels, total_frequencies
 from helpers import ENTRIES, pair, verb, vocabulary
@@ -35,27 +35,25 @@ def test_a_verb_is_levelled_where_more_than_one_textbook_uses_it(nt2lex):
     assert total_frequencies(nt2lex, "WW") == {"lopen": 700, "begrijpen": 17}
 
 
-def test_only_plain_irregular_verbs_are_drilled():
+def test_simple_past_drills_cover_a1_verbs_and_irregular_ones_above():
     entries = [
         *ENTRIES,
         verb("weglopen", "nl-conj-st", ["loop weg", "loopt weg", "loop weg", "loopt weg", "lopen weg"], ("liep weg", "liepen weg"), "weggelopen", particle="weg"),
-        verb("vergeten", "nl-conj-st", ["vergeet", "vergeet", "vergeet", "vergeten"], ("vergat", "vergaten"), "vergeten"),
         verb("gelopen", "nl-conj-st", ["geloop", "geloopt", "geloop", "geloopt", "gelopen"], ("geliep", "geliepen"), "gelopen"),
         verb("zullen", "nl-conj-irr", ["zal", "zult", "zal", "zal", "zullen"], ("zou", "zouden"), "-"),
+        verb("rieken", "nl-conj-st", ["riek", "riekt", "riek", "riekt", "rieken"], ("rook", "roken"), "geroken"),
+        verb("ruiken", "nl-conj-st", ["ruik", "ruikt", "ruik", "ruikt", "ruiken"], ("rook", "roken"), "geroken"),
     ]
     words = build_lexicon(entries)
-    levels = {word: "A1" for word in ("lopen", "werken", "weglopen", "vergeten", "gelopen", "zullen", "kunnen")}
-    assert irregular_verbs(words, levels) == ["kunnen", "lopen", "vergeten"]
-
-
-def test_a_drill_is_never_below_its_rule_and_shared_pasts_lose_the_reverse_card():
-    entries = [*ENTRIES, verb("rieken", "nl-conj-st", ["riek", "riekt", "riek", "riekt", "rieken"], ("rook", "roken"), "geroken"),
-               verb("ruiken", "nl-conj-st", ["ruik", "ruikt", "ruik", "ruikt", "ruiken"], ("rook", "roken"), "geroken")]
-    words = build_lexicon(entries)
-    drills = verb_drills(words, {"lopen": "A1", "rieken": "B2", "ruiken": "A2"}, {"lopen": 9}, "A2", {}, [pair("Hij liep naar huis.")], vocabulary(words))
-    assert [(drill.infinitive, drill.level, drill.reverse) for drill in drills] == [
-        ("lopen", "A2", True), ("ruiken", "A2", False), ("rieken", "B2", False),
+    levels = {"werken": "A1", "leven": "A2", "lopen": "A1", "weglopen": "A1", "gelopen": "A1", "zullen": "A1", "rieken": "B2", "ruiken": "A2"}
+    drills = simple_past_group(words, levels, {"lopen": 9}, {}, [pair("Hij liep naar huis.")], vocabulary(words))
+    assert [(drill.infinitive, drill.level, drill.reverse, drill.rules) for drill in drills] == [
+        ("lopen", "A2", True, ("simple-past-irregular",)),
+        ("ruiken", "A2", False, ("simple-past-irregular",)),
+        ("werken", "A2", False, ("simple-past-regular",)),
+        ("rieken", "B2", False, ("simple-past-irregular",)),
     ]
+    assert drills[0].forms == "lopen · liep · liepen"
     assert drills[0].example.span == (4, 8)
 
 

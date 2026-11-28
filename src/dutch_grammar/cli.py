@@ -8,7 +8,9 @@ DATA = Path("data")
 CACHE = Path(".cache")
 BUILD = Path("build")
 QUESTIONS_PER_RULE = 100
+FORM_OVERRIDES = "form_overrides.json"
 ZIJN_HEBBEN = frozenset({"zijn", "hebben"})
+GAAN = frozenset({"gaan"})
 IRREGULAR = frozenset({"gaan", "doen", "staan", "slaan", "komen", "willen", "kunnen", "zullen", "mogen"})
 
 
@@ -31,7 +33,7 @@ def run_rules(args: argparse.Namespace) -> None:
 
 
 def load_sources(args: argparse.Namespace):
-    from dutch_grammar.lexicon import WIKTIONARY_URL, build_lexicon, read_entries
+    from dutch_grammar.lexicon import WIKTIONARY_URL, apply_overrides, build_lexicon, read_entries
     from dutch_grammar.sources import download
     from dutch_grammar.tatoeba import URLS, Files, pairs
     from dutch_grammar.vocabulary import DUOLINGO_DUTCH_URL, Vocabulary, read_lemmas
@@ -41,6 +43,7 @@ def load_sources(args: argparse.Namespace):
     tatoeba = [download(url, args.cache_dir) for url in URLS]
     print("Reading Wiktionary", file=sys.stderr)
     lexicon = build_lexicon(read_entries(wiktionary.path))
+    apply_overrides(lexicon, json.loads((DATA / FORM_OVERRIDES).read_text(encoding="utf-8")))
     vocabulary = Vocabulary(frozenset(read_lemmas(duolingo.path)), lexicon)
     print("Reading Tatoeba", file=sys.stderr)
     corpus = pairs(Files(*(item.path for item in tatoeba)))
@@ -62,7 +65,8 @@ def run_questions(args: argparse.Namespace) -> None:
         ImperativeQuestions, IrregularPresentQuestions, JijQuestions, PresentTenseQuestions, StemQuestions,
     )
     from dutch_grammar.questions import QuestionType, generate, select, to_dict
-    from dutch_grammar.verb_order import ModalQuestions, SeparableQuestions
+    from dutch_grammar.participles import KofschipQuestions, ParticipleQuestions
+    from dutch_grammar.verb_order import Mistake, ModalQuestions, PerfectQuestions, SeparableQuestions
     from dutch_grammar.text import tokenize
 
     deck_rules = read_deck_rules(args.deck_rules)
@@ -92,6 +96,13 @@ def run_questions(args: argparse.Namespace) -> None:
         ("separable-verbs", QuestionType.FIND_MISTAKE): SeparableQuestions(lexicon, vocabulary, mistakes=True),
         ("imperative", QuestionType.CHANGE_FORM): ImperativeQuestions(lexicon, vocabulary, mistakes=False),
         ("imperative", QuestionType.FIND_MISTAKE): ImperativeQuestions(lexicon, vocabulary, mistakes=True),
+        ("perfect-tense", QuestionType.ORDER): PerfectQuestions(lexicon, vocabulary, mistakes=False),
+        ("perfect-tense", QuestionType.FIND_MISTAKE): PerfectQuestions(lexicon, vocabulary, mistakes=True),
+        ("regular-participles", QuestionType.CHANGE_FORM): ParticipleQuestions(lexicon, vocabulary, mistakes=False),
+        ("regular-participles", QuestionType.FIND_MISTAKE): ParticipleQuestions(lexicon, vocabulary, mistakes=True, written=written),
+        ("t-kofschip", QuestionType.CHOOSE): KofschipQuestions(lexicon, vocabulary),
+        ("future-gaan", QuestionType.ORDER): ModalQuestions(lexicon, vocabulary, mistakes=False, verbs=GAAN),
+        ("future-gaan", QuestionType.FIND_MISTAKE): ModalQuestions(lexicon, vocabulary, mistakes=True, verbs=GAAN, kinds=(Mistake.TE, Mistake.BEFORE_OBJECT)),
         ("simple-past-regular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.REGULAR),
         ("simple-past-irregular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR),
         ("simple-past-irregular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary),
@@ -125,7 +136,7 @@ def run_questions(args: argparse.Namespace) -> None:
 def run_drills(args: argparse.Namespace) -> None:
     from dutch_grammar.clauses import CONJUNCTIONS, OrderChoices
     from dutch_grammar.deck_rules import Drill, check_rules, read_deck_rules, read_rules
-    from dutch_grammar.drills import by_level, conjugations, examples_by_verb, verb_drills
+    from dutch_grammar.drills import by_level, conjugations, examples_by_verb, participle_group, simple_past_group
     from dutch_grammar.nt2lex import LICENSE as NT2LEX_LICENSE
     from dutch_grammar.nt2lex import NT2LEX_URL, VERB_TAG, first_spread_levels, total_frequencies
     from dutch_grammar.past import PastQuestions, VerbClass
@@ -142,16 +153,19 @@ def run_drills(args: argparse.Namespace) -> None:
     lexicon, vocabulary, corpus, sources = load_sources(args)
     built = {}
     for deck_rule in deck_rules:
-        level = rules[deck_rule.dutch_fluency[0]].level
         used = {item["sentence"]["id"] for items in questions.get(deck_rule.id, {}).values() for item in items}
         for drill in deck_rule.drills:
-            if drill is Drill.IRREGULAR_VERBS:
-                found, _ = generate(corpus, PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR))
-                verbs = verb_drills(lexicon, levels, frequencies, level, examples_by_verb(found, vocabulary), corpus, vocabulary)
+            if drill is Drill.SIMPLE_PAST:
+                found = [question for kind in VerbClass for question in generate(corpus, PastQuestions(lexicon, vocabulary, kind))[0]]
+                verbs = simple_past_group(lexicon, levels, frequencies, examples_by_verb(found, vocabulary), corpus, vocabulary)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(verb) for verb in verbs]
                 print(f"{deck_rule.id}/{drill.value}: {len(verbs)} verbs {by_level(verbs)}", file=sys.stderr)
                 report("Without an example sentence", [verb.infinitive for verb in verbs if not verb.example])
-                report("Without a reverse card (past shared with another verb)", [verb.infinitive for verb in verbs if not verb.reverse])
+            elif drill is Drill.PARTICIPLES:
+                verbs = participle_group(lexicon, levels, frequencies, corpus, vocabulary)
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(verb) for verb in verbs]
+                print(f"{deck_rule.id}/{drill.value}: {len(verbs)} verbs {by_level(verbs)}", file=sys.stderr)
+                report("Without an example sentence", [verb.infinitive for verb in verbs if not verb.example])
             elif drill is Drill.CONJUGATION:
                 verbs = conjugations(lexicon, levels, frequencies, deck_rule.id)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(verb) for verb in verbs]

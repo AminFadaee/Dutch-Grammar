@@ -1,13 +1,15 @@
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass
 
-from dutch_grammar.lexicon import Clause, Lexicon, Number, Person
+from dutch_grammar.lexicon import Clause, Lexicon, Number, Person, Verb
 from dutch_grammar.nt2lex import LEVELS
+from dutch_grammar.participles import ParticipleKind, participle_kind, perfect_auxiliary
 from dutch_grammar.past import DETERMINERS, NOT_SIMPLE_PAST, VerbClass, sentence_lemma, verb_class
 from dutch_grammar.present import is_regular_present, jij_forms
 from dutch_grammar.questions import MIN_PREFERRED_WORDS, MAX_WORDS, Question, rank_key
 from dutch_grammar.tatoeba import Pair, Sentence
-from dutch_grammar.text import tokenize
+from dutch_grammar.text import Token, tokenize
 from dutch_grammar.vocabulary import Vocabulary
 
 HIGHEST_LEVEL = "B2"
@@ -16,6 +18,8 @@ DIAERESES = {"ë", "ï", "ü", "ö"}
 ZIJN_HEBBEN = frozenset({"zijn", "hebben"})
 IRREGULAR_PRESENT = frozenset({"gaan", "doen", "staan", "slaan", "komen", "willen", "kunnen", "zullen", "mogen"})
 MODALS = frozenset({"kunnen", "moeten", "willen", "mogen", "zullen"})
+SIMPLE_PAST_LEVEL = "A2"
+PARTICIPLE_LEVELS = {ParticipleKind.REGULAR: "A1", ParticipleKind.WITHOUT_GE: "A2", ParticipleKind.IRREGULAR: "A2"}
 
 
 @dataclass(frozen=True)
@@ -30,14 +34,15 @@ class Example:
 
 
 @dataclass(frozen=True)
-class VerbDrill:
+class FormDrill:
     infinitive: str
     meaning: str
-    past: str
-    past_plural: str
+    form: str
+    forms: str
     level: str
     frequency: int
     reverse: bool
+    rules: tuple[str, ...]
     example: Example | None
 
 
@@ -45,16 +50,13 @@ def higher(first: str, second: str) -> str:
     return max(first, second, key=LEVELS.index)
 
 
-def irregular_verbs(lexicon: Lexicon, levels: dict[str, str]) -> list[str]:
-    return sorted(
-        word for word, verbs in lexicon.verbs.items()
-        if word in levels
-        and LEVELS.index(levels[word]) <= LEVELS.index(HIGHEST_LEVEL)
-        and word not in NOT_SIMPLE_PAST
-        and not verbs[0].particle
-        and not {verb.infinitive for verb in lexicon.participles.get(word, [])} - {word}
-        and verb_class(verbs[0]) is VerbClass.IRREGULAR
-    )
+def drillable(lexicon: Lexicon, word: str, levels: dict[str, str]) -> Verb | None:
+    verbs = lexicon.verbs.get(word)
+    if not verbs or verbs[0].particle or word in NOT_SIMPLE_PAST or LEVELS.index(levels[word]) > LEVELS.index(HIGHEST_LEVEL):
+        return None
+    if {verb.infinitive for verb in lexicon.participles.get(word, [])} - {word}:
+        return None
+    return verbs[0]
 
 
 def examples_by_verb(questions: list[Question], vocabulary: Vocabulary) -> dict[str, list[Question]]:
@@ -64,63 +66,103 @@ def examples_by_verb(questions: list[Question], vocabulary: Vocabulary) -> dict[
     return examples
 
 
-def example(candidates: list[Question], past: str) -> Example | None:
-    chosen = next((question for question in candidates if question.facts["past"] == past), next(iter(candidates), None))
+def example(candidates: list[Question], form: str) -> Example | None:
+    chosen = next((question for question in candidates if question.facts.get("past") == form), next(iter(candidates), None))
     return Example.of(chosen) if chosen else None
 
 
-def loose_examples(corpus: list[Pair], lexicon: Lexicon, vocabulary: Vocabulary, verbs: dict[str, str]) -> dict[str, Example]:
-    owners = {
-        past: verb for past, verb in verbs.items()
-        if {reading.verb.infinitive for reading in lexicon.pasts.get(past, []) if not reading.verb.particle} == {verb}
-        and past not in lexicon.participles
-    }
+def loose_examples(
+    corpus: list[Pair], lexicon: Lexicon, vocabulary: Vocabulary, forms: dict[str, str], owner: Callable[[list[Token], int], str | None],
+) -> dict[str, Example]:
     found = {}
     for pair in corpus:
         tokens = tokenize(pair.dutch.text)
         if not MIN_PREFERRED_WORDS <= len(tokens) <= MAX_WORDS:
             continue
         for index, token in enumerate(tokens):
-            verb = owners.get(token.lower)
-            if verb and sentence_lemma(lexicon.pasts[token.lower], tokens, index) != verb:
+            verb = forms.get(token.lower)
+            if verb is None or owner(tokens, index) != verb or (index > 0 and tokens[index - 1].lower in DETERMINERS):
                 continue
-            if verb and not (index > 0 and tokens[index - 1].lower in DETERMINERS):
-                key = (vocabulary.unknown(tokens), len(tokens), pair.dutch.id)
-                if verb not in found or key < found[verb][0]:
-                    found[verb] = (key, Example(pair.dutch, pair.translation, (token.start, token.end)))
+            key = (vocabulary.unknown(tokens), len(tokens), pair.dutch.id)
+            if verb not in found or key < found[verb][0]:
+                found[verb] = (key, Example(pair.dutch, pair.translation, (token.start, token.end)))
     return {verb: example for verb, (_, example) in found.items()}
 
 
-def verb_drills(
-    lexicon: Lexicon,
-    levels: dict[str, str],
-    frequencies: dict[str, int],
-    rule_level: str,
-    examples: dict[str, list[Question]],
-    corpus: list[Pair],
-    vocabulary: Vocabulary,
-) -> list[VerbDrill]:
-    words = irregular_verbs(lexicon, levels)
-    pasts = {word: lexicon.verbs[word][0].past_form(Number.SINGULAR, Clause.MAIN) for word in words}
+def ordered(drills: list[FormDrill]) -> list[FormDrill]:
+    return sorted(drills, key=lambda drill: (LEVELS.index(drill.level), -drill.frequency, drill.infinitive))
+
+
+def simple_past_group(
+    lexicon: Lexicon, levels: dict[str, str], frequencies: dict[str, int], examples: dict[str, list[Question]], corpus: list[Pair], vocabulary: Vocabulary,
+) -> list[FormDrill]:
+    chosen = {}
+    for word, level in levels.items():
+        verb = drillable(lexicon, word, levels)
+        kind = verb_class(verb) if verb else None
+        if kind is None or (kind is VerbClass.REGULAR and level != FIRST_LEVEL):
+            continue
+        chosen[word] = (verb, kind)
+    pasts = {word: verb.past_form(Number.SINGULAR, Clause.MAIN) for word, (verb, _) in chosen.items()}
     shared = Counter(pasts.values())
-    missing = {past: word for word, past in pasts.items() if not examples.get(word)}
-    fallback = loose_examples(corpus, lexicon, vocabulary, missing)
-    return [
-        VerbDrill(
-            word,
-            lexicon.meanings.get(word, ""),
-            pasts[word],
-            lexicon.verbs[word][0].past_form(Number.PLURAL, Clause.MAIN),
-            higher(rule_level, levels[word]),
-            frequencies.get(word, 0),
-            shared[pasts[word]] == 1,
+    unique_owner = lambda tokens, index: owner_of_past(lexicon, tokens, index)
+    fallback = loose_examples(corpus, lexicon, vocabulary, {past: word for word, past in pasts.items() if not examples.get(word)}, unique_owner)
+    return ordered([
+        FormDrill(
+            word, lexicon.meanings.get(word, ""), pasts[word],
+            f"{word} · {pasts[word]} · {verb.past_form(Number.PLURAL, Clause.MAIN)}",
+            higher(SIMPLE_PAST_LEVEL, levels[word]), frequencies.get(word, 0),
+            kind is VerbClass.IRREGULAR and shared[pasts[word]] == 1,
+            (f"simple-past-{kind.value}",),
             example(examples.get(word, []), pasts[word]) or fallback.get(word),
         )
-        for word in sorted(words, key=lambda word: (LEVELS.index(higher(rule_level, levels[word])), -frequencies.get(word, 0), word))
-    ]
+        for word, (verb, kind) in chosen.items()
+    ])
 
 
-def by_level(drills: list[VerbDrill]) -> dict[str, int]:
+def owner_of_past(lexicon: Lexicon, tokens: list[Token], index: int) -> str | None:
+    readings = lexicon.pasts.get(tokens[index].lower, [])
+    plain = {reading.verb.infinitive for reading in readings if not reading.verb.particle}
+    if len(plain) != 1 or tokens[index].lower in lexicon.participles:
+        return None
+    lemma = sentence_lemma(readings, tokens, index)
+    return lemma if lemma in plain else None
+
+
+def auxiliary_forms(verb: Verb, participle: str) -> str:
+    third = {"hebben": "heeft", "zijn": "is"}
+    return f"{'/'.join(third[auxiliary] for auxiliary in verb.auxiliaries) or 'heeft'} {participle}"
+
+
+def participle_group(lexicon: Lexicon, levels: dict[str, str], frequencies: dict[str, int], corpus: list[Pair], vocabulary: Vocabulary) -> list[FormDrill]:
+    chosen = {}
+    for word, level in levels.items():
+        verb = drillable(lexicon, word, levels)
+        kind = participle_kind(verb) if verb else None
+        if kind is None or (kind is not ParticipleKind.IRREGULAR and level != FIRST_LEVEL):
+            continue
+        chosen[word] = (verb, kind)
+    participles = {verb.participle: word for word, (verb, _) in chosen.items()}
+    found = loose_examples(corpus, lexicon, vocabulary, participles, lambda tokens, index: owner_of_participle(lexicon, tokens, index))
+    return ordered([
+        FormDrill(
+            word, lexicon.meanings.get(word, ""), verb.participle, f"{word} · {auxiliary_forms(verb, verb.participle)}",
+            higher(PARTICIPLE_LEVELS[kind], levels[word]), frequencies.get(word, 0), False,
+            (kind.value, "perfect-tense", "hebben-or-zijn"), found.get(word),
+        )
+        for word, (verb, kind) in chosen.items()
+    ])
+
+
+def owner_of_participle(lexicon: Lexicon, tokens: list[Token], index: int) -> str | None:
+    verbs = {verb.infinitive: verb for verb in lexicon.participles.get(tokens[index].lower, []) if not verb.particle}
+    if len(verbs) != 1 or tokens[index].lower in lexicon.pasts:
+        return None
+    verb = next(iter(verbs.values()))
+    return verb.infinitive if perfect_auxiliary(lexicon, tokens[:index]) in verb.auxiliaries else None
+
+
+def by_level(drills: list) -> dict[str, int]:
     counts = defaultdict(int)
     for drill in drills:
         counts[drill.level] += 1

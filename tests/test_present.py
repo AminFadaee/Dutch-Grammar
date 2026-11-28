@@ -1,7 +1,7 @@
 import pytest
 
 from dutch_grammar.drills import conjugation_cells, conjugations
-from dutch_grammar.lexicon import Person, build_lexicon
+from dutch_grammar.lexicon import build_lexicon
 from dutch_grammar.present import (
     ImperativeQuestions, IrregularPresentQuestions, JijQuestions, PresentTenseQuestions, StemQuestions, jij_forms, stem_candidates,
 )

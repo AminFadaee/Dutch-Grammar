@@ -11,9 +11,9 @@ class StaleRuleError(ValueError):
     pass
 
 
-@dataclass(frozen=True)
 class Drill(Enum):
-    IRREGULAR_VERBS = "irregular-verbs"
+    SIMPLE_PAST = "simple-past"
+    PARTICIPLES = "participles"
     CONJUNCTIONS = "conjunctions"
     CONJUGATION = "conjugation"
 

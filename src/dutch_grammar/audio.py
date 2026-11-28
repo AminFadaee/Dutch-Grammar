@@ -84,10 +84,11 @@ def build_audio(texts: list[str], directory: Path, speaker: Speaker) -> Built:
 def texts_to_speak(questions: dict, drills: dict) -> list[str]:
     texts = [item["sentence"]["text"] for types in questions.values() for items in types.values() for item in items]
     for built in drills.values():
-        for verb in built.get("irregular-verbs", []):
-            texts += [verb["infinitive"], verb["past"]]
-            if verb.get("example"):
-                texts.append(verb["example"]["sentence"]["text"])
+        for group in ("simple-past", "participles"):
+            for item in built.get(group, []):
+                texts += [item["infinitive"], item["form"]]
+                if item.get("example"):
+                    texts.append(item["example"]["sentence"]["text"])
         for items in built.get("conjunctions", {}).values():
             texts += [item["sentence"]["text"] for item in items]
         for verb in built.get("conjugation", []):

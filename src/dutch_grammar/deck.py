@@ -17,7 +17,7 @@ FORMS_DECK_NAME = f"{DECK_NAME}::Forms"
 DECK_ID = 1_764_327_601
 MODEL_ID = 1_764_327_602
 FORMS_DECK_ID = 1_764_327_603
-VERB_MODEL_ID = 1_764_327_604
+FORM_MODEL_ID = 1_764_327_604
 CONJUGATION_DECK_ID = 1_764_327_605
 CONJUGATION_MODEL_ID = 1_764_327_606
 CONJUGATION_DECK_NAME = f"{FORMS_DECK_NAME}::Conjugation"
@@ -53,9 +53,9 @@ AUDIO_DIR = "audio"
 MEDIA_PREFIX = "dg"
 TATOEBA_SENTENCE = "https://tatoeba.org/en/sentences/show/{}"
 CONJUNCTION_INSTRUCTION = "Choose the word order."
-VERB_FIELDS = (
-    "Infinitive", "Key", "Rule", "Level", "Meaning", "Past", "PastPlural", "Reverse", "Sentence", "SentenceTranslation", "Source",
-    "InfinitiveAudio", "PastAudio", "SentenceAudio",
+FORM_FIELDS = (
+    "Infinitive", "Key", "Rule", "Level", "Meaning", "Label", "Form", "Forms", "Reverse", "Sentence", "SentenceTranslation", "Source",
+    "InfinitiveAudio", "FormAudio", "SentenceAudio",
 )
 PLAYER = (
     '<button class="play" onclick="var a = this.nextElementSibling; a.currentTime = 0; a.play()">▶</button>'
@@ -100,9 +100,9 @@ MODEL = genanki.Model(
 )
 
 
-VERB_HEADER = '<div class="rule">{{Rule}}<span class="level">{{Level}}</span></div>'
-VERB_DETAILS = (
-    '<hr id="answer"><div class="forms">{{Infinitive}} · {{Past}} · {{PastPlural}}</div>'
+FORM_HEADER = '<div class="rule">{{Rule}}<span class="level">{{Level}}</span></div>'
+FORM_DETAILS = (
+    '<hr id="answer"><div class="forms">{{Forms}}</div>'
     '{{#Meaning}}<div class="meaning">{{Meaning}}</div>{{/Meaning}}'
     '{{#Sentence}}<div class="sentence">{{#SentenceAudio}}' + PLAYER + '{{SentenceAudio}}{{/SentenceAudio}}'
     '<span>{{Sentence}}</span></div><div class="translation">{{SentenceTranslation}}</div>'
@@ -114,27 +114,40 @@ def labelled(label: str, value: str) -> str:
     return f'<div class="label">{label}</div>{value}'
 
 
-VERB_MODEL = genanki.Model(
-    VERB_MODEL_ID,
+FORM_MODEL = genanki.Model(
+    FORM_MODEL_ID,
     f"{DECK_NAME} verb forms",
-    fields=[{"name": name} for name in VERB_FIELDS],
+    fields=[{"name": name} for name in FORM_FIELDS],
     templates=[
         {
-            "name": "Simple past",
-            "qfmt": VERB_HEADER + labelled("Infinitive", '<div class="word">{{Infinitive}}</div>{{InfinitiveAudio}}')
-            + labelled("Simple past · singular", '<div class="typed">{{type:Past}}</div>'),
-            "afmt": "{{FrontSide}}{{PastAudio}}" + VERB_DETAILS,
+            "name": "Form",
+            "qfmt": FORM_HEADER + labelled("Infinitive", '<div class="word">{{Infinitive}}</div>{{InfinitiveAudio}}')
+            + labelled("{{Label}}", '<div class="typed">{{type:Form}}</div>'),
+            "afmt": "{{FrontSide}}{{FormAudio}}" + FORM_DETAILS,
         },
         {
             "name": "Infinitive",
-            "qfmt": "{{#Reverse}}" + VERB_HEADER + labelled("Simple past", '<div class="word">{{Past}}</div>{{PastAudio}}')
+            "qfmt": "{{#Reverse}}" + FORM_HEADER + labelled("{{Label}}", '<div class="word">{{Form}}</div>{{FormAudio}}')
             + labelled("Infinitive", '<div class="typed">{{type:Infinitive}}</div>') + "{{/Reverse}}",
-            "afmt": "{{FrontSide}}{{InfinitiveAudio}}" + VERB_DETAILS,
+            "afmt": "{{FrontSide}}{{InfinitiveAudio}}" + FORM_DETAILS,
         },
     ],
     css=template("card.css"),
     sort_field_index=0,
 )
+
+
+@dataclass(frozen=True)
+class FormGroup:
+    deck_id: int
+    deck_name: str
+    label: str
+
+
+FORM_GROUPS = {
+    Drill.SIMPLE_PAST: FormGroup(1_764_327_607, f"{FORMS_DECK_NAME}::Simple past", "Simple past · singular"),
+    Drill.PARTICIPLES: FormGroup(1_764_327_608, f"{FORMS_DECK_NAME}::Past participles", "Past participle"),
+}
 
 
 def conjugation_side(name: str) -> str:
@@ -228,28 +241,29 @@ def highlighted(text: str, span: list[int]) -> str:
     return f"{html.escape(text[:start])}<b>{html.escape(text[start:end])}</b>{html.escape(text[end:])}"
 
 
-def verb_note(deck_rule: DeckRule, rule: Rule, verb: dict, aliases: dict[str, str], media: MediaLibrary) -> tuple[str, genanki.Note]:
-    key = f"{deck_rule.id}/verb/{verb['infinitive']}"
-    example = verb.get("example")
+def form_note(drill: Drill, item: dict, rules: dict[str, Rule], aliases: dict[str, str], media: MediaLibrary) -> tuple[str, genanki.Note]:
+    key = f"{drill.value}/{item['infinitive']}"
+    example = item.get("example")
+    rule = rules[item["rules"][0]]
     fields = {
-        "Infinitive": html.escape(verb["infinitive"]),
+        "Infinitive": html.escape(item["infinitive"]),
         "Key": key,
         "Rule": html.escape(rule.title),
-        "Level": verb["level"],
-        "Meaning": html.escape(verb["meaning"]),
-        "Past": html.escape(verb["past"]),
-        "PastPlural": html.escape(verb["past_plural"]),
-        "Reverse": "1" if verb["reverse"] else "",
+        "Level": item["level"],
+        "Meaning": html.escape(item["meaning"]),
+        "Label": FORM_GROUPS[drill].label,
+        "Form": html.escape(item["form"]),
+        "Forms": html.escape(item["forms"]),
+        "Reverse": "1" if item["reverse"] else "",
         "Sentence": highlighted(example["sentence"]["text"], example["span"]) if example else "",
         "SentenceTranslation": html.escape(example["translation"]["text"]) if example else "",
         "Source": f'<a href="{TATOEBA_SENTENCE.format(example["sentence"]["id"])}">Tatoeba</a>' if example else "",
-        "InfinitiveAudio": media.sound(verb["infinitive"]),
-        "PastAudio": media.sound(verb["past"]),
+        "InfinitiveAudio": media.sound(item["infinitive"]),
+        "FormAudio": media.sound(item["form"]),
         "SentenceAudio": media.player(example["sentence"]["text"]) if example else "",
     }
-    tags = [tag(LEVEL_TAGS, verb["level"]), tag(CHAPTER_TAGS, rule.chapter), tag(RULE_TAGS, deck_rule.id)]
-    note = genanki.Note(model=VERB_MODEL, fields=[fields[name] for name in VERB_FIELDS], guid=note_guid(key, aliases), tags=tags)
-    return key, note
+    tags = [tag(LEVEL_TAGS, item["level"]), tag(CHAPTER_TAGS, rule.chapter), *(tag(RULE_TAGS, slug) for slug in item["rules"])]
+    return key, genanki.Note(model=FORM_MODEL, fields=[fields[name] for name in FORM_FIELDS], guid=note_guid(key, aliases), tags=tags)
 
 
 def conjunction_note(
@@ -366,6 +380,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     deck = genanki.Deck(DECK_ID, DECK_NAME, description())
     forms = genanki.Deck(FORMS_DECK_ID, FORMS_DECK_NAME)
     conjugation = genanki.Deck(CONJUGATION_DECK_ID, CONJUGATION_DECK_NAME)
+    groups = {drill: genanki.Deck(group.deck_id, group.deck_name) for drill, group in FORM_GROUPS.items()}
     keys = []
     for deck_rule in ordered(deck_rules, rules):
         found = questions.get(deck_rule.id, {})
@@ -388,8 +403,13 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     for deck_rule in ordered(deck_rules, rules):
         sources = [rules[slug] for slug in deck_rule.dutch_fluency]
         built = drills.get(deck_rule.id, {})
-        notes = [verb_note(deck_rule, sources[0], verb, aliases, media) for verb in built.get(Drill.IRREGULAR_VERBS.value, [])]
-        notes += [
+        for drill in FORM_GROUPS:
+            for item in built.get(drill.value, []):
+                key, note = form_note(drill, item, rules, aliases, media)
+                note.due = len(keys)
+                groups[drill].add_note(note)
+                keys.append(key)
+        notes = [
             note for conjunction, items in built.get(Drill.CONJUNCTIONS.value, {}).items()
             if (note := conjunction_note(deck_rule, sources, conjunction, items, aliases, media))
         ]
@@ -406,7 +426,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     removed = [key for key in recorded if key not in keys and key not in aliases]
     (data_dir / NOTE_KEYS).write_text(json.dumps(sorted(set(recorded) | set(keys)), indent=2) + "\n", encoding="utf-8")
     build_dir.mkdir(parents=True, exist_ok=True)
-    package = genanki.Package([deck, forms, conjugation])
+    package = genanki.Package([deck, forms, conjugation, *groups.values()])
     package.media_files = sorted(media.files)
     package.write_to_file(output)
     return Built(len(keys), removed, len(media.silent))

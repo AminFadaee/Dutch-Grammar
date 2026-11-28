@@ -140,3 +140,9 @@ def test_markdown_becomes_simple_html_without_links():
     assert to_html("## Watch out\n\n- Not: _x_ <b>. Say: [y](https://example.com).\n\n| **A** | b |\n|---|---|") == (
         "<h4>Watch out</h4><ul><li>Not: <i>x</i> &lt;b&gt;. Say: y.</li></ul><table><tr><td><b>A</b></td><td>b</td></tr></table>"
     )
+
+
+def test_drill_kinds_are_distinct():
+    from dutch_grammar.deck_rules import Drill
+    assert len(set(Drill)) == len(Drill.__members__)
+    assert Drill.SIMPLE_PAST != Drill.PARTICIPLES
