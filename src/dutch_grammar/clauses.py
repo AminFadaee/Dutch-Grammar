@@ -1,0 +1,144 @@
+import random
+import re
+from dataclasses import dataclass
+
+from dutch_grammar.lexicon import Lexicon, Person
+from dutch_grammar.past import SUBJECTS
+from dutch_grammar.questions import GAP, Question
+from dutch_grammar.tatoeba import Pair
+from dutch_grammar.text import Token, replace, tokenize
+
+CONJUNCTIONS = ("dat", "omdat", "als", "toen", "terwijl", "hoewel", "of")
+AFTER_A_VERB_ONLY = {"dat"}
+PERFECT_AUXILIARIES = {"hebben", "zijn"}
+AMBIGUOUS_NUMBER = {"ze", "zij"}
+CLAUSE_END = re.compile(r"[,.!?;:]")
+WORD = re.compile(r"^[^\W\d_]+$")
+MIN_WORDS, MAX_WORDS = 3, 6
+MAX_CLUSTER = 3
+SHUFFLES = 50
+
+
+@dataclass(frozen=True)
+class Clause:
+    conjunction: Token
+    start: int
+    end: int
+    words: list[Token]
+    finite: Token
+    accept: tuple[str, ...]
+
+
+class ClauseFinder:
+    def __init__(self, lexicon: Lexicon, conjunctions: tuple[str, ...] = CONJUNCTIONS):
+        self.lexicon = lexicon
+        self.conjunctions = conjunctions
+
+    def find(self, pair: Pair) -> Clause | None:
+        tokens = tokenize(pair.dutch.text)
+        for index, token in enumerate(tokens):
+            if token.lower in self.conjunctions and (clause := self.clause(pair.dutch.text, tokens, index)):
+                return clause
+        return None
+
+    def clause(self, text: str, tokens: list[Token], index: int) -> Clause | None:
+        conjunction = tokens[index]
+        if conjunction.lower in AFTER_A_VERB_ONLY and not (index > 0 and self.is_verb(tokens[index - 1].lower)):
+            return None
+        end = CLAUSE_END.search(text, conjunction.end)
+        end = end.start() if end else len(text)
+        if index == 0 and text[end:end + 1] != ",":
+            return None
+        words = [token for token in tokens[index + 1:] if token.end <= end]
+        if not MIN_WORDS <= len(words) <= MAX_WORDS or words[0].lower not in SUBJECTS:
+            return None
+        if any(token.lower in CONJUNCTIONS or not WORD.match(token.text) for token in words):
+            return None
+        start = words[0].start
+        if text[start:end].split() != [token.text for token in words]:
+            return None
+        plural_subject = SUBJECTS[words[0].lower] is Person.PLURAL or words[0].lower in AMBIGUOUS_NUMBER
+        cluster = self.final_cluster(words, plural_subject)
+        if cluster is None:
+            return None
+        finite = next(token for token in cluster if self.definitely_finite(token.lower, plural_subject))
+        answer = " ".join(token.text for token in words)
+        return Clause(conjunction, start, end, words, finite, (answer, *self.alternatives(words, cluster)))
+
+    def is_verb(self, word: str) -> bool:
+        return self.lexicon.is_finite(word) or word in self.lexicon.participles
+
+    def definitely_finite(self, word: str, plural_subject: bool) -> bool:
+        if word in self.lexicon.pasts:
+            return True
+        return any(plural_subject or reading.person is not Person.PLURAL for reading in self.lexicon.presents.get(word, []))
+
+    def final_cluster(self, words: list[Token], plural_subject: bool) -> list[Token] | None:
+        size = 0
+        while size < len(words) - 1 and self.is_verb(words[len(words) - 1 - size].lower):
+            size += 1
+        if not 1 <= size <= MAX_CLUSTER:
+            return None
+        body, cluster = words[:-size], words[-size:]
+        if any(self.definitely_finite(token.lower, False) for token in body[1:]):
+            return None
+        if not any(self.definitely_finite(token.lower, plural_subject) for token in cluster):
+            return None
+        return cluster
+
+    def alternatives(self, words: list[Token], cluster: list[Token]) -> list[str]:
+        if len(cluster) != 2:
+            return []
+        first, second = (token.lower for token in cluster)
+        participle, auxiliary = (first, second) if first in self.lexicon.participles else (second, first)
+        readings = self.lexicon.presents.get(auxiliary, []) + self.lexicon.pasts.get(auxiliary, [])
+        if participle not in self.lexicon.participles or not {reading.verb.infinitive for reading in readings} & PERFECT_AUXILIARIES:
+            return []
+        swapped = [*words[:-2], cluster[1], cluster[0]]
+        return [" ".join(token.text for token in swapped)]
+
+
+class ClauseQuestions(ClauseFinder):
+    def __call__(self, pair: Pair) -> Question | None:
+        clause = self.find(pair)
+        if clause is None:
+            return None
+        shuffled = shuffle([token.text for token in clause.words], set(clause.accept), pair.dutch.id)
+        if shuffled is None:
+            return None
+        question = replace(pair.dutch.text, clause.start, clause.end, GAP)
+        return Question(
+            pair.dutch, pair.translation, question, (clause.start, clause.start + len(GAP)), clause.accept,
+            group=clause.conjunction.lower, words=tuple(shuffled), facts={"conjunction": clause.conjunction.lower},
+        )
+
+
+class OrderChoices(ClauseFinder):
+    def __init__(self, lexicon: Lexicon, conjunction: str):
+        super().__init__(lexicon, (conjunction,))
+
+    def __call__(self, pair: Pair) -> Question | None:
+        clause = self.find(pair)
+        if clause is None:
+            return None
+        subject, *rest = clause.words
+        main_order = " ".join(token.text for token in [subject, clause.finite, *(token for token in rest if token is not clause.finite)])
+        if main_order in clause.accept:
+            return None
+        options = [clause.accept[0], main_order]
+        random.Random(pair.dutch.id).shuffle(options)
+        question = replace(pair.dutch.text, clause.start, clause.end, GAP)
+        return Question(
+            pair.dutch, pair.translation, question, (clause.start, clause.start + len(GAP)), clause.accept,
+            group=clause.finite.lower, options=tuple(options), facts={"conjunction": clause.conjunction.lower, "wrong": main_order},
+        )
+
+
+def shuffle(words: list[str], accepted: set[str], seed: int) -> list[str] | None:
+    generator = random.Random(seed)
+    for _ in range(SHUFFLES):
+        candidate = words[:]
+        generator.shuffle(candidate)
+        if " ".join(candidate) not in accepted:
+            return candidate
+    return None

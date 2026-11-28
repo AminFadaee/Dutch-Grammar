@@ -1,0 +1,70 @@
+.card {
+  --text: #1d1d1f; --muted: #8a8a8e; --accent: #0a66c2; --line: #d8d8dd; --soft: #505055; --background: #fdfdfd;
+  --right: #1a7f37; --wrong: #c62828; --chip: #eef3fa;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center;
+  color: var(--text); background: var(--background); padding: 12px 8px;
+}
+.nightMode.card, .night_mode .card, .card.night_mode {
+  --text: #e8e8ea; --muted: #9a9aa0; --accent: #6cb2ff; --line: #3a3a3f; --soft: #bdbdc2; --background: #1e1e20;
+  --right: #5fd17a; --wrong: #ff7b72; --chip: #2a3340;
+}
+.rule { font-size: 13px; color: var(--muted); }
+.level { font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
+.instruction { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 14px 0 10px; }
+.sentence { font-size: 24px; line-height: 1.6; max-width: 30em; margin: 0 auto; }
+.sentence u.target { text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sentence b { color: var(--accent); }
+.gap { color: var(--accent); font-weight: 600; }
+.gap.filled { border-bottom: 2px solid var(--accent); }
+.slot { display: inline-block; min-width: 4em; border-bottom: 2px solid var(--accent); padding: 0 2px; }
+.pool, .options { margin-top: 18px; }
+button.chip, button.option {
+  font: inherit; font-size: 20px; margin: 4px; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--chip); color: var(--text);
+}
+.slot button.chip { font-size: 22px; margin: 2px; padding: 2px 8px; }
+button.option { min-width: 5em; }
+button.option.chosen { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+input.typed {
+  width: min(90%, 360px); font-size: 22px; padding: 6px 10px; margin-top: 18px; text-align: center;
+  border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text);
+}
+.response { font-size: 18px; margin-top: 12px; }
+.response.right { color: var(--right); }
+.response.wrong { color: var(--wrong); }
+hr#answer { border: none; border-top: 1px solid var(--line); width: min(60%, 360px); margin: 16px auto; }
+.answer { font-size: 22px; }
+.also { font-size: 15px; color: var(--soft); margin-top: 6px; }
+.translation { font-size: 16px; color: var(--soft); max-width: 32em; margin: 8px auto 0; }
+.explanation { font-size: 15px; line-height: 1.5; text-align: left; max-width: 32em; margin: 22px auto 0; color: var(--soft); }
+.source { font-size: 12px; color: var(--muted); margin-top: 12px; }
+.source a { color: var(--muted); }
+.explanation p { margin: 0 0 8px; }
+.explanation details { margin-top: 6px; }
+.explanation summary {
+  display: inline-block; cursor: pointer; list-style: none; font-size: 13px; color: var(--accent);
+  border: 1px solid var(--line); border-radius: 12px; padding: 2px 12px;
+}
+.explanation summary::-webkit-details-marker { display: none; }
+.explanation details[open] summary { margin-bottom: 4px; }
+.explanation h4 { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+.explanation blockquote { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--accent); }
+.explanation ul { margin: 0 0 8px; padding-left: 20px; }
+.explanation li { margin-bottom: 4px; }
+.explanation table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.explanation td { padding: 4px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+.explanation td + td { color: var(--muted); }
+.explanation summary .less, .explanation details[open] summary .more { display: none; }
+.explanation details[open] summary .less { display: inline; }
+.fix { margin-top: 10px; }
+.label { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 4px; }
+.word { font-size: 32px; font-weight: 600; }
+.forms { font-size: 20px; color: var(--soft); }
+.meaning { font-size: 18px; color: var(--accent); margin-top: 6px; }
+.typed { margin-top: 4px; }
+input#typeans {
+  width: min(90%, 360px); font-size: 22px; padding: 6px 10px; text-align: center;
+  border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text);
+}
+code#typeans { font-family: inherit; font-size: 22px; }
+.sentence + .translation { margin-top: 4px; }

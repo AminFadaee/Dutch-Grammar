@@ -1,0 +1,225 @@
+import json
+from collections import defaultdict
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass, field
+from enum import Enum
+from pathlib import Path
+
+WIKTIONARY_URL = "https://kaikki.org/dictionary/Dutch/kaikki.org-dictionary-Dutch.jsonl"
+RARE_SENSE_TAGS = {"archaic", "obsolete", "dated", "rare"}
+EXCLUDED_FORM_TAGS = {"Flanders", "archaic", "colloquial", "subjunctive", "imperative", "majestic", "dated", "obsolete"}
+CLAUSE_TAGS = {"main-clause", "subordinate-clause"}
+TEMPLATE_MARKER = "inflection-template"
+GENDER_ARTICLES = {"m": "de", "f": "de", "c": "de", "p": "de", "mf": "de", "mfbysense": "de", "n": "het"}
+
+
+class Person(Enum):
+    FIRST = "1sg"
+    SECOND = "2sg"
+    SECOND_INVERTED = "2sg-inverted"
+    FORMAL = "formal"
+    THIRD = "3sg"
+    PLURAL = "pl"
+
+
+class Clause(Enum):
+    MAIN = "main"
+    SUBORDINATE = "subordinate"
+
+
+class Number(Enum):
+    SINGULAR = "singular"
+    PLURAL = "plural"
+
+
+PRESENT_TAGS = {
+    frozenset({"first-person", "present", "singular"}): Person.FIRST,
+    frozenset({"present", "second-person", "singular"}): Person.SECOND,
+    frozenset({"formal", "present", "second-person", "singular"}): Person.FORMAL,
+    frozenset({"present", "singular", "third-person"}): Person.THIRD,
+    frozenset({"plural", "present"}): Person.PLURAL,
+}
+PAST_TAGS = {
+    frozenset({"first-person", "past", "singular"}): Number.SINGULAR,
+    frozenset({"past", "plural"}): Number.PLURAL,
+}
+PARTICIPLE_TAGS = frozenset({"participle", "past"})
+
+
+@dataclass(frozen=True)
+class Verb:
+    infinitive: str
+    template: str
+    particle: str | None
+    present: dict[tuple[Person, Clause], str]
+    past: dict[tuple[Number, Clause], str]
+    participle: str | None
+
+    def present_form(self, person: Person, clause: Clause) -> str | None:
+        return self.present.get((person, clause))
+
+    def past_form(self, number: Number, clause: Clause) -> str | None:
+        return self.past.get((number, clause))
+
+    @property
+    def stem(self) -> str | None:
+        return self.present_form(Person.FIRST, Clause.MAIN)
+
+    @property
+    def base(self) -> str:
+        return self.infinitive.removeprefix(self.particle) if self.particle else self.infinitive
+
+
+@dataclass(frozen=True)
+class Reading:
+    verb: Verb
+    clause: Clause
+    person: Person | None = None
+    number: Number | None = None
+
+
+@dataclass
+class Lexicon:
+    verbs: dict[str, list[Verb]] = field(default_factory=lambda: defaultdict(list))
+    articles: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
+    parts_of_speech: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
+    lemmas: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
+    plurals: set[str] = field(default_factory=set)
+    pasts: dict[str, list[Reading]] = field(default_factory=lambda: defaultdict(list))
+    presents: dict[str, list[Reading]] = field(default_factory=lambda: defaultdict(list))
+    participles: dict[str, list[Verb]] = field(default_factory=lambda: defaultdict(list))
+    meanings: dict[str, str] = field(default_factory=dict)
+
+    def add_verb(self, verb: Verb) -> None:
+        self.verbs[verb.infinitive].append(verb)
+        for (number, clause), form in verb.past.items():
+            self.pasts[form].append(Reading(verb, clause, number=number))
+        for (person, clause), form in verb.present.items():
+            self.presents[form].append(Reading(verb, clause, person=person))
+        if verb.participle:
+            self.participles[verb.participle].append(verb)
+
+    def article(self, noun: str) -> str | None:
+        articles = self.articles.get(noun, set())
+        return next(iter(articles)) if len(articles) == 1 else None
+
+    def is_finite(self, word: str) -> bool:
+        return word in self.pasts or word in self.presents
+
+
+def is_rare(entry: dict) -> bool:
+    senses = [sense for sense in entry.get("senses", []) if not sense.get("form_of")]
+    return bool(senses) and all(set(sense.get("tags", [])) & RARE_SENSE_TAGS for sense in senses)
+
+
+def is_form_of(entry: dict) -> bool:
+    senses = entry.get("senses", [])
+    return bool(senses) and all(sense.get("form_of") for sense in senses)
+
+
+def first_table(forms: list[dict]) -> Iterator[dict]:
+    markers = 0
+    for form in forms:
+        if TEMPLATE_MARKER in form.get("tags", []):
+            markers += 1
+            if markers > 1:
+                return
+            continue
+        if markers:
+            yield form
+
+
+def clauses_of(tags: set[str]) -> tuple[Clause, ...]:
+    if "main-clause" in tags:
+        return (Clause.MAIN,)
+    if "subordinate-clause" in tags:
+        return (Clause.SUBORDINATE,)
+    return (Clause.MAIN, Clause.SUBORDINATE)
+
+
+def conjugation_template(entry: dict) -> str | None:
+    return next((template["name"] for template in entry.get("inflection_templates", []) if template["name"].startswith("nl-conj")), None)
+
+
+def parse_verb(entry: dict) -> Verb | None:
+    template = conjugation_template(entry)
+    if template is None:
+        return None
+    particle = next(
+        (template_["args"].get("sep") for template_ in entry.get("inflection_templates", []) if template_["name"] == template),
+        None,
+    )
+    present, past, participle = {}, {}, None
+    for form in first_table(entry.get("forms", [])):
+        tags = set(form.get("tags", []))
+        if tags & EXCLUDED_FORM_TAGS:
+            continue
+        word = form["form"].split()[0]
+        core = frozenset(tags - CLAUSE_TAGS)
+        for clause in clauses_of(tags):
+            if (person := PRESENT_TAGS.get(core)) is not None:
+                present.setdefault((person, clause), word)
+                if person is Person.SECOND:
+                    inverted = present.get((Person.SECOND, clause), word).removesuffix("t")
+                    if word == inverted:
+                        present.setdefault((Person.SECOND_INVERTED, clause), word)
+            elif (number := PAST_TAGS.get(core)) is not None:
+                past.setdefault((number, clause), word)
+            elif core == PARTICIPLE_TAGS and participle is None:
+                participle = word
+    for clause in Clause:
+        if (Person.SECOND_INVERTED, clause) not in present and (Person.FIRST, clause) in present:
+            present[(Person.SECOND_INVERTED, clause)] = present[(Person.FIRST, clause)]
+    if not present or not past:
+        return None
+    return Verb(entry["word"], template, particle, present, past, participle)
+
+
+def noun_articles(entry: dict) -> set[str]:
+    for template in entry.get("head_templates", []):
+        if template["name"] == "nl-noun":
+            genders = template["args"].get("1", "").split(",")
+            return {GENDER_ARTICLES[gender.strip()] for gender in genders if gender.strip() in GENDER_ARTICLES}
+    return set()
+
+
+def first_gloss(entry: dict) -> str | None:
+    for sense in entry.get("senses", []):
+        if not sense.get("form_of") and not set(sense.get("tags", [])) & RARE_SENSE_TAGS and sense.get("glosses"):
+            return sense["glosses"][0]
+    return None
+
+
+def read_entries(path: Path) -> Iterator[dict]:
+    with path.open(encoding="utf-8") as file:
+        for line in file:
+            yield json.loads(line)
+
+
+def build_lexicon(entries: Iterable[dict]) -> Lexicon:
+    lexicon = Lexicon()
+    for entry in entries:
+        word, pos = entry["word"], entry["pos"]
+        lexicon.parts_of_speech[word].add(pos)
+        if is_form_of(entry):
+            for sense in entry["senses"]:
+                for target in sense["form_of"]:
+                    lexicon.lemmas[word].add(target["word"])
+            continue
+        lexicon.lemmas[word].add(word)
+        for form in entry.get("forms", []):
+            tags = set(form.get("tags", []))
+            if not tags & ({TEMPLATE_MARKER, "table-tags", "class"} | EXCLUDED_FORM_TAGS):
+                for part in form["form"].split():
+                    lexicon.lemmas[part].add(word)
+            if pos == "noun" and "plural" in tags:
+                lexicon.plurals.add(form["form"])
+        if is_rare(entry):
+            continue
+        if pos == "noun":
+            lexicon.articles[word] |= noun_articles(entry)
+        elif pos == "verb" and (verb := parse_verb(entry)):
+            lexicon.add_verb(verb)
+            if gloss := first_gloss(entry):
+                lexicon.meanings.setdefault(word, gloss)
+    return lexicon

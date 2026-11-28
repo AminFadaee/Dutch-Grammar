@@ -1,0 +1,184 @@
+import argparse
+import json
+import sys
+from dataclasses import asdict
+from pathlib import Path
+
+DATA = Path("data")
+CACHE = Path(".cache")
+BUILD = Path("build")
+QUESTIONS_PER_RULE = 100
+
+
+def write_json(path: Path, data: object) -> None:
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def report(title: str, items: list) -> None:
+    print(f"{title}: {len(items)}", file=sys.stderr)
+    for item in items:
+        print(f"  {item}", file=sys.stderr)
+
+
+def run_rules(args: argparse.Namespace) -> None:
+    from dutch_grammar.dutch_fluency import INDEX_URL, LICENSE, fetch_rules
+
+    rules = fetch_rules(args.cache_dir)
+    write_json(args.output, {"source": {"url": INDEX_URL, "license": LICENSE}, "rules": [asdict(rule) for rule in rules]})
+    print(f"Wrote {len(rules)} rules to {args.output}", file=sys.stderr)
+
+
+def load_sources(args: argparse.Namespace):
+    from dutch_grammar.lexicon import WIKTIONARY_URL, build_lexicon, read_entries
+    from dutch_grammar.sources import download
+    from dutch_grammar.tatoeba import URLS, Files, pairs
+    from dutch_grammar.vocabulary import DUOLINGO_DUTCH_URL, Vocabulary, read_lemmas
+
+    wiktionary = download(WIKTIONARY_URL, args.cache_dir)
+    duolingo = download(DUOLINGO_DUTCH_URL, args.cache_dir, "duolingo-dutch-lexicon.json")
+    tatoeba = [download(url, args.cache_dir) for url in URLS]
+    print("Reading Wiktionary", file=sys.stderr)
+    lexicon = build_lexicon(read_entries(wiktionary.path))
+    vocabulary = Vocabulary(frozenset(read_lemmas(duolingo.path)), lexicon)
+    print("Reading Tatoeba", file=sys.stderr)
+    corpus = pairs(Files(*(item.path for item in tatoeba)))
+    sources = {
+        "tatoeba": [{"url": item.url, "last_modified": item.last_modified} for item in tatoeba],
+        "wiktionary": {"url": wiktionary.url, "last_modified": wiktionary.last_modified},
+        "vocabulary": {"url": duolingo.url},
+    }
+    return lexicon, vocabulary, corpus, sources
+
+
+def run_questions(args: argparse.Namespace) -> None:
+    from dutch_grammar.articles import ArticleQuestions
+    from dutch_grammar.clauses import ClauseQuestions
+    from dutch_grammar.deck_rules import check_rules, read_deck_rules, read_rules
+    from dutch_grammar.past import MistakeQuestions, PastQuestions, VerbClass
+    from dutch_grammar.questions import QuestionType, generate, select, to_dict
+
+    deck_rules = read_deck_rules(args.deck_rules)
+    check_rules(deck_rules, read_rules(args.rules))
+    lexicon, vocabulary, corpus, sources = load_sources(args)
+    articles = ArticleQuestions(lexicon)
+    generators = {
+        ("de-or-het", QuestionType.CHOOSE): articles,
+        ("simple-past-regular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.REGULAR),
+        ("simple-past-irregular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR),
+        ("simple-past-irregular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary),
+        ("subordinate-clauses", QuestionType.ORDER): ClauseQuestions(lexicon),
+    }
+    chosen, rejected = {}, []
+    for deck_rule in deck_rules:
+        used = set()
+        for prompt in deck_rule.prompts:
+            name = f"{deck_rule.id}/{prompt.type.value}"
+            if (deck_rule.id, prompt.type) not in generators:
+                report(f"No generator for {name}", [])
+                continue
+            found, failed = generate(corpus, generators[(deck_rule.id, prompt.type)])
+            picked = select(found, vocabulary, args.limit, used)
+            used |= {question.sentence.id for question in picked}
+            chosen.setdefault(deck_rule.id, {})[prompt.type.value] = picked
+            rejected += [f"{name}: {item}" for item in failed]
+            print(f"{name}: {len(found)} candidates, kept {len(chosen[deck_rule.id][prompt.type.value])}", file=sys.stderr)
+    write_json(args.output, {
+        "sources": sources,
+        "rules": {
+            id_: {type_: [to_dict(question) for question in questions] for type_, questions in types.items()}
+            for id_, types in chosen.items()
+        },
+    })
+    report("Failed their checks", rejected)
+    report("Article differs between Tatoeba and Wiktionary", articles.disagreements)
+
+
+def run_drills(args: argparse.Namespace) -> None:
+    from dutch_grammar.clauses import CONJUNCTIONS, OrderChoices
+    from dutch_grammar.deck_rules import Drill, check_rules, read_deck_rules, read_rules
+    from dutch_grammar.drills import by_level, examples_by_verb, verb_drills
+    from dutch_grammar.nt2lex import LICENSE as NT2LEX_LICENSE
+    from dutch_grammar.nt2lex import NT2LEX_URL, VERB_TAG, first_spread_levels, total_frequencies
+    from dutch_grammar.past import PastQuestions, VerbClass
+    from dutch_grammar.questions import generate, select, to_dict
+    from dutch_grammar.sources import download
+
+    deck_rules = read_deck_rules(args.deck_rules)
+    rules = read_rules(args.rules)
+    check_rules(deck_rules, rules)
+    nt2lex = download(NT2LEX_URL, args.cache_dir)
+    levels = first_spread_levels(nt2lex.path, VERB_TAG)
+    frequencies = total_frequencies(nt2lex.path, VERB_TAG)
+    questions = json.loads(args.questions.read_text(encoding="utf-8"))["rules"]
+    lexicon, vocabulary, corpus, sources = load_sources(args)
+    built = {}
+    for deck_rule in deck_rules:
+        level = rules[deck_rule.dutch_fluency[0]].level
+        used = {item["sentence"]["id"] for items in questions.get(deck_rule.id, {}).values() for item in items}
+        for drill in deck_rule.drills:
+            if drill is Drill.IRREGULAR_VERBS:
+                found, _ = generate(corpus, PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR))
+                verbs = verb_drills(lexicon, levels, frequencies, level, examples_by_verb(found, vocabulary), corpus, vocabulary)
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(verb) for verb in verbs]
+                print(f"{deck_rule.id}/{drill.value}: {len(verbs)} verbs {by_level(verbs)}", file=sys.stderr)
+                report("Without an example sentence", [verb.infinitive for verb in verbs if not verb.example])
+                report("Without a reverse card (past shared with another verb)", [verb.infinitive for verb in verbs if not verb.reverse])
+            elif drill is Drill.CONJUNCTIONS:
+                conjunctions = {}
+                for conjunction in CONJUNCTIONS:
+                    found, failed = generate(corpus, OrderChoices(lexicon, conjunction))
+                    picked = select(found, vocabulary, args.limit, used)
+                    conjunctions[conjunction] = [to_dict(question) for question in picked]
+                    report(f"{deck_rule.id}/{conjunction}: {len(found)} candidates, kept {len(picked)}; failed their checks", failed)
+                built.setdefault(deck_rule.id, {})[drill.value] = conjunctions
+    write_json(args.output, {
+        "sources": {**sources, "nt2lex": {"url": nt2lex.url, "license": NT2LEX_LICENSE, "last_modified": nt2lex.last_modified}},
+        "rules": built,
+    })
+
+
+def run_deck(args: argparse.Namespace) -> None:
+    from dutch_grammar.deck import build_deck
+
+    built = build_deck(args.data_dir, args.build_dir, args.output)
+    report("Removed since the last build", built.removed)
+    print(f"Wrote {built.notes} notes to {args.output}", file=sys.stderr)
+
+
+def parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="dutch-grammar")
+    commands = parser.add_subparsers(required=True, title="steps", dest="step")
+
+    rules_parser = commands.add_parser("rules", help="fetch the rule list and levels from Dutch Fluency")
+    rules_parser.add_argument("--output", type=Path, default=DATA / "rules.json")
+    rules_parser.add_argument("--cache-dir", type=Path, default=CACHE)
+    rules_parser.set_defaults(run=run_rules)
+
+    questions_parser = commands.add_parser("questions", help="turn Tatoeba sentences into checked questions")
+    questions_parser.add_argument("--deck-rules", type=Path, default=DATA / "deck_rules.json")
+    questions_parser.add_argument("--rules", type=Path, default=DATA / "rules.json")
+    questions_parser.add_argument("--output", type=Path, default=DATA / "questions.json")
+    questions_parser.add_argument("--limit", type=int, default=QUESTIONS_PER_RULE)
+    questions_parser.add_argument("--cache-dir", type=Path, default=CACHE)
+    questions_parser.set_defaults(run=run_questions)
+
+    drills_parser = commands.add_parser("drills", help="build the supplementary drills: verb forms and word-order choices")
+    drills_parser.add_argument("--deck-rules", type=Path, default=DATA / "deck_rules.json")
+    drills_parser.add_argument("--rules", type=Path, default=DATA / "rules.json")
+    drills_parser.add_argument("--questions", type=Path, default=DATA / "questions.json")
+    drills_parser.add_argument("--output", type=Path, default=DATA / "drills.json")
+    drills_parser.add_argument("--limit", type=int, default=QUESTIONS_PER_RULE)
+    drills_parser.add_argument("--cache-dir", type=Path, default=CACHE)
+    drills_parser.set_defaults(run=run_drills)
+
+    deck_parser = commands.add_parser("deck", help="build the Anki package from the committed data")
+    deck_parser.add_argument("--data-dir", type=Path, default=DATA)
+    deck_parser.add_argument("--build-dir", type=Path, default=BUILD)
+    deck_parser.add_argument("--output", type=Path, default=BUILD / "dutch_grammar.apkg")
+    deck_parser.set_defaults(run=run_deck)
+    return parser
+
+
+def main() -> None:
+    args = parser().parse_args()
+    args.run(args)

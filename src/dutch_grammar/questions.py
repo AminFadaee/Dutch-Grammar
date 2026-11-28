@@ -1,0 +1,140 @@
+from collections import defaultdict
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, field
+from enum import Enum
+
+from dutch_grammar.tatoeba import Pair, Sentence
+from dutch_grammar.text import replace, tokenize
+from dutch_grammar.vocabulary import Vocabulary
+
+GAP = "___"
+MAX_WORDS = 12
+MIN_PREFERRED_WORDS = 4
+
+
+class QuestionType(Enum):
+    CHANGE_FORM = "change-form"
+    CHOOSE = "choose"
+    ORDER = "order"
+    FILL_GAP = "fill-gap"
+    COMBINE = "combine"
+    FIND_MISTAKE = "find-mistake"
+    LISTEN = "listen"
+
+
+@dataclass(frozen=True)
+class Question:
+    sentence: Sentence
+    translation: Sentence
+    question: str
+    span: tuple[int, int]
+    accept: tuple[str, ...]
+    group: str
+    options: tuple[str, ...] = ()
+    words: tuple[str, ...] = ()
+    facts: dict[str, str] = field(default_factory=dict)
+    correct: bool | None = None
+
+    @property
+    def answer_span(self) -> tuple[int, int]:
+        return self.span[0], self.span[0] + len(self.accept[0])
+
+    def problems(self) -> list[str]:
+        found = []
+        start, end = self.span
+        if self.correct:
+            if self.question != self.sentence.text:
+                found.append("a correct question isn't the sentence itself")
+            if self.question[start:end] != self.accept[0]:
+                found.append("a correct question doesn't mark its answer")
+            return found
+        if replace(self.question, start, end, self.accept[0]) != self.sentence.text:
+            found.append("the answer doesn't turn the question back into the sentence")
+        if self.question == self.sentence.text:
+            found.append("the question is the sentence itself")
+        if self.options and not any(same(answer, option) for answer in self.accept for option in self.options):
+            found.append("no option is the answer")
+        if self.words:
+            if any(sorted(answer.split()) != sorted(self.words) for answer in self.accept):
+                found.append("the words don't make up every accepted answer")
+            if " ".join(self.words) in self.accept:
+                found.append("the words are already in an accepted order")
+        return found
+
+
+def same(first: str, second: str) -> bool:
+    return first.casefold() == second.casefold()
+
+
+Generator = Callable[[Pair], Question | None]
+
+
+def generate(pairs: Iterable[Pair], generator: Generator) -> tuple[list[Question], list[str]]:
+    questions, rejected = [], []
+    for pair in pairs:
+        if len(tokenize(pair.dutch.text)) > MAX_WORDS:
+            continue
+        question = generator(pair)
+        if question is None:
+            continue
+        if problems := question.problems():
+            rejected.append(f"{pair.dutch.id} {pair.dutch.text}: {'; '.join(problems)}")
+        else:
+            questions.append(question)
+    return questions, rejected
+
+
+def rank_key(question: Question, vocabulary: Vocabulary) -> tuple:
+    tokens = tokenize(question.sentence.text)
+    return vocabulary.unknown(tokens), len(tokens) < MIN_PREFERRED_WORDS, len(tokens), question.sentence.id
+
+
+def select(questions: list[Question], vocabulary: Vocabulary, limit: int, used: set[int] = frozenset()) -> list[Question]:
+    fresh = [question for question in questions if question.sentence.id not in used]
+    if len(fresh) >= limit:
+        questions = fresh
+
+    def rank(question: Question) -> tuple:
+        return rank_key(question, vocabulary)
+
+    groups = defaultdict(list)
+    for question in sorted(questions, key=rank):
+        groups[question.group].append(question)
+    queues = sorted(groups.values(), key=lambda group: rank(group[0]))
+    chosen = []
+    while queues and len(chosen) < limit:
+        for queue in queues:
+            if queue and len(chosen) < limit:
+                chosen.append(queue.pop(0))
+        queues = [queue for queue in queues if queue]
+    return chosen
+
+
+def to_dict(question: Question) -> dict:
+    return {
+        "sentence": {"id": question.sentence.id, "text": question.sentence.text, "author": question.sentence.author},
+        "translation": {"id": question.translation.id, "text": question.translation.text, "author": question.translation.author},
+        "question": question.question,
+        "span": list(question.span),
+        "accept": list(question.accept),
+        "group": question.group,
+        "options": list(question.options),
+        "words": list(question.words),
+        "facts": question.facts,
+        **({"correct": question.correct} if question.correct is not None else {}),
+    }
+
+
+def from_dict(item: dict) -> Question:
+    return Question(
+        Sentence(**item["sentence"]),
+        Sentence(**item["translation"]),
+        item["question"],
+        tuple(item["span"]),
+        tuple(item["accept"]),
+        item["group"],
+        tuple(item.get("options", ())),
+        tuple(item.get("words", ())),
+        item.get("facts", {}),
+        item.get("correct"),
+    )
