@@ -1031,6 +1031,9 @@
     ],
     "drills": [
       "dt"
+    ],
+    "adopts": [
+      "present-tense"
     ]
   },
   {
@@ -1376,6 +1379,76 @@
         "type": "choose",
         "instruction": "Een paar or een beetje?"
       },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "movement-prepositions",
+    "dutch_fluency": [
+      "movement-prepositions"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which word fits the translation?",
+        "translated": true
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "al-nog-pas",
+    "dutch_fluency": [
+      "al-nog-pas"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Al, nog or pas? Use the translation.",
+        "translated": true
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "ago-since-in",
+    "dutch_fluency": [
+      "ago-since-in"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "softening-particles",
+    "dutch_fluency": [
+      "softening-particles"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "transport-prepositions",
+    "dutch_fluency": [
+      "transport-prepositions"
+    ],
+    "questions": [
       {
         "type": "find-mistake",
         "instruction": "Is the underlined part right?"
