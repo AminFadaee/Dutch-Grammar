@@ -22,11 +22,15 @@ Decisions that apply to the deck as a whole:
 
 ## Lessons
 
-`DG::Lesson::NNN_<rule>` numbers the rules in Dutch Fluency's order, for learners who want to go one rule at a time.
-Only A1 has lessons so far (001–047); A2 continues from 048 in its round. A drill note goes to a lesson by rule: of the
-rules it is tagged with, the most specific (*present tense* and *perfect tense* are umbrellas, used only when nothing
-more specific applies), and only at that rule's level. So the 81 regular A1 verbs are in the present tense lesson,
-*zijn* and *hebben* in theirs, and A2–B2 conjugations, A2+ participles and all simple past forms wait for their levels.
+`DG::Lesson::NNN_<rule>` numbers the rules in Dutch Fluency's order, for learners who want to go one rule at a time:
+001–047 for A1 and 048–100 for A2. A drill note goes to a lesson by rule: of the rules it is tagged with, the most
+specific (*present tense*, *perfect tense* and *hebben or zijn* are umbrellas, used only when nothing more specific
+applies), and only at that rule's level. So the 81 regular A1 verbs are in the present tense lesson, *zijn* and *hebben*
+in theirs, and B1–B2 drills wait for their levels.
+
+A rule can adopt a lower rule's drills at its own level (`"adopts"` in `deck_rules.json`): *D, t or dt* (069) adopts
+the *present tense* drills at A2, so the A2 conjugation grids, whose rules are all A1 rules, land in the A2 lesson
+about the present tense instead of in no lesson at all.
 
 ## Later
 

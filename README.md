@@ -100,15 +100,16 @@ Netherlands: sentences Tatoeba tags as Belgian Dutch are left out.
 ## How to use the deck
 
 Every note is tagged three ways: its CEFR level (`DG::Level::A1`), its chapter (`DG::Chapter::Verbs_in_time`) and its
-rule (`DG::Rule::present-tense`), which a rule shares with its drills. A1 also has numbered lessons, one rule each, in
-Dutch Fluency's order (`DG::Lesson::001_alphabet` to `DG::Lesson::047_days-months-dates`).
+rule (`DG::Rule::present-tense`), which a rule shares with its drills. A1 and A2 also have numbered lessons, one rule
+each, in Dutch Fluency's order: `DG::Lesson::001_alphabet` to `DG::Lesson::047_days-months-dates` for A1, and
+`DG::Lesson::048_false-friends` to `DG::Lesson::100_transport-prepositions` for A2.
 
 - **Everything at once:** study the deck as it comes. The rules arrive in Dutch Fluency's order; the drills come from
   their own subdeck, `Dutch Grammar::Forms`, which you can give its own daily limit for new cards.
 - **Lesson by lesson:** suspend the whole deck, then unsuspend one lesson when you're ready for it: search
   `tag:DG::Lesson::001*` in the browser, select all, and unsuspend. A lesson holds its rule and the drills for exactly
   that rule at that level: lesson 022 (the present tense) has the conjugation of 81 regular verbs, lesson 024 (*zijn*
-  and *hebben*) those two. Lessons for A2 and up will come with those levels.
+  and *hebben*) those two. Lessons for B1 and up will come with those levels.
 - **What you need:** suspend the whole deck and unsuspend by tag, such as one rule (`tag:DG::Rule::modal-verbs`), a
   chapter (`tag:DG::Chapter::Pronouns`), or everything up to a level (`tag:DG::Level::A1 or tag:DG::Level::A2`).
 
