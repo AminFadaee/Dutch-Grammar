@@ -727,5 +727,84 @@
     "drills": [
       "conjunctions"
     ]
+  },
+  {
+    "id": "false-friends",
+    "dutch_fluency": [
+      "false-friends"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which word fits the translation?",
+        "translated": true
+      }
+    ]
+  },
+  {
+    "id": "v-f-z-s",
+    "dutch_fluency": [
+      "v-f-z-s"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined word spelled right?"
+      }
+    ],
+    "audio": "careful"
+  },
+  {
+    "id": "the-dutch-r",
+    "dutch_fluency": [
+      "the-dutch-r"
+    ],
+    "questions": [
+      {
+        "type": "listen",
+        "instruction": "Which word do you hear?"
+      }
+    ],
+    "audio": "careful"
+  },
+  {
+    "id": "word-stress",
+    "dutch_fluency": [
+      "word-stress"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Where is the stress?",
+        "reviewed": true
+      }
+    ],
+    "audio": "careful"
+  },
+  {
+    "id": "trema-and-hyphen",
+    "dutch_fluency": [
+      "trema-and-hyphen"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined word spelled right?"
+      }
+    ],
+    "audio": "careful"
+  },
+  {
+    "id": "apostrophe",
+    "dutch_fluency": [
+      "apostrophe"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part spelled right?"
+      }
+    ],
+    "audio": "careful"
   }
 ]
