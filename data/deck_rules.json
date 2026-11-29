@@ -1009,5 +1009,85 @@
         "instruction": "Is the underlined part right?"
       }
     ]
+  },
+  {
+    "id": "d-t-or-dt",
+    "dutch_fluency": [
+      "d-t-or-dt"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the verb in the present tense."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined verb right?"
+      }
+    ],
+    "drills": [
+      "dt"
+    ]
+  },
+  {
+    "id": "hoeven",
+    "dutch_fluency": [
+      "hoeven"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "kunnen-mogen-durven",
+    "dutch_fluency": [
+      "kunnen-mogen-durven"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Kunnen or mogen? Use the translation.",
+        "translated": true
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "inseparable-verbs",
+    "dutch_fluency": [
+      "inseparable-verbs"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "progressive",
+    "dutch_fluency": [
+      "progressive"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Aan het or te?"
+      },
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
   }
 ]

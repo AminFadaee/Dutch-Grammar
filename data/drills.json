@@ -13579,7 +13579,8 @@
                 "o",
                 "h",
                 "n"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Johan",
@@ -13621,7 +13622,8 @@
                 "h",
                 "a",
                 "n"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Julia",
@@ -13663,7 +13665,8 @@
                 "l",
                 "i",
                 "a"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Alex",
@@ -13698,7 +13701,8 @@
                 "l",
                 "e",
                 "x"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Edgar",
@@ -13740,7 +13744,8 @@
                 "g",
                 "a",
                 "r"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Lodewijk",
@@ -13797,7 +13802,8 @@
                 "w",
                 "ij",
                 "k"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Veronika",
@@ -13860,7 +13866,8 @@
                 "i",
                 "k",
                 "a"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Max",
@@ -13888,7 +13895,8 @@
                 "m",
                 "a",
                 "x"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Ward",
@@ -13923,7 +13931,8 @@
                 "a",
                 "r",
                 "d"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Janine",
@@ -13972,7 +13981,8 @@
                 "i",
                 "n",
                 "e"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Vera",
@@ -14007,7 +14017,8 @@
                 "e",
                 "r",
                 "a"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Natasja",
@@ -14063,7 +14074,8 @@
                 "s",
                 "j",
                 "a"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Sven",
@@ -14098,7 +14110,8 @@
                 "v",
                 "e",
                 "n"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "Marietje",
@@ -14161,7 +14174,8 @@
                 "t",
                 "j",
                 "e"
-              ]
+              ],
+              "spoken": ""
             }
           ],
           "rules": [
@@ -14193,7 +14207,8 @@
               "letters": [
                 "k",
                 "x"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "8124 VX",
@@ -14214,7 +14229,8 @@
               "letters": [
                 "v",
                 "x"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "3311 NW",
@@ -14235,7 +14251,8 @@
               "letters": [
                 "n",
                 "w"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "9435 WX",
@@ -14256,7 +14273,8 @@
               "letters": [
                 "w",
                 "x"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "7915 XB",
@@ -14277,7 +14295,8 @@
               "letters": [
                 "x",
                 "b"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "7938 EA",
@@ -14298,7 +14317,8 @@
               "letters": [
                 "e",
                 "a"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "6678 LJ",
@@ -14319,7 +14339,8 @@
               "letters": [
                 "l",
                 "j"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "6703 ZR",
@@ -14340,7 +14361,8 @@
               "letters": [
                 "z",
                 "r"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "8685 CM",
@@ -14361,7 +14383,8 @@
               "letters": [
                 "c",
                 "m"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "1166 TL",
@@ -14382,7 +14405,8 @@
               "letters": [
                 "t",
                 "l"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "4349 TX",
@@ -14403,7 +14427,8 @@
               "letters": [
                 "t",
                 "x"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "4058 ZM",
@@ -14424,7 +14449,8 @@
               "letters": [
                 "z",
                 "m"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "6958 MT",
@@ -14445,7 +14471,8 @@
               "letters": [
                 "m",
                 "t"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "8980 CW",
@@ -14466,7 +14493,8 @@
               "letters": [
                 "c",
                 "w"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "1897 XK",
@@ -14487,7 +14515,8 @@
               "letters": [
                 "x",
                 "k"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "6923 SV",
@@ -14508,7 +14537,8 @@
               "letters": [
                 "s",
                 "v"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "1448 XA",
@@ -14529,7 +14559,8 @@
               "letters": [
                 "x",
                 "a"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "6110 MW",
@@ -14550,7 +14581,8 @@
               "letters": [
                 "m",
                 "w"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "4769 CB",
@@ -14571,7 +14603,8 @@
               "letters": [
                 "c",
                 "b"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "9343 HD",
@@ -14592,7 +14625,8 @@
               "letters": [
                 "h",
                 "d"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "4709 PB",
@@ -14613,7 +14647,8 @@
               "letters": [
                 "p",
                 "b"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "9465 XK",
@@ -14634,7 +14669,8 @@
               "letters": [
                 "x",
                 "k"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "3676 JD",
@@ -14655,7 +14691,8 @@
               "letters": [
                 "j",
                 "d"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "4740 CX",
@@ -14676,7 +14713,8 @@
               "letters": [
                 "c",
                 "x"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "6112 TW",
@@ -14697,7 +14735,8 @@
               "letters": [
                 "t",
                 "w"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "7730 JB",
@@ -14718,7 +14757,8 @@
               "letters": [
                 "j",
                 "b"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "5440 DZ",
@@ -14739,7 +14779,8 @@
               "letters": [
                 "d",
                 "z"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "2194 JH",
@@ -14760,7 +14801,8 @@
               "letters": [
                 "j",
                 "h"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "2986 BH",
@@ -14781,7 +14823,8 @@
               "letters": [
                 "b",
                 "h"
-              ]
+              ],
+              "spoken": ""
             },
             {
               "title": "4797 BD",
@@ -14802,7 +14845,8 @@
               "letters": [
                 "b",
                 "d"
-              ]
+              ],
+              "spoken": ""
             }
           ],
           "rules": [
@@ -38046,6 +38090,1871 @@
             "reflexive-pronouns"
           ],
           "letters": []
+        }
+      ]
+    },
+    "d-t-or-dt": {
+      "dt": [
+        {
+          "key": "dt/verbs",
+          "header": "Verbs with a d stem",
+          "prompt": "Conjugate",
+          "level": "A2",
+          "sets": [
+            {
+              "title": "worden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "word"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "wordt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "word"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "wordt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "wordt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik word, jij wordt, word jij, u wordt, hij wordt."
+            },
+            {
+              "title": "vinden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "vind"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "vindt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "vind"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "vindt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "vindt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik vind, jij vindt, vind jij, u vindt, hij vindt."
+            },
+            {
+              "title": "antwoorden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "antwoord"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "antwoordt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "antwoord"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "antwoordt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "antwoordt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik antwoord, jij antwoordt, antwoord jij, u antwoordt, hij antwoordt."
+            },
+            {
+              "title": "schudden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "schud"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "schudt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "schud"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "schudt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "schudt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik schud, jij schudt, schud jij, u schudt, hij schudt."
+            },
+            {
+              "title": "bieden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "bied"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "biedt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "bied"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "biedt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "biedt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik bied, jij biedt, bied jij, u biedt, hij biedt."
+            },
+            {
+              "title": "doden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "dood"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "doodt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "dood"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "doodt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "doodt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik dood, jij doodt, dood jij, u doodt, hij doodt."
+            },
+            {
+              "title": "gelden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "geld"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "geldt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "geld"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "geldt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "geldt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik geld, jij geldt, geld jij, u geldt, hij geldt."
+            },
+            {
+              "title": "redden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "red"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "redt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "red"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "redt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "redt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik red, jij redt, red jij, u redt, hij redt."
+            },
+            {
+              "title": "vermoorden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "vermoord"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "vermoordt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "vermoord"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "vermoordt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "vermoordt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik vermoord, jij vermoordt, vermoord jij, u vermoordt, hij vermoordt."
+            },
+            {
+              "title": "leiden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "leid"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "leidt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "leid"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "leidt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "leidt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik leid, jij leidt, leid jij, u leidt, hij leidt."
+            },
+            {
+              "title": "branden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "brand"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "brandt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "brand"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "brandt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "brandt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik brand, jij brandt, brand jij, u brandt, hij brandt."
+            },
+            {
+              "title": "bidden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "bid"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "bidt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "bid"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "bidt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "bidt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik bid, jij bidt, bid jij, u bidt, hij bidt."
+            },
+            {
+              "title": "besteden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "besteed"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "besteedt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "besteed"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "besteedt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "besteedt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik besteed, jij besteedt, besteed jij, u besteedt, hij besteedt."
+            },
+            {
+              "title": "scheiden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "scheid"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "scheidt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "scheid"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "scheidt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "scheidt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik scheid, jij scheidt, scheid jij, u scheidt, hij scheidt."
+            },
+            {
+              "title": "verbranden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "verbrand"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "verbrandt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "verbrand"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "verbrandt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "verbrandt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik verbrand, jij verbrandt, verbrand jij, u verbrandt, hij verbrandt."
+            },
+            {
+              "title": "verbieden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "verbied"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "verbiedt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "verbied"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "verbiedt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "verbiedt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik verbied, jij verbiedt, verbied jij, u verbiedt, hij verbiedt."
+            },
+            {
+              "title": "kleden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "kleed"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "kleedt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "kleed"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "kleedt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "kleedt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik kleed, jij kleedt, kleed jij, u kleedt, hij kleedt."
+            },
+            {
+              "title": "melden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "meld"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "meldt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "meld"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "meldt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "meldt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik meld, jij meldt, meld jij, u meldt, hij meldt."
+            },
+            {
+              "title": "overlijden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "overlijd"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "overlijdt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "overlijd"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "overlijdt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "overlijdt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik overlijd, jij overlijdt, overlijd jij, u overlijdt, hij overlijdt."
+            },
+            {
+              "title": "binden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "bind"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "bindt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "bind"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "bindt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "bindt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik bind, jij bindt, bind jij, u bindt, hij bindt."
+            },
+            {
+              "title": "strijden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "strijd"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "strijdt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "strijd"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "strijdt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "strijdt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik strijd, jij strijdt, strijd jij, u strijdt, hij strijdt."
+            },
+            {
+              "title": "beantwoorden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "beantwoord"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "beantwoordt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "beantwoord"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "beantwoordt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "beantwoordt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik beantwoord, jij beantwoordt, beantwoord jij, u beantwoordt, hij beantwoordt."
+            },
+            {
+              "title": "raden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "raad"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "raadt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "raad"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "raadt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "raadt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik raad, jij raadt, raad jij, u raadt, hij raadt."
+            },
+            {
+              "title": "luiden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "luid"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "luidt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "luid"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "luidt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "luidt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik luid, jij luidt, luid jij, u luidt, hij luidt."
+            },
+            {
+              "title": "verkleden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "verkleed"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "verkleedt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "verkleed"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "verkleedt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "verkleedt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik verkleed, jij verkleedt, verkleed jij, u verkleedt, hij verkleedt."
+            },
+            {
+              "title": "treden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "treed"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "treedt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "treed"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "treedt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "treedt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik treed, jij treedt, treed jij, u treedt, hij treedt."
+            },
+            {
+              "title": "schelden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "scheld"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "scheldt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "scheld"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "scheldt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "scheldt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik scheld, jij scheldt, scheld jij, u scheldt, hij scheldt."
+            },
+            {
+              "title": "wedden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "wed"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "wedt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "wed"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "wedt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "wedt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik wed, jij wedt, wed jij, u wedt, hij wedt."
+            },
+            {
+              "title": "onthoofden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "onthoofd"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "onthoofdt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "onthoofd"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "onthoofdt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "onthoofdt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik onthoofd, jij onthoofdt, onthoofd jij, u onthoofdt, hij onthoofdt."
+            },
+            {
+              "title": "verraden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "verraad"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "verraadt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "verraad"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "verraadt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "verraadt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik verraad, jij verraadt, verraad jij, u verraadt, hij verraadt."
+            },
+            {
+              "title": "bevrijden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "bevrijd"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "bevrijdt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "bevrijd"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "bevrijdt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "bevrijdt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik bevrijd, jij bevrijdt, bevrijd jij, u bevrijdt, hij bevrijdt."
+            },
+            {
+              "title": "voeden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "voed"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "voedt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "voed"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "voedt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "voedt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik voed, jij voedt, voed jij, u voedt, hij voedt."
+            },
+            {
+              "title": "bloeden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "bloed"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "bloedt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "bloed"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "bloedt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "bloedt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik bloed, jij bloedt, bloed jij, u bloedt, hij bloedt."
+            },
+            {
+              "title": "laden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "laad"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "laadt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "laad"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "laadt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "laadt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik laad, jij laadt, laad jij, u laadt, hij laadt."
+            },
+            {
+              "title": "braden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "braad"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "braadt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "braad"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "braadt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "braadt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik braad, jij braadt, braad jij, u braadt, hij braadt."
+            },
+            {
+              "title": "lijden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "lijd"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "lijdt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "lijd"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "lijdt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "lijdt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik lijd, jij lijdt, lijd jij, u lijdt, hij lijdt."
+            },
+            {
+              "title": "verspreiden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "verspreid"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "verspreidt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "verspreid"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "verspreidt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "verspreidt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik verspreid, jij verspreidt, verspreid jij, u verspreidt, hij verspreidt."
+            },
+            {
+              "title": "bevinden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "bevind"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "bevindt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "bevind"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "bevindt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "bevindt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik bevind, jij bevindt, bevind jij, u bevindt, hij bevindt."
+            },
+            {
+              "title": "verbinden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "verbind"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "verbindt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "verbind"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "verbindt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "verbindt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik verbind, jij verbindt, verbind jij, u verbindt, hij verbindt."
+            },
+            {
+              "title": "vermelden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "vermeld"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "vermeldt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "vermeld"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "vermeldt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "vermeldt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik vermeld, jij vermeldt, vermeld jij, u vermeldt, hij vermeldt."
+            },
+            {
+              "title": "vermijden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "vermijd"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "vermijdt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "vermijd"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "vermijdt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "vermijdt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik vermijd, jij vermijdt, vermijd jij, u vermijdt, hij vermijdt."
+            },
+            {
+              "title": "bestrijden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "bestrijd"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "bestrijdt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "bestrijd"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "bestrijdt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "bestrijdt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik bestrijd, jij bestrijdt, bestrijd jij, u bestrijdt, hij bestrijdt."
+            },
+            {
+              "title": "onderscheiden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "onderscheid"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "onderscheidt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "onderscheid"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "onderscheidt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "onderscheidt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik onderscheid, jij onderscheidt, onderscheid jij, u onderscheidt, hij onderscheidt."
+            },
+            {
+              "title": "begeleiden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "begeleid"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "begeleidt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "begeleid"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "begeleidt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "begeleidt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik begeleid, jij begeleidt, begeleid jij, u begeleidt, hij begeleidt."
+            },
+            {
+              "title": "belanden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "beland"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "belandt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "beland"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "belandt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "belandt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik beland, jij belandt, beland jij, u belandt, hij belandt."
+            },
+            {
+              "title": "beïnvloeden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "beïnvloed"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "beïnvloedt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "beïnvloed"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "beïnvloedt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "beïnvloedt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik beïnvloed, jij beïnvloedt, beïnvloed jij, u beïnvloedt, hij beïnvloedt."
+            },
+            {
+              "title": "aanvaarden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "aanvaard"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "aanvaardt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "aanvaard"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "aanvaardt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "aanvaardt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik aanvaard, jij aanvaardt, aanvaard jij, u aanvaardt, hij aanvaardt."
+            },
+            {
+              "title": "downloaden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "download"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "downloadt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "download"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "downloadt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "downloadt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik download, jij downloadt, download jij, u downloadt, hij downloadt."
+            },
+            {
+              "title": "bereiden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "bereid"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "bereidt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "bereid"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "bereidt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "bereidt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik bereid, jij bereidt, bereid jij, u bereidt, hij bereidt."
+            },
+            {
+              "title": "ondervinden",
+              "cells": [
+                [
+                  "ik",
+                  [
+                    "ondervind"
+                  ]
+                ],
+                [
+                  "jij",
+                  [
+                    "ondervindt"
+                  ]
+                ],
+                [
+                  "jij, after the verb",
+                  [
+                    "ondervind"
+                  ]
+                ],
+                [
+                  "u",
+                  [
+                    "ondervindt"
+                  ]
+                ],
+                [
+                  "hij",
+                  [
+                    "ondervindt"
+                  ]
+                ]
+              ],
+              "letters": [],
+              "spoken": "ik ondervind, jij ondervindt, ondervind jij, u ondervindt, hij ondervindt."
+            }
+          ],
+          "rules": [
+            "d-t-or-dt"
+          ]
         }
       ]
     }
