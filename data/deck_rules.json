@@ -1157,5 +1157,103 @@
         "instruction": "Is the underlined verb right?"
       }
     ]
+  },
+  {
+    "id": "time-manner-place",
+    "dutch_fluency": [
+      "time-manner-place"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which order is right?"
+      }
+    ]
+  },
+  {
+    "id": "niet-position",
+    "dutch_fluency": [
+      "niet-position"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "coordinating-conjunctions",
+    "dutch_fluency": [
+      "coordinating-conjunctions"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ],
+    "drills": [
+      "main-conjunctions"
+    ]
+  },
+  {
+    "id": "omdat-or-want",
+    "dutch_fluency": [
+      "omdat-or-want"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Omdat or want?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "dat-clauses",
+    "dutch_fluency": [
+      "dat-clauses"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "separable-in-subclauses",
+    "dutch_fluency": [
+      "separable-in-subclauses"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ],
+    "drills": [
+      "separable"
+    ]
+  },
+  {
+    "id": "er-is-er-zijn",
+    "dutch_fluency": [
+      "er-is-er-zijn"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Is or zijn?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
   }
 ]
