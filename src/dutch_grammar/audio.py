@@ -106,6 +106,10 @@ def texts_to_speak(questions: dict, drills: dict, careful_rules: set[str]) -> di
     careful = [spoken(item) for rule in careful_rules for items in questions.get(rule, {}).values() for item in items]
     texts = [spoken(item) for rule, types in questions.items() if rule not in careful_rules for items in types.values() for item in items]
     for built in drills.values():
+        for item in built.get("separable", []):
+            texts.append(item["infinitive"])
+            if item.get("example"):
+                texts.append(item["example"]["sentence"]["text"])
         for group in ("simple-past", "participles", "plurals"):
             for item in built.get(group, []):
                 texts += [item["infinitive"], item["form"]]

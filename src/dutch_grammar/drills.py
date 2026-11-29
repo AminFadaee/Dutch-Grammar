@@ -458,7 +458,11 @@ def irregular_plural_group(
         if not any(noun.endswith(head) and noun != head and value[0].endswith(chosen[head][0]) for head in chosen)
     }
     owners = {plural: noun for noun, (plural, _) in heads.items()}
-    owner = lambda tokens, index: next(iter(lexicon.singulars.get(tokens[index].lower, ())), None)
+    def owner(tokens: list[Token], index: int) -> str | None:
+        word = tokens[index].lower
+        singulars = lexicon.singulars.get(word, set())
+        return next(iter(singulars)) if len(singulars) == 1 and not lexicon.is_finite(word) else None
+
     found = loose_examples(corpus, lexicon, vocabulary, owners, owner, after_determiners=True)
     shared = Counter(plural for plural, _ in heads.values())
     return ordered([
@@ -506,3 +510,54 @@ def dt_grid(lexicon: Lexicon, levels: dict[str, str], frequencies: dict[str, int
         for _, _, word, forms in sorted(chosen)
     ]
     return RotatingGrid("dt/verbs", "Verbs with a d stem", "Conjugate", "A2", sets, (rule,))
+
+
+SEPARABLE_LEVELS = LEVELS[:LEVELS.index("A2") + 1]
+
+
+def split_examples(corpus: list[Pair], vocabulary: Vocabulary, owners: dict[tuple[str, str], str]) -> dict[str, Example]:
+    found = {}
+    for pair in corpus:
+        tokens = tokenize(pair.dutch.text)
+        if not MIN_PREFERRED_WORDS <= len(tokens) <= MAX_WORDS:
+            continue
+        particle = tokens[-1].lower
+        for token in tokens[1:-2]:
+            verb = owners.get((token.lower, particle))
+            if verb is None:
+                continue
+            key = (vocabulary.unknown(tokens), len(tokens), pair.dutch.id)
+            if verb not in found or key < found[verb][0]:
+                found[verb] = (key, Example(pair.dutch, pair.translation, (token.start, tokens[-1].end)))
+            break
+    return {verb: example for verb, (_, example) in found.items()}
+
+
+def separable_group(
+    lexicon: Lexicon, levels: dict[str, str], frequencies: dict[str, int], corpus: list[Pair], vocabulary: Vocabulary,
+) -> list[FormDrill]:
+    chosen = {}
+    for word, level in levels.items():
+        verb = next((verb for verb in lexicon.verbs.get(word, []) if verb.particle), None)
+        if verb is None or level not in SEPARABLE_LEVELS or not verb.participle:
+            continue
+        main = verb.present_form(Person.FIRST, Clause.MAIN)
+        joined = verb.present_form(Person.FIRST, Clause.SUBORDINATE)
+        if main and joined:
+            chosen[word] = (verb, level, f"ik {main} … {verb.particle} · omdat ik {joined} · {verb.participle}")
+    owners = {
+        (form, verb.particle): word for word, (verb, _, _) in chosen.items()
+        for (_, clause), form in verb.present.items()
+        if clause is Clause.MAIN and all(
+            reading.verb.infinitive.removeprefix(reading.verb.particle or "") == verb.infinitive.removeprefix(verb.particle)
+            for reading in lexicon.pasts.get(form, []) + lexicon.presents.get(form, [])
+        )
+    }
+    examples = split_examples(corpus, vocabulary, owners)
+    return ordered([
+        FormDrill(word, lexicon.meanings.get(word, ""), word, forms, level, frequencies.get(word, 0), False, SEPARABLE_RULES, examples.get(word))
+        for word, (verb, level, forms) in chosen.items()
+    ])
+
+
+SEPARABLE_RULES = ("separable-verbs", "separable-in-subclauses")

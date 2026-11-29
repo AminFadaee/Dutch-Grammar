@@ -26,6 +26,9 @@ MODEL_ID = 1_764_327_602
 FORMS_DECK_ID = 1_764_327_603
 FORM_MODEL_ID = 1_764_327_604
 GRID_MODEL_ID = 1_764_327_606
+VOCAB_DECK_ID = 1_764_327_614
+VOCAB_MODEL_ID = 1_764_327_615
+VOCAB_FIELDS = ("Word", "Key", "Rule", "Level", "Meaning", "Forms", "Sentence", "SentenceTranslation", "Source", "WordAudio", "SentenceAudio")
 GRID_FIELDS = ("Title", "Key", "Level", "Header", "Prompt", "Meaning", "Cells", "TitleAudio", "TableAudio")
 GUID_NAMESPACE = "dutch-grammar"
 REPOSITORY_URL = "https://github.com/AminFadaee/Dutch-Grammar"
@@ -112,12 +115,14 @@ MODEL = genanki.Model(
 
 
 FORM_HEADER = '<div class="rule">{{Rule}}<span class="level">{{Level}}</span></div>'
-FORM_DETAILS = (
-    '<hr id="answer"><div class="forms">{{Forms}}</div>'
-    '{{#Meaning}}<div class="meaning">{{Meaning}}</div>{{/Meaning}}'
+EXAMPLE_SENTENCE = (
     '{{#Sentence}}<div class="sentence">{{#SentenceAudio}}' + PLAYER + '{{SentenceAudio}}{{/SentenceAudio}}'
     '<span>{{Sentence}}</span></div><div class="translation">{{SentenceTranslation}}</div>'
     '<div class="source">{{Source}}</div>{{/Sentence}}'
+)
+FORM_DETAILS = (
+    '<hr id="answer"><div class="forms">{{Forms}}</div>'
+    '{{#Meaning}}<div class="meaning">{{Meaning}}</div>{{/Meaning}}' + EXAMPLE_SENTENCE
 )
 
 
@@ -143,6 +148,20 @@ FORM_MODEL = genanki.Model(
             "afmt": "{{FrontSide}}{{InfinitiveAudio}}" + FORM_DETAILS,
         },
     ],
+    css=template("card.css"),
+    sort_field_index=0,
+)
+
+
+VOCAB_MODEL = genanki.Model(
+    VOCAB_MODEL_ID,
+    f"{DECK_NAME} vocabulary",
+    fields=[{"name": name} for name in VOCAB_FIELDS],
+    templates=[{
+        "name": "Meaning",
+        "qfmt": FORM_HEADER + '<div class="word">{{Word}}</div>{{WordAudio}}',
+        "afmt": '{{FrontSide}}<hr id="answer"><div class="meaning">{{Meaning}}</div><div class="forms">{{Forms}}</div>' + EXAMPLE_SENTENCE,
+    }],
     css=template("card.css"),
     sort_field_index=0,
 )
@@ -342,6 +361,27 @@ def form_note(drill: Drill, item: dict, rules: dict[str, Rule], aliases: dict[st
     return key, genanki.Note(model=FORM_MODEL, fields=[fields[name] for name in FORM_FIELDS], guid=note_guid(key, aliases), tags=tags)
 
 
+def vocabulary_note(item: dict, rules: dict[str, Rule], aliases: dict[str, str], media: MediaLibrary) -> tuple[str, genanki.Note]:
+    key = f"separable/{item['infinitive']}"
+    example = item.get("example")
+    rule = rules[item["rules"][0]]
+    fields = {
+        "Word": html.escape(item["infinitive"]),
+        "Key": key,
+        "Rule": html.escape(rule.title),
+        "Level": item["level"],
+        "Meaning": html.escape(item["meaning"]),
+        "Forms": html.escape(item["forms"]),
+        "Sentence": highlighted(example["sentence"]["text"], example["span"]) if example else "",
+        "SentenceTranslation": html.escape(example["translation"]["text"]) if example else "",
+        "Source": f'<a href="{TATOEBA_SENTENCE.format(example["sentence"]["id"])}">Tatoeba</a>' if example else "",
+        "WordAudio": media.sound(item["infinitive"]),
+        "SentenceAudio": media.player(example["sentence"]["text"]) if example else "",
+    }
+    tags = [tag(LEVEL_TAGS, item["level"]), tag(CHAPTER_TAGS, rule.chapter), *(tag(RULE_TAGS, slug) for slug in item["rules"])]
+    return key, genanki.Note(model=VOCAB_MODEL, fields=[fields[name] for name in VOCAB_FIELDS], guid=note_guid(key, aliases), tags=tags)
+
+
 def rotating_note(
     deck_rule: DeckRule, sources: list[Rule], key: str, name: str, prompt: Prompt, items: list[dict], aliases: dict[str, str], media: MediaLibrary,
 ) -> tuple[str, genanki.Note] | None:
@@ -486,6 +526,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     deck = genanki.Deck(DECK_ID, DECK_NAME, description())
     forms = genanki.Deck(FORMS_DECK_ID, FORMS_DECK_NAME)
     decks_by_id = {group.deck_id: genanki.Deck(group.deck_id, group.deck_name) for group in GRID_DECKS.values()}
+    vocabulary = genanki.Deck(VOCAB_DECK_ID, f"{FORMS_DECK_NAME}::Separable verbs")
     grid_decks = {drill: decks_by_id[group.deck_id] for drill, group in GRID_DECKS.items()}
     groups = {drill: genanki.Deck(group.deck_id, group.deck_name) for drill, group in FORM_GROUPS.items()}
     lessons = Lessons(deck_rules, rules)
@@ -536,6 +577,12 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
             note.due = len(keys)
             forms.add_note(note)
             keys.append(key)
+        for item in built.get(Drill.SEPARABLE.value, []):
+            key, note = vocabulary_note(item, rules, aliases, media)
+            note.tags += lessons.tags(item["rules"], item["level"])
+            note.due = len(keys)
+            vocabulary.add_note(note)
+            keys.append(key)
         for drill in GRID_DECKS:
             for item in built.get(drill.value, []):
                 key, note = grid_note(drill, item, sources[0].chapter, aliases, media)
@@ -547,7 +594,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     removed = [key for key in recorded if key not in keys and key not in aliases]
     (data_dir / NOTE_KEYS).write_text(json.dumps(sorted(set(recorded) | set(keys)), indent=2) + "\n", encoding="utf-8")
     build_dir.mkdir(parents=True, exist_ok=True)
-    package = genanki.Package([deck, forms, *decks_by_id.values(), *groups.values()])
+    package = genanki.Package([deck, forms, *decks_by_id.values(), *groups.values(), vocabulary])
     package.media_files = sorted(media.files)
     package.write_to_file(output)
     return Built(len(keys), removed, len(media.silent), len(media.unreviewed))

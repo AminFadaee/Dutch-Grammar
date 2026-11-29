@@ -177,6 +177,15 @@ def run_questions(args: argparse.Namespace) -> None:
         WhQuestions,
         YesNoQuestions,
     )
+    from dutch_grammar.word_order_a2 import (
+        CoordinatingQuestions,
+        DatClauseQuestions,
+        ErQuestions,
+        NietQuestions,
+        OmdatWantQuestions,
+        SeparableSubclauseQuestions,
+        TimeMannerPlaceQuestions,
+    )
 
     deck_rules = read_deck_rules(args.deck_rules)
     rules = read_rules(args.rules)
@@ -254,6 +263,15 @@ def run_questions(args: argparse.Namespace) -> None:
         },
         ("capital-letters", QuestionType.FIND_MISTAKE): CapitalQuestions(lexicon, vocabulary, written),
         ("no-article", QuestionType.FIND_MISTAKE): NoArticleQuestions(lexicon, vocabulary),
+        ("time-manner-place", QuestionType.CHOOSE): TimeMannerPlaceQuestions(lexicon, vocabulary),
+        ("niet-position", QuestionType.FIND_MISTAKE): NietQuestions(lexicon, vocabulary, mistakes=True),
+        ("coordinating-conjunctions", QuestionType.FIND_MISTAKE): CoordinatingQuestions(lexicon, vocabulary, mistakes=True),
+        ("omdat-or-want", QuestionType.CHOOSE): OmdatWantQuestions(lexicon, vocabulary),
+        ("omdat-or-want", QuestionType.FIND_MISTAKE): OmdatWantQuestions(lexicon, vocabulary, mistakes=True),
+        ("dat-clauses", QuestionType.FIND_MISTAKE): DatClauseQuestions(lexicon, vocabulary, mistakes=True),
+        ("separable-in-subclauses", QuestionType.FIND_MISTAKE): SeparableSubclauseQuestions(lexicon, vocabulary, mistakes=True),
+        ("er-is-er-zijn", QuestionType.CHOOSE): ErQuestions(lexicon, vocabulary),
+        ("er-is-er-zijn", QuestionType.FIND_MISTAKE): ErQuestions(lexicon, vocabulary, mistakes=True),
         ("d-t-or-dt", QuestionType.CHANGE_FORM): DtQuestions(lexicon, vocabulary, mistakes=False),
         ("d-t-or-dt", QuestionType.FIND_MISTAKE): DtQuestions(lexicon, vocabulary, mistakes=True, written=written),
         ("hoeven", QuestionType.FIND_MISTAKE): HoevenQuestions(lexicon, vocabulary, mistakes=True),
@@ -356,6 +374,7 @@ def run_drills(args: argparse.Namespace) -> None:
         pronoun_grids,
         question_word_grid,
         reflexive_grid,
+        separable_group,
         simple_past_group,
         spelling_grids,
     )
@@ -371,6 +390,7 @@ def run_drills(args: argparse.Namespace) -> None:
     from dutch_grammar.past import PastQuestions, VerbClass
     from dutch_grammar.questions import generate, select, to_dict
     from dutch_grammar.sources import download
+    from dutch_grammar.word_order_a2 import MAIN_CONJUNCTIONS, MainOrderChoices
 
     deck_rules = read_deck_rules(args.deck_rules)
     rules = read_rules(args.rules)
@@ -413,6 +433,10 @@ def run_drills(args: argparse.Namespace) -> None:
             elif drill is Drill.QUESTION_WORDS:
                 grid = question_word_grid(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
+            elif drill is Drill.SEPARABLE:
+                verbs = separable_group(lexicon, levels, frequencies, corpus, vocabulary)
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(verb) for verb in verbs]
+                print(f"{deck_rule.id}/{drill.value}: {len(verbs)} verbs {by_level(verbs)}", file=sys.stderr)
             elif drill is Drill.DT:
                 grid = dt_grid(lexicon, levels, frequencies, deck_rule.id)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
@@ -435,14 +459,18 @@ def run_drills(args: argparse.Namespace) -> None:
                 print(f"{deck_rule.id}/{drill.value}: {[len(grid.sets) for grid in grids]} names and postcodes", file=sys.stderr)
             elif drill is Drill.CALENDAR:
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in calendar_grids(lexicon, deck_rule.id)]
-            elif drill is Drill.CONJUNCTIONS:
+            elif drill in (Drill.CONJUNCTIONS, Drill.MAIN_CONJUNCTIONS):
                 conjunctions = {}
-                for conjunction in CONJUNCTIONS:
-                    found, failed = generate(corpus, OrderChoices(lexicon, conjunction))
+                if drill is Drill.CONJUNCTIONS:
+                    makers = {conjunction: OrderChoices(lexicon, conjunction) for conjunction in CONJUNCTIONS}
+                else:
+                    makers = {conjunction: MainOrderChoices(lexicon, vocabulary, conjunction) for conjunction in MAIN_CONJUNCTIONS}
+                for conjunction, make in makers.items():
+                    found, failed = generate(corpus, make)
                     picked = select(found, vocabulary, args.limit, used)
                     conjunctions[conjunction] = [to_dict(question) for question in picked]
                     report(f"{deck_rule.id}/{conjunction}: {len(found)} candidates, kept {len(picked)}; failed their checks", failed)
-                built.setdefault(deck_rule.id, {})[drill.value] = conjunctions
+                built.setdefault(deck_rule.id, {})[Drill.CONJUNCTIONS.value] = conjunctions
     write_json(args.output, {
         "sources": {**sources, "nt2lex": {"url": nt2lex.url, "license": NT2LEX_LICENSE, "last_modified": nt2lex.last_modified}},
         "rules": built,

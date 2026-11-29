@@ -27,6 +27,8 @@ class Drill(Enum):
     PLURALS = "plurals"
     REFLEXIVES = "reflexives"
     DT = "dt"
+    SEPARABLE = "separable"
+    MAIN_CONJUNCTIONS = "main-conjunctions"
 
 
 @dataclass(frozen=True)
