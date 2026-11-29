@@ -36,6 +36,8 @@ from dutch_grammar.vocabulary import Vocabulary
 
 HIGHEST_LEVEL = "B2"
 FIRST_LEVEL = "A1"
+MIN_AUXILIARY_SIGHTINGS = 4
+MIN_AUXILIARY_SHARE = 0.8
 DIAERESES = {"ë", "ï", "ü", "ö"}
 ZIJN_HEBBEN = frozenset({"zijn", "hebben"})
 IRREGULAR_PRESENT = frozenset({"gaan", "doen", "staan", "slaan", "komen", "willen", "kunnen", "zullen", "mogen"})
@@ -153,9 +155,25 @@ def owner_of_past(lexicon: Lexicon, tokens: list[Token], index: int) -> str | No
     return lemma if lemma in plain else None
 
 
-def auxiliary_forms(verb: Verb, participle: str) -> str:
+def auxiliary_forms(auxiliaries: tuple[str, ...], participle: str) -> str:
     third = {"hebben": "heeft", "zijn": "is"}
-    return f"{'/'.join(third[auxiliary] for auxiliary in verb.auxiliaries) or 'heeft'} {participle}"
+    return " ".join(["/".join(third[auxiliary] for auxiliary in auxiliaries), participle]).strip()
+
+
+def observed_auxiliaries(lexicon: Lexicon, corpus: list[Pair], participles: dict[str, str]) -> dict[str, tuple[str, ...]]:
+    counts = {form: Counter() for form in participles}
+    for pair in corpus:
+        tokens = tokenize(pair.dutch.text)
+        for index, token in enumerate(tokens):
+            if token.lower in counts and (auxiliary := perfect_auxiliary(lexicon, tokens[:index])):
+                counts[token.lower][auxiliary] += 1
+    found = {}
+    for form, seen in counts.items():
+        if seen and seen.total() >= MIN_AUXILIARY_SIGHTINGS:
+            auxiliary, count = seen.most_common(1)[0]
+            if count / seen.total() >= MIN_AUXILIARY_SHARE:
+                found[participles[form]] = (auxiliary,)
+    return found
 
 
 def participle_group(lexicon: Lexicon, levels: dict[str, str], frequencies: dict[str, int], corpus: list[Pair], vocabulary: Vocabulary) -> list[FormDrill]:
@@ -167,10 +185,15 @@ def participle_group(lexicon: Lexicon, levels: dict[str, str], frequencies: dict
             continue
         chosen[word] = (verb, kind)
     participles = {verb.participle: word for word, (verb, _) in chosen.items()}
-    found = loose_examples(corpus, lexicon, vocabulary, participles, lambda tokens, index: owner_of_participle(lexicon, tokens, index))
+    observed = observed_auxiliaries(lexicon, corpus, {verb.participle: word for word, (verb, _) in chosen.items() if not verb.auxiliaries})
+    auxiliaries = {word: verb.auxiliaries or observed.get(word, ()) for word, (verb, _) in chosen.items()}
+    found = loose_examples(
+        corpus, lexicon, vocabulary, participles,
+        lambda tokens, index: owner_of_participle(lexicon, tokens, index, set(chosen), auxiliaries),
+    )
     return ordered([
         FormDrill(
-            word, lexicon.meanings.get(word, ""), verb.participle, f"{word} · {auxiliary_forms(verb, verb.participle)}",
+            word, lexicon.meanings.get(word, ""), verb.participle, f"{word} · {auxiliary_forms(auxiliaries[word], verb.participle)}",
             higher(PARTICIPLE_LEVELS[kind], levels[word]), frequencies.get(word, 0), False,
             (kind.value, "perfect-tense", "hebben-or-zijn"), found.get(word),
         )
@@ -178,12 +201,15 @@ def participle_group(lexicon: Lexicon, levels: dict[str, str], frequencies: dict
     ])
 
 
-def owner_of_participle(lexicon: Lexicon, tokens: list[Token], index: int) -> str | None:
-    verbs = {verb.infinitive: verb for verb in lexicon.participles.get(tokens[index].lower, []) if not verb.particle}
-    if len(verbs) != 1 or tokens[index].lower in lexicon.pasts:
+def owner_of_participle(
+    lexicon: Lexicon, tokens: list[Token], index: int, drilled: set[str], auxiliaries: dict[str, tuple[str, ...]],
+) -> str | None:
+    verbs = {verb.infinitive for verb in lexicon.participles.get(tokens[index].lower, []) if not verb.particle}
+    owners = verbs & drilled if len(verbs) > 1 else verbs
+    if len(owners) != 1:
         return None
-    verb = next(iter(verbs.values()))
-    return verb.infinitive if perfect_auxiliary(lexicon, tokens[:index]) in verb.auxiliaries else None
+    owner = owners.pop()
+    return owner if perfect_auxiliary(lexicon, tokens[:index]) in auxiliaries.get(owner, ()) else None
 
 
 def by_level(drills: list) -> dict[str, int]:
