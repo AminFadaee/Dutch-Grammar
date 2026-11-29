@@ -84,7 +84,8 @@ or not is in [docs/rules.md](docs/rules.md).
 - **Alphabet** (`Forms::Alphabet`): grids of the letter names, and two cards that rotate daily: spell a name, and spell
   the letters of a postcode. The letter names are recordings of people, from Wikimedia Commons.
 - **Adjective forms** (`Forms::Adjectives`): a grid per adjective with its *-e* form, comparative and superlative
-  (*groot → grote, groter, grootst*); regular ones only at A1. Plus one grid for *goed, veel, weinig, graag*.
+  (*groot → grote, groter, grootst*); regular ones only at A1, and those with a *meest* superlative (*meest logisch*)
+  left for B1. Plus one grid for *goed, veel, weinig, graag*.
 - **Separable verbs** (`Forms::Separable verbs`): one note per separable verb up to A2, with its meaning, both shapes
   (*ik denk … na*, *omdat ik nadenk*) and a real sentence.
 - **Clock:** one note that rotates through each shape of clock time (*:00* to *:55*), with both readings accepted where

@@ -875,8 +875,13 @@ single verb.
 **Adjective forms** (`Forms::Adjectives`, a standalone group): a grid per adjective with its *-e* form, comparative
 and superlative from Wiktionary (*groot → grote, groter, grootst*), for NT2Lex's A1 and A2 adjectives. As with
 conjugation, regular adjectives (*mooi → mooie, mooier, mooist*) only at A1; from A2 up only those with a spelling
-change. Tagged A2, the level of these rules. 174 grids. Wiktionary's superlatives are kept as given, including rare
-ones like *logischt* (most speakers say *het meest logisch*).
+change. Tagged A2, the level of these rules. 141 grids.
+
+Adjectives whose superlative Wiktionary gives with *meest* (*meest logisch*, *meest vies*) are left out of the grid
+and the superlative cards, and wait for the B1 rule *Meer and meest*. The e-ANS (6.2.4.1.1) says adjectives ending in an
+s-sound mostly use *meest*, and Team Taaladvies gives *logisch – logischer – meest logisch*; asking for Wiktionary's
+rare *-st* form (*logischt*) would mislead. In the data every drilled adjective ending in an s-sound carries such a
+form (33 of them), so the rule needs no list.
 
 ## Spelling changes when an adjective gets -e (A2)
 
