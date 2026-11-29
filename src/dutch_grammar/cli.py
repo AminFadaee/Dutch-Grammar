@@ -9,6 +9,7 @@ CACHE = Path(".cache")
 BUILD = Path("build")
 QUESTIONS_PER_RULE = 100
 FORM_OVERRIDES = "form_overrides.json"
+WRITTEN_EXAMPLES = "written_examples.json"
 ZIJN_HEBBEN = frozenset({"zijn", "hebben"})
 GAAN = frozenset({"gaan"})
 IRREGULAR = frozenset({"gaan", "doen", "staan", "slaan", "komen", "willen", "kunnen", "zullen", "mogen"})
@@ -427,6 +428,7 @@ def run_drills(args: argparse.Namespace) -> None:
         separable_group,
         simple_past_group,
         spelling_grids,
+        with_written,
     )
     from dutch_grammar.nt2lex import LICENSE as NT2LEX_LICENSE
     from dutch_grammar.nt2lex import (
@@ -450,6 +452,7 @@ def run_drills(args: argparse.Namespace) -> None:
     frequencies = total_frequencies(nt2lex.path, VERB_TAG)
     questions = json.loads(args.questions.read_text(encoding="utf-8"))["rules"]
     lexicon, vocabulary, corpus, sources = load_sources(args)
+    written = json.loads((DATA / WRITTEN_EXAMPLES).read_text(encoding="utf-8"))
     built = {}
     for deck_rule in deck_rules:
         used = {item["sentence"]["id"] for items in questions.get(deck_rule.id, {}).values() for item in items}
@@ -457,11 +460,12 @@ def run_drills(args: argparse.Namespace) -> None:
             if drill is Drill.SIMPLE_PAST:
                 found = [question for kind in VerbClass for question in generate(corpus, PastQuestions(lexicon, vocabulary, kind))[0]]
                 verbs = simple_past_group(lexicon, levels, frequencies, examples_by_verb(found, vocabulary), corpus, vocabulary)
+                verbs = with_written(drill.value, verbs, written)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(verb) for verb in verbs]
                 print(f"{deck_rule.id}/{drill.value}: {len(verbs)} verbs {by_level(verbs)}", file=sys.stderr)
                 report("Without an example sentence", [verb.infinitive for verb in verbs if not verb.example])
             elif drill is Drill.PARTICIPLES:
-                verbs = participle_group(lexicon, levels, frequencies, corpus, vocabulary)
+                verbs = with_written(drill.value, participle_group(lexicon, levels, frequencies, corpus, vocabulary), written)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(verb) for verb in verbs]
                 print(f"{deck_rule.id}/{drill.value}: {len(verbs)} verbs {by_level(verbs)}", file=sys.stderr)
                 report("Without an example sentence", [verb.infinitive for verb in verbs if not verb.example])
@@ -492,7 +496,7 @@ def run_drills(args: argparse.Namespace) -> None:
                 grid = irregular_comparison_grid(irregular_forms(rules[deck_rule.dutch_fluency[0]]))
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
             elif drill is Drill.SEPARABLE:
-                verbs = separable_group(lexicon, levels, frequencies, corpus, vocabulary)
+                verbs = with_written(drill.value, separable_group(lexicon, levels, frequencies, corpus, vocabulary), written)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(verb) for verb in verbs]
                 print(f"{deck_rule.id}/{drill.value}: {len(verbs)} verbs {by_level(verbs)}", file=sys.stderr)
             elif drill is Drill.DT:
@@ -506,6 +510,7 @@ def run_drills(args: argparse.Namespace) -> None:
                 nouns = irregular_plural_group(
                     lexicon, first_spread_levels(nt2lex.path, NOUN_TAG), total_frequencies(nt2lex.path, NOUN_TAG), corpus, vocabulary,
                 )
+                nouns = with_written(drill.value, nouns, written)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(noun) for noun in nouns]
                 print(f"{deck_rule.id}/{drill.value}: {len(nouns)} nouns {by_level(nouns)}", file=sys.stderr)
             elif drill is Drill.ALPHABET:

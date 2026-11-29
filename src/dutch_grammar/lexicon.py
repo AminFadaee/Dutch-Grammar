@@ -74,6 +74,7 @@ class Verb:
     alternatives: dict[tuple[Person, Clause], tuple[str, ...]] = field(default_factory=dict)
     imperative: str | None = None
     auxiliaries: tuple[str, ...] = ()
+    assumed_auxiliary: bool = False
 
     def present_forms(self, person: Person, clause: Clause = Clause.MAIN) -> tuple[str, ...]:
         return self.alternatives.get((person, clause), ())
@@ -225,7 +226,10 @@ def parse_verb(entry: dict) -> Verb | None:
     if not present or not past:
         return None
     frozen = {key: tuple(words) for key, words in alternatives.items()}
-    return Verb(entry["word"], template, particle, present, past, participle, frozen, imperative, tuple(AUXILIARY.findall(auxiliary)))
+    return Verb(
+        entry["word"], template, particle, present, past, participle, frozen, imperative, tuple(AUXILIARY.findall(auxiliary)),
+        not args.get("aux"),
+    )
 
 
 BASE_TAGS = frozenset({"adverbial", "positive", "predicative"})

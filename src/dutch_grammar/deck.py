@@ -356,7 +356,7 @@ def form_note(drill: Drill, item: dict, rules: dict[str, Rule], aliases: dict[st
         "Reverse": "1" if item["reverse"] else "",
         "Sentence": highlighted(example["sentence"]["text"], example["span"]) if example else "",
         "SentenceTranslation": html.escape(example["translation"]["text"]) if example else "",
-        "Source": f'<a href="{TATOEBA_SENTENCE.format(example["sentence"]["id"])}">Tatoeba</a>' if example else "",
+        "Source": example_source(example),
         "InfinitiveAudio": media.sound(item["infinitive"]),
         "FormAudio": media.sound(item["form"]),
         "SentenceAudio": media.player(example["sentence"]["text"]) if example else "",
@@ -378,7 +378,7 @@ def vocabulary_note(item: dict, rules: dict[str, Rule], aliases: dict[str, str],
         "Forms": html.escape(item["forms"]),
         "Sentence": highlighted(example["sentence"]["text"], example["span"]) if example else "",
         "SentenceTranslation": html.escape(example["translation"]["text"]) if example else "",
-        "Source": f'<a href="{TATOEBA_SENTENCE.format(example["sentence"]["id"])}">Tatoeba</a>' if example else "",
+        "Source": example_source(example),
         "WordAudio": media.sound(item["infinitive"]),
         "SentenceAudio": media.player(example["sentence"]["text"]) if example else "",
     }
@@ -435,6 +435,14 @@ def grid_note(drill: Drill, item: dict, chapter: str, aliases: dict[str, str], m
     return key, genanki.Note(model=GRID_MODEL, fields=[fields[name] for name in GRID_FIELDS], guid=note_guid(key, aliases), tags=tags)
 
 
+def example_source(example: dict | None) -> str:
+    if not example:
+        return ""
+    if example.get("written"):
+        return "Example written for this deck"
+    return f'<a href="{TATOEBA_SENTENCE.format(example["sentence"]["id"])}">Tatoeba</a>'
+
+
 def explanation(rules: list[Rule], localization: Localization | None = None) -> str:
     texts = localization.texts(rules) if localization else None
     summary = "".join(to_html(text.summary) for text in texts or rules)
@@ -466,7 +474,8 @@ are in the Forms subdeck. Notes are tagged with their CEFR level, chapter and ru
 at a time: <code>tag:DG::Lesson::001*</code>, then 002, and so on. For the article of every noun, see the Duolingo Dutch deck; if you study it too, suspend the cards tagged <code>DG::In_Duolingo_Dutch</code>, which it already covers. Suspend cards rather than deleting them, because deleted cards come back
 when you import an update.</p>
 <p>Rules, levels and chapters from the {html.escape(CREDIT)} (<a href="{LICENSE_URL}">{LICENSE}</a>); sentences and
-translations from Tatoeba, by the authors named on each sentence's page (CC BY 2.0 FR); verb forms and articles from
+translations from Tatoeba, by the authors named on each sentence's page (CC BY 2.0 FR), except a few drill examples
+written for the deck by Claude where Tatoeba has none, marked as such; verb forms and articles from
 Wiktionary; audio by Supertonic, and the letter names recorded by Marcel Coenders, GerardM and Jcwf on Wikimedia Commons
 (CC BY-SA 3.0, CC BY 2.5); the levels of the drilled verbs from NT2Lex (Tack, François, Desmet &amp; Fairon, 2018). The explanations are
 sections of the Dutch Fluency rules, converted from Markdown with their links removed.{translated}

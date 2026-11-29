@@ -1,7 +1,7 @@
 import re
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from random import Random
 
 from dutch_grammar.dutch_fluency import Rule
@@ -19,7 +19,12 @@ from dutch_grammar.numbers import (
     clock_drill_times,
     dutch_times,
 )
-from dutch_grammar.participles import ParticipleKind, participle_kind, perfect_auxiliary
+from dutch_grammar.participles import (
+    AUXILIARIES,
+    ParticipleKind,
+    participle_kind,
+    perfect_auxiliary,
+)
 from dutch_grammar.past import (
     DETERMINERS,
     NOT_SIMPLE_PAST,
@@ -38,6 +43,7 @@ HIGHEST_LEVEL = "B2"
 FIRST_LEVEL = "A1"
 MIN_AUXILIARY_SIGHTINGS = 4
 MIN_AUXILIARY_SHARE = 0.8
+MAX_SPLIT_WORDS = 4
 DIAERESES = {"ë", "ï", "ü", "ö"}
 ZIJN_HEBBEN = frozenset({"zijn", "hebben"})
 IRREGULAR_PRESENT = frozenset({"gaan", "doen", "staan", "slaan", "komen", "willen", "kunnen", "zullen", "mogen"})
@@ -51,6 +57,7 @@ class Example:
     sentence: Sentence
     translation: Sentence
     span: tuple[int, int]
+    written: bool = False
 
     @classmethod
     def of(cls, question: Question) -> "Example":
@@ -69,6 +76,38 @@ class FormDrill:
     rules: tuple[str, ...]
     example: Example | None
     duolingo: bool = False
+
+
+class WrittenExampleError(ValueError):
+    pass
+
+
+def allowed_highlights(group: str, drill: FormDrill) -> Callable[[str], bool]:
+    if group == "simple-past":
+        pasts = {form for part in drill.forms.split(" · ")[1:] for form in part.split(" / ")}
+        return lambda highlight: highlight in pasts
+    if group == "separable":
+        particle = drill.forms.split(" · ")[0].split("…")[1].strip()
+        return lambda highlight: highlight.split()[-1] == particle and 2 <= len(highlight.split()) <= MAX_SPLIT_WORDS
+    return lambda highlight: highlight == drill.form
+
+
+def written_example(group: str, drill: FormDrill, entry: dict[str, str]) -> Example:
+    sentence, highlight = entry["sentence"], entry["highlight"]
+    found = [match.start() for match in re.finditer(rf"(?<!\w){re.escape(highlight)}(?!\w)", sentence)]
+    if len(found) != 1 or not allowed_highlights(group, drill)(highlight):
+        raise WrittenExampleError(f"{group}/{drill.infinitive}: {highlight!r} doesn't fit {sentence!r}")
+    span = (found[0], found[0] + len(highlight))
+    return Example(Sentence(0, sentence, ""), Sentence(0, entry["translation"], ""), span, written=True)
+
+
+def with_written(group: str, drills: list[FormDrill], written: dict[str, dict[str, dict[str, str]]]) -> list[FormDrill]:
+    entries = written.get(group, {})
+    return [
+        replace(drill, example=written_example(group, drill, entries[drill.infinitive]))
+        if drill.example is None and drill.infinitive in entries else drill
+        for drill in drills
+    ]
 
 
 def higher(first: str, second: str) -> str:
@@ -185,8 +224,9 @@ def participle_group(lexicon: Lexicon, levels: dict[str, str], frequencies: dict
             continue
         chosen[word] = (verb, kind)
     participles = {verb.participle: word for word, (verb, _) in chosen.items()}
-    observed = observed_auxiliaries(lexicon, corpus, {verb.participle: word for word, (verb, _) in chosen.items() if not verb.auxiliaries})
-    auxiliaries = {word: verb.auxiliaries or observed.get(word, ()) for word, (verb, _) in chosen.items()}
+    unsure = {verb.participle: word for word, (verb, _) in chosen.items() if verb.assumed_auxiliary}
+    observed = observed_auxiliaries(lexicon, corpus, unsure)
+    auxiliaries = {word: drill_auxiliaries(verb, observed.get(word)) for word, (verb, _) in chosen.items()}
     found = loose_examples(
         corpus, lexicon, vocabulary, participles,
         lambda tokens, index: owner_of_participle(lexicon, tokens, index, set(chosen), auxiliaries),
@@ -201,6 +241,14 @@ def participle_group(lexicon: Lexicon, levels: dict[str, str], frequencies: dict
     ])
 
 
+def drill_auxiliaries(verb: Verb, observed: tuple[str, ...] | None) -> tuple[str, ...]:
+    if not verb.auxiliaries:
+        return observed or ()
+    if verb.assumed_auxiliary and observed and observed != verb.auxiliaries:
+        return ()
+    return verb.auxiliaries
+
+
 def owner_of_participle(
     lexicon: Lexicon, tokens: list[Token], index: int, drilled: set[str], auxiliaries: dict[str, tuple[str, ...]],
 ) -> str | None:
@@ -209,7 +257,8 @@ def owner_of_participle(
     if len(owners) != 1:
         return None
     owner = owners.pop()
-    return owner if perfect_auxiliary(lexicon, tokens[:index]) in auxiliaries.get(owner, ()) else None
+    auxiliary = perfect_auxiliary(lexicon, tokens[:index])
+    return owner if auxiliary and auxiliary in (auxiliaries.get(owner) or AUXILIARIES) else None
 
 
 def by_level(drills: list) -> dict[str, int]:
@@ -565,8 +614,9 @@ def separable_group(
 ) -> list[FormDrill]:
     chosen = {}
     for word, level in levels.items():
-        verb = next((verb for verb in lexicon.verbs.get(word, []) if verb.particle), None)
-        if verb is None or level not in SEPARABLE_LEVELS or not verb.participle:
+        verbs = lexicon.verbs.get(word, [])
+        verb = next((verb for verb in verbs if verb.particle), None)
+        if verb is None or level not in SEPARABLE_LEVELS or not verb.participle or any(not other.particle for other in verbs):
             continue
         main = verb.present_form(Person.FIRST, Clause.MAIN)
         joined = verb.present_form(Person.FIRST, Clause.SUBORDINATE)
