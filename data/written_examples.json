@@ -1,0 +1,940 @@
+{
+  "participles": {
+    "willen": {
+      "sentence": "Dat heb ik altijd al gewild.",
+      "translation": "I've always wanted that.",
+      "highlight": "gewild"
+    },
+    "schreeuwen": {
+      "sentence": "De baby heeft de hele nacht geschreeuwd.",
+      "translation": "The baby screamed all night.",
+      "highlight": "geschreeuwd"
+    },
+    "danken": {
+      "sentence": "Ze heeft ons hartelijk gedankt voor de hulp.",
+      "translation": "She thanked us warmly for the help.",
+      "highlight": "gedankt"
+    },
+    "moeten": {
+      "sentence": "Ik wilde niet, maar ik heb gemoeten.",
+      "translation": "I didn't want to, but I had to.",
+      "highlight": "gemoeten"
+    },
+    "vallen": {
+      "sentence": "Ik ben gisteren van de trap gevallen.",
+      "translation": "I fell down the stairs yesterday.",
+      "highlight": "gevallen"
+    },
+    "lijken": {
+      "sentence": "Het heeft lang geleken alsof we zouden winnen.",
+      "translation": "For a long time it looked as if we would win.",
+      "highlight": "geleken"
+    },
+    "heten": {
+      "sentence": "Deze straat heeft vroeger anders geheten.",
+      "translation": "This street used to have a different name.",
+      "highlight": "geheten"
+    },
+    "hoeven": {
+      "sentence": "Bloemen? Dat had echt niet gehoeven!",
+      "translation": "Flowers? You really shouldn't have!",
+      "highlight": "gehoeven"
+    },
+    "klinken": {
+      "sentence": "Zijn stem heeft nog nooit zo mooi geklonken.",
+      "translation": "His voice has never sounded so beautiful.",
+      "highlight": "geklonken"
+    },
+    "blijken": {
+      "sentence": "Het is gebleken dat hij gelijk had.",
+      "translation": "It turned out that he was right.",
+      "highlight": "gebleken"
+    },
+    "springen": {
+      "sentence": "De kinderen hebben op de trampoline gesprongen.",
+      "translation": "The children jumped on the trampoline.",
+      "highlight": "gesprongen"
+    },
+    "vertrekken": {
+      "sentence": "De trein is net vertrokken.",
+      "translation": "The train has just left.",
+      "highlight": "vertrokken"
+    },
+    "bewegen": {
+      "sentence": "De patiënt heeft zijn vingers bewogen.",
+      "translation": "The patient moved his fingers.",
+      "highlight": "bewogen"
+    },
+    "varen": {
+      "sentence": "We hebben de hele dag op het meer gevaren.",
+      "translation": "We spent the whole day sailing on the lake.",
+      "highlight": "gevaren"
+    },
+    "gelden": {
+      "sentence": "Die regel heeft altijd voor iedereen gegolden.",
+      "translation": "That rule has always applied to everyone.",
+      "highlight": "gegolden"
+    },
+    "kruipen": {
+      "sentence": "De baby heeft de hele ochtend gekropen.",
+      "translation": "The baby crawled around all morning.",
+      "highlight": "gekropen"
+    },
+    "buigen": {
+      "sentence": "Ze heeft de tak naar beneden gebogen.",
+      "translation": "She bent the branch down.",
+      "highlight": "gebogen"
+    },
+    "schijnen": {
+      "sentence": "De zon heeft vandaag de hele dag geschenen.",
+      "translation": "The sun has been shining all day today.",
+      "highlight": "geschenen"
+    },
+    "klimmen": {
+      "sentence": "We hebben in de bergen veel geklommen.",
+      "translation": "We did a lot of climbing in the mountains.",
+      "highlight": "geklommen"
+    },
+    "schuiven": {
+      "sentence": "We hebben de tafels aan de kant geschoven.",
+      "translation": "We pushed the tables aside.",
+      "highlight": "geschoven"
+    },
+    "scheiden": {
+      "sentence": "De leraar heeft de twee jongens gescheiden.",
+      "translation": "The teacher separated the two boys.",
+      "highlight": "gescheiden"
+    },
+    "spijten": {
+      "sentence": "Het heeft me erg gespeten dat ik niet kwam.",
+      "translation": "I was very sorry that I didn't come.",
+      "highlight": "gespeten"
+    },
+    "drijven": {
+      "sentence": "Het bootje heeft uren op het water gedreven.",
+      "translation": "The little boat floated on the water for hours.",
+      "highlight": "gedreven"
+    },
+    "verbieden": {
+      "sentence": "Mijn moeder heeft het me verboden.",
+      "translation": "My mother forbade me to do it.",
+      "highlight": "verboden"
+    },
+    "betreffen": {
+      "sentence": "Het probleem heeft vooral oudere mensen betroffen.",
+      "translation": "The problem mainly affected older people.",
+      "highlight": "betroffen"
+    },
+    "zweren": {
+      "sentence": "Hij heeft gezworen dat hij de waarheid sprak.",
+      "translation": "He swore that he was telling the truth.",
+      "highlight": "gezworen"
+    },
+    "sluipen": {
+      "sentence": "De kat heeft de hele nacht rond het huis geslopen.",
+      "translation": "The cat crept around the house all night.",
+      "highlight": "geslopen"
+    },
+    "doorlopen": {
+      "sentence": "Ik heb de hele lijst nog een keer doorlopen.",
+      "translation": "I went through the whole list once more.",
+      "highlight": "doorlopen"
+    },
+    "duiken": {
+      "sentence": "We hebben op vakantie veel gedoken.",
+      "translation": "We did a lot of diving on holiday.",
+      "highlight": "gedoken"
+    },
+    "glijden": {
+      "sentence": "De kinderen hebben de hele middag gegleden.",
+      "translation": "The children spent the whole afternoon sliding.",
+      "highlight": "gegleden"
+    },
+    "dringen": {
+      "sentence": "Bij de ingang hebben de mensen flink gedrongen.",
+      "translation": "People pushed and shoved a lot at the entrance.",
+      "highlight": "gedrongen"
+    },
+    "blazen": {
+      "sentence": "De wind heeft de hele nacht hard geblazen.",
+      "translation": "The wind blew hard all night.",
+      "highlight": "geblazen"
+    },
+    "wrijven": {
+      "sentence": "Ze heeft in haar ogen gewreven.",
+      "translation": "She rubbed her eyes.",
+      "highlight": "gewreven"
+    },
+    "verdrinken": {
+      "sentence": "Hij heeft zijn verdriet in de drank verdronken.",
+      "translation": "He drowned his sorrows in drink.",
+      "highlight": "verdronken"
+    },
+    "vrijen": {
+      "sentence": "Ze hebben de hele avond op de bank gevreeën.",
+      "translation": "They made out on the sofa all evening.",
+      "highlight": "gevreeën"
+    },
+    "bezitten": {
+      "sentence": "Mijn vader heeft nooit een auto bezeten.",
+      "translation": "My father has never owned a car.",
+      "highlight": "bezeten"
+    },
+    "treden": {
+      "sentence": "Ze heeft in het donker op een slak getreden.",
+      "translation": "She stepped on a snail in the dark.",
+      "highlight": "getreden"
+    },
+    "schelden": {
+      "sentence": "Hij heeft op de scheidsrechter gescholden.",
+      "translation": "He swore at the referee.",
+      "highlight": "gescholden"
+    },
+    "verdenken": {
+      "sentence": "De politie heeft de buurman van diefstal verdacht.",
+      "translation": "The police suspected the neighbour of theft.",
+      "highlight": "verdacht"
+    },
+    "fluiten": {
+      "sentence": "Mijn opa heeft de hele dag gefloten.",
+      "translation": "My grandad whistled all day.",
+      "highlight": "gefloten"
+    },
+    "scheppen": {
+      "sentence": "Het nieuwe bedrijf heeft veel banen geschapen.",
+      "translation": "The new company has created a lot of jobs.",
+      "highlight": "geschapen"
+    },
+    "hijsen": {
+      "sentence": "Ze hebben vanochtend de vlag gehesen.",
+      "translation": "They raised the flag this morning.",
+      "highlight": "gehesen"
+    },
+    "zinken": {
+      "sentence": "Het oude schip is snel gezonken.",
+      "translation": "The old ship sank quickly.",
+      "highlight": "gezonken"
+    },
+    "bevallen": {
+      "sentence": "Het nieuwe huis is ons goed bevallen.",
+      "translation": "We've really liked the new house.",
+      "highlight": "bevallen"
+    },
+    "stinken": {
+      "sentence": "De vis heeft de hele dag gestonken.",
+      "translation": "The fish stank all day.",
+      "highlight": "gestonken"
+    },
+    "barsten": {
+      "sentence": "Het glas is door de hitte gebarsten.",
+      "translation": "The glass cracked because of the heat.",
+      "highlight": "gebarsten"
+    },
+    "gieten": {
+      "sentence": "Ik heb water in de vaas gegoten.",
+      "translation": "I poured water into the vase.",
+      "highlight": "gegoten"
+    },
+    "heffen": {
+      "sentence": "We hebben het glas geheven op het bruidspaar.",
+      "translation": "We raised our glasses to the bride and groom.",
+      "highlight": "geheven"
+    },
+    "knijpen": {
+      "sentence": "Mijn broertje heeft in mijn arm geknepen.",
+      "translation": "My little brother pinched my arm.",
+      "highlight": "geknepen"
+    },
+    "laden": {
+      "sentence": "We hebben de vrachtwagen vanochtend geladen.",
+      "translation": "We loaded the lorry this morning.",
+      "highlight": "geladen"
+    },
+    "vouwen": {
+      "sentence": "Ik heb de schone was al gevouwen.",
+      "translation": "I've already folded the clean laundry.",
+      "highlight": "gevouwen"
+    },
+    "braden": {
+      "sentence": "Ze heeft een kip in de oven gebraden.",
+      "translation": "She roasted a chicken in the oven.",
+      "highlight": "gebraden"
+    },
+    "doorvaren": {
+      "sentence": "We hebben het hele kanaal in één dag doorvaren.",
+      "translation": "We sailed the whole length of the canal in one day.",
+      "highlight": "doorvaren"
+    },
+    "snuiven": {
+      "sentence": "Ze heeft even aan de melk gesnoven.",
+      "translation": "She gave the milk a quick sniff.",
+      "highlight": "gesnoven"
+    },
+    "spuiten": {
+      "sentence": "De kinderen hebben in de tuin met water gespoten.",
+      "translation": "The children squirted water around in the garden.",
+      "highlight": "gespoten"
+    },
+    "zwerven": {
+      "sentence": "Hij heeft jaren door Europa gezworven.",
+      "translation": "He wandered around Europe for years.",
+      "highlight": "gezworven"
+    },
+    "betrekken": {
+      "sentence": "Ze heeft ons bij het plan betrokken.",
+      "translation": "She involved us in the plan.",
+      "highlight": "betrokken"
+    },
+    "voldoen": {
+      "sentence": "Hij heeft aan alle eisen voldaan.",
+      "translation": "He has met all the requirements.",
+      "highlight": "voldaan"
+    },
+    "bevinden": {
+      "sentence": "De dokter heeft alles in orde bevonden.",
+      "translation": "The doctor found everything to be in order.",
+      "highlight": "bevonden"
+    },
+    "verbinden": {
+      "sentence": "Ik heb de printer met de computer verbonden.",
+      "translation": "I've connected the printer to the computer.",
+      "highlight": "verbonden"
+    },
+    "vermijden": {
+      "sentence": "Ik heb dat onderwerp altijd vermeden.",
+      "translation": "I've always avoided that subject.",
+      "highlight": "vermeden"
+    },
+    "bedragen": {
+      "sentence": "De kosten hebben vorig jaar duizend euro bedragen.",
+      "translation": "Last year the costs amounted to a thousand euros.",
+      "highlight": "bedragen"
+    },
+    "behouden": {
+      "sentence": "Gelukkig heeft hij zijn baan behouden.",
+      "translation": "Luckily he kept his job.",
+      "highlight": "behouden"
+    },
+    "ondernemen": {
+      "sentence": "We hebben samen een lange reis ondernomen.",
+      "translation": "We undertook a long journey together.",
+      "highlight": "ondernomen"
+    },
+    "verwijzen": {
+      "sentence": "De huisarts heeft me naar het ziekenhuis verwezen.",
+      "translation": "The GP referred me to the hospital.",
+      "highlight": "verwezen"
+    },
+    "bestrijden": {
+      "sentence": "De gemeente heeft de ratten met gif bestreden.",
+      "translation": "The council fought the rats with poison.",
+      "highlight": "bestreden"
+    },
+    "onderscheiden": {
+      "sentence": "Het kind heeft alle kleuren goed onderscheiden.",
+      "translation": "The child told all the colours apart correctly.",
+      "highlight": "onderscheiden"
+    },
+    "meten": {
+      "sentence": "De verpleegkundige heeft mijn bloeddruk gemeten.",
+      "translation": "The nurse measured my blood pressure.",
+      "highlight": "gemeten"
+    },
+    "bederven": {
+      "sentence": "De regen heeft onze dag bedorven.",
+      "translation": "The rain spoiled our day.",
+      "highlight": "bedorven"
+    },
+    "krijsen": {
+      "sentence": "De meeuwen hebben de hele ochtend gekresen.",
+      "translation": "The seagulls screeched all morning.",
+      "highlight": "gekresen"
+    },
+    "glimmen": {
+      "sentence": "Zijn schoenen hebben nog nooit zo geglommen.",
+      "translation": "His shoes have never shone like that.",
+      "highlight": "geglommen"
+    },
+    "herdenken": {
+      "sentence": "We hebben gisteren de oorlogsdoden herdacht.",
+      "translation": "Yesterday we commemorated the war dead.",
+      "highlight": "herdacht"
+    },
+    "onderbreken": {
+      "sentence": "Hij heeft me steeds onderbroken.",
+      "translation": "He kept interrupting me.",
+      "highlight": "onderbroken"
+    },
+    "ondervinden": {
+      "sentence": "We hebben veel problemen met de verhuizing ondervonden.",
+      "translation": "We ran into a lot of problems with the move.",
+      "highlight": "ondervonden"
+    },
+    "voltrekken": {
+      "sentence": "De burgemeester heeft het huwelijk voltrokken.",
+      "translation": "The mayor performed the wedding ceremony.",
+      "highlight": "voltrokken"
+    },
+    "misdragen": {
+      "sentence": "Hij heeft zich op school misdragen.",
+      "translation": "He misbehaved at school.",
+      "highlight": "misdragen"
+    },
+    "rijzen": {
+      "sentence": "Het deeg is mooi gerezen.",
+      "translation": "The dough has risen nicely.",
+      "highlight": "gerezen"
+    },
+    "ontbreken": {
+      "sentence": "Ze heeft nog nooit op een les ontbroken.",
+      "translation": "She has never missed a single lesson.",
+      "highlight": "ontbroken"
+    },
+    "vergaan": {
+      "sentence": "Het oude hout is helemaal vergaan.",
+      "translation": "The old wood has completely rotted away.",
+      "highlight": "vergaan"
+    },
+    "prijzen": {
+      "sentence": "De juf heeft ons werk geprezen.",
+      "translation": "The teacher praised our work.",
+      "highlight": "geprezen"
+    },
+    "verdringen": {
+      "sentence": "De smartphone heeft de gewone camera verdrongen.",
+      "translation": "The smartphone has pushed out the ordinary camera.",
+      "highlight": "verdrongen"
+    },
+    "bergen": {
+      "sentence": "Ik heb de winterkleren op zolder geborgen.",
+      "translation": "I've stored the winter clothes in the attic.",
+      "highlight": "geborgen"
+    },
+    "versmelten": {
+      "sentence": "De twee dorpen zijn tot één stad versmolten.",
+      "translation": "The two villages have merged into one town.",
+      "highlight": "versmolten"
+    },
+    "betreden": {
+      "sentence": "Niemand heeft dit eiland ooit betreden.",
+      "translation": "No one has ever set foot on this island.",
+      "highlight": "betreden"
+    },
+    "omschrijven": {
+      "sentence": "Ze heeft haar nieuwe baan kort omschreven.",
+      "translation": "She briefly described her new job.",
+      "highlight": "omschreven"
+    },
+    "ontnemen": {
+      "sentence": "De politie heeft hem zijn rijbewijs ontnomen.",
+      "translation": "The police took away his driving licence.",
+      "highlight": "ontnomen"
+    }
+  },
+  "simple-past": {
+    "bedenken": {
+      "sentence": "Ze bedacht gisteren een goed plan.",
+      "translation": "She came up with a good plan yesterday.",
+      "highlight": "bedacht"
+    },
+    "gelden": {
+      "sentence": "Die regel gold vroeger alleen voor kinderen.",
+      "translation": "That rule used to apply only to children.",
+      "highlight": "gold"
+    },
+    "ruiken": {
+      "sentence": "Ik rook gisteren iets vreemds in de keuken.",
+      "translation": "Yesterday I smelled something strange in the kitchen.",
+      "highlight": "rook"
+    },
+    "onderzoeken": {
+      "sentence": "De dokter onderzocht gisteren mijn knie.",
+      "translation": "The doctor examined my knee yesterday.",
+      "highlight": "onderzocht"
+    },
+    "verbieden": {
+      "sentence": "Mijn vader verbood ons vroeger snoep.",
+      "translation": "My father used to forbid us sweets.",
+      "highlight": "verbood"
+    },
+    "betreffen": {
+      "sentence": "Het probleem betrof alleen de oude computers.",
+      "translation": "The problem only affected the old computers.",
+      "highlight": "betrof"
+    },
+    "verzinnen": {
+      "sentence": "Hij verzon vroeger altijd mooie verhalen.",
+      "translation": "He always used to make up lovely stories.",
+      "highlight": "verzon"
+    },
+    "binden": {
+      "sentence": "Ze bond een rood lint om het cadeau.",
+      "translation": "She tied a red ribbon around the present.",
+      "highlight": "bond"
+    },
+    "dringen": {
+      "sentence": "Iedereen drong naar voren bij de deur.",
+      "translation": "Everyone pushed forward at the door.",
+      "highlight": "drong"
+    },
+    "vrijen": {
+      "sentence": "Vroeger vreeën ze stiekem in de auto.",
+      "translation": "They used to make out secretly in the car.",
+      "highlight": "vreeën"
+    },
+    "bezitten": {
+      "sentence": "Mijn opa bezat vroeger drie koeien.",
+      "translation": "My grandad used to own three cows.",
+      "highlight": "bezat"
+    },
+    "treden": {
+      "sentence": "Hij trad naar voren en begon te praten.",
+      "translation": "He stepped forward and started to speak.",
+      "highlight": "trad"
+    },
+    "verdenken": {
+      "sentence": "De politie verdacht eerst de buurman.",
+      "translation": "At first the police suspected the neighbour.",
+      "highlight": "verdacht"
+    },
+    "scheppen": {
+      "sentence": "Het bedrijf schiep vorig jaar veel nieuwe banen.",
+      "translation": "The company created a lot of new jobs last year.",
+      "highlight": "schiep"
+    },
+    "verraden": {
+      "sentence": "Haar glimlach verried dat ze blij was.",
+      "translation": "Her smile gave away that she was happy.",
+      "highlight": "verried"
+    },
+    "heffen": {
+      "sentence": "Hij hief zijn glas en lachte.",
+      "translation": "He raised his glass and laughed.",
+      "highlight": "hief"
+    },
+    "splijten": {
+      "sentence": "De bliksem spleet de oude boom in tweeën.",
+      "translation": "The lightning split the old tree in two.",
+      "highlight": "spleet"
+    },
+    "betrekken": {
+      "sentence": "De juf betrok alle kinderen bij het spel.",
+      "translation": "The teacher got all the children involved in the game.",
+      "highlight": "betrok"
+    },
+    "verbinden": {
+      "sentence": "De nieuwe brug verbond de twee dorpen.",
+      "translation": "The new bridge connected the two villages.",
+      "highlight": "verbond"
+    },
+    "ervaren": {
+      "sentence": "Ze ervoer de lange reis als heel zwaar.",
+      "translation": "She found the long journey very hard.",
+      "highlight": "ervoer"
+    },
+    "ondernemen": {
+      "sentence": "Hij ondernam vorig jaar een reis naar Japan.",
+      "translation": "Last year he undertook a trip to Japan.",
+      "highlight": "ondernam"
+    },
+    "bestrijden": {
+      "sentence": "De gemeente bestreed de ratten met gif.",
+      "translation": "The council fought the rats with poison.",
+      "highlight": "bestreed"
+    },
+    "krijsen": {
+      "sentence": "De meeuwen kresen boven de haven.",
+      "translation": "The seagulls screeched above the harbour.",
+      "highlight": "kresen"
+    },
+    "glimmen": {
+      "sentence": "Zijn nieuwe fiets glom in de zon.",
+      "translation": "His new bike gleamed in the sun.",
+      "highlight": "glom"
+    },
+    "herdenken": {
+      "sentence": "Het dorp herdacht vorige week de oorlog.",
+      "translation": "Last week the village commemorated the war.",
+      "highlight": "herdacht"
+    },
+    "ondervinden": {
+      "sentence": "Ze ondervond veel steun van haar familie.",
+      "translation": "She received a lot of support from her family.",
+      "highlight": "ondervond"
+    },
+    "verzoeken": {
+      "sentence": "De conducteur verzocht ons om te gaan zitten.",
+      "translation": "The conductor asked us to sit down.",
+      "highlight": "verzocht"
+    },
+    "voltrekken": {
+      "sentence": "De burgemeester voltrok gisteren het huwelijk.",
+      "translation": "The mayor performed the wedding yesterday.",
+      "highlight": "voltrok"
+    },
+    "misdragen": {
+      "sentence": "Hij misdroeg zich gisteren op het feest.",
+      "translation": "He misbehaved at the party yesterday.",
+      "highlight": "misdroeg"
+    },
+    "rijzen": {
+      "sentence": "Het deeg rees in een uur.",
+      "translation": "The dough rose in an hour.",
+      "highlight": "rees"
+    },
+    "vergaan": {
+      "sentence": "Het schip verging in een zware storm.",
+      "translation": "The ship was wrecked in a heavy storm.",
+      "highlight": "verging"
+    },
+    "prijzen": {
+      "sentence": "De trainer prees het team na de wedstrijd.",
+      "translation": "The coach praised the team after the match.",
+      "highlight": "prees"
+    },
+    "verdringen": {
+      "sentence": "De mensen verdrongen zich voor het podium.",
+      "translation": "People jostled in front of the stage.",
+      "highlight": "verdrongen"
+    },
+    "versmelten": {
+      "sentence": "De twee kleuren versmolten langzaam tot één.",
+      "translation": "The two colours slowly blended into one.",
+      "highlight": "versmolten"
+    }
+  },
+  "plurals": {
+    "schip": {
+      "sentence": "In de haven liggen veel schepen.",
+      "translation": "There are lots of ships in the harbour.",
+      "highlight": "schepen"
+    },
+    "lied": {
+      "sentence": "Op het feest zongen we oude liederen.",
+      "translation": "At the party we sang old songs.",
+      "highlight": "liederen"
+    },
+    "lid": {
+      "sentence": "Onze voetbalclub heeft honderd leden.",
+      "translation": "Our football club has a hundred members.",
+      "highlight": "leden"
+    },
+    "snee": {
+      "sentence": "Hij had kleine sneden in zijn handen.",
+      "translation": "He had small cuts on his hands.",
+      "highlight": "sneden"
+    },
+    "winkelcentrum": {
+      "sentence": "Er zijn twee grote winkelcentra in de stad.",
+      "translation": "There are two big shopping centres in town.",
+      "highlight": "winkelcentra"
+    },
+    "lam": {
+      "sentence": "In de lente zie je overal lammeren.",
+      "translation": "In spring you see lambs everywhere.",
+      "highlight": "lammeren"
+    },
+    "participium": {
+      "sentence": "In deze les leren we de participia.",
+      "translation": "In this lesson we learn the participles.",
+      "highlight": "participia"
+    },
+    "zilversmid": {
+      "sentence": "Vroeger werkten hier veel zilversmeden.",
+      "translation": "Lots of silversmiths used to work here.",
+      "highlight": "zilversmeden"
+    }
+  },
+  "separable": {
+    "inwonen": {
+      "sentence": "Mijn zus woont bij ons in.",
+      "translation": "My sister lives with us.",
+      "highlight": "woont bij ons in"
+    },
+    "meemaken": {
+      "sentence": "We maakten iets geks mee.",
+      "translation": "Something crazy happened to us.",
+      "highlight": "maakten iets geks mee"
+    },
+    "thuiskomen": {
+      "sentence": "Papa komt vandaag laat thuis.",
+      "translation": "Dad is coming home late today.",
+      "highlight": "komt vandaag laat thuis"
+    },
+    "inschrijven": {
+      "sentence": "Ik schrijf me in voor de cursus.",
+      "translation": "I'm signing up for the course.",
+      "highlight": "schrijf me in"
+    },
+    "aanlopen": {
+      "sentence": "Ik loop straks even aan.",
+      "translation": "I'll drop by in a bit.",
+      "highlight": "loop straks even aan"
+    },
+    "tegenkomen": {
+      "sentence": "Ik kwam gisteren Sanne tegen in de supermarkt.",
+      "translation": "I ran into Sanne at the supermarket yesterday.",
+      "highlight": "kwam gisteren Sanne tegen"
+    },
+    "doorlopen": {
+      "sentence": "We lopen nog even door.",
+      "translation": "Let's keep walking a bit longer.",
+      "highlight": "lopen nog even door"
+    },
+    "opeten": {
+      "sentence": "Ik eet mijn soep op.",
+      "translation": "I eat up my soup.",
+      "highlight": "eet mijn soep op"
+    },
+    "opvoeren": {
+      "sentence": "De klas voert een toneelstuk op.",
+      "translation": "The class is putting on a play.",
+      "highlight": "voert een toneelstuk op"
+    },
+    "aanpakken": {
+      "sentence": "Hij pakte het cadeau aan.",
+      "translation": "He took the present.",
+      "highlight": "pakte het cadeau aan"
+    },
+    "afpakken": {
+      "sentence": "Mijn broer pakt mijn speelgoed af.",
+      "translation": "My brother takes my toys away from me.",
+      "highlight": "pakt mijn speelgoed af"
+    },
+    "onderhouden": {
+      "sentence": "In het zwembad hield hij me onder.",
+      "translation": "In the pool he held me under the water.",
+      "highlight": "hield hij me onder"
+    },
+    "voortzetten": {
+      "sentence": "Hij zette het werk voort.",
+      "translation": "He carried on with the work.",
+      "highlight": "zette het werk voort"
+    },
+    "opkomen": {
+      "sentence": "De zon komt vroeg op.",
+      "translation": "The sun rises early.",
+      "highlight": "komt vroeg op"
+    },
+    "opwinden": {
+      "sentence": "Mijn opa wond de klok op.",
+      "translation": "My grandad wound up the clock.",
+      "highlight": "wond de klok op"
+    },
+    "oppakken": {
+      "sentence": "Hij pakte de bal op.",
+      "translation": "He picked up the ball.",
+      "highlight": "pakte de bal op"
+    },
+    "opsluiten": {
+      "sentence": "Ze sloten de hond op in de schuur.",
+      "translation": "They locked the dog in the shed.",
+      "highlight": "sloten de hond op"
+    },
+    "overkomen": {
+      "sentence": "Hij komt heel aardig over.",
+      "translation": "He comes across as very nice.",
+      "highlight": "komt heel aardig over"
+    },
+    "uitrusten": {
+      "sentence": "Na de wandeling rust ik even uit.",
+      "translation": "After the walk I'll rest for a bit.",
+      "highlight": "rust ik even uit"
+    },
+    "afwisselen": {
+      "sentence": "Bij het rijden wisselen we elkaar af.",
+      "translation": "We take turns driving.",
+      "highlight": "wisselen we elkaar af"
+    },
+    "opvoeden": {
+      "sentence": "Ze voedde drie kinderen op.",
+      "translation": "She raised three children.",
+      "highlight": "voedde drie kinderen op"
+    },
+    "uitzoeken": {
+      "sentence": "Ik zoek een cadeau uit.",
+      "translation": "I'm picking out a present.",
+      "highlight": "zoek een cadeau uit"
+    },
+    "aanmelden": {
+      "sentence": "Ik meld me aan bij de sportschool.",
+      "translation": "I'm signing up at the gym.",
+      "highlight": "meld me aan"
+    },
+    "achterblijven": {
+      "sentence": "Mijn broer bleef thuis achter.",
+      "translation": "My brother stayed behind at home.",
+      "highlight": "bleef thuis achter"
+    },
+    "afbijten": {
+      "sentence": "De hond beet een stuk af.",
+      "translation": "The dog bit a piece off.",
+      "highlight": "beet een stuk af"
+    },
+    "afhalen": {
+      "sentence": "We halen vanavond Chinees af.",
+      "translation": "We're getting Chinese takeaway tonight.",
+      "highlight": "halen vanavond Chinees af"
+    },
+    "afwassen": {
+      "sentence": "Ik was vanavond af.",
+      "translation": "I'll do the washing-up tonight.",
+      "highlight": "was vanavond af"
+    },
+    "doorzoeken": {
+      "sentence": "De politie zocht het huis door.",
+      "translation": "The police searched the house.",
+      "highlight": "zocht het huis door"
+    },
+    "inkomen": {
+      "sentence": "Er kwamen veel klachten in.",
+      "translation": "A lot of complaints came in.",
+      "highlight": "kwamen veel klachten in"
+    },
+    "meekomen": {
+      "sentence": "Mijn zus komt ook mee.",
+      "translation": "My sister is coming along too.",
+      "highlight": "komt ook mee"
+    },
+    "vastbinden": {
+      "sentence": "Hij bindt de hond vast.",
+      "translation": "He ties up the dog.",
+      "highlight": "bindt de hond vast"
+    },
+    "intrekken": {
+      "sentence": "De politie trekt zijn rijbewijs in.",
+      "translation": "The police are taking away his driving licence.",
+      "highlight": "trekt zijn rijbewijs in"
+    },
+    "oppassen": {
+      "sentence": "Ik pas goed op in het verkeer.",
+      "translation": "I'm careful in traffic.",
+      "highlight": "pas goed op"
+    },
+    "uitputten": {
+      "sentence": "Die lange wandeling putte me helemaal uit.",
+      "translation": "That long walk wore me out completely.",
+      "highlight": "putte me helemaal uit"
+    },
+    "vastmaken": {
+      "sentence": "Ik maak mijn gordel vast.",
+      "translation": "I fasten my seatbelt.",
+      "highlight": "maak mijn gordel vast"
+    },
+    "vrijlaten": {
+      "sentence": "De politie liet de man vrij.",
+      "translation": "The police released the man.",
+      "highlight": "liet de man vrij"
+    },
+    "aanzien": {
+      "sentence": "Ze zag hem verbaasd aan.",
+      "translation": "She looked at him in surprise.",
+      "highlight": "zag hem verbaasd aan"
+    },
+    "doorvertellen": {
+      "sentence": "Ik vertel het niet door.",
+      "translation": "I won't tell anyone.",
+      "highlight": "vertel het niet door"
+    },
+    "flauwvallen": {
+      "sentence": "Door de hitte viel ze bijna flauw.",
+      "translation": "She almost fainted because of the heat.",
+      "highlight": "viel ze bijna flauw"
+    },
+    "geruststellen": {
+      "sentence": "De dokter stelde me gerust.",
+      "translation": "The doctor reassured me.",
+      "highlight": "stelde me gerust"
+    },
+    "wegvliegen": {
+      "sentence": "De vogel vloog snel weg.",
+      "translation": "The bird flew away quickly.",
+      "highlight": "vloog snel weg"
+    },
+    "aankloppen": {
+      "sentence": "Hij klopte zachtjes aan.",
+      "translation": "He knocked softly on the door.",
+      "highlight": "klopte zachtjes aan"
+    },
+    "aanrijden": {
+      "sentence": "Een auto reed de fietser aan.",
+      "translation": "A car hit the cyclist.",
+      "highlight": "reed de fietser aan"
+    },
+    "doorvaren": {
+      "sentence": "Ondanks de regen voeren we gewoon door.",
+      "translation": "Despite the rain, we just kept on sailing.",
+      "highlight": "voeren we gewoon door"
+    },
+    "doorzetten": {
+      "sentence": "Het was zwaar, maar ze zette door.",
+      "translation": "It was hard, but she kept going.",
+      "highlight": "zette door"
+    },
+    "gevangennemen": {
+      "sentence": "De soldaten namen hem gevangen.",
+      "translation": "The soldiers took him prisoner.",
+      "highlight": "namen hem gevangen"
+    },
+    "hardlopen": {
+      "sentence": "Ik loop elke ochtend hard in het park.",
+      "translation": "I go running in the park every morning.",
+      "highlight": "loop elke ochtend hard"
+    },
+    "meelopen": {
+      "sentence": "Ik loop even mee naar het station.",
+      "translation": "I'll walk with you to the station.",
+      "highlight": "loop even mee"
+    },
+    "onderbrengen": {
+      "sentence": "Ze brachten ons onder in een klein hotel.",
+      "translation": "They put us up in a small hotel.",
+      "highlight": "brachten ons onder"
+    },
+    "opknappen": {
+      "sentence": "Mijn ouders knappen de keuken op.",
+      "translation": "My parents are doing up the kitchen.",
+      "highlight": "knappen de keuken op"
+    },
+    "rondreizen": {
+      "sentence": "Hij reisde een jaar rond in Azië.",
+      "translation": "He travelled around Asia for a year.",
+      "highlight": "reisde een jaar rond"
+    },
+    "wegsturen": {
+      "sentence": "De leraar stuurde hem weg.",
+      "translation": "The teacher sent him away.",
+      "highlight": "stuurde hem weg"
+    },
+    "aanschuiven": {
+      "sentence": "Mijn oom schoof ook aan.",
+      "translation": "My uncle joined us at the table too.",
+      "highlight": "schoof ook aan"
+    },
+    "leegdrinken": {
+      "sentence": "Hij dronk zijn glas leeg.",
+      "translation": "He drained his glass.",
+      "highlight": "dronk zijn glas leeg"
+    },
+    "loslopen": {
+      "sentence": "Ons zoontje loopt al los.",
+      "translation": "Our little boy can already walk on his own.",
+      "highlight": "loopt al los"
+    },
+    "omkopen": {
+      "sentence": "Hij kocht de agent om.",
+      "translation": "He bribed the police officer.",
+      "highlight": "kocht de agent om"
+    },
+    "vetmesten": {
+      "sentence": "De boer mest de varkens vet.",
+      "translation": "The farmer fattens up the pigs.",
+      "highlight": "mest de varkens vet"
+    },
+    "wegslepen": {
+      "sentence": "De politie sleepte mijn auto weg.",
+      "translation": "The police towed my car away.",
+      "highlight": "sleepte mijn auto weg"
+    }
+  }
+}
