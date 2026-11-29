@@ -86,6 +86,10 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
   carefully, and every listening word is approved by ear before it ships. At A2: *huisen* and *Ik reiz* from
   Wiktionary's forms, pairs with and without an *r* (*kaars*/*kaas*), the stressed syllable from Wiktionary's IPA and
   hyphenation (*beGIN*; these clips are approved by ear too), dropped tremas and hyphens, and misplaced apostrophes.
+- **Nouns at A2:** the irregular plurals the A1 plural rules can't explain, diminutives from Wiktionary, *de/het* for
+  nouns that fit a rule's clue (Wiktionary's compound etymologies for compounds), uncountable nouns Wiktionary gives no
+  plural, and name possessives by the name's ending. A question type can cap how many questions one group gets
+  (`max_per_group` in `deck_rules.json`), used where one name or word would otherwise fill the card.
 - **False friends:** a sentence with one of Dutch Fluency's false friends or its true counterpart, in the form the
   sentence needs, with the English translation on the front, since only the meaning tells them apart.
 - **The future with *gaan*:** like modal verbs, with *gaan* plus an infinitive, and Dutch Fluency's two mistakes

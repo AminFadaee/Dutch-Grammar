@@ -593,6 +593,72 @@ listening words. Choices that differ only in capitals are checked exactly.
 **Built: one card, find the mistake:** the apostrophe dropped after a single vowel or an abbreviation (*autos*, *cds*),
 added after a vowel pair or *é* (*cadeau's*, *café's*), a name with the English *'s* (*Tom's fiets*), and *s'avonds*.
 
+## Nouns and de or het (A2)
+
+*How to actually learn de and het* is left out: it is study method, like the *Start here* pages, and its mistakes are
+on the other cards. The three *de/het* cards below only take nouns that fit their rule's clue, so they practise the
+clue, not the noun; nouns that break their clue come up too, as one "exception" pattern among the others.
+
+## When Dutch uses no article (A2)
+
+**Built: one card, find the mistake:** *een* dropped before an adjective and a noun after *zijn*, *worden* or
+*blijven* (*Mei is goede arts*), and *op werk* for *op mijn werk*. *Ik ben een kok* isn't made a mistake, because
+Dutch Fluency only says the article is usually left out there; dropping *een* before a single countable noun is on
+the A1 *een* card.
+
+## Irregular plurals (A2)
+
+**Built: two cards and a drill.**
+
+1. **Change the form:** a sentence with an irregular plural, shown in the singular (*Duitsland heeft twee [hoofdstad]*
+   → *hoofdsteden*). Irregular means the A1 plural rules can't explain it: vowel change, *-eren*, *-heid* → *-heden*,
+   Latin plurals. Any plural context counts, since the plural is what's irregular.
+2. **Find the mistake:** the regular-looking plural (*stadden*, *kinden*, *koes*, *mogelijkheiden*, *kinder*), never a
+   real word.
+3. **Irregular plurals drill** (`Forms::Plurals`): singular → plural for the 16 nouns of NT2Lex (A2–B2) with no regular
+   plural at all: *kind, stad, schip, lied, koe, lid, snee, lam, winkelcentrum, goed, politicus, participium,
+   zilversmid, criticus, historicus, stimulus*. Left out: *-heid → -heden* (a rule), compounds of these (*hoofdstad*
+   follows *stad*), nouns with a regular plural too (*museum*, *man*), and English *-es* plurals. Like the verb drills,
+   the level is NT2Lex's and never below the rule's.
+
+## Diminutives (A2)
+
+**Built: two cards.** From Wiktionary's diminutives, leaving out the ones with their own meaning (*meisje*, *beetje*).
+
+1. **Change the form:** the noun shown, the diminutive asked (*een klein [dorp]* → *dorpje*), spread over *-je, -tje,
+   -pje, -etje, -kje*.
+2. **Find the mistake:** another ending's form (*dorppje*, *spelje*, *bierje*), never a real word.
+
+## Clues that a noun is a het-word (A2)
+
+**Built: one card, choose** *de* or *het*, for nouns with one of Dutch Fluency's clues: a diminutive, a verb used as a
+noun, *-isme/-ment*, *-um*, or *ge-/be-/ver-/ont-* where the rest is itself a word or a verb stem (*ge-voel*,
+*ge-sprek*, not *gember*), and not a compound (*verbanddoos* belongs to the compound rule).
+
+## Clues that a noun is a de-word (A2)
+
+**Built: one card, choose:** *-ing, -heid, -teit, -tie*, *-ij/-nis*, and plurals (*___ kinderen spelen*). People
+aren't used as a clue: the data can't tell which nouns are people.
+
+## Compound nouns take the article of the last part (A2)
+
+**Built: one card, choose,** for compounds whose two parts take different articles, so only the last part can decide
+(*huis + deur → de huisdeur*). The parts come from Wiktionary's etymology, and the word must end in its last part.
+
+## Countable and uncountable nouns (A2)
+
+**Built: one card, find the mistake:** *van* after a measure word (*een glas van water*), *een* before an uncountable
+noun after an adjective (*een goed nieuws*), and a plural of one (*speelgoeden*). Uncountable means Wiktionary gives the
+noun no plural. Dutch Fluency's own example *informaties* isn't used: Wiktionary lists *informaties* as the plural, so it
+isn't made a mistake.
+
+## Showing possession: van, -s and zijn/haar (A2)
+
+**Built: one card, find the mistake:** a name's possessive with the wrong ending for that name (*Tom's* for *Toms*,
+*Annas* for *Anna's*, *Thomas's* for *Thomas'*), and *z'n/d'r* swapped for a name Wiktionary gives as male or female.
+Tatoeba is mostly *Tom*, so each name is capped at 15 questions: 25 questions in all. Words that only look like names
+with *-s* (*Noors*, *Vlinders*) are skipped.
+
 ## Simple past and past participles (standalone groups)
 
 **Built**, on the same pattern as the conjugation group: every A1 verb, and above A1 only the verbs that don't

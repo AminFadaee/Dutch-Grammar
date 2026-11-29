@@ -8,8 +8,9 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 
 **Status: in progress.** A1 is complete: all 47 rules on nouns, verbs now, verbs in time, word order, adjectives and
 adverbs, small words, pronouns, and sounds and spelling (Dutch Fluency's three study-advice pages are left out). A2 has
-nine of its 56 so far: false friends, its sounds and spelling chapter, the simple past (two) and subordinate clauses, with drills for conjugation, the simple past, past participles,
-conjunctions, numbers, the calendar, the clock, pronouns and the alphabet.
+17 of its 56 so far: false friends, its chapters on sounds and spelling and on nouns, the simple past (two) and
+subordinate clauses, with drills for conjugation, the simple past, past participles,
+conjunctions, numbers, the calendar, the clock, pronouns, the alphabet and irregular plurals.
 
 ## The deck
 
@@ -73,6 +74,8 @@ or not is in [docs/rules.md](docs/rules.md).
   it belongs to.
 - **Numbers and the calendar** (`Forms::Numbers`, `Forms::Calendar`): grids of numbers in groups (1–10, 11–19, each
   decade, and the same for ordinals) and of the days and months.
+- **Irregular plurals** (`Forms::Plurals`): the singular, and you type the plural (*kind* → *kinderen*), and the other
+  way round, for the 16 nouns up to B2 with no regular plural.
 - **Pronouns** (`Forms::Pronouns`): grids of the object and possessive pronoun for each person (from Wiktionary's
   pronoun table), *deze/die/dit/dat* and the question words (from Dutch Fluency's own lists).
 - **Alphabet** (`Forms::Alphabet`): grids of the letter names, and two cards that rotate daily: spell a name, and spell
