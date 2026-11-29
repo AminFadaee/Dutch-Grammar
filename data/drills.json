@@ -8468,36 +8468,6 @@
           }
         },
         {
-          "infinitive": "eindigen",
-          "meaning": "to end, to finish, to conclude, to come to an end",
-          "form": "geëindigd",
-          "forms": "eindigen · is geëindigd",
-          "level": "A2",
-          "frequency": 18,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": {
-            "sentence": {
-              "id": 7154028,
-              "text": "De vergadering is geëindigd.",
-              "author": "Micsmithel"
-            },
-            "translation": {
-              "id": 1284135,
-              "text": "The meeting ended.",
-              "author": "CK"
-            },
-            "span": [
-              18,
-              27
-            ]
-          }
-        },
-        {
           "infinitive": "overlijden",
           "meaning": "to die",
           "form": "overleden",
@@ -8864,36 +8834,6 @@
           "forms": "wrijven · heeft gewreven",
           "level": "A2",
           "frequency": 13,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
-          "infinitive": "ergeren",
-          "meaning": "to annoy, to irritate",
-          "form": "geërgerd",
-          "forms": "ergeren · heeft geërgerd",
-          "level": "A2",
-          "frequency": 12,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
-          "infinitive": "informeren",
-          "meaning": "to inform, to give information",
-          "form": "geïnformeerd",
-          "forms": "informeren · heeft geïnformeerd",
-          "level": "A2",
-          "frequency": 12,
           "reverse": false,
           "rules": [
             "irregular-participles",
@@ -9338,36 +9278,6 @@
           "example": null
         },
         {
-          "infinitive": "erven",
-          "meaning": "to inherit",
-          "form": "geërfd",
-          "forms": "erven · heeft geërfd",
-          "level": "A2",
-          "frequency": 7,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": {
-            "sentence": {
-              "id": 4762837,
-              "text": "Ik heb die koppigheid van mijn vader geërfd.",
-              "author": "PaulP"
-            },
-            "translation": {
-              "id": 20781,
-              "text": "I've got my stubbornness from my father.",
-              "author": "al_ex_an_der"
-            },
-            "span": [
-              37,
-              43
-            ]
-          }
-        },
-        {
           "infinitive": "stinken",
           "meaning": "to stink",
           "form": "gestonken",
@@ -9683,21 +9593,6 @@
           }
         },
         {
-          "infinitive": "eren",
-          "meaning": "to honor/honour, to pay homage/respects",
-          "form": "geëerd",
-          "forms": "eren · heeft geëerd",
-          "level": "A2",
-          "frequency": 2,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
           "infinitive": "splijten",
           "meaning": "to split",
           "form": "gespleten",
@@ -9764,21 +9659,6 @@
           "forms": "betrekken · heeft betrokken",
           "level": "B1",
           "frequency": 20,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
-          "infinitive": "interesseren",
-          "meaning": "to interest (to attract attention or concern)",
-          "form": "geïnteresseerd",
-          "forms": "interesseren · heeft geïnteresseerd",
-          "level": "B1",
-          "frequency": 18,
           "reverse": false,
           "rules": [
             "irregular-participles",
@@ -9998,36 +9878,6 @@
           "example": null
         },
         {
-          "infinitive": "eisen",
-          "meaning": "to demand",
-          "form": "geëist",
-          "forms": "eisen · heeft geëist",
-          "level": "B1",
-          "frequency": 11,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": {
-            "sentence": {
-              "id": 10815365,
-              "text": "De tyfoon heeft vele levens geëist.",
-              "author": "megamanenm"
-            },
-            "translation": {
-              "id": 275425,
-              "text": "The typhoon claimed many lives.",
-              "author": "CM"
-            },
-            "span": [
-              28,
-              34
-            ]
-          }
-        },
-        {
           "infinitive": "dwingen",
           "meaning": "to force, coerce (someone)",
           "form": "gedwongen",
@@ -10056,21 +9906,6 @@
               30
             ]
           }
-        },
-        {
-          "infinitive": "experimenteren",
-          "meaning": "to experiment",
-          "form": "geëxperimenteerd",
-          "forms": "experimenteren · heeft geëxperimenteerd",
-          "level": "B1",
-          "frequency": 10,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
         },
         {
           "infinitive": "ondernemen",
@@ -10116,51 +9951,6 @@
             "hebben-or-zijn"
           ],
           "example": null
-        },
-        {
-          "infinitive": "uiten",
-          "meaning": "to express; to utter (to produce (a cry, speech, or other sounds) with the voice)",
-          "form": "geüit",
-          "forms": "uiten · heeft geüit",
-          "level": "B1",
-          "frequency": 9,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
-          "infinitive": "investeren",
-          "meaning": "to invest",
-          "form": "geïnvesteerd",
-          "forms": "investeren · heeft geïnvesteerd",
-          "level": "B1",
-          "frequency": 8,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": {
-            "sentence": {
-              "id": 4301911,
-              "text": "Hij heeft vijfhonderdduizend yen in aandelen geïnvesteerd.",
-              "author": "PaulP"
-            },
-            "translation": {
-              "id": 294889,
-              "text": "He invested 500,000 yen in stocks.",
-              "author": "CK"
-            },
-            "span": [
-              45,
-              57
-            ]
-          }
         },
         {
           "infinitive": "onderscheiden",
@@ -10221,21 +10011,6 @@
               33
             ]
           }
-        },
-        {
-          "infinitive": "integreren",
-          "meaning": "to integrate, to assimilate",
-          "form": "geïntegreerd",
-          "forms": "integreren · heeft geïntegreerd",
-          "level": "B1",
-          "frequency": 6,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
         },
         {
           "infinitive": "overwegen",
@@ -10328,36 +10103,6 @@
           }
         },
         {
-          "infinitive": "excuseren",
-          "meaning": "to excuse, to pardon, to forgive",
-          "form": "geëxcuseerd",
-          "forms": "excuseren · heeft geëxcuseerd",
-          "level": "B1",
-          "frequency": 5,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
-          "infinitive": "identificeren",
-          "meaning": "to identify",
-          "form": "geïdentificeerd",
-          "forms": "identificeren · heeft geïdentificeerd",
-          "level": "B1",
-          "frequency": 5,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
           "infinitive": "meten",
           "meaning": "to measure",
           "form": "gemeten",
@@ -10433,36 +10178,6 @@
           }
         },
         {
-          "infinitive": "evolueren",
-          "meaning": "to evolve, to develop gradually or in stages",
-          "form": "geëvolueerd",
-          "forms": "evolueren · is geëvolueerd",
-          "level": "B1",
-          "frequency": 3,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": {
-            "sentence": {
-              "id": 13258540,
-              "text": "We zijn allemaal uit vissen geëvolueerd.",
-              "author": "Dimmie"
-            },
-            "translation": {
-              "id": 5419832,
-              "text": "We all evolved from fish.",
-              "author": "Adelpa"
-            },
-            "span": [
-              28,
-              39
-            ]
-          }
-        },
-        {
           "infinitive": "glimmen",
           "meaning": "to shine, glow, shimmer",
           "form": "geglommen",
@@ -10482,21 +10197,6 @@
           "meaning": "to remember, to commemorate",
           "form": "herdacht",
           "forms": "herdenken · heeft herdacht",
-          "level": "B1",
-          "frequency": 3,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
-          "infinitive": "irriteren",
-          "meaning": "to annoy, to irritate, to bother",
-          "form": "geïrriteerd",
-          "forms": "irriteren · heeft geïrriteerd",
           "level": "B1",
           "frequency": 3,
           "reverse": false,
@@ -10559,21 +10259,6 @@
           "forms": "voltrekken · heeft voltrokken",
           "level": "B1",
           "frequency": 3,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
-          "infinitive": "exporteren",
-          "meaning": "to export (to transport out of a country, chiefly for international trade)",
-          "form": "geëxporteerd",
-          "forms": "exporteren · heeft geëxporteerd",
-          "level": "B1",
-          "frequency": 2,
           "reverse": false,
           "rules": [
             "irregular-participles",
@@ -10688,36 +10373,6 @@
           "example": null
         },
         {
-          "infinitive": "inspireren",
-          "meaning": "to inspire",
-          "form": "geïnspireerd",
-          "forms": "inspireren · heeft geïnspireerd",
-          "level": "B2",
-          "frequency": 7,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": {
-            "sentence": {
-              "id": 9738595,
-              "text": "Je hebt me geïnspireerd.",
-              "author": "MarijnKp"
-            },
-            "translation": {
-              "id": 8397893,
-              "text": "You've inspired me.",
-              "author": "CK"
-            },
-            "span": [
-              11,
-              23
-            ]
-          }
-        },
-        {
           "infinitive": "ontbreken",
           "meaning": "to be missing",
           "form": "ontbroken",
@@ -10739,36 +10394,6 @@
           "forms": "vergaan · is vergaan",
           "level": "B2",
           "frequency": 6,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
-          "infinitive": "imiteren",
-          "meaning": "to imitate",
-          "form": "geïmiteerd",
-          "forms": "imiteren · heeft geïmiteerd",
-          "level": "B2",
-          "frequency": 5,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
-          "infinitive": "introduceren",
-          "meaning": "to introduce",
-          "form": "geïntroduceerd",
-          "forms": "introduceren · heeft geïntroduceerd",
-          "level": "B2",
-          "frequency": 5,
           "reverse": false,
           "rules": [
             "irregular-participles",
@@ -10836,21 +10461,6 @@
               18
             ]
           }
-        },
-        {
-          "infinitive": "isoleren",
-          "meaning": "to insulate",
-          "form": "geïsoleerd",
-          "forms": "isoleren · heeft geïsoleerd",
-          "level": "B2",
-          "frequency": 4,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
         },
         {
           "infinitive": "verdringen",
@@ -10928,21 +10538,6 @@
           "example": null
         },
         {
-          "infinitive": "intrigeren",
-          "meaning": "to intrigue",
-          "form": "geïntrigeerd",
-          "forms": "intrigeren · heeft geïntrigeerd",
-          "level": "B2",
-          "frequency": 3,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
           "infinitive": "versmelten",
           "meaning": "to coalesce (melt/blend together)",
           "form": "versmolten",
@@ -10962,51 +10557,6 @@
           "meaning": "to tread upon",
           "form": "betreden",
           "forms": "betreden · heeft betreden",
-          "level": "B2",
-          "frequency": 2,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": null
-        },
-        {
-          "infinitive": "emigreren",
-          "meaning": "to emigrate",
-          "form": "geëmigreerd",
-          "forms": "emigreren · is geëmigreerd",
-          "level": "B2",
-          "frequency": 2,
-          "reverse": false,
-          "rules": [
-            "irregular-participles",
-            "perfect-tense",
-            "hebben-or-zijn"
-          ],
-          "example": {
-            "sentence": {
-              "id": 9123585,
-              "text": "Ik ben naar Engeland geëmigreerd.",
-              "author": "Missy_Hissy"
-            },
-            "translation": {
-              "id": 11510408,
-              "text": "I emigrated to England.",
-              "author": "megamanenm"
-            },
-            "span": [
-              21,
-              32
-            ]
-          }
-        },
-        {
-          "infinitive": "importeren",
-          "meaning": "to import",
-          "form": "geïmporteerd",
-          "forms": "importeren · heeft geïmporteerd",
           "level": "B2",
           "frequency": 2,
           "reverse": false,
@@ -37805,22 +37355,7 @@
           "rules": [
             "irregular-plurals"
           ],
-          "example": {
-            "sentence": {
-              "id": 4766517,
-              "text": "We sneden de taart in tweeën.",
-              "author": "Talitha"
-            },
-            "translation": {
-              "id": 248259,
-              "text": "We cut the pie in two.",
-              "author": "CK"
-            },
-            "span": [
-              3,
-              9
-            ]
-          }
+          "example": null
         },
         {
           "infinitive": "winkelcentrum",

@@ -691,6 +691,10 @@
       {
         "type": "change-form",
         "instruction": "Put the verb in the simple past."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined verb right?"
       }
     ]
   },
@@ -1087,6 +1091,70 @@
       {
         "type": "find-mistake",
         "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "irregular-participles",
+    "dutch_fluency": [
+      "irregular-participles"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the verb in the past participle."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined participle right?"
+      }
+    ]
+  },
+  {
+    "id": "hebben-or-zijn",
+    "dutch_fluency": [
+      "hebben-or-zijn"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Hebben or zijn?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined verb right?"
+      }
+    ]
+  },
+  {
+    "id": "participles-without-ge",
+    "dutch_fluency": [
+      "participles-without-ge"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the verb in the past participle."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined participle right?"
+      }
+    ]
+  },
+  {
+    "id": "perfectum-imperfectum",
+    "dutch_fluency": [
+      "perfectum-imperfectum"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Participle or simple past?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined verb right?"
       }
     ]
   }
