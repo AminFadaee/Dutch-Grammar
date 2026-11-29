@@ -712,6 +712,49 @@ whole phrases, so they aren't used.
 1. **Choose** *welk* (singular het-word) or *welke* (de-word or plural).
 2. **Find the mistake:** *wat* before a noun (*Wat bus gaat naar het ziekenhuis?*), the English "what".
 
+## D, t or dt (A2)
+
+**Built: two cards and a rotating grid.** Verbs whose stem ends in *d* and that take *-t* by the normal rule.
+
+1. **Change the form:** the infinitive in place of the present form, for *ik*, *hij/u* and *jij* after the verb (only
+   in questions, so *je* is the subject and not "your").
+2. **Find the mistake:** *Hij vind*, *Ik wordt*, *Vindt jij*, *Word u*, and a participle written with *t* after *is* or
+   *heeft* (*is gebeurt*).
+3. **d-stem verbs** (`Forms::Conjugation`): one note that rotates daily through the 50 regular *d*-stem verbs of NT2Lex
+   up to B1, with a box each for *ik*, *jij*, *jij* after the verb, *u* and *hij*. Regular verbs above A1 aren't in the
+   conjugation grids, so this is where they are drilled.
+
+## Niet hoeven te (A2)
+
+**Built: one card, find the mistake:** *moeten* with *te* (*Je moet niet te komen*), *te* in front of a separable verb
+(*niet te terugbellen*), and *Hoeft jij*. *Ik hoef vandaag te werken* isn't made: it means removing the negation,
+which changes the meaning.
+
+## Kunnen, mogen and durven (A2)
+
+**Built: two cards.**
+
+1. **Choose** *kunnen* or *mogen*, with the English translation on the front, because the choice is one of meaning.
+   English "can" covers both ability and permission, so only sentences whose translation settles it are used: *mogen*
+   translated with "may", "allowed", "permitted" or "permission", *kunnen* with "able" or "possible".
+2. **Find the mistake:** *te* after *kunnen* or *mogen* (*Ik kan te zwemmen*), *magt*, *Hij durf*.
+
+## Inseparable verbs: be-, ver-, ont-, her-, ge-, er- (A2)
+
+**Built: one card, find the mistake:** an extra *ge-* on the participle (*gebetaald*), the verb split like a separable
+one (*Ik zoek mijn oma be*), and the participle for the present (*Hij verteld*). Inseparable verbs are Wiktionary's
+verbs with one of the prefixes and a participle without its own *ge-*.
+
+## Aan het + infinitive (A2)
+
+**Built: three cards.** *Ik ben aan het lezen* and *Ik zit te lezen* both mean "I'm reading"; the helper verb decides
+the connector.
+
+1. **Choose** *aan het* or *te*, from sentences with *zijn* or a posture verb (*zitten, staan, liggen, lopen*). *In staat
+   … te* and *om … te* aren't the posture construction and are left out.
+2. **Put in order** the end of a *zijn + aan het* sentence (*Ik ben ___* → *een boek aan het lezen*).
+3. **Find the mistake:** *aan koken*, *aan het te koken*, *aan het lezen een boek*, *Ik zit lezen*.
+
 ## Simple past and past participles (standalone groups)
 
 **Built**, on the same pattern as the conjugation group: every A1 verb, and above A1 only the verbs that don't

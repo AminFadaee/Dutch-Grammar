@@ -8,7 +8,7 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 
 **Status: in progress.** A1 is complete: all 47 rules on nouns, verbs now, verbs in time, word order, adjectives and
 adverbs, small words, pronouns, and sounds and spelling (Dutch Fluency's three study-advice pages are left out). A2 has
-24 of its 56 so far: false friends, its chapters on sounds and spelling, nouns and pronouns, the simple past (two) and
+29 of its 56 so far: false friends, its chapters on sounds and spelling, nouns, pronouns and verbs now, the simple past (two) and
 subordinate clauses, with drills for conjugation, the simple past, past participles,
 conjunctions, numbers, the calendar, the clock, pronouns, the alphabet and irregular plurals.
 
@@ -72,6 +72,8 @@ or not is in [docs/rules.md](docs/rules.md).
   *hij/zij/het*, *wij/jullie/zij*), marked box by box on the back. Every A1 verb, and from A2 up only the verbs whose
   present doesn't follow the rules. In its own subdeck, `Dutch Grammar::Forms::Conjugation`, tagged with every rule
   it belongs to.
+- **d-stem verbs:** one note that rotates daily through 50 regular verbs whose stem ends in *d* (*vinden, worden,
+  antwoorden*), with a box for *ik*, *jij*, *jij* after the verb, *u* and *hij*.
 - **Numbers and the calendar** (`Forms::Numbers`, `Forms::Calendar`): grids of numbers in groups (1–10, 11–19, each
   decade, and the same for ordinals) and of the days and months.
 - **Irregular plurals** (`Forms::Plurals`): the singular, and you type the plural (*kind* → *kinderen*), and the other
