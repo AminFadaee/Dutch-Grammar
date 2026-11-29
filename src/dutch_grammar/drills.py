@@ -66,6 +66,7 @@ class FormDrill:
     reverse: bool
     rules: tuple[str, ...]
     example: Example | None
+    duolingo: bool = False
 
 
 def higher(first: str, second: str) -> str:
@@ -555,7 +556,10 @@ def separable_group(
     }
     examples = split_examples(corpus, vocabulary, owners)
     return ordered([
-        FormDrill(word, lexicon.meanings.get(word, ""), word, forms, level, frequencies.get(word, 0), False, SEPARABLE_RULES, examples.get(word))
+        FormDrill(
+            word, lexicon.meanings.get(word, ""), word, forms, level, frequencies.get(word, 0), False, SEPARABLE_RULES,
+            examples.get(word), word in vocabulary.words,
+        )
         for word, (verb, level, forms) in chosen.items()
     ])
 

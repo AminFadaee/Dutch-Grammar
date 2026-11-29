@@ -41,7 +41,12 @@ def load_sources(args: argparse.Namespace):
     )
     from dutch_grammar.sources import download
     from dutch_grammar.tatoeba import URLS, Files, pairs
-    from dutch_grammar.vocabulary import DUOLINGO_DUTCH_URL, Vocabulary, read_lemmas
+    from dutch_grammar.vocabulary import (
+        DUOLINGO_DUTCH_URL,
+        Vocabulary,
+        read_lemmas,
+        read_words,
+    )
 
     wiktionary = download(WIKTIONARY_URL, args.cache_dir)
     duolingo = download(DUOLINGO_DUTCH_URL, args.cache_dir, "duolingo-dutch-lexicon.json")
@@ -49,7 +54,7 @@ def load_sources(args: argparse.Namespace):
     print("Reading Wiktionary", file=sys.stderr)
     lexicon = build_lexicon(read_entries(wiktionary.path))
     apply_overrides(lexicon, json.loads((DATA / FORM_OVERRIDES).read_text(encoding="utf-8")))
-    vocabulary = Vocabulary(frozenset(read_lemmas(duolingo.path)), lexicon)
+    vocabulary = Vocabulary(frozenset(read_lemmas(duolingo.path)), lexicon, frozenset(read_words(duolingo.path)))
     print("Reading Tatoeba", file=sys.stderr)
     corpus = pairs(Files(*(item.path for item in tatoeba)))
     sources = {

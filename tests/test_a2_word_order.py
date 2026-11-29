@@ -113,3 +113,11 @@ def test_separable_verbs_show_both_shapes(words):
     (drill,) = separable_group(words, {"opbellen": "A2"}, {}, [pair("Ik bel je morgen op.")], known(words))
     assert drill.forms == "ik bel … op · omdat ik opbel · opgebeld"
     assert drill.example.sentence.text == "Ik bel je morgen op."
+    assert not drill.duolingo
+
+
+def test_a_separable_verb_duolingo_dutch_teaches_is_marked(words):
+    base = known(words)
+    shared = type(base)(base.lemmas, words, frozenset({"opbellen"}))
+    (drill,) = separable_group(words, {"opbellen": "A2"}, {}, [pair("Ik bel je morgen op.")], shared)
+    assert drill.duolingo

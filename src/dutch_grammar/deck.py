@@ -75,6 +75,7 @@ PLAYER = (
     '<button class="play" onclick="var a = this.nextElementSibling; a.currentTime = 0; a.play()">▶</button>'
 )
 NOTE_KEYS = "note_keys.json"
+DUOLINGO_TAG = "DG::In_Duolingo_Dutch"
 GUID_ALIASES = "guid_aliases.json"
 
 
@@ -382,6 +383,7 @@ def vocabulary_note(item: dict, rules: dict[str, Rule], aliases: dict[str, str],
         "SentenceAudio": media.player(example["sentence"]["text"]) if example else "",
     }
     tags = [tag(LEVEL_TAGS, item["level"]), tag(CHAPTER_TAGS, rule.chapter), *(tag(RULE_TAGS, slug) for slug in item["rules"])]
+    tags += [DUOLINGO_TAG] if item.get("duolingo") else []
     return key, genanki.Note(model=VOCAB_MODEL, fields=[fields[name] for name in VOCAB_FIELDS], guid=note_guid(key, aliases), tags=tags)
 
 
@@ -461,7 +463,7 @@ def description(localization: Localization | None = None) -> str:
 questions; every review shows a different one. Drills for what must be learned word by word, such as irregular verbs,
 are in the Forms subdeck. Notes are tagged with their CEFR level, chapter and rule: to study up to A2, use
 <code>tag:DG::Level::A1 or tag:DG::Level::A2</code>. To go rule by rule, suspend everything and unsuspend one lesson
-at a time: <code>tag:DG::Lesson::001*</code>, then 002, and so on. For the article of every noun, see the Duolingo Dutch deck. Suspend cards rather than deleting them, because deleted cards come back
+at a time: <code>tag:DG::Lesson::001*</code>, then 002, and so on. For the article of every noun, see the Duolingo Dutch deck; if you study it too, suspend the cards tagged <code>DG::In_Duolingo_Dutch</code>, which it already covers. Suspend cards rather than deleting them, because deleted cards come back
 when you import an update.</p>
 <p>Rules, levels and chapters from the {html.escape(CREDIT)} (<a href="{LICENSE_URL}">{LICENSE}</a>); sentences and
 translations from Tatoeba, by the authors named on each sentence's page (CC BY 2.0 FR); verb forms and articles from

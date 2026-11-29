@@ -9,6 +9,11 @@ DUOLINGO_DUTCH_COMMIT = "86beae7290a77b8cf5dfa23859559e2746b0ace1"
 DUOLINGO_DUTCH_URL = f"https://raw.githubusercontent.com/AminFadaee/Duolingo-Dutch/{DUOLINGO_DUTCH_COMMIT}/data/lexicon.json"
 
 
+def read_words(path: Path) -> set[str]:
+    entries = json.loads(path.read_text(encoding="utf-8"))["entries"]
+    return {entry["dutch"].replace("|", "").removeprefix("zich ") for entry in entries}
+
+
 def read_lemmas(path: Path) -> set[str]:
     entries = json.loads(path.read_text(encoding="utf-8"))["entries"]
     return {headword.get("lemma") or headword["word"] for entry in entries for headword in entry.get("headwords", [])}
@@ -18,6 +23,7 @@ def read_lemmas(path: Path) -> set[str]:
 class Vocabulary:
     lemmas: frozenset[str]
     lexicon: Lexicon
+    words: frozenset[str] = frozenset()
 
     def knows(self, word: str) -> bool:
         return word in self.lemmas or bool(self.lexicon.lemmas.get(word, set()) & self.lemmas)
