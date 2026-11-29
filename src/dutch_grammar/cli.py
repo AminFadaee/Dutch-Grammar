@@ -91,7 +91,12 @@ def run_questions(args: argparse.Namespace) -> None:
         UncountableQuestions,
     )
     from dutch_grammar.nouns import EenQuestions, PluralEnding, PluralQuestions
-    from dutch_grammar.participles import KofschipQuestions, ParticipleQuestions
+    from dutch_grammar.participles import (
+        IRREGULAR_KINDS,
+        WITHOUT_GE_KINDS,
+        KofschipQuestions,
+        ParticipleQuestions,
+    )
     from dutch_grammar.past import MistakeQuestions, PastQuestions, VerbClass
     from dutch_grammar.present import (
         ImperativeQuestions,
@@ -155,11 +160,13 @@ def run_questions(args: argparse.Namespace) -> None:
         SeparableQuestions,
     )
     from dutch_grammar.verbs_a2 import (
+        AuxiliaryQuestions,
         DtQuestions,
         HoevenQuestions,
         InseparableQuestions,
         KanMagQuestions,
         KunnenMogenQuestions,
+        PerfectumQuestions,
         ProgressiveQuestions,
     )
     from dutch_grammar.word_order import (
@@ -282,7 +289,16 @@ def run_questions(args: argparse.Namespace) -> None:
         ("apostrophe", QuestionType.FIND_MISTAKE): ApostropheQuestions(lexicon, vocabulary, written),
         ("simple-past-regular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.REGULAR),
         ("simple-past-irregular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR),
-        ("simple-past-irregular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary),
+        ("simple-past-irregular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary, VerbClass.IRREGULAR, written),
+        ("simple-past-regular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary, VerbClass.REGULAR, written),
+        ("irregular-participles", QuestionType.CHANGE_FORM): ParticipleQuestions(lexicon, vocabulary, False, kinds=IRREGULAR_KINDS),
+        ("irregular-participles", QuestionType.FIND_MISTAKE): ParticipleQuestions(lexicon, vocabulary, True, written, IRREGULAR_KINDS),
+        ("participles-without-ge", QuestionType.CHANGE_FORM): ParticipleQuestions(lexicon, vocabulary, False, kinds=WITHOUT_GE_KINDS),
+        ("participles-without-ge", QuestionType.FIND_MISTAKE): ParticipleQuestions(lexicon, vocabulary, True, written, WITHOUT_GE_KINDS),
+        ("hebben-or-zijn", QuestionType.CHOOSE): AuxiliaryQuestions(lexicon, vocabulary),
+        ("hebben-or-zijn", QuestionType.FIND_MISTAKE): AuxiliaryQuestions(lexicon, vocabulary, mistakes=True),
+        ("perfectum-imperfectum", QuestionType.CHOOSE): PerfectumQuestions(lexicon, vocabulary),
+        ("perfectum-imperfectum", QuestionType.FIND_MISTAKE): PerfectumQuestions(lexicon, vocabulary, True, written),
         ("subordinate-clauses", QuestionType.ORDER): ClauseQuestions(lexicon),
     }
     common = common_words(corpus, lexicon)

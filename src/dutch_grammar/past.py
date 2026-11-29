@@ -1,3 +1,4 @@
+import re
 from enum import Enum
 
 from dutch_grammar.lexicon import Clause, Lexicon, Number, Person, Reading, Verb
@@ -120,9 +121,13 @@ class PastQuestions:
         present = capitalized_like(presents.pop(), token.text)
         question = replace(text, token.start, token.end, present)
         lemma = sentence_lemma(self.lexicon.pasts[token.lower], tokens, index)
+        verb = next(iter(self.lexicon.verbs.get(lemma, [])), readings[0].verb)
+        facts = {
+            "verb": lemma, "person": person.value, "number": number.value, "present": present.lower(), "past": token.lower,
+            "pattern": past_pattern(verb, self.wanted),
+        }
         return Question(
-            pair.dutch, pair.translation, question, (token.start, token.start + len(present)), (token.text,),
-            group=lemma, facts={"verb": lemma, "person": person.value, "present": present.lower(), "past": token.lower},
+            pair.dutch, pair.translation, question, (token.start, token.start + len(present)), (token.text,), group=lemma, facts=facts,
         )
 
     def is_verb_here(self, tokens: list[Token], index: int) -> bool:
@@ -154,6 +159,23 @@ class PastQuestions:
         return not (past_lemmas & known and not present_lemmas & known)
 
 
+VOWEL_GROUP = re.compile(r"ij|[aeiou]+")
+GRAMMAR_MISTAKES = {"singular for a plural"}
+
+
+def past_pattern(verb: Verb, kind: VerbClass) -> str:
+    if kind is VerbClass.IRREGULAR:
+        before, after = VOWEL_GROUP.search(verb.base), VOWEL_GROUP.search(verb.past_form(Number.SINGULAR, Clause.MAIN) or "")
+        return f"{before.group()} → {after.group()}" if before and after else "other"
+    if verb.stem.endswith(("t", "d")):
+        return "stem ends in t or d"
+    if verb.base[:-2].endswith(("v", "z")):
+        return "v or z"
+    if verb.base[:-2] != verb.stem:
+        return "long vowel keeps two letters"
+    return f"-{kofschip_ending(verb)[0]}" if kofschip_ending(verb) else "other"
+
+
 def regularised(verb: Verb, number: Number) -> str | None:
     ending = kofschip_ending(verb)
     if ending is None or not verb.stem:
@@ -162,9 +184,40 @@ def regularised(verb: Verb, number: Number) -> str | None:
 
 
 class MistakeQuestions:
-    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary):
+    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, kind: VerbClass = VerbClass.IRREGULAR, written: frozenset[str] = frozenset()):
         self.lexicon = lexicon
-        self.pasts = PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR)
+        self.kind = kind
+        self.written = written
+        self.pasts = PastQuestions(lexicon, vocabulary, kind)
+
+    def real(self, word: str) -> bool:
+        return word in self.lexicon.lemmas or word in self.written
+
+    def irregular_mistakes(self, verb: Verb, past: str, number: Number, person: str) -> list[tuple[str, str]]:
+        singular, plural = verb.past_form(Number.SINGULAR, Clause.MAIN), verb.past_form(Number.PLURAL, Clause.MAIN)
+        found = [(regularised(verb, number), "regular ending")]
+        if number is Number.SINGULAR and person == Person.SECOND.value:
+            found.append((f"{past}t", "-t after jij"))
+        if number is Number.PLURAL:
+            found += [(singular, "singular for a plural"), (f"{singular}en", "plural built from the singular")]
+            found.append((f"{singular}{singular[-1]}en", "doubled consonant"))
+        return [(form, pattern) for form, pattern in found if form and form != past and form != plural]
+
+    def regular_mistakes(self, verb: Verb, past: str, number: Number) -> list[tuple[str, str]]:
+        ending = past[len(verb.stem):]
+        found = []
+        if verb.stem.endswith(("t", "d")):
+            found.append((past[:len(verb.stem) - 1] + ending, "tt or dd"))
+        else:
+            other = {"te": "de", "de": "te", "ten": "den", "den": "ten"}.get(ending)
+            pattern = "v or z" if verb.base[:-2].endswith(("v", "z")) else "te or de"
+            found.append((f"{verb.stem}{other}" if other else None, pattern))
+        if verb.base[:-2] != verb.stem and not verb.base[:-2].endswith(("v", "z")):
+            doubled = verb.base[-3] == verb.base[-4]
+            found.append((f"{verb.base[:-2]}{ending}", "double consonant dropped" if doubled else "long vowel keeps two letters"))
+        if number is Number.PLURAL:
+            found.append((past[:-1], "plural -n dropped"))
+        return [(form, pattern) for form, pattern in found if form and form != past]
 
     def __call__(self, pair: Pair) -> Question | None:
         found = self.pasts(pair)
@@ -173,11 +226,16 @@ class MistakeQuestions:
         start, end = found.answer_span
         past = pair.dutch.text[start:end]
         verb = self.lexicon.verbs[found.facts["verb"]][0]
-        number = next((number for number in Number if verb.past_form(number, Clause.MAIN) == past.lower()), None)
-        wrong = regularised(verb, number) if number else None
-        if wrong is None or wrong in self.lexicon.lemmas:
+        number = Number(found.facts["number"])
+        if self.kind is VerbClass.IRREGULAR:
+            options = self.irregular_mistakes(verb, past.lower(), number, found.facts["person"])
+        else:
+            options = self.regular_mistakes(verb, past.lower(), number)
+        options = [(form, pattern) for form, pattern in options if pattern in GRAMMAR_MISTAKES or not self.real(form)]
+        if not options:
             return None
-        facts = {"verb": found.facts["verb"], "past": past.lower(), "wrong": wrong}
+        wrong, pattern = options[pair.dutch.id // 2 % len(options)]
+        facts = {"verb": found.facts["verb"], "past": past.lower(), "wrong": wrong, "pattern": pattern}
         if pair.dutch.id % 2 == 0:
             return Question(pair.dutch, pair.translation, pair.dutch.text, (start, end), (past,), found.group, facts=facts, correct=True)
         wrong = capitalized_like(wrong, past)

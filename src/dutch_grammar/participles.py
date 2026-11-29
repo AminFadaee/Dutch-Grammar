@@ -2,7 +2,8 @@ import random
 from enum import Enum
 
 from dutch_grammar.lexicon import Lexicon, Verb
-from dutch_grammar.past import PastQuestions, VerbClass, kofschip_ending
+from dutch_grammar.nouns import without_accents
+from dutch_grammar.past import KOFSCHIP, PastQuestions, VerbClass, kofschip_ending
 from dutch_grammar.questions import GAP, Question
 from dutch_grammar.tatoeba import Pair
 from dutch_grammar.text import Token, capitalized_like, replace, tokenize
@@ -12,6 +13,10 @@ GE = "ge"
 AUXILIARIES = frozenset({"hebben", "zijn"})
 STEM_ENDS = ("t", "d")
 VOICED = ("v", "z")
+SEPARABLE = "separable"
+LOAN = "loan verb in -eren"
+LOAN_ENDING = "eren"
+UNSTRESSED_PREFIXES = ("be", "ge", "ver", "ont", "her", "er")
 
 
 class ParticipleKind(Enum):
@@ -38,7 +43,7 @@ def participle_kind(verb: Verb) -> ParticipleKind | None:
     if not verb.participle or verb.particle:
         return None
     regular = regular_participle(verb)
-    if verb.participle == regular:
+    if regular and without_accents(verb.participle) == without_accents(regular):
         return ParticipleKind.REGULAR
     if regular and verb.participle == regular.removeprefix(GE):
         return ParticipleKind.WITHOUT_GE
@@ -53,16 +58,59 @@ def participle_pattern(verb: Verb) -> str:
     return f"-{regular_ending(verb)}"
 
 
+def kind_of(verb: Verb) -> str | None:
+    if verb.particle and verb.participle:
+        return SEPARABLE
+    kind = participle_kind(verb)
+    return kind.value if kind else None
+
+
+def is_loan(verb: Verb, lexicon: Lexicon) -> bool:
+    if not verb.infinitive.endswith(LOAN_ENDING) or verb.infinitive.startswith(UNSTRESSED_PREFIXES) or verb.infinitive not in lexicon.pronunciations:
+        return False
+    from dutch_grammar.stress import stressed_syllable
+
+    ipa, parts = lexicon.pronunciations[verb.infinitive]
+    return len(parts) >= 3 and stressed_syllable(ipa, len(parts)) == len(parts) - 2
+
+
+def irregular_pattern(verb: Verb) -> str:
+    if verb.participle == f"{GE}{verb.infinitive}":
+        return "ge- + infinitive"
+    if verb.participle.endswith("cht"):
+        return "-cht"
+    return "-en with a vowel change" if verb.participle.endswith("en") else "one of a kind"
+
+
+def kind_pattern(verb: Verb, kind: str) -> str:
+    if kind == ParticipleKind.IRREGULAR.value:
+        return irregular_pattern(verb)
+    if kind == SEPARABLE:
+        return "separable: ge- in the middle"
+    if kind == LOAN:
+        return "-eren loan verb keeps ge-"
+    if kind == ParticipleKind.WITHOUT_GE.value:
+        return "unstressed prefix, no ge-"
+    return participle_pattern(verb)
+
+
 class ParticipleReader:
-    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary):
+    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, kinds: frozenset[str] = frozenset({ParticipleKind.REGULAR.value})):
         self.lexicon = lexicon
         self.vocabulary = vocabulary
+        self.kinds = kinds
+
+    def kind(self, verb: Verb) -> str | None:
+        kind = kind_of(verb)
+        if kind == ParticipleKind.IRREGULAR.value and not verb.participle.startswith(GE):
+            return ParticipleKind.WITHOUT_GE.value
+        return LOAN if LOAN in self.kinds and kind == ParticipleKind.REGULAR.value and is_loan(verb, self.lexicon) else kind
 
     def regular(self, tokens: list[Token], index: int) -> Verb | None:
         word = tokens[index].lower
         verbs = {
             verb.infinitive: verb for verb in self.lexicon.participles.get(word, [])
-            if verb.infinitive in self.vocabulary.lemmas and participle_kind(verb) is ParticipleKind.REGULAR
+            if verb.infinitive in self.vocabulary.lemmas and self.kind(verb) in self.kinds
         }
         if len(verbs) != 1:
             return None
@@ -77,8 +125,11 @@ def perfect_auxiliary(lexicon: Lexicon, tokens: list[Token]) -> str | None:
 
 
 class ParticipleQuestions(ParticipleReader):
-    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, mistakes: bool, written: frozenset[str] = frozenset()):
-        super().__init__(lexicon, vocabulary)
+    def __init__(
+        self, lexicon: Lexicon, vocabulary: Vocabulary, mistakes: bool, written: frozenset[str] = frozenset(),
+        kinds: frozenset[str] = frozenset({ParticipleKind.REGULAR.value}),
+    ):
+        super().__init__(lexicon, vocabulary, kinds)
         self.mistakes = mistakes
         self.written = written
 
@@ -86,9 +137,9 @@ class ParticipleQuestions(ParticipleReader):
         tokens = tokenize(pair.dutch.text)
         for index, token in enumerate(tokens):
             verb = self.regular(tokens, index)
-            if verb is None:
+            if verb is None or verb.participle == verb.infinitive:
                 continue
-            facts = {"verb": verb.infinitive, "pattern": participle_pattern(verb)}
+            facts = {"verb": verb.infinitive, "pattern": kind_pattern(verb, self.kind(verb))}
             if not self.mistakes:
                 shown = capitalized_like(verb.infinitive, token.text)
                 question = replace(pair.dutch.text, token.start, token.end, shown)
@@ -110,10 +161,22 @@ class ParticipleQuestions(ParticipleReader):
         return None
 
     def mistakes_for(self, verb: Verb) -> list[str]:
-        naive = verb.base[:-2]
-        candidates = [f"{GE}{naive}{regular_ending(verb)}" if naive != verb.stem else None]
-        if verb.stem.endswith(STEM_ENDS):
-            candidates.append(f"{GE}{verb.stem}{verb.stem[-1]}")
+        kind = self.kind(verb)
+        if kind == ParticipleKind.IRREGULAR.value:
+            ending = "" if verb.stem.endswith(STEM_ENDS) else "t" if verb.stem.endswith(KOFSCHIP) else "d"
+            candidates = [f"{GE}{verb.stem}{ending}" if verb.stem else None]
+        elif kind == ParticipleKind.WITHOUT_GE.value:
+            candidates = [f"{GE}{verb.participle}"]
+        elif kind == SEPARABLE:
+            rest = verb.participle[len(verb.particle):]
+            candidates = [f"{GE}{verb.particle}{rest.removeprefix(GE)}"]
+        elif kind == LOAN:
+            candidates = [verb.participle.removeprefix(GE)]
+        else:
+            naive = verb.base[:-2]
+            candidates = [f"{GE}{naive}{regular_ending(verb)}" if naive != verb.stem else None]
+            if verb.stem.endswith(STEM_ENDS):
+                candidates.append(f"{GE}{verb.stem}{verb.stem[-1]}")
         return [
             form for form in candidates
             if form and form != verb.participle and not {form, form.capitalize()} & self.lexicon.lemmas.keys() and form not in self.written
@@ -172,3 +235,7 @@ class KofschipQuestions(ParticipleReader):
         else:
             wrong = other_ending(word, plural)
         return self.choice(pair, start, end, wrong, verb, "simple past")
+
+
+IRREGULAR_KINDS = frozenset({ParticipleKind.IRREGULAR.value})
+WITHOUT_GE_KINDS = frozenset({ParticipleKind.WITHOUT_GE.value, SEPARABLE, LOAN})

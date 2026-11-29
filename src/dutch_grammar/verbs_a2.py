@@ -1,6 +1,7 @@
 import re
 
-from dutch_grammar.lexicon import Clause, Lexicon, Person, Verb
+from dutch_grammar.lexicon import Clause, Lexicon, Number, Person, Verb
+from dutch_grammar.past import PastQuestions, VerbClass, verb_class
 from dutch_grammar.present import (
     INVERTED_JIJ,
     T_KEEPING_SUBJECTS,
@@ -238,3 +239,97 @@ class ProgressiveQuestions(WordOrder):
         else:
             options.append((tokens[link].start, last.end, last.text, group, "te dropped"))
         return mistake_of(self, pair, options)
+
+
+AUXILIARY_PAIRS = {"heb": "ben", "hebt": "bent", "heeft": "is", "hebben": "zijn", "had": "was", "hadden": "waren"}
+AUXILIARY_PAIRS |= {value: key for key, value in AUXILIARY_PAIRS.items()}
+PLURAL_AUXILIARIES = {"hebben", "zijn", "hadden", "waren"}
+
+
+class PerfectReader(WordOrder):
+    def perfect(self, tokens: list[Token]) -> tuple[int, int, Verb] | None:
+        auxiliaries = [index for index, token in enumerate(tokens) if token.lower in AUXILIARY_PAIRS and self.finite(token)]
+        if len(auxiliaries) != 1:
+            return None
+        auxiliary = auxiliaries[0]
+        last = tokens[-1]
+        owners = {verb.infinitive: verb for verb in self.lexicon.participles.get(last.lower, [])}
+        if len(tokens) - 1 > auxiliary and len(owners) == 1 and "adj" not in self.lexicon.parts_of_speech.get(last.lower, set()):
+            return auxiliary, len(tokens) - 1, next(iter(owners.values()))
+        return None
+
+
+class AuxiliaryQuestions(PerfectReader):
+    def __call__(self, pair: Pair) -> Question | None:
+        tokens = tokenize(pair.dutch.text)
+        found = self.perfect(tokens)
+        if found is None:
+            return None
+        auxiliary, _, verb = found
+        token = tokens[auxiliary]
+        used = "zijn" if token.lower in {"ben", "bent", "is", "zijn", "was", "waren"} else "hebben"
+        if verb.auxiliaries != (used,):
+            return None
+        pattern = "zijn and blijven" if verb.infinitive in ("zijn", "blijven") else f"with {used}"
+        wrong = capitalized_like(AUXILIARY_PAIRS[token.lower], token.text)
+        facts = {"pattern": pattern, "verb": verb.infinitive}
+        if self.mistakes:
+            return self.mistake(pair, token.start, token.end, wrong, verb.infinitive, facts)
+        return self.choice(pair, token.start, token.end, wrong, verb.infinitive, facts)
+
+
+class PerfectumQuestions(PerfectReader):
+    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, mistakes: bool = False, written: frozenset[str] = frozenset()):
+        super().__init__(lexicon, vocabulary, mistakes)
+        self.written = written
+        self.pasts = [PastQuestions(lexicon, vocabulary, kind) for kind in VerbClass]
+
+    def real(self, word: str) -> bool:
+        return word in self.lexicon.lemmas or word in self.written
+
+    def perfect_question(self, pair: Pair, tokens: list[Token]) -> Question | None:
+        found = self.perfect(tokens)
+        if found is None:
+            return None
+        auxiliary, index, verb = found
+        number = Number.PLURAL if tokens[auxiliary].lower in PLURAL_AUXILIARIES else Number.SINGULAR
+        past, participle = verb.past_form(number, Clause.MAIN), tokens[index]
+        facts = {"pattern": "with hebben or zijn", "verb": verb.infinitive}
+        if not past or past == participle.lower:
+            return None
+        if not self.mistakes:
+            return self.choice(pair, participle.start, participle.end, past, verb.infinitive, facts)
+        regular = verb_class(verb) is VerbClass.REGULAR and not verb.particle and participle.lower.endswith(("t", "d"))
+        return self.mistake(pair, participle.start, participle.end, f"{participle.text}e" if regular else None, verb.infinitive, facts)
+
+    def past_question(self, pair: Pair) -> Question | None:
+        found = next((question for generator in self.pasts if (question := generator(pair))), None)
+        if found is None:
+            return None
+        start, end = found.answer_span
+        verb = self.lexicon.verbs[found.facts["verb"]][0]
+        past = pair.dutch.text[start:end]
+        facts = {"pattern": "on its own", "verb": verb.infinitive}
+        if verb.particle and tokenize(pair.dutch.text)[-1].lower != verb.particle:
+            return None
+        if not verb.participle or verb.participle == past.lower():
+            return None
+        if not self.mistakes:
+            return self.choice(pair, start, end, verb.participle, verb.infinitive, facts)
+        options = []
+        if verb.stem.endswith(("t", "d")) and verb_class(verb) is VerbClass.REGULAR:
+            options.append((past[:len(verb.stem) - 1] + past[len(verb.stem):], "dd or tt"))
+        if found.facts["number"] == Number.PLURAL.value and past.endswith("n"):
+            options.append((past[:-1], "plural -n dropped"))
+        options = [(form, pattern) for form, pattern in options if not self.real(form.lower())]
+        if not options:
+            return self.mistake(pair, start, end, None, verb.infinitive, facts)
+        wrong, pattern = options[pair.dutch.id // 2 % len(options)]
+        return self.mistake(pair, start, end, wrong, verb.infinitive, {**facts, "pattern": pattern})
+
+    def __call__(self, pair: Pair) -> Question | None:
+        tokens = tokenize(pair.dutch.text)
+        makers = [lambda: self.perfect_question(pair, tokens), lambda: self.past_question(pair)]
+        if pair.dutch.id // 2 % 2:
+            makers.reverse()
+        return next((question for make in makers if (question := make())), None)
