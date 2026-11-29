@@ -50102,6 +50102,4870 @@
           "example": null
         }
       ]
+    },
+    "adjective-spelling": {
+      "adjectives": [
+        {
+          "key": "adjective/heel",
+          "title": "heel",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "hele"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "heler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "heelst"
+              ]
+            ]
+          ],
+          "spoken": "heel, hele, heler, heelst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/groot",
+          "title": "groot",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "grote"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "groter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "grootst"
+              ]
+            ]
+          ],
+          "spoken": "groot, grote, groter, grootst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/laat",
+          "title": "laat",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "late"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "later"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "laatst"
+              ]
+            ]
+          ],
+          "spoken": "laat, late, later, laatst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/lang",
+          "title": "lang",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "lange"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "langer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "langst"
+              ]
+            ]
+          ],
+          "spoken": "lang, lange, langer, langst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/echt",
+          "title": "echt",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "echte"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "echter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "echtst"
+              ]
+            ]
+          ],
+          "spoken": "echt, echte, echter, echtst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/mooi",
+          "title": "mooi",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "mooie"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "mooier"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "mooist"
+              ]
+            ]
+          ],
+          "spoken": "mooi, mooie, mooier, mooist.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/snel",
+          "title": "snel",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "snelle"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "sneller"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "snelst"
+              ]
+            ]
+          ],
+          "spoken": "snel, snelle, sneller, snelst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/erg",
+          "title": "erg",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "erge"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "erger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "ergst"
+              ]
+            ]
+          ],
+          "spoken": "erg, erge, erger, ergst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/nieuw",
+          "title": "nieuw",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "nieuwe"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "nieuwer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "nieuwst"
+              ]
+            ]
+          ],
+          "spoken": "nieuw, nieuwe, nieuwer, nieuwst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/jong",
+          "title": "jong",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "jonge"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "jonger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "jongst"
+              ]
+            ]
+          ],
+          "spoken": "jong, jonge, jonger, jongst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/oud",
+          "title": "oud",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "oude"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "ouder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "oudst"
+              ]
+            ]
+          ],
+          "spoken": "oud, oude, ouder, oudst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/klein",
+          "title": "klein",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "kleine"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "kleiner"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "kleinst"
+              ]
+            ]
+          ],
+          "spoken": "klein, kleine, kleiner, kleinst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/ver",
+          "title": "ver",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "verre"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "verder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "verst"
+              ]
+            ]
+          ],
+          "spoken": "ver, verre, verder, verst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/leuk",
+          "title": "leuk",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "leuke"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "leuker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "leukst"
+              ]
+            ]
+          ],
+          "spoken": "leuk, leuke, leuker, leukst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/belangrijk",
+          "title": "belangrijk",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "belangrijke"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "belangrijker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "belangrijkst"
+              ]
+            ]
+          ],
+          "spoken": "belangrijk, belangrijke, belangrijker, belangrijkst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/hard",
+          "title": "hard",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "harde"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "harder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "hardst"
+              ]
+            ]
+          ],
+          "spoken": "hard, harde, harder, hardst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/vroeg",
+          "title": "vroeg",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "vroege"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "vroeger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "vroegst"
+              ]
+            ]
+          ],
+          "spoken": "vroeg, vroege, vroeger, vroegst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/gelukkig",
+          "title": "gelukkig",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "gelukkige"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "gelukkiger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "gelukkigst"
+              ]
+            ]
+          ],
+          "spoken": "gelukkig, gelukkige, gelukkiger, gelukkigst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/nodig",
+          "title": "nodig",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "nodige"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "nodiger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "nodigst"
+              ]
+            ]
+          ],
+          "spoken": "nodig, nodige, nodiger, nodigst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/blij",
+          "title": "blij",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "blije"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "blijer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "blijst"
+              ]
+            ]
+          ],
+          "spoken": "blij, blije, blijer, blijst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/lekker",
+          "title": "lekker",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "lekkere"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "lekkerder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "lekkerst"
+              ]
+            ]
+          ],
+          "spoken": "lekker, lekkere, lekkerder, lekkerst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/bang",
+          "title": "bang",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "bange"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "banger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "bangst"
+              ]
+            ]
+          ],
+          "spoken": "bang, bange, banger, bangst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/vreemd",
+          "title": "vreemd",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "vreemde"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "vreemder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "vreemdst"
+              ]
+            ]
+          ],
+          "spoken": "vreemd, vreemde, vreemder, vreemdst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/wit",
+          "title": "wit",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "witte"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "witter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "witst"
+              ]
+            ]
+          ],
+          "spoken": "wit, witte, witter, witst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/zacht",
+          "title": "zacht",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "zachte"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "zachter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "zachtst"
+              ]
+            ]
+          ],
+          "spoken": "zacht, zachte, zachter, zachtst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/lief",
+          "title": "lief",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "lieve"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "liever"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "liefst"
+              ]
+            ]
+          ],
+          "spoken": "lief, lieve, liever, liefst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/moe",
+          "title": "moe",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "moeë"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "moeër"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "moest"
+              ]
+            ]
+          ],
+          "spoken": "moe, moeë, moeër, moest.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/moeilijk",
+          "title": "moeilijk",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "moeilijke"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "moeilijker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "moeilijkst"
+              ]
+            ]
+          ],
+          "spoken": "moeilijk, moeilijke, moeilijker, moeilijkst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/rood",
+          "title": "rood",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "rode"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "roder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "roodst"
+              ]
+            ]
+          ],
+          "spoken": "rood, rode, roder, roodst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/stil",
+          "title": "stil",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "stille"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "stiller"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "stilst"
+              ]
+            ]
+          ],
+          "spoken": "stil, stille, stiller, stilst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/ziek",
+          "title": "ziek",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "zieke"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "zieker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "ziekst"
+              ]
+            ]
+          ],
+          "spoken": "ziek, zieke, zieker, ziekst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/fijn",
+          "title": "fijn",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "fijne"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "fijner"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "fijnst"
+              ]
+            ]
+          ],
+          "spoken": "fijn, fijne, fijner, fijnst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/klaar",
+          "title": "klaar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "klare"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "klaarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "klaarst"
+              ]
+            ]
+          ],
+          "spoken": "klaar, klare, klaarder, klaarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/arm",
+          "title": "arm",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "arme"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "armer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "armst"
+              ]
+            ]
+          ],
+          "spoken": "arm, arme, armer, armst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/kort",
+          "title": "kort",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "korte"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "korter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "kortst"
+              ]
+            ]
+          ],
+          "spoken": "kort, korte, korter, kortst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/aardig",
+          "title": "aardig",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "aardige"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "aardiger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "aardigst"
+              ]
+            ]
+          ],
+          "spoken": "aardig, aardige, aardiger, aardigst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/dicht",
+          "title": "dicht",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "dichte"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "dichter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "dichtst"
+              ]
+            ]
+          ],
+          "spoken": "dicht, dichte, dichter, dichtst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/bruin",
+          "title": "bruin",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "bruine"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "bruiner"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "bruinst"
+              ]
+            ]
+          ],
+          "spoken": "bruin, bruine, bruiner, bruinst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/gezond",
+          "title": "gezond",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "gezonde"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "gezonder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "gezondst"
+              ]
+            ]
+          ],
+          "spoken": "gezond, gezonde, gezonder, gezondst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/leeg",
+          "title": "leeg",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "lege"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "leger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "leegst"
+              ]
+            ]
+          ],
+          "spoken": "leeg, lege, leger, leegst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/dik",
+          "title": "dik",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "dikke"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "dikker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "dikst"
+              ]
+            ]
+          ],
+          "spoken": "dik, dikke, dikker, dikst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/bijzonder",
+          "title": "bijzonder",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "bijzondere"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "bijzonderder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "bijzonderst"
+              ]
+            ]
+          ],
+          "spoken": "bijzonder, bijzondere, bijzonderder, bijzonderst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/koud",
+          "title": "koud",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "koude"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "kouder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "koudst"
+              ]
+            ]
+          ],
+          "spoken": "koud, koude, kouder, koudst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/blauw",
+          "title": "blauw",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "blauwe"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "blauwer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "blauwst"
+              ]
+            ]
+          ],
+          "spoken": "blauw, blauwe, blauwer, blauwst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/verdrietig",
+          "title": "verdrietig",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "verdrietige"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "verdrietiger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "verdrietigst"
+              ]
+            ]
+          ],
+          "spoken": "verdrietig, verdrietige, verdrietiger, verdrietigst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/speciaal",
+          "title": "speciaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "speciale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "specialer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "speciaalst"
+              ]
+            ]
+          ],
+          "spoken": "speciaal, speciale, specialer, speciaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/duur",
+          "title": "duur",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "dure"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "duurder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "duurst"
+              ]
+            ]
+          ],
+          "spoken": "duur, dure, duurder, duurst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/normaal",
+          "title": "normaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "normale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "normaler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "normaalst"
+              ]
+            ]
+          ],
+          "spoken": "normaal, normale, normaler, normaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/ruim",
+          "title": "ruim",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "ruime"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "ruimer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "ruimst"
+              ]
+            ]
+          ],
+          "spoken": "ruim, ruime, ruimer, ruimst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/blond",
+          "title": "blond",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "blonde"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "blonder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "blondst"
+              ]
+            ]
+          ],
+          "spoken": "blond, blonde, blonder, blondst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/schoon",
+          "title": "schoon",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "schone"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "schoner"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "schoonst"
+              ]
+            ]
+          ],
+          "spoken": "schoon, schone, schoner, schoonst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/ongelukkig",
+          "title": "ongelukkig",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "ongelukkige"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "ongelukkiger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "ongelukkigst"
+              ]
+            ]
+          ],
+          "spoken": "ongelukkig, ongelukkige, ongelukkiger, ongelukkigst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/eenzaam",
+          "title": "eenzaam",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "eenzame"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "eenzamer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "eenzaamst"
+              ]
+            ]
+          ],
+          "spoken": "eenzaam, eenzame, eenzamer, eenzaamst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/mager",
+          "title": "mager",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "magere"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "magerder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "magerst"
+              ]
+            ]
+          ],
+          "spoken": "mager, magere, magerder, magerst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/sportief",
+          "title": "sportief",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "sportieve"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "sportiever"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "sportiefst"
+              ]
+            ]
+          ],
+          "spoken": "sportief, sportieve, sportiever, sportiefst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/perfect",
+          "title": "perfect",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "perfecte"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "perfecter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "perfectst"
+              ]
+            ]
+          ],
+          "spoken": "perfect, perfecte, perfecter, perfectst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/slank",
+          "title": "slank",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "slanke"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "slanker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "slankst"
+              ]
+            ]
+          ],
+          "spoken": "slank, slanke, slanker, slankst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/gewoon",
+          "title": "gewoon",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "gewone"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "gewoner"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "gewoonst"
+              ]
+            ]
+          ],
+          "spoken": "gewoon, gewone, gewoner, gewoonst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/dood",
+          "title": "dood",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "dode"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "doder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "doodst"
+              ]
+            ]
+          ],
+          "spoken": "dood, dode, doder, doodst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/hoog",
+          "title": "hoog",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "hoge"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "hoger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "hoogst"
+              ]
+            ]
+          ],
+          "spoken": "hoog, hoge, hoger, hoogst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/vol",
+          "title": "vol",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "volle"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "voller"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "volst"
+              ]
+            ]
+          ],
+          "spoken": "vol, volle, voller, volst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/zwaar",
+          "title": "zwaar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "zware"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "zwaarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "zwaarst"
+              ]
+            ]
+          ],
+          "spoken": "zwaar, zware, zwaarder, zwaarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/gek",
+          "title": "gek",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "gekke"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "gekker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "gekst"
+              ]
+            ]
+          ],
+          "spoken": "gek, gekke, gekker, gekst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/druk",
+          "title": "druk",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "drukke"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "drukker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "drukst"
+              ]
+            ]
+          ],
+          "spoken": "druk, drukke, drukker, drukst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/langzaam",
+          "title": "langzaam",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "langzame"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "langzamer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "langzaamst"
+              ]
+            ]
+          ],
+          "spoken": "langzaam, langzame, langzamer, langzaamst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/sociaal",
+          "title": "sociaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "sociale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "socialer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "sociaalst"
+              ]
+            ]
+          ],
+          "spoken": "sociaal, sociale, socialer, sociaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/kwaad",
+          "title": "kwaad",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "kwade"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "kwader"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "kwaadst"
+              ]
+            ]
+          ],
+          "spoken": "kwaad, kwade, kwader, kwaadst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/laag",
+          "title": "laag",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "lage"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "lager"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "laagst"
+              ]
+            ]
+          ],
+          "spoken": "laag, lage, lager, laagst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/slim",
+          "title": "slim",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "slimme"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "slimmer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "slimst"
+              ]
+            ]
+          ],
+          "spoken": "slim, slimme, slimmer, slimst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/raar",
+          "title": "raar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "rare"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "raarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "raarst"
+              ]
+            ]
+          ],
+          "spoken": "raar, rare, raarder, raarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/stom",
+          "title": "stom",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "stomme"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "stommer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "stomst"
+              ]
+            ]
+          ],
+          "spoken": "stom, stomme, stommer, stomst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/officieel",
+          "title": "officieel",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "officiële"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "officiëler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "officieelst"
+              ]
+            ]
+          ],
+          "spoken": "officieel, officiële, officiëler, officieelst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/vlug",
+          "title": "vlug",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "vlugge"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "vlugger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "vlugst"
+              ]
+            ]
+          ],
+          "spoken": "vlug, vlugge, vlugger, vlugst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/actief",
+          "title": "actief",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "actieve"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "actiever"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "actiefst"
+              ]
+            ]
+          ],
+          "spoken": "actief, actieve, actiever, actiefst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/goedkoop",
+          "title": "goedkoop",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "goedkope"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "goedkoper"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "goedkoopst"
+              ]
+            ]
+          ],
+          "spoken": "goedkoop, goedkope, goedkoper, goedkoopst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/openbaar",
+          "title": "openbaar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "openbare"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "openbaarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "openbaarst"
+              ]
+            ]
+          ],
+          "spoken": "openbaar, openbare, openbaarder, openbaarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/algemeen",
+          "title": "algemeen",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "algemene"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "algemener"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "algemeenst"
+              ]
+            ]
+          ],
+          "spoken": "algemeen, algemene, algemener, algemeenst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/dichtbij",
+          "title": "dichtbij",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "dichtbije"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "dichterbij"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "dichtstbij"
+              ]
+            ]
+          ],
+          "spoken": "dichtbij, dichtbije, dichterbij, dichtstbij.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/internationaal",
+          "title": "internationaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "internationale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "internationaler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "internationaalst"
+              ]
+            ]
+          ],
+          "spoken": "internationaal, internationale, internationaler, internationaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/breed",
+          "title": "breed",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "brede"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "breder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "breedst"
+              ]
+            ]
+          ],
+          "spoken": "breed, brede, breder, breedst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/dom",
+          "title": "dom",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "domme"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "dommer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "domst"
+              ]
+            ]
+          ],
+          "spoken": "dom, domme, dommer, domst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/centraal",
+          "title": "centraal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "centrale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "centraler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "centraalst"
+              ]
+            ]
+          ],
+          "spoken": "centraal, centrale, centraler, centraalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/gemeen",
+          "title": "gemeen",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "gemene"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "gemener"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "gemeenst"
+              ]
+            ]
+          ],
+          "spoken": "gemeen, gemene, gemener, gemeenst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/positief",
+          "title": "positief",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "positieve"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "positiever"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "positiefst"
+              ]
+            ]
+          ],
+          "spoken": "positief, positieve, positiever, positiefst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/geel",
+          "title": "geel",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "gele"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "geler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "geelst"
+              ]
+            ]
+          ],
+          "spoken": "geel, gele, geler, geelst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/dankbaar",
+          "title": "dankbaar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "dankbare"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "dankbaarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "dankbaarst"
+              ]
+            ]
+          ],
+          "spoken": "dankbaar, dankbare, dankbaarder, dankbaarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/dol",
+          "title": "dol",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "dolle"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "doller"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "dolst"
+              ]
+            ]
+          ],
+          "spoken": "dol, dolle, doller, dolst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/nat",
+          "title": "nat",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "natte"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "natter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "natst"
+              ]
+            ]
+          ],
+          "spoken": "nat, natte, natter, natst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/net",
+          "title": "net",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "nette"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "netter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "netst"
+              ]
+            ]
+          ],
+          "spoken": "net, nette, netter, netst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/middelbaar",
+          "title": "middelbaar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "middelbare"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "middelbaarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "middelbaarst"
+              ]
+            ]
+          ],
+          "spoken": "middelbaar, middelbare, middelbaarder, middelbaarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/zwak",
+          "title": "zwak",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "zwakke"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "zwakker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "zwakst"
+              ]
+            ]
+          ],
+          "spoken": "zwak, zwakke, zwakker, zwakst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/droog",
+          "title": "droog",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "droge"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "droger"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "droogst"
+              ]
+            ]
+          ],
+          "spoken": "droog, droge, droger, droogst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/vet",
+          "title": "vet",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "vette"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "vetter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "vetst"
+              ]
+            ]
+          ],
+          "spoken": "vet, vette, vetter, vetst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/bloot",
+          "title": "bloot",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "blote"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "bloter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "blootst"
+              ]
+            ]
+          ],
+          "spoken": "bloot, blote, bloter, blootst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/kapot",
+          "title": "kapot",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "kapotte"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "kapotter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "kapotst"
+              ]
+            ]
+          ],
+          "spoken": "kapot, kapotte, kapotter, kapotst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/strak",
+          "title": "strak",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "strakke"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "strakker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "strakst"
+              ]
+            ]
+          ],
+          "spoken": "strak, strakke, strakker, strakst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/absoluut",
+          "title": "absoluut",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "absolute"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "absoluter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "absoluutst"
+              ]
+            ]
+          ],
+          "spoken": "absoluut, absolute, absoluter, absoluutst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/bleek",
+          "title": "bleek",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "bleke"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "bleker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "bleekst"
+              ]
+            ]
+          ],
+          "spoken": "bleek, bleke, bleker, bleekst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/knap",
+          "title": "knap",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "knappe"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "knapper"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "knapst"
+              ]
+            ]
+          ],
+          "spoken": "knap, knappe, knapper, knapst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/kostbaar",
+          "title": "kostbaar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "kostbare"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "kostbaarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "kostbaarst"
+              ]
+            ]
+          ],
+          "spoken": "kostbaar, kostbare, kostbaarder, kostbaarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/maximaal",
+          "title": "maximaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "maximale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "maximaler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "maximaalst"
+              ]
+            ]
+          ],
+          "spoken": "maximaal, maximale, maximaler, maximaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/traditioneel",
+          "title": "traditioneel",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "traditionele"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "traditioneler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "traditioneelst"
+              ]
+            ]
+          ],
+          "spoken": "traditioneel, traditionele, traditioneler, traditioneelst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/lokaal",
+          "title": "lokaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "lokale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "lokaler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "lokaalst"
+              ]
+            ]
+          ],
+          "spoken": "lokaal, lokale, lokaler, lokaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/minimaal",
+          "title": "minimaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "minimale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "minimaler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "minimaalst"
+              ]
+            ]
+          ],
+          "spoken": "minimaal, minimale, minimaler, minimaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/nationaal",
+          "title": "nationaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "nationale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "nationaler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "nationaalst"
+              ]
+            ]
+          ],
+          "spoken": "nationaal, nationale, nationaler, nationaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/braaf",
+          "title": "braaf",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "brave"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "braver"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "braafst"
+              ]
+            ]
+          ],
+          "spoken": "braaf, brave, braver, braafst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/naar",
+          "title": "naar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "nare"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "naarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "naarst"
+              ]
+            ]
+          ],
+          "spoken": "naar, nare, naarder, naarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/hol",
+          "title": "hol",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "holle"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "holler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "holst"
+              ]
+            ]
+          ],
+          "spoken": "hol, holle, holler, holst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/compleet",
+          "title": "compleet",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "complete"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "completer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "compleetst"
+              ]
+            ]
+          ],
+          "spoken": "compleet, complete, completer, compleetst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/dun",
+          "title": "dun",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "dunne"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "dunner"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "dunst"
+              ]
+            ]
+          ],
+          "spoken": "dun, dunne, dunner, dunst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/heet",
+          "title": "heet",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "hete"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "heter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "heetst"
+              ]
+            ]
+          ],
+          "spoken": "heet, hete, heter, heetst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/intensief",
+          "title": "intensief",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "intensieve"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "intensiever"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "intensiefst"
+              ]
+            ]
+          ],
+          "spoken": "intensief, intensieve, intensiever, intensiefst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/slap",
+          "title": "slap",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "slappe"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "slapper"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "slapst"
+              ]
+            ]
+          ],
+          "spoken": "slap, slappe, slapper, slapst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/vaag",
+          "title": "vaag",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "vage"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "vager"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "vaagst"
+              ]
+            ]
+          ],
+          "spoken": "vaag, vage, vager, vaagst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/brutaal",
+          "title": "brutaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "brutale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "brutaler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "brutaalst"
+              ]
+            ]
+          ],
+          "spoken": "brutaal, brutale, brutaler, brutaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/ideaal",
+          "title": "ideaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "ideale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "idealer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "ideaalst"
+              ]
+            ]
+          ],
+          "spoken": "ideaal, ideale, idealer, ideaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/illegaal",
+          "title": "illegaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "illegale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "illegaler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "illegaalst"
+              ]
+            ]
+          ],
+          "spoken": "illegaal, illegale, illegaler, illegaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/smal",
+          "title": "smal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "smalle"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "smaller"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "smalst"
+              ]
+            ]
+          ],
+          "spoken": "smal, smalle, smaller, smalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/kaal",
+          "title": "kaal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "kale"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "kaler"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "kaalst"
+              ]
+            ]
+          ],
+          "spoken": "kaal, kale, kaler, kaalst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/scheef",
+          "title": "scheef",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "scheve"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "schever"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "scheefst"
+              ]
+            ]
+          ],
+          "spoken": "scheef, scheve, schever, scheefst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/stijf",
+          "title": "stijf",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "stijve"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "stijver"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "stijfst"
+              ]
+            ]
+          ],
+          "spoken": "stijf, stijve, stijver, stijfst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/tof",
+          "title": "tof",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "toffe"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "toffer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "tofst"
+              ]
+            ]
+          ],
+          "spoken": "tof, toffe, toffer, tofst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/guur",
+          "title": "guur",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "gure"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "guurder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "guurst"
+              ]
+            ]
+          ],
+          "spoken": "guur, gure, guurder, guurst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/idioot",
+          "title": "idioot",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "idiote"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "idioter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "idiootst"
+              ]
+            ]
+          ],
+          "spoken": "idioot, idiote, idioter, idiootst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/krom",
+          "title": "krom",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "kromme"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "krommer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "kromst"
+              ]
+            ]
+          ],
+          "spoken": "krom, kromme, krommer, kromst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/zichtbaar",
+          "title": "zichtbaar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "zichtbare"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "zichtbaarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "zichtbaarst"
+              ]
+            ]
+          ],
+          "spoken": "zichtbaar, zichtbare, zichtbaarder, zichtbaarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/glad",
+          "title": "glad",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "gladde"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "gladder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "gladst"
+              ]
+            ]
+          ],
+          "spoken": "glad, gladde, gladder, gladst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/bereikbaar",
+          "title": "bereikbaar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "bereikbare"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "bereikbaarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "bereikbaarst"
+              ]
+            ]
+          ],
+          "spoken": "bereikbaar, bereikbare, bereikbaarder, bereikbaarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/inclusief",
+          "title": "inclusief",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "inclusieve"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "inclusiever"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "inclusiefst"
+              ]
+            ]
+          ],
+          "spoken": "inclusief, inclusieve, inclusiever, inclusiefst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/zuur",
+          "title": "zuur",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "zure"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "zuurder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "zuurst"
+              ]
+            ]
+          ],
+          "spoken": "zuur, zure, zuurder, zuurst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/straf",
+          "title": "straf",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "straffe"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "straffer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "strafst"
+              ]
+            ]
+          ],
+          "spoken": "straf, straffe, straffer, strafst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/zat",
+          "title": "zat",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "zatte"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "zatter"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "zatst"
+              ]
+            ]
+          ],
+          "spoken": "zat, zatte, zatter, zatst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/gaar",
+          "title": "gaar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "gare"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "gaarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "gaarst"
+              ]
+            ]
+          ],
+          "spoken": "gaar, gare, gaarder, gaarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/kil",
+          "title": "kil",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "kille"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "killer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "kilst"
+              ]
+            ]
+          ],
+          "spoken": "kil, kille, killer, kilst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/lam",
+          "title": "lam",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "lamme"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "lammer"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "lamst"
+              ]
+            ]
+          ],
+          "spoken": "lam, lamme, lammer, lamst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/mal",
+          "title": "mal",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "malle"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "maller"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "malst"
+              ]
+            ]
+          ],
+          "spoken": "mal, malle, maller, malst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/raak",
+          "title": "raak",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "rake"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "raker"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "raakst"
+              ]
+            ]
+          ],
+          "spoken": "raak, rake, raker, raakst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/schor",
+          "title": "schor",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "schorre"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "schorder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "schorst"
+              ]
+            ]
+          ],
+          "spoken": "schor, schorre, schorder, schorst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/vuurrood",
+          "title": "vuurrood",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "vuurrode"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "vuurroder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "vuurroodst"
+              ]
+            ]
+          ],
+          "spoken": "vuurrood, vuurrode, vuurroder, vuurroodst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/beeldschoon",
+          "title": "beeldschoon",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "beeldschone"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "beeldschoner"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "beeldschoonst"
+              ]
+            ]
+          ],
+          "spoken": "beeldschoon, beeldschone, beeldschoner, beeldschoonst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        },
+        {
+          "key": "adjective/onzichtbaar",
+          "title": "onzichtbaar",
+          "header": "Adjective forms",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "with -e",
+              [
+                "onzichtbare"
+              ]
+            ],
+            [
+              "comparative",
+              [
+                "onzichtbaarder"
+              ]
+            ],
+            [
+              "superlative",
+              [
+                "onzichtbaarst"
+              ]
+            ]
+          ],
+          "spoken": "onzichtbaar, onzichtbare, onzichtbaarder, onzichtbaarst.",
+          "rules": [
+            "adjective-spelling",
+            "comparatives",
+            "superlatives"
+          ],
+          "letters": []
+        }
+      ]
+    },
+    "irregular-comparison": {
+      "irregular-comparison": [
+        {
+          "key": "adjective/irregular",
+          "title": "goed, veel, weinig, graag",
+          "header": "Irregular comparison",
+          "prompt": "Fill in the forms",
+          "level": "A2",
+          "cells": [
+            [
+              "goed, comparative",
+              [
+                "beter"
+              ]
+            ],
+            [
+              "goed, superlative",
+              [
+                "best"
+              ]
+            ],
+            [
+              "veel, comparative",
+              [
+                "meer"
+              ]
+            ],
+            [
+              "veel, superlative",
+              [
+                "meest"
+              ]
+            ],
+            [
+              "weinig, comparative",
+              [
+                "minder"
+              ]
+            ],
+            [
+              "weinig, superlative",
+              [
+                "minst"
+              ]
+            ],
+            [
+              "graag, comparative",
+              [
+                "liever"
+              ]
+            ],
+            [
+              "graag, superlative",
+              [
+                "liefst"
+              ]
+            ]
+          ],
+          "spoken": "goed, beter. goed, best. veel, meer. veel, meest. weinig, minder. weinig, minst. graag, liever. graag, liefst.",
+          "rules": [
+            "irregular-comparison"
+          ],
+          "letters": []
+        }
+      ]
     }
   }
 }

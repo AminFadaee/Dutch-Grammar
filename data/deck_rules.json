@@ -1255,5 +1255,131 @@
         "instruction": "Is the underlined part right?"
       }
     ]
+  },
+  {
+    "id": "adjective-spelling",
+    "dutch_fluency": [
+      "adjective-spelling"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Give the adjective its ending."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined adjective spelled right?"
+      }
+    ],
+    "drills": [
+      "adjectives"
+    ]
+  },
+  {
+    "id": "comparatives",
+    "dutch_fluency": [
+      "comparatives"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Make it a comparative."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "superlatives",
+    "dutch_fluency": [
+      "superlatives"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Make it a superlative."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "irregular-comparison",
+    "dutch_fluency": [
+      "irregular-comparison"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put it in the right form."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ],
+    "drills": [
+      "irregular-comparison"
+    ]
+  },
+  {
+    "id": "adverbs-no-ly",
+    "dutch_fluency": [
+      "adverbs-no-ly"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "intensifiers",
+    "dutch_fluency": [
+      "intensifiers"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "comparing-dan-als",
+    "dutch_fluency": [
+      "comparing-dan-als"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Dan or als?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined word right?"
+      }
+    ]
+  },
+  {
+    "id": "quantities",
+    "dutch_fluency": [
+      "quantities"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Een paar or een beetje?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
   }
 ]
