@@ -14,13 +14,13 @@ def test_the_dutch_and_the_structure_must_survive_translation():
 
 
 def test_a_current_translation_replaces_the_english_right_to_left():
-    translated = Localization(FARSI, {RULE.slug: Translation(fingerprint(RULE), "_Al_ یعنی قبلاً.", "## الگو\n\n- _al_: x\n- _nog_: y")})
+    translated = Localization(FARSI, {RULE.slug: Translation(fingerprint(RULE), "", "_Al_ یعنی قبلاً.", "## الگو\n\n- _al_: x\n- _nog_: y")})
     html = explanation([RULE], translated)
     assert html.startswith('<div class="translated" lang="fa" dir="rtl"><p><i>Al</i> یعنی')
     assert "translated by Claude" in rule_source([RULE], translated)
 
 
 def test_a_stale_translation_falls_back_to_english():
-    stale = Localization(FARSI, {RULE.slug: Translation("0" * 16, "قدیمی", "")})
+    stale = Localization(FARSI, {RULE.slug: Translation("0" * 16, "", "قدیمی", "")})
     assert explanation([RULE], stale) == explanation([RULE])
     assert "translated" not in rule_source([RULE], stale)

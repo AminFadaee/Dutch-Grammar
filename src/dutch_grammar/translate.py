@@ -11,6 +11,7 @@ from dutch_grammar.dutch_fluency import Rule
 from dutch_grammar.markdown import ITALIC, LINK
 
 MODEL = "claude-sonnet-5-5"
+EFFORT = "medium"
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 TRANSLATIONS = "translations"
 ATTEMPTS = 2
@@ -55,6 +56,7 @@ class Language:
 @dataclass(frozen=True)
 class Translation:
     source: str
+    instructions: str
     summary: str
     details: str
 
@@ -63,8 +65,16 @@ def plain(markdown: str) -> str:
     return LINK.sub(r"\1", markdown)
 
 
+def digest(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
 def fingerprint(rule: Rule) -> str:
-    return hashlib.sha256(f"{MODEL}\n{INSTRUCTIONS}\n{plain(rule.summary)}\n\n{plain(rule.details)}".encode()).hexdigest()[:16]
+    return digest(f"{plain(rule.summary)}\n\n{plain(rule.details)}")
+
+
+def instructions_fingerprint(glossary: str) -> str:
+    return digest(f"{MODEL}\n{INSTRUCTIONS}\n{glossary}")
 
 
 def blocks(markdown: str) -> list[str]:
@@ -90,6 +100,11 @@ def path_for(data_dir: Path, language: Language) -> Path:
     return data_dir / TRANSLATIONS / f"{language.code}.json"
 
 
+def read_glossary(data_dir: Path, language: Language) -> str:
+    path = data_dir / TRANSLATIONS / f"{language.code}.glossary.md"
+    return path.read_text(encoding="utf-8").strip() if path.exists() else ""
+
+
 def read_translations(data_dir: Path, language: Language) -> dict[str, Translation]:
     path = path_for(data_dir, language)
     if not path.exists():
@@ -113,6 +128,11 @@ def current(translations: dict[str, Translation], rule: Rule) -> Translation | N
     return found if found and found.source == fingerprint(rule) else None
 
 
+def finished(translations: dict[str, Translation], rule: Rule, glossary: str) -> bool:
+    found = current(translations, rule)
+    return bool(found) and found.instructions == instructions_fingerprint(glossary)
+
+
 @dataclass(frozen=True)
 class Localization:
     language: Language
@@ -133,11 +153,14 @@ def load_key(env_file: Path) -> None:
 
 
 class Translator:
-    def __init__(self, language: Language):
+    def __init__(self, language: Language, glossary: str):
         import anthropic
 
         self.client = anthropic.Anthropic()
         self.language = language
+        self.glossary = glossary
+        self.system = INSTRUCTIONS.format(name=language.name) + (f"\n\n{glossary}" if glossary else "")
+        self.usage = Counter()
 
     def request(self, rule: Rule, feedback: list[str]) -> dict:
         content = json.dumps({"summary": plain(rule.summary), "details": plain(rule.details)}, ensure_ascii=False)
@@ -148,10 +171,11 @@ class Translator:
             max_tokens=16000,
             betas=[FALLBACK_BETA],
             fallbacks="default",
-            system=INSTRUCTIONS.format(name=self.language.name),
+            system=self.system,
             messages=[{"role": "user", "content": content}],
-            output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
+            output_config={"effort": EFFORT, "format": {"type": "json_schema", "schema": SCHEMA}},
         )
+        self.usage.update(input=response.usage.input_tokens, output=response.usage.output_tokens)
         if response.stop_reason != "end_turn":
             raise TranslationError(f"{rule.slug}: stopped with {response.stop_reason}")
         return json.loads(next(block.text for block in response.content if block.type == "text"))
@@ -162,14 +186,15 @@ class Translator:
             result = self.request(rule, feedback)
             feedback = problems(plain(rule.summary), result["summary"]) + problems(plain(rule.details), result["details"])
             if not feedback:
-                return Translation(fingerprint(rule), result["summary"], result["details"])
+                return Translation(fingerprint(rule), instructions_fingerprint(self.glossary), result["summary"], result["details"])
         raise TranslationError(f"{rule.slug}: " + "; ".join(feedback))
 
 
-def translate(data_dir: Path, language: Language, rules: list[Rule], limit: int | None = None) -> tuple[int, list[str]]:
+def translate(data_dir: Path, language: Language, rules: list[Rule], limit: int | None = None) -> tuple[int, list[str], Counter]:
     translations = read_translations(data_dir, language)
-    wanted = [rule for rule in rules if not current(translations, rule)][:limit]
-    translator = Translator(language)
+    glossary = read_glossary(data_dir, language)
+    wanted = [rule for rule in rules if not finished(translations, rule, glossary)][:limit]
+    translator = Translator(language, glossary)
     failed = []
     with ThreadPoolExecutor(WORKERS) as pool:
         for rule, outcome in zip(wanted, pool.map(lambda rule: attempt(translator, rule), wanted)):
@@ -178,7 +203,7 @@ def translate(data_dir: Path, language: Language, rules: list[Rule], limit: int 
                 write_translations(data_dir, language, translations)
             else:
                 failed.append(outcome)
-    return len(wanted) - len(failed), failed
+    return len(wanted) - len(failed), failed, translator.usage
 
 
 def attempt(translator: Translator, rule: Rule) -> Translation | str:

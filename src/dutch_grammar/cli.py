@@ -617,9 +617,9 @@ def run_translate(args: argparse.Namespace) -> None:
     rules = read_rules(args.data_dir / "rules.json")
     slugs = dict.fromkeys(slug for rule in read_deck_rules(args.data_dir / "deck_rules.json") for slug in rule.dutch_fluency)
     chosen = [rules[slug] for slug in (args.rules or slugs)]
-    done, failed = translate(args.data_dir, Language(args.language, args.name), chosen, args.limit)
+    done, failed, usage = translate(args.data_dir, Language(args.language, args.name), chosen, args.limit)
     report("Not translated", failed)
-    print(f"Translated {done} rules into {args.name}", file=sys.stderr)
+    print(f"Translated {done} rules into {args.name} ({usage['input']} input and {usage['output']} output tokens)", file=sys.stderr)
 
 
 def run_deck(args: argparse.Namespace) -> None:
