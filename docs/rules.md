@@ -37,6 +37,13 @@ Things deliberately left for the end of the build:
   deck, labelled as such on the card.
 - **Size:** the package is checked against AnkiWeb's 100 MB limit at the end. The fallbacks are audio only on the
   Forms drills, or fewer questions per card.
+- **Overlap with Duolingo Dutch:** tag every card that has an exact counterpart in Duolingo Dutch (for example the
+  separable verb vocabulary, or forms Duolingo Dutch also drills), and say in the README that learners who also use
+  Duolingo Dutch can suspend or delete those cards and practise them there instead.
+- **Separable verbs at B1 and B2:** the vocabulary notes stop at A2 for now (NT2Lex has 115 more at B1 and 48 at B2);
+  widen the level range when those levels are built.
+- **Er as one topic:** at B1, tag the six *er* rules together (`DG::Topic::er`) and give *The four jobs of er* a card
+  that asks which job an underlined *er* is doing.
 
 ## De or het (A1)
 
@@ -799,6 +806,69 @@ movement-verb case isn't practised. Passives (*Het huis is gebouwd*) drop out wi
    (*dronken*, *verleden*) are left out.
 2. **Find the mistake:** the participle with *-e* (*Ik heb gewachte*), one *t* or *d* for two (*zete*), and a plural
    without *-n*.
+
+## Word order (A2)
+
+*Subordinate clauses* was built in the pilot. The rest of the chapter is below; the drill notes for *en, maar, of,
+want, dus* mirror the subordinate ones.
+
+## Time, manner, place (A2)
+
+**Built: one card, choose** between the real order and one with two of its phrases swapped, spread evenly over time
+and manner, time and place, manner and place, and all three. Phrases are recognised by their words: time words
+(*morgen, nu, om acht uur, elke dag*, the days), manner (*met* + a noun phrase, *samen, snel*…) and place (*naar/in/
+op/bij/uit/aan* + a noun phrase, *thuis, hier*…). Only sentences already in time–manner–place order are used.
+
+## Where does niet go? (A2)
+
+**Built: one card, find the mistake:** *niet* before the verb (*Ik niet werk*), after an adjective (*duur niet*),
+after a place phrase, after the separable part (*mee niet*), or before a known object (*Ik ken niet Tom*). *Ik hoop
+van niet* is a fixed phrase and left alone.
+
+## En, maar, of, want, dus (A2)
+
+**Built: one card and drills.**
+
+1. **Find the mistake:** inversion after *want* (*want heb ik*), the verb at the end after *want*, and no inversion
+   after *en dan* (*en dan we vertrekken*).
+2. **One drill note per conjunction** (`Forms`): the real clause, in normal order, or the verb moved to the end. Only
+   clauses that follow a finite verb (so the conjunction joins two clauses, not two nouns) and don't end in a verb.
+   *en* 72, *maar* 100, *of* 10, *want* 26, *dus* 18 sentences.
+
+## Omdat or want (A2)
+
+**Built: two cards.**
+
+1. **Choose** *omdat* or *want*: the clause's word order decides. Only clauses where the order is unambiguous (the
+   verb second but not last, or last but not second).
+2. **Find the mistake:** the other order (*omdat ik ben ziek*, *want ik geen honger heb*).
+
+## Dat clauses (A2)
+
+**Built: one card, find the mistake:** *dat* dropped, the verb not at the end (*dat ze komt morgen*), and a separable
+verb left split (*dat u komt gauw terug*), after a verb like *denken, weten, zeggen, hopen*. Only clauses ending in a
+single verb.
+
+## Separable verbs in subordinate clauses (A2)
+
+**Built: one card and vocabulary notes.**
+
+1. **Find the mistake:** the verb split at the end (*dat je staat op*), written as two words (*door ga*), the particle
+   after an infinitive or a participle (*passen op*, *gestaan op*).
+2. **Separable verbs** (`Forms::Separable verbs`): one note per separable verb of NT2Lex up to A2 (163), plain
+   vocabulary: the verb on the front, and on the back its meaning, both shapes (*ik denk … na · omdat ik nadenk*), its
+   participle and a real sentence where it is split (105 have one). Nothing is typed, because English meanings aren't
+   unique enough to check. An example form that also belongs to another verb is skipped (*Layla was Sami te slim af*
+   isn't *afwassen*).
+
+## Er is and er zijn (A2)
+
+**Built: two cards.**
+
+1. **Choose** *is* or *zijn* (or *was/waren*): the noun after it decides.
+2. **Find the mistake:** the wrong number (*Er is veel studenten*), *er* before the verb after another first word
+   (*In alles er zijn atomen*), and the verb not at the end in a subordinate clause. Dutch Fluency's *Het geeft* is on
+   the empty-*het* card.
 
 ## Simple past and past participles (standalone groups)
 
