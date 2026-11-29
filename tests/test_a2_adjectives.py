@@ -78,3 +78,11 @@ def test_adjective_grids_keep_regular_ones_only_at_a1(words):
     grids = adjective_grids(words, {"groot": "A2", "mooi": "A2", "duur": "A1"}, {})
     assert {grid.title for grid in grids} == {"groot", "duur"}
     assert all(grid.level == "A2" for grid in grids)
+
+
+def test_adjectives_with_a_meest_superlative_wait_for_b1():
+    entry = adjective("logisch", "logische", "logischer", "logischt")
+    entry["forms"].insert(1, {"form": "meest logisch", "tags": ["superlative"]})
+    lexicon = build_lexicon([entry])
+    assert lexicon.adjectives["logisch"][0].meest
+    assert adjective_grids(lexicon, {"logisch": "A1"}, {}) == []

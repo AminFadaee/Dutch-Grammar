@@ -79,6 +79,7 @@ class ComparisonQuestions(AdjectiveReader):
         adjectives = [
             adjective for adjective in self.lexicon.compared.get(tokens[index].lower, [])
             if getattr(adjective, self.degree) in (tokens[index].lower, tokens[index].lower[:-1]) and adjective.base not in IRREGULAR
+            and not (self.degree == "superlative" and adjective.meest)
         ]
         return adjectives[0] if len(adjectives) == 1 else None
 

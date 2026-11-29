@@ -578,7 +578,7 @@ def adjective_grids(lexicon: Lexicon, levels: dict[str, str], frequencies: dict[
     chosen = []
     for word, level in levels.items():
         adjective = next((adjective for adjective in lexicon.adjectives.get(word, []) if adjective.base == word), None)
-        if adjective is None or word in IRREGULAR_ADJECTIVES or not (adjective.comparative and adjective.superlative):
+        if adjective is None or word in IRREGULAR_ADJECTIVES or adjective.meest or not (adjective.comparative and adjective.superlative):
             continue
         if level not in SEPARABLE_LEVELS or (level != FIRST_LEVEL and regular_forms(adjective)):
             continue

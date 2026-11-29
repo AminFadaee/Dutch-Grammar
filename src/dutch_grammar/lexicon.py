@@ -25,6 +25,7 @@ NAME_GENDER = re.compile(r"\b(female|male) given name")
 NO_PLURAL = "-"
 COMPOUND_TEMPLATES = {"compound", "com", "com+"}
 REFLEXIVE = "reflexive"
+MEEST = "meest "
 GLOSSED_PARTS = {"noun", "verb", "adj", "adv", "prep", "pron", "num", "conj", "det", "article"}
 
 
@@ -106,6 +107,7 @@ class Adjective:
     inflected: str
     comparative: str = ""
     superlative: str = ""
+    meest: bool = False
 
 
 @dataclass
@@ -237,7 +239,8 @@ def parse_adjective(entry: dict) -> Adjective | None:
         return None
     comparative = next((form["form"] for form in entry.get("forms", []) if form.get("tags") == ["comparative"] and " " not in form["form"]), "")
     superlative = next((form["form"] for form in entry.get("forms", []) if form.get("tags") == ["superlative"] and " " not in form["form"]), "")
-    return Adjective(base, inflected, comparative, superlative)
+    meest = any(form.get("tags") == ["superlative"] and form["form"].startswith(MEEST) for form in entry.get("forms", []))
+    return Adjective(base, inflected, comparative, superlative, meest)
 
 
 def noun_articles(entry: dict) -> set[str]:
