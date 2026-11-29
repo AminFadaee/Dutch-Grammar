@@ -659,6 +659,59 @@ isn't made a mistake.
 Tatoeba is mostly *Tom*, so each name is capped at 15 questions: 25 questions in all. Words that only look like names
 with *-s* (*Noors*, *Vlinders*) are skipped.
 
+## Hij, het or zij for things (A2)
+
+**Skipped.** The card would need to know which noun a pronoun refers to. Measured on Tatoeba, sentences where a
+pronoun follows a single earlier noun agree with that noun's article only 64 times in 103: the pronoun often refers to a
+person (*de kelner … hij*), is the empty *het* (*is het nodig*), or points to another noun. A card built on that would
+teach mistakes.
+
+## Ons or onze (A2)
+
+**Built: two cards.** *Ons* before a singular het-word, *onze* before a de-word or a plural, decided by the noun as
+for *deze/dit*; and *ons* alone, meaning "us" (rare in the data).
+
+1. **Choose** *ons* or *onze*.
+2. **Find the mistake:** the other one (*onze huis*, *ons kinderen*, *Laat onze iets proberen*).
+
+## Reflexive pronouns: me, je, zich (A2)
+
+**Built: one card and a grid.**
+
+1. **Choose** the reflexive pronoun after the verb or its look-alike, by the subject: *zich* or *hem/haar/hen* (by
+   *hij*, *zij* and the verb's number, or a name's gender in Wiktionary), *je* or *jou*, and for verbs that are always
+   reflexive *me* or *mezelf*, *ons* or *onszelf*. Reflexive verbs come from Wiktionary's reflexive senses.
+2. **Grid** (`Forms::Pronouns`): Dutch Fluency's list, *ik → me/mij*, *u → u/zich*, *hij/zij/het → zich*…
+
+## Reflexive verbs (A2)
+
+**Built: one card, find the mistake:** the pronoun dropped from a verb that is always reflexive (*Ik vergis*), put before
+the verb (*Ik me voel moe*), or after the participle (*Ik heb vergist me*).
+
+## Dit is, dat is, het is (A2)
+
+**Built: one card, find the mistake:** *Deze/Die is* before a de-word (*Deze is mijn zus*) and *Dit is* before a plural
+(*Dit is mijn ouders*).
+
+## Iemand, niemand, iets, niets, alles, iedereen (A2)
+
+**Built: one card, find the mistake:** a plural verb after one of them (*Iedereen zijn*), the *-s* dropped after *iets*,
+*niets* or *wat* (*iets leuk*), and *alle* for *alles*.
+
+## Het as an empty subject (A2)
+
+**Built: one card, find the mistake:** the empty *het* dropped after the verb, in weather sentences (*Vandaag regent*)
+and in the fixed phrases with *gaan*, *lukken* and *spijten* (*Hoe gaat met je?*), after a word that can't be the
+subject; and *Het geeft* (German *es gibt*) for *Er is/zijn*. Dutch Fluency's *Ik ben sorry* and *Hoe ben je* replace
+whole phrases, so they aren't used.
+
+## Welk or welke, and wat voor (A2)
+
+**Built: two cards.**
+
+1. **Choose** *welk* (singular het-word) or *welke* (de-word or plural).
+2. **Find the mistake:** *wat* before a noun (*Wat bus gaat naar het ziekenhuis?*), the English "what".
+
 ## Simple past and past participles (standalone groups)
 
 **Built**, on the same pattern as the conjugation group: every A1 verb, and above A1 only the verbs that don't
