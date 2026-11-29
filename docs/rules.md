@@ -931,6 +931,49 @@ before a noun, and *heel* with a verb (*Ik mis je heel*).
 **Built: two cards:** **choose** *paar* (before a plural) or *beetje* (before an uncountable noun, from the noun round's
 list); and **find the mistake** *veel van* + noun, and *teveel* as one word.
 
+## Small words (A2)
+
+Three of these rules are about meaning (*door* or *langs*, *al* or *nog*), so their choose cards show the English
+translation on the front and only use sentences whose translation settles the choice.
+
+## Naar, uit, door, langs, over (A2)
+
+**Built: two cards.**
+
+1. **Choose** among the five, with the English on the front, only when the translation has the matching word (to; out
+   of or from; through; along or past; across, over or about) and none of the others.
+2. **Find the mistake:** *Ik kom van Brazilië*, *thuis* for *naar huis* after *gaan*, *praten van* for *praten over*.
+
+## Al, nog, pas, nog niet, niet meer (A2)
+
+**Built: two cards.**
+
+1. **Choose** *al, nog* or *pas*, with the English on the front (already/yet, still, only/just/not until). *Nog een*
+   (one more) is left out.
+2. **Find the mistake:** *al* after the participle (*Heb je dit gelezen al?*), *niet klaar nog*, *alleen* for *pas*
+   before an amount or a time, *nog niet* for *nog geen*.
+
+## Geleden, sinds, al and over (A2)
+
+**Built: one card, find the mistake:** *geleden* before the time (*geleden twee maanden*), and no inversion after a
+leading time phrase. Dutch Fluency's tense mistakes (*Ik heb hier sinds 2022 gewoond*) would need the tense changed,
+which the data can't do safely.
+
+## Even, maar, eens (A2)
+
+**Built: one card, find the mistake:** the particle before a short pronoun (*help even me*), after the verb or particle
+at the end (*Laat me kijken even*), *maar* for *even* in *Mag ik even…*, and *Even* for *Zelfs*.
+
+## Ja, nee, jawel and toch wel (A2)
+
+**Skipped.** The card needs a negative question and its answer together, and Tatoeba has only three lines with
+*jawel* or *toch wel*, none with the question.
+
+## Met de trein, op de fiets, te voet (A2)
+
+**Built: one card, find the mistake:** the article dropped (*met bus*), the wrong article (*met het boot*), *bij* for
+*met*, and *op voet* for *te voet*. No choose card: *met de fiets* and *op de fiets* are both right.
+
 ## Simple past and past participles (standalone groups)
 
 **Built**, on the same pattern as the conjugation group: every A1 verb, and above A1 only the verbs that don't

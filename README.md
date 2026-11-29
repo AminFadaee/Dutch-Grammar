@@ -6,12 +6,11 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 **Get the deck:** download `dutch_grammar.apkg` from the
 [latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
 
-**Status: in progress.** A1 is complete: all 47 rules on nouns, verbs now, verbs in time, word order, adjectives and
-adverbs, small words, pronouns, and sounds and spelling (Dutch Fluency's three study-advice pages are left out). A2 has
-48 of its 56 so far: false friends, and its chapters on sounds and spelling, nouns, pronouns, verbs now,
-verbs in time, word order, and adjectives and adverbs, with drills for conjugation, the simple past, past participles,
-conjunctions, numbers, the calendar, the clock, pronouns, the alphabet, irregular plurals, d-stem verbs, separable verbs
-and adjective forms.
+**Status: in progress.** A1 and A2 are complete. A1 has all 47 of its rules (Dutch Fluency's three study-advice pages
+are left out) and A2 has 53 of its 56: *How to learn de and het* is study advice, and *it for things* and *jawel* are left
+out because the sentences available can't support them. Drills cover conjugation, the simple past, past participles,
+conjunctions, numbers, the calendar, the clock, pronouns, the alphabet, irregular plurals, d-stem verbs, separable
+verbs and adjective forms.
 
 ## The deck
 
