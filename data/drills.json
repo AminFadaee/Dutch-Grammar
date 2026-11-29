@@ -37594,6 +37594,398 @@
           }
         ]
       }
+    },
+    "irregular-plurals": {
+      "plurals": [
+        {
+          "infinitive": "kind",
+          "meaning": "child, kid, non-adult human",
+          "form": "kinderen",
+          "forms": "het kind · de kinderen / kinders",
+          "level": "A2",
+          "frequency": 563,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 377893,
+              "text": "Neem uw kinderen mee.",
+              "author": "Dorenda"
+            },
+            "translation": {
+              "id": 245682,
+              "text": "Bring your children along.",
+              "author": "CK"
+            },
+            "span": [
+              8,
+              16
+            ]
+          }
+        },
+        {
+          "infinitive": "stad",
+          "meaning": "city, town",
+          "form": "steden",
+          "forms": "de stad · de steden",
+          "level": "A2",
+          "frequency": 289,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 9688961,
+              "text": "Hou je van steden?",
+              "author": "megamanenm"
+            },
+            "translation": {
+              "id": 2280271,
+              "text": "Do you like cities?",
+              "author": "CK"
+            },
+            "span": [
+              11,
+              17
+            ]
+          }
+        },
+        {
+          "infinitive": "schip",
+          "meaning": "ship (a large, water borne vessel)",
+          "form": "schepen",
+          "forms": "het schip · de schepen",
+          "level": "A2",
+          "frequency": 120,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 9038193,
+              "text": "Er waren soldaten op deze schepen.",
+              "author": "Nylez"
+            },
+            "translation": {
+              "id": 805343,
+              "text": "There were soldiers on these ships.",
+              "author": "Source_VOA"
+            },
+            "span": [
+              26,
+              33
+            ]
+          }
+        },
+        {
+          "infinitive": "lied",
+          "meaning": "song",
+          "form": "liederen",
+          "forms": "het lied · de liederen",
+          "level": "A2",
+          "frequency": 55,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": null
+        },
+        {
+          "infinitive": "koe",
+          "meaning": "cow; a female of certain mammals, in particular bovines",
+          "form": "koeien",
+          "forms": "de koe · de koeien",
+          "level": "A2",
+          "frequency": 50,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 7487930,
+              "text": "Koeien geven ons melk.",
+              "author": "MarijnKp"
+            },
+            "translation": {
+              "id": 19494,
+              "text": "Cows give us milk.",
+              "author": "CK"
+            },
+            "span": [
+              0,
+              6
+            ]
+          }
+        },
+        {
+          "infinitive": "lid",
+          "meaning": "member (of a group)",
+          "form": "leden",
+          "forms": "het lid · de leden",
+          "level": "A2",
+          "frequency": 39,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 717662,
+              "text": "Deze lijst geeft ook de vroegere leden van de groep.",
+              "author": "martinod"
+            },
+            "translation": {
+              "id": 57434,
+              "text": "This list is inclusive of the past members of the group.",
+              "author": "Dejo"
+            },
+            "span": [
+              33,
+              38
+            ]
+          }
+        },
+        {
+          "infinitive": "snee",
+          "meaning": "cut (an opening resulting from cutting)",
+          "form": "sneden",
+          "forms": "de snee · de sneden / snedes",
+          "level": "A2",
+          "frequency": 7,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 4766517,
+              "text": "We sneden de taart in tweeën.",
+              "author": "Talitha"
+            },
+            "translation": {
+              "id": 248259,
+              "text": "We cut the pie in two.",
+              "author": "CK"
+            },
+            "span": [
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "infinitive": "winkelcentrum",
+          "meaning": "shopping centre, mall",
+          "form": "winkelcentra",
+          "forms": "het winkelcentrum · de winkelcentra",
+          "level": "A2",
+          "frequency": 5,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": null
+        },
+        {
+          "infinitive": "lam",
+          "meaning": "lamb, the young of a sheep",
+          "form": "lammeren",
+          "forms": "het lam · de lammeren",
+          "level": "A2",
+          "frequency": 4,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 9939061,
+              "text": "Lammeren zijn heel schattig.",
+              "author": "MarijnKp"
+            },
+            "translation": {
+              "id": 2761415,
+              "text": "Lambs are very cute.",
+              "author": "Hybrid"
+            },
+            "span": [
+              0,
+              8
+            ]
+          }
+        },
+        {
+          "infinitive": "goed",
+          "meaning": "goods, wares, commodities, assets",
+          "form": "goederen",
+          "forms": "het goed · de goederen",
+          "level": "B1",
+          "frequency": 17,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 12216325,
+              "text": "Ze hebben al mijn goederen gestolen.",
+              "author": "megamanenm"
+            },
+            "translation": {
+              "id": 10701399,
+              "text": "They stole all my merchandise.",
+              "author": "felidad"
+            },
+            "span": [
+              18,
+              26
+            ]
+          }
+        },
+        {
+          "infinitive": "politicus",
+          "meaning": "politician",
+          "form": "politici",
+          "forms": "de politicus · de politici",
+          "level": "B1",
+          "frequency": 9,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 8442981,
+              "text": "Ik vertrouw politici niet.",
+              "author": "MarijnKp"
+            },
+            "translation": {
+              "id": 1992227,
+              "text": "I don't trust politicians.",
+              "author": "CK"
+            },
+            "span": [
+              12,
+              20
+            ]
+          }
+        },
+        {
+          "infinitive": "participium",
+          "meaning": "a participle",
+          "form": "participia",
+          "forms": "het participium · de participia",
+          "level": "B1",
+          "frequency": 5,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": null
+        },
+        {
+          "infinitive": "zilversmid",
+          "meaning": "silversmith",
+          "form": "zilversmeden",
+          "forms": "de zilversmid · de zilversmeden",
+          "level": "B1",
+          "frequency": 5,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": null
+        },
+        {
+          "infinitive": "criticus",
+          "meaning": "critic",
+          "form": "critici",
+          "forms": "de criticus · de critici",
+          "level": "B2",
+          "frequency": 5,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 10734164,
+              "text": "De film werd afgekeurd door critici.",
+              "author": "megamanenm"
+            },
+            "translation": {
+              "id": 10734161,
+              "text": "The movie was panned by critics.",
+              "author": "megamanenm"
+            },
+            "span": [
+              28,
+              35
+            ]
+          }
+        },
+        {
+          "infinitive": "historicus",
+          "meaning": "historian",
+          "form": "historici",
+          "forms": "de historicus · de historici",
+          "level": "B2",
+          "frequency": 3,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 5128804,
+              "text": "Historici zijn er nog altijd niet zeker van wat er gebeurd is.",
+              "author": "PaulP"
+            },
+            "translation": {
+              "id": 12493367,
+              "text": "Historians are still not sure what happened.",
+              "author": "sundown"
+            },
+            "span": [
+              0,
+              9
+            ]
+          }
+        },
+        {
+          "infinitive": "stimulus",
+          "meaning": "stimulus",
+          "form": "stimuli",
+          "forms": "de stimulus · de stimuli",
+          "level": "B2",
+          "frequency": 3,
+          "reverse": true,
+          "rules": [
+            "irregular-plurals"
+          ],
+          "example": {
+            "sentence": {
+              "id": 10019753,
+              "text": "De stimuli zijn duidelijk.",
+              "author": "MarijnKp"
+            },
+            "translation": {
+              "id": 5744510,
+              "text": "The incentives are clear.",
+              "author": "CM"
+            },
+            "span": [
+              3,
+              10
+            ]
+          }
+        }
+      ]
     }
   }
 }

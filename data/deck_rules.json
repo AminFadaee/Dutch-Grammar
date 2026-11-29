@@ -806,5 +806,113 @@
       }
     ],
     "audio": "careful"
+  },
+  {
+    "id": "no-article",
+    "dutch_fluency": [
+      "no-article"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "irregular-plurals",
+    "dutch_fluency": [
+      "irregular-plurals"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Put the noun in the plural."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined plural right?"
+      }
+    ],
+    "drills": [
+      "plurals"
+    ]
+  },
+  {
+    "id": "diminutives",
+    "dutch_fluency": [
+      "diminutives"
+    ],
+    "questions": [
+      {
+        "type": "change-form",
+        "instruction": "Make it a diminutive."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined diminutive right?"
+      }
+    ]
+  },
+  {
+    "id": "het-word-patterns",
+    "dutch_fluency": [
+      "het-word-patterns"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "De or het?"
+      }
+    ]
+  },
+  {
+    "id": "de-word-patterns",
+    "dutch_fluency": [
+      "de-word-patterns"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "De or het?"
+      }
+    ]
+  },
+  {
+    "id": "compound-gender",
+    "dutch_fluency": [
+      "compound-gender"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "De or het?"
+      }
+    ]
+  },
+  {
+    "id": "uncountable-nouns",
+    "dutch_fluency": [
+      "uncountable-nouns"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "possession",
+    "dutch_fluency": [
+      "possession"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?",
+        "max_per_group": 15
+      }
+    ]
   }
 ]
