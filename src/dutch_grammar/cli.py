@@ -146,6 +146,15 @@ def run_questions(args: argparse.Namespace) -> None:
         TimePrepositionQuestions,
         fixed_prepositions,
     )
+    from dutch_grammar.small_words_a2 import (
+        AgoQuestions,
+        AlNogPasChoice,
+        AlNogPasMistakes,
+        RouteChoice,
+        RouteMistakes,
+        SoftenerQuestions,
+        TransportQuestions,
+    )
     from dutch_grammar.spelling import (
         ApostropheQuestions,
         CapitalQuestions,
@@ -288,6 +297,13 @@ def run_questions(args: argparse.Namespace) -> None:
         ("comparing-dan-als", QuestionType.FIND_MISTAKE): DanAlsQuestions(lexicon, vocabulary, True, written),
         ("quantities", QuestionType.CHOOSE): QuantityQuestions(lexicon, vocabulary),
         ("quantities", QuestionType.FIND_MISTAKE): QuantityQuestions(lexicon, vocabulary, True, written),
+        ("movement-prepositions", QuestionType.CHOOSE): RouteChoice(lexicon, vocabulary),
+        ("movement-prepositions", QuestionType.FIND_MISTAKE): RouteMistakes(lexicon, vocabulary, mistakes=True),
+        ("al-nog-pas", QuestionType.CHOOSE): AlNogPasChoice(lexicon, vocabulary),
+        ("al-nog-pas", QuestionType.FIND_MISTAKE): AlNogPasMistakes(lexicon, vocabulary, mistakes=True),
+        ("ago-since-in", QuestionType.FIND_MISTAKE): AgoQuestions(lexicon, vocabulary, mistakes=True),
+        ("softening-particles", QuestionType.FIND_MISTAKE): SoftenerQuestions(lexicon, vocabulary, mistakes=True),
+        ("transport-prepositions", QuestionType.FIND_MISTAKE): TransportQuestions(lexicon, vocabulary, mistakes=True),
         ("time-manner-place", QuestionType.CHOOSE): TimeMannerPlaceQuestions(lexicon, vocabulary),
         ("niet-position", QuestionType.FIND_MISTAKE): NietQuestions(lexicon, vocabulary, mistakes=True),
         ("coordinating-conjunctions", QuestionType.FIND_MISTAKE): CoordinatingQuestions(lexicon, vocabulary, mistakes=True),
