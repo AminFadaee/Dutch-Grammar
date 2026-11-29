@@ -154,6 +154,14 @@ def run_questions(args: argparse.Namespace) -> None:
         PerfectQuestions,
         SeparableQuestions,
     )
+    from dutch_grammar.verbs_a2 import (
+        DtQuestions,
+        HoevenQuestions,
+        InseparableQuestions,
+        KanMagQuestions,
+        KunnenMogenQuestions,
+        ProgressiveQuestions,
+    )
     from dutch_grammar.word_order import (
         GeenNietQuestions,
         InversionQuestions,
@@ -239,6 +247,15 @@ def run_questions(args: argparse.Namespace) -> None:
         },
         ("capital-letters", QuestionType.FIND_MISTAKE): CapitalQuestions(lexicon, vocabulary, written),
         ("no-article", QuestionType.FIND_MISTAKE): NoArticleQuestions(lexicon, vocabulary),
+        ("d-t-or-dt", QuestionType.CHANGE_FORM): DtQuestions(lexicon, vocabulary, mistakes=False),
+        ("d-t-or-dt", QuestionType.FIND_MISTAKE): DtQuestions(lexicon, vocabulary, mistakes=True, written=written),
+        ("hoeven", QuestionType.FIND_MISTAKE): HoevenQuestions(lexicon, vocabulary, mistakes=True),
+        ("kunnen-mogen-durven", QuestionType.CHOOSE): KanMagQuestions(lexicon, vocabulary),
+        ("kunnen-mogen-durven", QuestionType.FIND_MISTAKE): KunnenMogenQuestions(lexicon, vocabulary),
+        ("inseparable-verbs", QuestionType.FIND_MISTAKE): InseparableQuestions(lexicon, vocabulary, written),
+        ("progressive", QuestionType.CHOOSE): ProgressiveQuestions(lexicon, vocabulary, "choose"),
+        ("progressive", QuestionType.ORDER): ProgressiveQuestions(lexicon, vocabulary, "order"),
+        ("progressive", QuestionType.FIND_MISTAKE): ProgressiveQuestions(lexicon, vocabulary, "mistake"),
         ("ons-or-onze", QuestionType.CHOOSE): OnsQuestions(lexicon, vocabulary),
         ("ons-or-onze", QuestionType.FIND_MISTAKE): OnsQuestions(lexicon, vocabulary, mistakes=True),
         ("reflexive-pronouns", QuestionType.CHOOSE): ReflexivePronounQuestions(lexicon, vocabulary),
@@ -315,6 +332,7 @@ def run_drills(args: argparse.Namespace) -> None:
         clock_questions,
         conjugations,
         demonstrative_grid,
+        dt_grid,
         examples_by_verb,
         irregular_plural_group,
         number_grids,
@@ -379,6 +397,10 @@ def run_drills(args: argparse.Namespace) -> None:
             elif drill is Drill.QUESTION_WORDS:
                 grid = question_word_grid(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
+            elif drill is Drill.DT:
+                grid = dt_grid(lexicon, levels, frequencies, deck_rule.id)
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
+                print(f"{deck_rule.id}/{drill.value}: {len(grid.sets)} verbs", file=sys.stderr)
             elif drill is Drill.REFLEXIVES:
                 grid = reflexive_grid(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]

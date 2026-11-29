@@ -196,7 +196,8 @@ class DrillDeck:
 
 
 GRID_DECKS = {
-    Drill.CONJUGATION: DrillDeck(1_764_327_605, f"{FORMS_DECK_NAME}::Conjugation"),
+    Drill.CONJUGATION: (conjugation := DrillDeck(1_764_327_605, f"{FORMS_DECK_NAME}::Conjugation")),
+    Drill.DT: conjugation,
     Drill.NUMBERS: DrillDeck(1_764_327_609, f"{FORMS_DECK_NAME}::Numbers"),
     Drill.CALENDAR: DrillDeck(1_764_327_610, f"{FORMS_DECK_NAME}::Calendar"),
     Drill.PRONOUNS: (pronouns := DrillDeck(1_764_327_611, f"{FORMS_DECK_NAME}::Pronouns")),
@@ -365,7 +366,10 @@ def grid_note(drill: Drill, item: dict, chapter: str, aliases: dict[str, str], m
         key, header, prompt = item["key"], item["header"], item["prompt"]
         title, title_audio, spoken, meaning = item.get("title", ""), "", item.get("spoken", ""), ""
     if "sets" in item:
-        cells = {"sets": [{"t": entry["title"], "c": entry["cells"], "au": media.spelled_file(entry["letters"])} for entry in item["sets"]]}
+        cells = {"sets": [
+            {"t": entry["title"], "c": entry["cells"], "au": media.spelled_file(entry["letters"]) if entry["letters"] else media.player_file(entry["spoken"])}
+            for entry in item["sets"]
+        ]}
         table_audio = ""
     else:
         cells = item["cells"]

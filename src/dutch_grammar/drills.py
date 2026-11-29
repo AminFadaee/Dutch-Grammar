@@ -31,6 +31,7 @@ from dutch_grammar.present import is_regular_present, jij_forms
 from dutch_grammar.questions import MAX_WORDS, MIN_PREFERRED_WORDS, Question, rank_key
 from dutch_grammar.tatoeba import Pair, Sentence
 from dutch_grammar.text import Token, tokenize
+from dutch_grammar.verbs_a2 import d_stem
 from dutch_grammar.vocabulary import Vocabulary
 
 HIGHEST_LEVEL = "B2"
@@ -369,7 +370,8 @@ POSTCODE_PAIRS_NOT_USED = {"SS", "SD", "SA"}
 class GridSet:
     title: str
     cells: list[tuple[str, tuple[str, ...]]]
-    letters: tuple[str, ...]
+    letters: tuple[str, ...] = ()
+    spoken: str = ""
 
 
 @dataclass(frozen=True)
@@ -478,3 +480,29 @@ def reflexive_grid(rule: Rule, rule_id: str) -> GridDrill:
         cells.append((who, tuple(ITALIC.findall(match["forms"]))))
     spoken = ". ".join(f"{who.split(' ')[0]}, {forms[0]}" for who, forms in cells) + "."
     return GridDrill("pronouns/reflexive", "reflexive pronouns", "Reflexive pronouns", "Reflexive form", rule.level, cells, spoken, (rule_id,))
+
+
+DT_LABELS = (
+    ("ik", Person.FIRST), ("jij", Person.SECOND), ("jij, after the verb", Person.SECOND_INVERTED), ("u", Person.FORMAL),
+    ("hij", Person.THIRD),
+)
+DT_LEVELS = LEVELS[:LEVELS.index("B1") + 1]
+
+
+def dt_grid(lexicon: Lexicon, levels: dict[str, str], frequencies: dict[str, int], rule: str) -> RotatingGrid:
+    chosen = []
+    for word, level in levels.items():
+        verb = next((verb for verb in lexicon.verbs.get(word, []) if not verb.particle), None)
+        if verb is None or level not in DT_LEVELS or not is_regular_present(verb) or not d_stem(verb):
+            continue
+        forms = [(label, verb.present_form(person, Clause.MAIN)) for label, person in DT_LABELS]
+        if all(form for _, form in forms):
+            chosen.append((LEVELS.index(level), -frequencies.get(word, 0), word, forms))
+    sets = [
+        GridSet(
+            word, [(label, (form,)) for label, form in forms], (),
+            ", ".join(f"{form} jij" if label.startswith("jij,") else f"{label} {form}" for label, form in forms) + ".",
+        )
+        for _, _, word, forms in sorted(chosen)
+    ]
+    return RotatingGrid("dt/verbs", "Verbs with a d stem", "Conjugate", "A2", sets, (rule,))
