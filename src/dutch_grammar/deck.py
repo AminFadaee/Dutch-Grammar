@@ -46,8 +46,8 @@ LEVEL_TAGS = "DG::Level::"
 CHAPTER_TAGS = "DG::Chapter::"
 RULE_TAGS = "DG::Rule::"
 LESSON_TAGS = "DG::Lesson::"
-LESSON_LEVELS = ("A1",)
-UMBRELLA_RULES = {"present-tense", "perfect-tense"}
+LESSON_LEVELS = ("A1", "A2")
+UMBRELLA_RULES = {"present-tense", "perfect-tense", "hebben-or-zijn"}
 
 
 def type_field(type_: QuestionType) -> str:
@@ -488,9 +488,11 @@ class Lessons:
         numbered = [rule for rule in ordered(deck_rules, rules) if rules[rule.dutch_fluency[0]].level in LESSON_LEVELS]
         self.numbers = {rule.id: number for number, rule in enumerate(numbered, 1)}
         self.levels = {rule.id: rules[rule.dutch_fluency[0]].level for rule in numbered}
+        self.adopted = {(adopted, self.levels[rule.id]): rule.id for rule in numbered for adopted in rule.adopts}
 
     def tags(self, rule_ids: list[str], level: str) -> list[str]:
         found = [rule for rule in rule_ids if rule in self.numbers and self.levels[rule] == level]
+        found = found or [self.adopted[(rule, level)] for rule in rule_ids if (rule, level) in self.adopted]
         specific = [rule for rule in found if rule not in UMBRELLA_RULES] or found
         if not specific:
             return []

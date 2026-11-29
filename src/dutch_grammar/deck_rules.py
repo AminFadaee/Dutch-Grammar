@@ -49,6 +49,7 @@ class DeckRule:
     prompts: tuple[Prompt, ...]
     drills: tuple[Drill, ...] = ()
     careful_audio: bool = False
+    adopts: tuple[str, ...] = ()
 
 
 def read_deck_rules(path: Path) -> list[DeckRule]:
@@ -65,6 +66,7 @@ def read_deck_rules(path: Path) -> list[DeckRule]:
             ),
             tuple(Drill(drill) for drill in item.get("drills", [])),
             item.get("audio") == "careful",
+            tuple(item.get("adopts", [])),
         )
         for item in json.loads(path.read_text(encoding="utf-8"))
     ]
