@@ -914,5 +914,100 @@
         "max_per_group": 15
       }
     ]
+  },
+  {
+    "id": "ons-or-onze",
+    "dutch_fluency": [
+      "ons-or-onze"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Ons or onze?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "reflexive-pronouns",
+    "dutch_fluency": [
+      "reflexive-pronouns"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which pronoun?"
+      }
+    ],
+    "drills": [
+      "reflexives"
+    ]
+  },
+  {
+    "id": "reflexive-verbs",
+    "dutch_fluency": [
+      "reflexive-verbs"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "dit-is-dat-is",
+    "dutch_fluency": [
+      "dit-is-dat-is"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "someone-nothing-everyone",
+    "dutch_fluency": [
+      "someone-nothing-everyone"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "dummy-het",
+    "dutch_fluency": [
+      "dummy-het"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "welk-or-welke",
+    "dutch_fluency": [
+      "welk-or-welke"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Welk or welke?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
   }
 ]

@@ -37986,6 +37986,68 @@
           }
         }
       ]
+    },
+    "reflexive-pronouns": {
+      "reflexives": [
+        {
+          "key": "pronouns/reflexive",
+          "title": "reflexive pronouns",
+          "header": "Reflexive pronouns",
+          "prompt": "Reflexive form",
+          "level": "A2",
+          "cells": [
+            [
+              "ik",
+              [
+                "me",
+                "mij"
+              ]
+            ],
+            [
+              "jij / je",
+              [
+                "je"
+              ]
+            ],
+            [
+              "u",
+              [
+                "u",
+                "zich"
+              ]
+            ],
+            [
+              "hij / zij / het",
+              [
+                "zich"
+              ]
+            ],
+            [
+              "wij / we",
+              [
+                "ons"
+              ]
+            ],
+            [
+              "jullie",
+              [
+                "je"
+              ]
+            ],
+            [
+              "zij / ze (they)",
+              [
+                "zich"
+              ]
+            ]
+          ],
+          "spoken": "ik, me. jij, je. u, u. hij, zich. wij, ons. jullie, je. zij, zich.",
+          "rules": [
+            "reflexive-pronouns"
+          ],
+          "letters": []
+        }
+      ]
     }
   }
 }
