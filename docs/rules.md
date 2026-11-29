@@ -39,15 +39,21 @@ Things deliberately left for the end of the build:
 - **Missing example sentences:** some drills have no example sentence because Tatoeba lacks one (34 simple pasts and
   143 participles so far; each `drills` run lists them). To fill at the end, from another source or written for the
   deck, labelled as such on the card.
-- **Size:** the package is checked against AnkiWeb's 100 MB limit at the end. The fallbacks are audio only on the
+- **Size:** the package (about 160 MB at the end of A2) is checked against AnkiWeb's 100 MB limit at the end. The fallbacks are audio only on the
   Forms drills, or fewer questions per card.
-- **Overlap with Duolingo Dutch:** tag every card that has an exact counterpart in Duolingo Dutch (for example the
-  separable verb vocabulary, or forms Duolingo Dutch also drills), and say in the README that learners who also use
-  Duolingo Dutch can suspend or delete those cards and practise them there instead.
 - **Separable verbs at B1 and B2:** the vocabulary notes stop at A2 for now (NT2Lex has 115 more at B1 and 48 at B2);
   widen the level range when those levels are built.
 - **Er as one topic:** at B1, tag the six *er* rules together (`DG::Topic::er`) and give *The four jobs of er* a card
   that asks which job an underlined *er* is doing.
+
+## Overlap with Duolingo Dutch
+
+`DG::In_Duolingo_Dutch` marks the cards that ask exactly what a Duolingo Dutch card asks, so learners using both can
+suspend them here. Duolingo Dutch drills single words, Dutch to English and back, so the only exact counterparts are
+the separable-verb vocabulary notes whose verb is a Duolingo Dutch entry, written without its separator and without
+a leading *zich* (*op|staan*, *zich aankleden*): 28 of 163. Entries that only share the lemma are different cards and
+stay untagged: nouns and adjectives (*het inkomen*, *uitgeput*) and fixed phrases (*pas op*). The grids ask a whole
+table, and the Forms drills ask a form Duolingo Dutch only shows on the back, so neither is tagged.
 
 ## De or het (A1)
 

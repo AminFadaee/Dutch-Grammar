@@ -86,7 +86,8 @@ or not is in [docs/rules.md](docs/rules.md).
   (*groot → grote, groter, grootst*); regular ones only at A1, and those with a *meest* superlative (*meest logisch*)
   left for B1. Plus one grid for *goed, veel, weinig, graag*.
 - **Separable verbs** (`Forms::Separable verbs`): one note per separable verb up to A2, with its meaning, both shapes
-  (*ik denk … na*, *omdat ik nadenk*) and a real sentence.
+  (*ik denk … na*, *omdat ik nadenk*) and a real sentence. The 28 that Duolingo Dutch also teaches as words are tagged
+  `DG::In_Duolingo_Dutch`.
 - **Clock:** one note that rotates through each shape of clock time (*:00* to *:55*), with both readings accepted where
   Dutch has two.
 - **Conjunctions:** one note per conjunction. For the subordinating ones (*dat, omdat, als, toen, terwijl, hoewel,
@@ -94,7 +95,9 @@ or not is in [docs/rules.md](docs/rules.md).
   real order and the verb moved to the end.
 
 The deck doesn't drill the article of every noun: the vocabulary deck
-[Duolingo Dutch](https://github.com/AminFadaee/Duolingo-Dutch) does, with every noun. It teaches the Dutch of the
+[Duolingo Dutch](https://github.com/AminFadaee/Duolingo-Dutch) does, with every noun. If you also study Duolingo
+Dutch, the cards tagged `DG::In_Duolingo_Dutch` ask what it already asks: suspend them (`tag:DG::In_Duolingo_Dutch`)
+and practise those words there. It teaches the Dutch of the
 Netherlands: sentences Tatoeba tags as Belgian Dutch are left out.
 
 ## How to use the deck
