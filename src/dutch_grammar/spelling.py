@@ -2,7 +2,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from dutch_grammar.lexicon import Lexicon
+from dutch_grammar.lexicon import Lexicon, Person
 from dutch_grammar.questions import Question
 from dutch_grammar.tatoeba import Pair
 from dutch_grammar.text import Token, tokenize
@@ -140,3 +140,82 @@ class CapitalQuestions(WordOrder):
         token, wrong, pattern = by_pattern[patterns[pair.dutch.id // 2 % len(patterns)]]
         return self.mistake(pair, token.start, token.end, wrong, token.lower, {"pattern": pattern})
 
+
+
+TREMAS = {"a": "ä", "e": "ë", "i": "ï", "o": "ö", "u": "ü"}
+TIME_WORDS = {"morgens", "ochtends", "middags", "avonds", "nachts"}
+SINGLE_VOWELS = "aiouy"
+PLAIN_S_ENDINGS = ("aus", "ays", "eys", "oys", "és")
+
+
+def trema_and_hyphen(word: str, words: set[str]) -> list[Misspelling]:
+    found = [*swapped(word, "dots dropped", r"ë", "e"), *swapped(word, "dots dropped", r"ï", "i")]
+    if word.count("-") == 1 and all(part in words for part in word.split("-")):
+        found += swapped(word, "hyphen dropped", rf"(?<=[{VOWELS}])-(?=[{VOWELS}])", "")
+        found += [
+            Misspelling(word[:match.start()] + TREMAS[match[1]] + word[match.end():], "dots for a hyphen")
+            for match in re.finditer(rf"(?<=[{VOWELS}])-([aeiou])", word)
+        ]
+    return found
+
+
+class FricativeQuestions(WordOrder):
+    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, attested: set[str]):
+        super().__init__(lexicon, vocabulary, mistakes=True)
+        self.attested = attested
+
+    def real(self, word: str) -> bool:
+        return word in self.attested or word in self.lexicon.parts_of_speech
+
+    def misspellings(self, word: str) -> list[Misspelling]:
+        found = []
+        for singular in self.lexicon.singulars.get(word, ()):
+            if word.endswith(("zen", "ven")) and singular.endswith({"z": "s", "v": "f"}[word[-3]]):
+                found.append(Misspelling(word[:-3] + {"z": "sen", "v": "fen"}[word[-3]], "plural"))
+            elif re.search(r"[^sf][sf]en$", word) and singular.endswith(word[-3]):
+                found.append(Misspelling(word[:-3] + {"s": "zen", "f": "ven"}[word[-3]], "never switches"))
+        for adjective in self.lexicon.adjectives.get(word, ()):
+            if word == adjective.inflected and word.endswith(("ze", "ve")) and adjective.base.endswith({"z": "s", "v": "f"}[word[-2]]):
+                found.append(Misspelling(word[:-2] + {"z": "se", "v": "fe"}[word[-2]], "adjective"))
+        for reading in self.lexicon.presents.get(word, ()):
+            infinitive = reading.verb.infinitive
+            if reading.person is Person.FIRST and infinitive.endswith(("zen", "ven")) and word.endswith(("s", "f")):
+                found.append(Misspelling(word[:-1] + {"s": "z", "f": "v"}[word[-1]], "verb stem"))
+        return [item for item in dict.fromkeys(found) if not self.real(item.word)]
+
+    def __call__(self, pair: Pair) -> Question | None:
+        tokens = [token for token in tokenize(pair.dutch.text) if token.text == token.lower]
+        options = [(token, item) for token in tokens for item in self.misspellings(token.lower)]
+        if not options:
+            return None
+        token, item = options[pair.dutch.id // 2 % len(options)]
+        return self.mistake(pair, token.start, token.end, item.word, token.lower, {"pattern": item.pattern})
+
+
+class ApostropheQuestions(WordOrder):
+    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, attested: set[str]):
+        super().__init__(lexicon, vocabulary, mistakes=True)
+        self.attested = attested
+
+    def misspellings(self, tokens: list[Token]) -> list[tuple[Token, Token, str, str]]:
+        found = []
+        for index, token in enumerate(tokens):
+            following = tokens[index + 1] if index + 1 < len(tokens) else None
+            stem = token.text[:-2]
+            if token.text.endswith("'s") and stem and stem == stem.lower() and (stem[-1] in SINGLE_VOWELS or not re.search(r"[aeiouy]", stem)):
+                found.append((token, token, stem + "s", "apostrophe dropped"))
+            elif token.text == token.lower and token.text.endswith(PLAIN_S_ENDINGS) and token.text in self.lexicon.singulars:
+                found.append((token, token, token.text[:-1] + "'s", "apostrophe added"))
+            elif token.text.endswith("s") and token.text[:-1] in self.lexicon.given_names and following and following.text == following.lower:
+                found.append((token, token, token.text[:-1] + "'s", "name with -s"))
+            elif token.lower == "'s" and following and following.lower in TIME_WORDS:
+                wrong = f"'S {following.lower}" if index == 0 else f"s'{following.text}"
+                found.append((token, following, wrong, "'s with a time word"))
+        return [item for item in found if item[2].lower() not in self.attested]
+
+    def __call__(self, pair: Pair) -> Question | None:
+        options = self.misspellings(tokenize(pair.dutch.text))
+        if not options:
+            return None
+        first, last, wrong, pattern = options[pair.dutch.id // 2 % len(options)]
+        return self.mistake(pair, first.start, last.end, wrong, first.lower, {"pattern": pattern})

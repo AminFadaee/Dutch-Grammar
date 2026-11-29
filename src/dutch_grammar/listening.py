@@ -49,6 +49,17 @@ def meaning(word: str, lexicon: Lexicon) -> str:
     return f"a form of {readings[0].verb.infinitive}"
 
 
+def r_pairs(words: set[str]) -> list[tuple[str, str, str]]:
+    found = []
+    for word in sorted(words):
+        for index, letter in enumerate(word):
+            other = word[:index] + word[index + 1:]
+            if letter == "r" and other in words:
+                place = "at the start" if index == 0 else "after a vowel" if word[index - 1] in "aeiouy" else "after a consonant"
+                found.append((word, other, f"r {place}"))
+    return found
+
+
 def listening_questions(pairs: list[tuple[str, str, str]], lexicon: Lexicon) -> list[Question]:
     questions = []
     for first, second, contrast in pairs:

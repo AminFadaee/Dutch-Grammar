@@ -36,6 +36,11 @@ class Question:
     words: tuple[str, ...] = ()
     facts: dict[str, str] = field(default_factory=dict)
     correct: bool | None = None
+    spoken: str | None = None
+
+    @property
+    def audio_text(self) -> str:
+        return self.spoken or self.sentence.text
 
     @property
     def answer_span(self) -> tuple[int, int]:
@@ -136,6 +141,7 @@ def to_dict(question: Question) -> dict:
         "words": list(question.words),
         "facts": question.facts,
         **({"correct": question.correct} if question.correct is not None else {}),
+        **({"spoken": question.spoken} if question.spoken else {}),
     }
 
 
@@ -151,6 +157,7 @@ def from_dict(item: dict) -> Question:
         tuple(item.get("words", ())),
         item.get("facts", {}),
         item.get("correct"),
+        item.get("spoken"),
     )
 
 

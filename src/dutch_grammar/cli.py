@@ -70,12 +70,14 @@ def run_questions(args: argparse.Namespace) -> None:
     from dutch_grammar.articles import ArticleQuestions
     from dutch_grammar.clauses import ClauseQuestions
     from dutch_grammar.deck_rules import check_rules, read_deck_rules, read_rules
+    from dutch_grammar.false_friends import FalseFriendQuestions, false_friend_pairs
     from dutch_grammar.listening import (
         LENGTH_CONTRASTS,
         VOWEL_CONTRASTS,
         common_words,
         listening_questions,
         minimal_pairs,
+        r_pairs,
     )
     from dutch_grammar.nouns import EenQuestions, PluralEnding, PluralQuestions
     from dutch_grammar.participles import KofschipQuestions, ParticipleQuestions
@@ -112,7 +114,9 @@ def run_questions(args: argparse.Namespace) -> None:
         fixed_prepositions,
     )
     from dutch_grammar.spelling import (
+        ApostropheQuestions,
         CapitalQuestions,
+        FricativeQuestions,
         SpellingQuestions,
         double_consonants,
         dropped_n,
@@ -121,8 +125,10 @@ def run_questions(args: argparse.Namespace) -> None:
         open_closed,
         schwa_endings,
         short_long,
+        trema_and_hyphen,
         vowel_combinations,
     )
+    from dutch_grammar.stress import stress_questions
     from dutch_grammar.text import tokenize
     from dutch_grammar.verb_order import (
         Mistake,
@@ -140,7 +146,8 @@ def run_questions(args: argparse.Namespace) -> None:
     )
 
     deck_rules = read_deck_rules(args.deck_rules)
-    check_rules(deck_rules, read_rules(args.rules))
+    rules = read_rules(args.rules)
+    check_rules(deck_rules, rules)
     lexicon, vocabulary, corpus, sources = load_sources(args)
     articles = ArticleQuestions(lexicon)
     written = frozenset(token.lower for pair in corpus for token in tokenize(pair.dutch.text))
@@ -213,6 +220,12 @@ def run_questions(args: argparse.Namespace) -> None:
             )
         },
         ("capital-letters", QuestionType.FIND_MISTAKE): CapitalQuestions(lexicon, vocabulary, written),
+        ("false-friends", QuestionType.CHOOSE): FalseFriendQuestions(lexicon, vocabulary, false_friend_pairs(rules["false-friends"])),
+        ("v-f-z-s", QuestionType.FIND_MISTAKE): FricativeQuestions(lexicon, vocabulary, written),
+        ("trema-and-hyphen", QuestionType.FIND_MISTAKE): SpellingQuestions(
+            lexicon, vocabulary, written, lambda word: trema_and_hyphen(word, lexicon.parts_of_speech.keys()),
+        ),
+        ("apostrophe", QuestionType.FIND_MISTAKE): ApostropheQuestions(lexicon, vocabulary, written),
         ("simple-past-regular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.REGULAR),
         ("simple-past-irregular", QuestionType.CHANGE_FORM): PastQuestions(lexicon, vocabulary, VerbClass.IRREGULAR),
         ("simple-past-irregular", QuestionType.FIND_MISTAKE): MistakeQuestions(lexicon, vocabulary),
@@ -222,6 +235,8 @@ def run_questions(args: argparse.Namespace) -> None:
     generated = {
         ("short-long-vowels", QuestionType.LISTEN): listening_questions(minimal_pairs(common, LENGTH_CONTRASTS), lexicon),
         ("vowel-combinations", QuestionType.LISTEN): listening_questions(minimal_pairs(common, VOWEL_CONTRASTS), lexicon),
+        ("the-dutch-r", QuestionType.LISTEN): listening_questions(r_pairs(common), lexicon),
+        ("word-stress", QuestionType.CHOOSE): stress_questions(common, lexicon),
     }
     chosen, rejected = {}, []
     for deck_rule in deck_rules:
@@ -388,13 +403,17 @@ def run_letters(args: argparse.Namespace) -> None:
 
 def run_review(args: argparse.Namespace) -> None:
     from dutch_grammar.deck_rules import read_deck_rules
+    from dutch_grammar.questions import QuestionType
     from dutch_grammar.review import pending_clips, review_page
 
-    careful_rules = [rule.id for rule in read_deck_rules(args.deck_rules) if rule.careful_audio]
+    gated = [
+        (rule.id, prompt.type.value) for rule in read_deck_rules(args.deck_rules) if rule.careful_audio
+        for prompt in rule.prompts if prompt.type is QuestionType.LISTEN or prompt.reviewed
+    ]
     reviews = json.loads(args.reviews.read_text(encoding="utf-8")) if args.reviews.exists() else {"approved": [], "rejected": {}}
     reviewed = {*reviews["approved"], *reviews["rejected"]}
     clips = json.loads(args.audio.read_text(encoding="utf-8")).get("careful", {})
-    pending = pending_clips(json.loads(args.questions.read_text(encoding="utf-8"))["rules"], careful_rules, clips, reviewed)
+    pending = pending_clips(json.loads(args.questions.read_text(encoding="utf-8"))["rules"], gated, clips, reviewed)
     if args.approve:
         pending = pending[:args.first] if args.first else pending
         rejected = {item.clip: item.text for item in pending if item.text in set(args.reject)}

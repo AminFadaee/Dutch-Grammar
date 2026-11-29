@@ -119,5 +119,5 @@ def test_every_grid_and_set_is_spelled():
 def test_only_listening_clips_are_reviewed():
     questions = {"sounds": {"find-mistake": [{"sentence": {"text": "Ik zie je."}}], "listen": [{"sentence": {"text": "zon"}}, {"sentence": {"text": "zoon"}}]}}
     clips = {"Ik zie je.": "a.mp3", "zon": "b.mp3", "zoon": "c.mp3"}
-    assert pending_clips(questions, ["sounds"], clips, set()) == [Pending("sounds", "listen", "zon", "b.mp3"), Pending("sounds", "listen", "zoon", "c.mp3")]
-    assert pending_clips(questions, ["sounds"], clips, {"b.mp3"}) == [Pending("sounds", "listen", "zoon", "c.mp3")]
+    assert pending_clips(questions, [("sounds", "listen")], clips, set()) == [Pending("sounds", "listen", "zon", "b.mp3"), Pending("sounds", "listen", "zoon", "c.mp3")]
+    assert pending_clips(questions, [("sounds", "listen")], clips, {"b.mp3"}) == [Pending("sounds", "listen", "zoon", "c.mp3")]

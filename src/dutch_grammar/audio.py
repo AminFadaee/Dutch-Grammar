@@ -98,12 +98,13 @@ def build_audio(texts: dict[Style, list[str]], directory: Path, speaker: Speaker
     return Built({style: dict(sorted(named.items())) for style, named in clips.items()}, spoken)
 
 
+def spoken(item: dict) -> str:
+    return item.get("spoken") or item["sentence"]["text"]
+
+
 def texts_to_speak(questions: dict, drills: dict, careful_rules: set[str]) -> dict[Style, list[str]]:
-    careful = [item["sentence"]["text"] for rule in careful_rules for items in questions.get(rule, {}).values() for item in items]
-    texts = [
-        item["sentence"]["text"]
-        for rule, types in questions.items() if rule not in careful_rules for items in types.values() for item in items
-    ]
+    careful = [spoken(item) for rule in careful_rules for items in questions.get(rule, {}).values() for item in items]
+    texts = [spoken(item) for rule, types in questions.items() if rule not in careful_rules for items in types.values() for item in items]
     for built in drills.values():
         for group in ("simple-past", "participles"):
             for item in built.get(group, []):

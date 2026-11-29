@@ -284,7 +284,7 @@ class MediaLibrary:
 
 
 def card_questions(prompt: Prompt, questions: list[Question], media: MediaLibrary, careful: bool = False) -> str:
-    listening = prompt.type is QuestionType.LISTEN
+    gated = prompt.type is QuestionType.LISTEN or prompt.reviewed
     items = [
         {
             "t": question.sentence.text,
@@ -295,15 +295,16 @@ def card_questions(prompt: Prompt, questions: list[Question], media: MediaLibrar
             **({"o": list(question.options)} if question.options else {}),
             **({"w": list(question.words)} if question.words else {}),
             "src": [question.sentence.id, question.sentence.author, question.translation.id, question.translation.author],
-            **({"au": audio} if (audio := media.player_file(question.sentence.text, careful, listening)) else {}),
+            **({"au": audio} if (audio := media.player_file(question.audio_text, careful, gated)) else {}),
         }
         for question in questions
     ]
-    if listening:
+    if prompt.type is QuestionType.LISTEN:
         items = [item for item in items if "au" in item]
     if not items:
         return ""
-    return json.dumps({"i": prompt.instruction, "q": items}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    payload = {"i": prompt.instruction, **({"tf": 1} if prompt.translated else {}), "q": items}
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def highlighted(text: str, span: list[int]) -> str:

@@ -121,6 +121,7 @@ class Lexicon:
     pronoun_table: list[tuple[str, frozenset[str]]] = field(default_factory=list)
     glosses: dict[str, str] = field(default_factory=dict)
     given_names: set[str] = field(default_factory=set)
+    pronunciations: dict[str, tuple[str, tuple[str, ...]]] = field(default_factory=dict)
 
     def add_verb(self, verb: Verb) -> None:
         self.verbs[verb.infinitive].append(verb)
@@ -232,6 +233,12 @@ def noun_articles(entry: dict) -> set[str]:
     return set()
 
 
+def ipa_and_syllables(entry: dict) -> tuple[str, tuple[str, ...]] | None:
+    ipa = next((sound["ipa"] for sound in entry.get("sounds", []) if "ipa" in sound), None)
+    parts = next((tuple(item["parts"]) for item in entry.get("hyphenations", []) if item.get("parts")), None)
+    return (ipa, parts) if ipa and parts else None
+
+
 def first_gloss(entry: dict) -> str | None:
     for sense in entry.get("senses", []):
         if not sense.get("form_of") and not set(sense.get("tags", [])) & RARE_SENSE_TAGS and sense.get("glosses"):
@@ -250,6 +257,8 @@ def build_lexicon(entries: Iterable[dict]) -> Lexicon:
     for entry in entries:
         word, pos = entry["word"], entry["pos"]
         lexicon.parts_of_speech[word].add(pos)
+        if word not in lexicon.pronunciations and (pronunciation := ipa_and_syllables(entry)):
+            lexicon.pronunciations[word] = pronunciation
         if is_form_of(entry):
             for sense in entry["senses"]:
                 for target in sense["form_of"]:

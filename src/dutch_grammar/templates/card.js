@@ -22,7 +22,13 @@
     return text.toLowerCase().replace(/\s+/g, " ").replace(/[.!?,;:]+$/, "").trim();
   }
 
+  function caseMatters(question) {
+    var lowered = (question.o || []).map(function (option) { return option.toLowerCase(); });
+    return lowered.some(function (option, index) { return lowered.indexOf(option) !== index; });
+  }
+
   function correct(response, question) {
+    if (caseMatters(question)) return question.a.indexOf(response) >= 0;
     return question.a.some(function (answer) { return normalized(answer) === normalized(response); });
   }
 
@@ -62,7 +68,7 @@
   }
 
   function renderChoice(question, save) {
-    var gap = element("span", "gap", GAP);
+    var gap = element("span", "gap", question.q.slice(question.s[0], question.s[1]));
     host.appendChild(line(question.q, question.s[0], question.s[1], gap));
     var options = element("div", "options");
     question.o.forEach(function (option) {
@@ -187,6 +193,7 @@
     else if (type === "order") renderOrder(question, save);
     else if (type === "find-mistake") renderMistake(question, save);
     else if (type === "listen") renderListen(question, save);
+    if (payload.tf) host.insertBefore(element("div", "translation", question.e), host.children[1] || null);
   }
 
   function prompt(question) {
