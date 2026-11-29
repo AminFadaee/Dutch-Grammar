@@ -8,10 +8,10 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 
 **Status: in progress.** A1 is complete: all 47 rules on nouns, verbs now, verbs in time, word order, adjectives and
 adverbs, small words, pronouns, and sounds and spelling (Dutch Fluency's three study-advice pages are left out). A2 has
-40 of its 56 so far: false friends, and its chapters on sounds and spelling, nouns, pronouns, verbs now,
-verbs in time and word order, with drills for conjugation, the simple past, past participles,
-conjunctions, numbers, the calendar, the clock, pronouns, the alphabet, irregular plurals, d-stem verbs and separable
-verbs.
+48 of its 56 so far: false friends, and its chapters on sounds and spelling, nouns, pronouns, verbs now,
+verbs in time, word order, and adjectives and adverbs, with drills for conjugation, the simple past, past participles,
+conjunctions, numbers, the calendar, the clock, pronouns, the alphabet, irregular plurals, d-stem verbs, separable verbs
+and adjective forms.
 
 ## The deck
 
@@ -83,6 +83,8 @@ or not is in [docs/rules.md](docs/rules.md).
   pronoun table), *deze/die/dit/dat* and the question words (from Dutch Fluency's own lists).
 - **Alphabet** (`Forms::Alphabet`): grids of the letter names, and two cards that rotate daily: spell a name, and spell
   the letters of a postcode. The letter names are recordings of people, from Wikimedia Commons.
+- **Adjective forms** (`Forms::Adjectives`): a grid per adjective with its *-e* form, comparative and superlative
+  (*groot → grote, groter, grootst*); regular ones only at A1. Plus one grid for *goed, veel, weinig, graag*.
 - **Separable verbs** (`Forms::Separable verbs`): one note per separable verb up to A2, with its meaning, both shapes
   (*ik denk … na*, *omdat ik nadenk*) and a real sentence.
 - **Clock:** one note that rotates through each shape of clock time (*:00* to *:55*), with both readings accepted where

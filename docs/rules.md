@@ -870,6 +870,62 @@ single verb.
    (*In alles er zijn atomen*), and the verb not at the end in a subordinate clause. Dutch Fluency's *Het geeft* is on
    the empty-*het* card.
 
+## Adjectives and adverbs (A2)
+
+**Adjective forms** (`Forms::Adjectives`, a standalone group): a grid per adjective with its *-e* form, comparative
+and superlative from Wiktionary (*groot → grote, groter, grootst*), for NT2Lex's A1 and A2 adjectives. As with
+conjugation, regular adjectives (*mooi → mooie, mooier, mooist*) only at A1; from A2 up only those with a spelling
+change. Tagged A2, the level of these rules. 174 grids. Wiktionary's superlatives are kept as given, including rare
+ones like *logischt* (most speakers say *het meest logisch*).
+
+## Spelling changes when an adjective gets -e (A2)
+
+**Built: two cards.**
+
+1. **Change the form:** the base in place of the *-e* form before a noun (*een [groot] stad* → *grote*), spread over a
+   long vowel losing a letter, a doubled consonant, *f/s → v/z* and plain *-e*.
+2. **Find the mistake:** the base plus *-e* (*groote, wite, halfe*), never a real word.
+
+## Comparatives (A2)
+
+**Built: two cards:** the base in place of a comparative before *dan* or a noun; and *meer* + the base (*meer duur*),
+or *-er* where the spelling changes or *-der* is needed (*zwaarer*).
+
+## Superlatives (A2)
+
+**Built: two cards:** the base in place of a superlative, before a noun (*de [rijk] stad* → *rijkste*) or after *het*
+(*het [lang]* → *langst*); and the *-e* dropped before a noun (*de slechtst film*), *het* dropped, *grotste*, *viesste*.
+
+## Goed, beter, best and other irregulars (A2)
+
+**Built: two cards and a grid.** The four sets come from Dutch Fluency's own list (*goed, veel, weinig, graag*), since
+Wiktionary doesn't treat *veel* and *graag* as adjectives.
+
+1. **Change the form:** the base in place of the comparative or superlative (*Ik heb [graag] vlees dan vis* → *liever*).
+2. **Find the mistake:** the regular form (*goeder, weiniger, graager*), and the superlative without *-e* before a noun.
+3. **Grid** (`Forms::Adjectives`): the four words with their comparative and superlative.
+
+## Adverbs: no -ly needed (A2)
+
+**Built: one card, find the mistake:** an adverb given *-e* (*Hij komt zekere niet*), and an adverb after the participle
+(*Hij heeft gespeeld vals*). Only words that are adjectives or adverbs and nothing else, in sentences without a linking
+verb, so *naar* (to) and *Frans* (French) aren't touched.
+
+## Heel, erg, echt, best, nogal, vrij (A2)
+
+**Built: one card, find the mistake:** *veel* for *heel* or *erg* before an adjective (*veel duur*), *heel* for *hele*
+before a noun, and *heel* with a verb (*Ik mis je heel*).
+
+## Dan, als and zo ... als (A2)
+
+**Built: two cards:** **choose** *dan* (after a comparative or *anders*) or *als* (after *zo/even* + adjective); and
+**find the mistake** *als* after a comparative, *zoals* for *als*, *anders van*.
+
+## Veel, weinig, een paar, een beetje (A2)
+
+**Built: two cards:** **choose** *paar* (before a plural) or *beetje* (before an uncountable noun, from the noun round's
+list); and **find the mistake** *veel van* + noun, and *teveel* as one word.
+
 ## Simple past and past participles (standalone groups)
 
 **Built**, on the same pattern as the conjugation group: every A1 verb, and above A1 only the verbs that don't
