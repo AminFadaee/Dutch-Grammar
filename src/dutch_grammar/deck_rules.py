@@ -24,6 +24,7 @@ class Drill(Enum):
     QUESTION_WORDS = "question-words"
     ALPHABET = "alphabet"
     SPELLING = "spelling"
+    PLURALS = "plurals"
 
 
 @dataclass(frozen=True)
@@ -32,6 +33,7 @@ class Prompt:
     instruction: str
     translated: bool = False
     reviewed: bool = False
+    max_per_group: int | None = None
 
 
 @dataclass(frozen=True)
@@ -49,7 +51,10 @@ def read_deck_rules(path: Path) -> list[DeckRule]:
             item["id"],
             tuple(item["dutch_fluency"]),
             tuple(
-                Prompt(QuestionType(prompt["type"]), prompt["instruction"], prompt.get("translated", False), prompt.get("reviewed", False))
+                Prompt(
+                    QuestionType(prompt["type"]), prompt["instruction"], prompt.get("translated", False), prompt.get("reviewed", False),
+                    prompt.get("max_per_group"),
+                )
                 for prompt in item["questions"]
             ),
             tuple(Drill(drill) for drill in item.get("drills", [])),

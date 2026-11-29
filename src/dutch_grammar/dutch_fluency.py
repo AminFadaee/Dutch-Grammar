@@ -4,7 +4,6 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-
 GRAMMAR_URL = "https://www.dutchfluency.com/grammar"
 INDEX_URL = f"{GRAMMAR_URL}/index.md"
 LICENSE = "CC BY-SA 4.0"

@@ -4,6 +4,7 @@ NT2LEX_URL = "https://cental.uclouvain.be/cefrlex/static/resources/nl/NT2Lex-CGN
 LICENSE = "CC BY-NC-SA 4.0"
 LEVELS = ("A1", "A2", "B1", "B2", "C1")
 VERB_TAG = "WW"
+NOUN_TAG = "N(soort"
 ABSENT = "-"
 
 

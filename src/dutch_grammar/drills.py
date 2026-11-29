@@ -6,6 +6,11 @@ from random import Random
 
 from dutch_grammar.dutch_fluency import Rule
 from dutch_grammar.lexicon import Clause, Lexicon, Number, Person, Verb
+from dutch_grammar.nouns import (
+    OTHER_PLURAL,
+    irregular_pattern,
+    regular_plural,
+)
 from dutch_grammar.nt2lex import LEVELS
 from dutch_grammar.numbers import (
     DAYS,
@@ -89,6 +94,7 @@ def example(candidates: list[Question], form: str) -> Example | None:
 
 def loose_examples(
     corpus: list[Pair], lexicon: Lexicon, vocabulary: Vocabulary, forms: dict[str, str], owner: Callable[[list[Token], int], str | None],
+    after_determiners: bool = False,
 ) -> dict[str, Example]:
     found = {}
     for pair in corpus:
@@ -97,7 +103,7 @@ def loose_examples(
             continue
         for index, token in enumerate(tokens):
             verb = forms.get(token.lower)
-            if verb is None or owner(tokens, index) != verb or (index > 0 and tokens[index - 1].lower in DETERMINERS):
+            if verb is None or owner(tokens, index) != verb or (not after_determiners and index > 0 and tokens[index - 1].lower in DETERMINERS):
                 continue
             key = (vocabulary.unknown(tokens), len(tokens), pair.dutch.id)
             if verb not in found or key < found[verb][0]:
@@ -427,3 +433,36 @@ def spelling_grids(rule: Rule, rule_id: str, lexicon: Lexicon, pairs: Iterable[P
             [GridSet(code, letter_cells(spelled(code[-2:]), names), spelled(code[-2:])) for code in postcodes], (rule_id,),
         ),
     ]
+
+
+PLURAL_LEVEL = "A2"
+NOT_DRILLED = {"-heid becomes -heden", OTHER_PLURAL}
+DRILLED_LEVELS = LEVELS[:LEVELS.index("B2") + 1]
+
+
+def irregular_plural_group(
+    lexicon: Lexicon, levels: dict[str, str], frequencies: dict[str, int], corpus: list[Pair], vocabulary: Vocabulary,
+) -> list[FormDrill]:
+    chosen = {}
+    for noun, level in levels.items():
+        plurals = sorted(lexicon.noun_plurals.get(noun, ()))
+        if not plurals or " " in noun or level not in DRILLED_LEVELS or "pron" in lexicon.parts_of_speech.get(noun, ()):
+            continue
+        drilled = [plural for plural in plurals if irregular_pattern(noun, plural) not in NOT_DRILLED and "'" not in plural]
+        if lexicon.article(noun) and drilled and not any(regular_plural(noun, plural) or plural == noun for plural in plurals):
+            chosen[noun] = (drilled[0], plurals)
+    heads = {
+        noun: value for noun, value in chosen.items()
+        if not any(noun.endswith(head) and noun != head and value[0].endswith(chosen[head][0]) for head in chosen)
+    }
+    owners = {plural: noun for noun, (plural, _) in heads.items()}
+    owner = lambda tokens, index: next(iter(lexicon.singulars.get(tokens[index].lower, ())), None)
+    found = loose_examples(corpus, lexicon, vocabulary, owners, owner, after_determiners=True)
+    shared = Counter(plural for plural, _ in heads.values())
+    return ordered([
+        FormDrill(
+            noun, lexicon.noun_glosses.get(noun, ""), plural, f"{lexicon.article(noun)} {noun} · de {' / '.join(plurals)}",
+            higher(PLURAL_LEVEL, levels[noun]), frequencies.get(noun, 0), shared[plural] == 1, ("irregular-plurals",), found.get(noun),
+        )
+        for noun, (plural, plurals) in heads.items()
+    ])

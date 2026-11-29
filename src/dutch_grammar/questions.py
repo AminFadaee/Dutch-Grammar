@@ -1,5 +1,5 @@
 import dataclasses
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from enum import Enum
@@ -97,7 +97,20 @@ def rank_key(question: Question, vocabulary: Vocabulary) -> tuple:
     return vocabulary.unknown(tokens), len(tokens) < MIN_PREFERRED_WORDS, len(tokens), question.sentence.id
 
 
-def select(questions: list[Question], vocabulary: Vocabulary, limit: int, used: set[int] = frozenset()) -> list[Question]:
+def capped(questions: list[Question], vocabulary: Vocabulary, per_group: int) -> list[Question]:
+    seen, kept = Counter(), []
+    for question in sorted(questions, key=lambda question: rank_key(question, vocabulary)):
+        seen[question.group] += 1
+        if seen[question.group] <= per_group:
+            kept.append(question)
+    return kept
+
+
+def select(
+    questions: list[Question], vocabulary: Vocabulary, limit: int, used: set[int] = frozenset(), per_group: int | None = None,
+) -> list[Question]:
+    if per_group:
+        questions = capped(questions, vocabulary, per_group)
     fresh = [question for question in questions if question.sentence.id not in used]
     if len(fresh) >= limit:
         questions = fresh

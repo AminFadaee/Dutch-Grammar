@@ -64,7 +64,7 @@ MEDIA_PREFIX = "dg"
 TATOEBA_SENTENCE = "https://tatoeba.org/en/sentences/show/{}"
 CONJUNCTION_INSTRUCTION = "Choose the word order."
 FORM_FIELDS = (
-    "Infinitive", "Key", "Rule", "Level", "Meaning", "Label", "Form", "Forms", "Reverse", "Sentence", "SentenceTranslation", "Source",
+    "Infinitive", "Key", "Rule", "Level", "Meaning", "BaseLabel", "Label", "Form", "Forms", "Reverse", "Sentence", "SentenceTranslation", "Source",
     "InfinitiveAudio", "FormAudio", "SentenceAudio",
 )
 PLAYER = (
@@ -127,19 +127,19 @@ def labelled(label: str, value: str) -> str:
 
 FORM_MODEL = genanki.Model(
     FORM_MODEL_ID,
-    f"{DECK_NAME} verb forms",
+    f"{DECK_NAME} forms",
     fields=[{"name": name} for name in FORM_FIELDS],
     templates=[
         {
             "name": "Form",
-            "qfmt": FORM_HEADER + labelled("Infinitive", '<div class="word">{{Infinitive}}</div>{{InfinitiveAudio}}')
+            "qfmt": FORM_HEADER + labelled("{{BaseLabel}}", '<div class="word">{{Infinitive}}</div>{{InfinitiveAudio}}')
             + labelled("{{Label}}", '<div class="typed">{{type:Form}}</div>'),
             "afmt": "{{FrontSide}}{{FormAudio}}" + FORM_DETAILS,
         },
         {
             "name": "Infinitive",
             "qfmt": "{{#Reverse}}" + FORM_HEADER + labelled("{{Label}}", '<div class="word">{{Form}}</div>{{FormAudio}}')
-            + labelled("Infinitive", '<div class="typed">{{type:Infinitive}}</div>') + "{{/Reverse}}",
+            + labelled("{{BaseLabel}}", '<div class="typed">{{type:Infinitive}}</div>') + "{{/Reverse}}",
             "afmt": "{{FrontSide}}{{InfinitiveAudio}}" + FORM_DETAILS,
         },
     ],
@@ -153,11 +153,13 @@ class FormGroup:
     deck_id: int
     deck_name: str
     label: str
+    base_label: str = "Infinitive"
 
 
 FORM_GROUPS = {
     Drill.SIMPLE_PAST: FormGroup(1_764_327_607, f"{FORMS_DECK_NAME}::Simple past", "Simple past · singular"),
     Drill.PARTICIPLES: FormGroup(1_764_327_608, f"{FORMS_DECK_NAME}::Past participles", "Past participle"),
+    Drill.PLURALS: FormGroup(1_764_327_613, f"{FORMS_DECK_NAME}::Plurals", "Plural", "Singular"),
 }
 
 
@@ -322,6 +324,7 @@ def form_note(drill: Drill, item: dict, rules: dict[str, Rule], aliases: dict[st
         "Rule": html.escape(rule.title),
         "Level": item["level"],
         "Meaning": html.escape(item["meaning"]),
+        "BaseLabel": FORM_GROUPS[drill].base_label,
         "Label": FORM_GROUPS[drill].label,
         "Form": html.escape(item["form"]),
         "Forms": html.escape(item["forms"]),

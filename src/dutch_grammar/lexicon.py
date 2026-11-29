@@ -21,6 +21,9 @@ GENDER_ARTICLES = {"m": "de", "f": "de", "c": "de", "p": "de", "mf": "de", "mfby
 
 PRONOUN_TABLE_ENTRY = "ik"
 GIVEN_NAME = "given name"
+NAME_GENDER = re.compile(r"\b(female|male) given name")
+NO_PLURAL = "-"
+COMPOUND_TEMPLATES = {"compound", "com", "com+"}
 GLOSSED_PARTS = {"noun", "verb", "adj", "adv", "prep", "pron", "num", "conj", "det", "article"}
 
 
@@ -122,6 +125,11 @@ class Lexicon:
     glosses: dict[str, str] = field(default_factory=dict)
     given_names: set[str] = field(default_factory=set)
     pronunciations: dict[str, tuple[str, tuple[str, ...]]] = field(default_factory=dict)
+    diminutives: dict[str, str] = field(default_factory=dict)
+    uncountable: set[str] = field(default_factory=set)
+    name_genders: dict[str, str] = field(default_factory=dict)
+    compounds: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    noun_glosses: dict[str, str] = field(default_factory=dict)
 
     def add_verb(self, verb: Verb) -> None:
         self.verbs[verb.infinitive].append(verb)
@@ -239,6 +247,22 @@ def ipa_and_syllables(entry: dict) -> tuple[str, tuple[str, ...]] | None:
     return (ipa, parts) if ipa and parts else None
 
 
+def compound_parts(entry: dict) -> tuple[str, ...] | None:
+    for template in entry.get("etymology_templates", []):
+        if template.get("name") in COMPOUND_TEMPLATES:
+            args = template.get("args", {})
+            parts = tuple(args[key] for key in sorted((key for key in args if key.isdigit() and key != "1"), key=int))
+            if len(parts) >= 2 and all(parts):
+                return parts
+    return None
+
+
+def is_uncountable(entry: dict) -> bool:
+    plural = entry.get("head_templates", [{}])[0].get("args", {}).get("2")
+    senses = entry.get("senses", [])
+    return plural == NO_PLURAL or bool(senses) and all("uncountable" in sense.get("tags", []) for sense in senses)
+
+
 def first_gloss(entry: dict) -> str | None:
     for sense in entry.get("senses", []):
         if not sense.get("form_of") and not set(sense.get("tags", [])) & RARE_SENSE_TAGS and sense.get("glosses"):
@@ -283,11 +307,23 @@ def build_lexicon(entries: Iterable[dict]) -> Lexicon:
             lexicon.glosses.setdefault(word, gloss)
         if gloss and pos == "name" and GIVEN_NAME in gloss:
             lexicon.given_names.add(word)
+            if gender := NAME_GENDER.search(gloss):
+                lexicon.name_genders.setdefault(word, gender[1])
+        if pos == "noun":
+            for form in entry.get("forms", []):
+                tags = set(form.get("tags", []))
+                if "diminutive" in tags and "plural" not in tags:
+                    lexicon.diminutives.setdefault(form["form"], word)
+            if is_uncountable(entry):
+                lexicon.uncountable.add(word)
+            if (parts := compound_parts(entry)) and word.endswith(parts[-1]):
+                lexicon.compounds.setdefault(word, parts)
         found = english_number(gloss) if pos in NUMBER_PARTS and gloss else None
         if found and (pos == "num") != found[1] and word not in lexicon.numbers[found]:
             lexicon.numbers[found].append(word)
         if pos == "noun" and gloss:
             lexicon.glossed_nouns.setdefault(plain_gloss(gloss), word)
+            lexicon.noun_glosses.setdefault(word, gloss)
         if pos == "noun":
             lexicon.articles[word] |= noun_articles(entry)
             for form in entry.get("forms", []):

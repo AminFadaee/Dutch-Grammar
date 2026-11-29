@@ -1,3 +1,4 @@
+import unicodedata
 from enum import Enum
 
 from dutch_grammar.lexicon import Lexicon
@@ -103,9 +104,13 @@ VOWEL_PAIRS = ("au", "eau", "ou", "ay", "ey", "oy", "ie", "ee", "oo")
 WEAK_ENDINGS = ("el", "em", "en", "er")
 
 
+OTHER_PLURAL = "other"
+
+
 class PluralEnding(Enum):
     EN = "-en"
     S = "-s"
+    IRREGULAR = "irregular"
 
 
 def en_plurals(singular: str) -> dict[str, str]:
@@ -131,7 +136,31 @@ def plural_pattern(singular: str, plural: str) -> tuple[PluralEnding, str] | Non
     return (PluralEnding.EN, pattern) if pattern else None
 
 
+def without_accents(word: str) -> str:
+    return "".join(character for character in unicodedata.normalize("NFD", word) if not unicodedata.combining(character))
+
+
+def regular_plural(singular: str, plural: str) -> bool:
+    return bool(plural_pattern(singular, plural) or plural_pattern(singular, without_accents(plural))) or (
+        singular.endswith("e") and without_accents(plural) == without_accents(f"{singular}n")
+    )
+
+
+def irregular_pattern(singular: str, plural: str) -> str:
+    if singular.endswith("heid") and plural == f"{singular[:-4]}heden":
+        return "-heid becomes -heden"
+    if plural.endswith("eren"):
+        return "-eren"
+    if singular.endswith(("um", "us")) and plural.endswith(("a", "i")):
+        return "Latin"
+    return "vowel change" if plural.endswith("en") else OTHER_PLURAL
+
+
 def plural_mistakes(singular: str, plural: str, ending: PluralEnding) -> list[str]:
+    if ending is PluralEnding.IRREGULAR:
+        forms = [form for form in en_plurals(singular) if not (singular[-1] in "aeiou" and form == f"{singular}{singular[-1]}en")]
+        forms += [f"{singular}s"] + ([plural[:-2]] if plural.endswith("eren") else [])
+        return [form for form in dict.fromkeys(forms) if form != plural]
     if ending is PluralEnding.EN:
         forms = [f"{singular}en"] + ([] if singular.endswith("s") else [f"{singular}s"])
         return [form for form in forms if form != plural]
@@ -152,7 +181,9 @@ class PluralQuestions:
     def __call__(self, pair: Pair) -> Question | None:
         tokens = tokenize(pair.dutch.text)
         for before, plural in zip(tokens, tokens[1:]):
-            if before.lower not in PLURAL_MARKERS or pair.dutch.text[before.end:plural.start] != " ":
+            if pair.dutch.text[before.end:plural.start] != " ":
+                continue
+            if before.lower not in PLURAL_MARKERS and self.ending is not PluralEnding.IRREGULAR:
                 continue
             found = self.noun(plural.text)
             if found is None:
@@ -193,6 +224,9 @@ class PluralQuestions:
         singular = next(iter(singulars))
         if self.lexicon.parts_of_speech.get(singular) != NOUN_ONLY or self.lexicon.article(singular) is None or self.lexicon.noun_plurals.get(singular) != {word}:
             return None
+        if self.ending is PluralEnding.IRREGULAR:
+            pattern = irregular_pattern(singular, word)
+            return None if regular_plural(singular, word) or pattern == OTHER_PLURAL else (singular, pattern)
         found = plural_pattern(singular, word)
         if found is None or found[0] is not self.ending:
             return None

@@ -67,7 +67,12 @@ def run_questions(args: argparse.Namespace) -> None:
         LikingQuestions,
         PredicativeQuestions,
     )
-    from dutch_grammar.articles import ArticleQuestions
+    from dutch_grammar.articles import (
+        ArticleQuestions,
+        compound_clue,
+        de_clue,
+        het_clue,
+    )
     from dutch_grammar.clauses import ClauseQuestions
     from dutch_grammar.deck_rules import check_rules, read_deck_rules, read_rules
     from dutch_grammar.false_friends import FalseFriendQuestions, false_friend_pairs
@@ -78,6 +83,12 @@ def run_questions(args: argparse.Namespace) -> None:
         listening_questions,
         minimal_pairs,
         r_pairs,
+    )
+    from dutch_grammar.noun_use import (
+        DiminutiveQuestions,
+        NoArticleQuestions,
+        PossessionQuestions,
+        UncountableQuestions,
     )
     from dutch_grammar.nouns import EenQuestions, PluralEnding, PluralQuestions
     from dutch_grammar.participles import KofschipQuestions, ParticipleQuestions
@@ -220,6 +231,16 @@ def run_questions(args: argparse.Namespace) -> None:
             )
         },
         ("capital-letters", QuestionType.FIND_MISTAKE): CapitalQuestions(lexicon, vocabulary, written),
+        ("no-article", QuestionType.FIND_MISTAKE): NoArticleQuestions(lexicon, vocabulary),
+        ("irregular-plurals", QuestionType.CHANGE_FORM): PluralQuestions(lexicon, PluralEnding.IRREGULAR, mistakes=False),
+        ("irregular-plurals", QuestionType.FIND_MISTAKE): PluralQuestions(lexicon, PluralEnding.IRREGULAR, mistakes=True, written=written),
+        ("diminutives", QuestionType.CHANGE_FORM): DiminutiveQuestions(lexicon, vocabulary, written),
+        ("diminutives", QuestionType.FIND_MISTAKE): DiminutiveQuestions(lexicon, vocabulary, written, mistakes=True),
+        ("het-word-patterns", QuestionType.CHOOSE): ArticleQuestions(lexicon, het_clue(lexicon)),
+        ("de-word-patterns", QuestionType.CHOOSE): ArticleQuestions(lexicon, de_clue(lexicon)),
+        ("compound-gender", QuestionType.CHOOSE): ArticleQuestions(lexicon, compound_clue(lexicon)),
+        ("uncountable-nouns", QuestionType.FIND_MISTAKE): UncountableQuestions(lexicon, vocabulary, written),
+        ("possession", QuestionType.FIND_MISTAKE): PossessionQuestions(lexicon, vocabulary),
         ("false-friends", QuestionType.CHOOSE): FalseFriendQuestions(lexicon, vocabulary, false_friend_pairs(rules["false-friends"])),
         ("v-f-z-s", QuestionType.FIND_MISTAKE): FricativeQuestions(lexicon, vocabulary, written),
         ("trema-and-hyphen", QuestionType.FIND_MISTAKE): SpellingQuestions(
@@ -252,7 +273,7 @@ def run_questions(args: argparse.Namespace) -> None:
             else:
                 report(f"No generator for {name}", [])
                 continue
-            picked = [order_index.attested(question) for question in select(found, vocabulary, args.limit, used)]
+            picked = [order_index.attested(question) for question in select(found, vocabulary, args.limit, used, prompt.max_per_group)]
             used |= {question.sentence.id for question in picked}
             chosen.setdefault(deck_rule.id, {})[prompt.type.value] = picked
             rejected += [f"{name}: {item}" for item in failed]
@@ -279,6 +300,7 @@ def run_drills(args: argparse.Namespace) -> None:
         conjugations,
         demonstrative_grid,
         examples_by_verb,
+        irregular_plural_group,
         number_grids,
         participle_group,
         pronoun_grids,
@@ -288,6 +310,7 @@ def run_drills(args: argparse.Namespace) -> None:
     )
     from dutch_grammar.nt2lex import LICENSE as NT2LEX_LICENSE
     from dutch_grammar.nt2lex import (
+        NOUN_TAG,
         NT2LEX_URL,
         VERB_TAG,
         first_spread_levels,
@@ -339,6 +362,12 @@ def run_drills(args: argparse.Namespace) -> None:
             elif drill is Drill.QUESTION_WORDS:
                 grid = question_word_grid(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
+            elif drill is Drill.PLURALS:
+                nouns = irregular_plural_group(
+                    lexicon, first_spread_levels(nt2lex.path, NOUN_TAG), total_frequencies(nt2lex.path, NOUN_TAG), corpus, vocabulary,
+                )
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(noun) for noun in nouns]
+                print(f"{deck_rule.id}/{drill.value}: {len(nouns)} nouns {by_level(nouns)}", file=sys.stderr)
             elif drill is Drill.ALPHABET:
                 grids = alphabet_grids(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in grids]
