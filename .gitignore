@@ -4,3 +4,4 @@ scratch/
 __pycache__/
 .cache/
 build/
+.env

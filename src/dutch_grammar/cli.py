@@ -604,16 +604,41 @@ def run_samples(args: argparse.Namespace) -> None:
     render_samples(args.package, args.output_dir)
 
 
+def run_translate(args: argparse.Namespace) -> None:
+    from dutch_grammar.deck_rules import read_deck_rules, read_rules
+    from dutch_grammar.translate import Language, load_key, translate
+
+    load_key(args.env_file)
+    rules = read_rules(args.data_dir / "rules.json")
+    slugs = dict.fromkeys(slug for rule in read_deck_rules(args.data_dir / "deck_rules.json") for slug in rule.dutch_fluency)
+    chosen = [rules[slug] for slug in (args.rules or slugs)]
+    done, failed = translate(args.data_dir, Language(args.language, args.name), chosen, args.limit)
+    report("Not translated", failed)
+    print(f"Translated {done} rules into {args.name}", file=sys.stderr)
+
+
 def run_deck(args: argparse.Namespace) -> None:
     from dutch_grammar.deck import build_deck
+    from dutch_grammar.translate import (
+        Language,
+        Localization,
+        path_for,
+        read_translations,
+    )
 
-    built = build_deck(args.data_dir, args.build_dir, args.output)
+    localization = None
+    if args.language:
+        path = path_for(args.data_dir, Language(args.language, ""))
+        language = Language(args.language, json.loads(path.read_text(encoding="utf-8"))["name"])
+        localization = Localization(language, read_translations(args.data_dir, language))
+    output = args.output or BUILD / ("dutch_grammar.apkg" if not args.language else f"dutch_grammar_{args.language}.apkg")
+    built = build_deck(args.data_dir, args.build_dir, output, localization)
     report("Removed since the last build", built.removed)
     if built.silent:
         print(f"Without audio: {built.silent} texts; run the audio step", file=sys.stderr)
     if built.unreviewed:
         print(f"Waiting for review: {built.unreviewed} careful clips; run the review step", file=sys.stderr)
-    print(f"Wrote {built.notes} notes to {args.output}", file=sys.stderr)
+    print(f"Wrote {built.notes} notes to {output}", file=sys.stderr)
 
 
 def parser() -> argparse.ArgumentParser:
@@ -677,8 +702,18 @@ def parser() -> argparse.ArgumentParser:
     deck_parser = commands.add_parser("deck", help="build the Anki package from the committed data")
     deck_parser.add_argument("--data-dir", type=Path, default=DATA)
     deck_parser.add_argument("--build-dir", type=Path, default=BUILD)
-    deck_parser.add_argument("--output", type=Path, default=BUILD / "dutch_grammar.apkg")
+    deck_parser.add_argument("--output", type=Path)
+    deck_parser.add_argument("--language", help="language code of the translated explanations to use, such as fa")
     deck_parser.set_defaults(run=run_deck)
+
+    translate_parser = commands.add_parser("translate", help="translate the rule explanations with Claude (needs ANTHROPIC_API_KEY)")
+    translate_parser.add_argument("--data-dir", type=Path, default=DATA)
+    translate_parser.add_argument("--language", required=True, help="language code, such as fa")
+    translate_parser.add_argument("--name", required=True, help="language name in English, such as Persian (Farsi)")
+    translate_parser.add_argument("--rules", nargs="+", help="only these Dutch Fluency slugs")
+    translate_parser.add_argument("--limit", type=int, help="translate at most this many rules")
+    translate_parser.add_argument("--env-file", type=Path, default=Path(".env"))
+    translate_parser.set_defaults(run=run_translate)
     return parser
 
 

@@ -18,6 +18,7 @@ from dutch_grammar.deck_rules import (
 from dutch_grammar.dutch_fluency import CREDIT, LICENSE, LICENSE_URL, Rule
 from dutch_grammar.markdown import to_html
 from dutch_grammar.questions import Question, QuestionType, from_dict
+from dutch_grammar.translate import Localization
 
 DECK_NAME = "Dutch Grammar"
 FORMS_DECK_NAME = f"{DECK_NAME}::Forms"
@@ -386,6 +387,7 @@ def vocabulary_note(item: dict, rules: dict[str, Rule], aliases: dict[str, str],
 
 def rotating_note(
     deck_rule: DeckRule, sources: list[Rule], key: str, name: str, prompt: Prompt, items: list[dict], aliases: dict[str, str], media: MediaLibrary,
+    localization: Localization | None = None,
 ) -> tuple[str, genanki.Note] | None:
     chosen = checked_questions(deck_rule, prompt, items)
     if not chosen:
@@ -394,7 +396,7 @@ def rotating_note(
     cards = {prompt.type: card_questions(prompt, chosen, media)}
     fields = [
         f"{html.escape(first.title)} · <i>{html.escape(name)}</i>", key, first.level, first.chapter,
-        explanation(sources), rule_source(sources), *(cards.get(type_, "") for type_ in CARD_NAMES),
+        explanation(sources, localization), rule_source(sources, localization), *(cards.get(type_, "") for type_ in CARD_NAMES),
     ]
     tags = [tag(LEVEL_TAGS, first.level), tag(CHAPTER_TAGS, first.chapter), tag(RULE_TAGS, deck_rule.id)]
     return key, genanki.Note(model=MODEL, fields=fields, guid=note_guid(key, aliases), tags=tags)
@@ -431,18 +433,28 @@ def grid_note(drill: Drill, item: dict, chapter: str, aliases: dict[str, str], m
     return key, genanki.Note(model=GRID_MODEL, fields=[fields[name] for name in GRID_FIELDS], guid=note_guid(key, aliases), tags=tags)
 
 
-def explanation(rules: list[Rule]) -> str:
-    summary = "".join(to_html(rule.summary) for rule in rules)
-    details = "".join(to_html(rule.details) for rule in rules if rule.details)
+def explanation(rules: list[Rule], localization: Localization | None = None) -> str:
+    texts = localization.texts(rules) if localization else None
+    summary = "".join(to_html(text.summary) for text in texts or rules)
+    details = "".join(to_html(text.details) for text in texts or rules if text.details)
     more = f'<details><summary><span class="more">More</span><span class="less">Less</span></summary><div class="details">{details}</div></details>' if details else ""
+    if texts:
+        language = localization.language
+        return f'<div class="translated" lang="{language.code}" dir="{language.direction}">{summary}{more}</div>'
     return f"{summary}{more}"
 
 
-def rule_source(rules: list[Rule]) -> str:
-    return f'<a href="{rules[0].url}">Dutch Fluency</a>'
+def rule_source(rules: list[Rule], localization: Localization | None = None) -> str:
+    translated = " · translated by Claude" if localization and localization.texts(rules) else ""
+    return f'<a href="{rules[0].url}">Dutch Fluency</a>{translated}'
 
 
-def description() -> str:
+def description(localization: Localization | None = None) -> str:
+    translated = (
+        f" Here they are translated into {html.escape(localization.language.name)} by Claude (Anthropic), keeping the Dutch"
+        " examples as written; a rule whose translation is missing or out of date is shown in English."
+        if localization else ""
+    )
     return f"""
 <p><b>{DECK_NAME}</b>: practise Dutch grammar by applying each rule to real sentences, from A1 to B2.</p>
 <p>One note per rule, with a card for each kind of question that rule is practised with, each card holding up to 100
@@ -455,7 +467,7 @@ when you import an update.</p>
 translations from Tatoeba, by the authors named on each sentence's page (CC BY 2.0 FR); verb forms and articles from
 Wiktionary; audio by Supertonic, and the letter names recorded by Marcel Coenders, GerardM and Jcwf on Wikimedia Commons
 (CC BY-SA 3.0, CC BY 2.5); the levels of the drilled verbs from NT2Lex (Tack, François, Desmet &amp; Fairon, 2018). The explanations are
-sections of the Dutch Fluency rules, converted from Markdown with their links removed.
+sections of the Dutch Fluency rules, converted from Markdown with their links removed.{translated}
 Shared under CC BY-SA 4.0.</p>
 <p>Source code, data and new releases: <a href="{REPOSITORY_URL}">{REPOSITORY_URL.removeprefix("https://")}</a>.</p>
 """
@@ -519,7 +531,7 @@ def checked_questions(deck_rule: DeckRule, prompt: Prompt, items: list[dict]) ->
     return questions
 
 
-def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
+def build_deck(data_dir: Path, build_dir: Path, output: Path, localization: Localization | None = None) -> Built:
     rules = read_rules(data_dir / RULES)
     deck_rules = read_deck_rules(data_dir / DECK_RULES)
     check_rules(deck_rules, rules)
@@ -527,7 +539,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
     aliases = read_json(data_dir / GUID_ALIASES, {})
     drills = read_json(data_dir / DRILLS, {"rules": {}})["rules"]
     media = MediaLibrary(data_dir, build_dir)
-    deck = genanki.Deck(DECK_ID, DECK_NAME, description())
+    deck = genanki.Deck(DECK_ID, DECK_NAME, description(localization))
     forms = genanki.Deck(FORMS_DECK_ID, FORMS_DECK_NAME)
     decks_by_id = {group.deck_id: genanki.Deck(group.deck_id, group.deck_name) for group in GRID_DECKS.values()}
     vocabulary = genanki.Deck(VOCAB_DECK_ID, f"{FORMS_DECK_NAME}::Separable verbs")
@@ -548,7 +560,8 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
         sources = [rules[slug] for slug in deck_rule.dutch_fluency]
         first = sources[0]
         fields = [
-            html.escape(first.title), deck_rule.id, first.level, first.chapter, explanation(sources), rule_source(sources),
+            html.escape(first.title), deck_rule.id, first.level, first.chapter,
+            explanation(sources, localization), rule_source(sources, localization),
             *(cards.get(type_, "") for type_ in CARD_NAMES),
         ]
         tags = [tag(LEVEL_TAGS, first.level), tag(CHAPTER_TAGS, first.chapter), tag(RULE_TAGS, deck_rule.id)]
@@ -570,11 +583,14 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path) -> Built:
             note for conjunction, items in built.get(Drill.CONJUNCTIONS.value, {}).items()
             if (note := rotating_note(
                 deck_rule, sources, f"{deck_rule.id}/conjunction/{conjunction}", conjunction, conjunction_prompt, items, aliases, media,
+                localization,
             ))
         ]
         notes += [
             note for drill, (name, prompt) in ROTATING_DRILLS.items()
-            if (note := rotating_note(deck_rule, sources, f"{deck_rule.id}/{name}", name, prompt, built.get(drill.value, []), aliases, media))
+            if (note := rotating_note(
+                deck_rule, sources, f"{deck_rule.id}/{name}", name, prompt, built.get(drill.value, []), aliases, media, localization,
+            ))
         ]
         for key, note in notes:
             note.tags += lessons.tags([deck_rule.id], sources[0].level)
