@@ -120,6 +120,13 @@ past is taught.
 
 Suspend cards rather than deleting them: deleted cards come back when you import an update.
 
+### In Persian (Farsi)
+
+`dutch_grammar_fa.apkg` is the same deck with the rule explanations in Persian (Farsi), translated from Dutch Fluency's
+English by Claude, with every Dutch example kept as written. The questions and the sentences' English translations
+stay as they are. Both packages share their notes, so pick one per Anki profile; importing the other later swaps the
+explanations and keeps your progress. A rule whose translation is missing or out of date shows the English.
+
 ## Pipeline
 
 | Step | Command | Reads | Writes | Source |
@@ -130,7 +137,8 @@ Suspend cards rather than deleting them: deleted cards come back when you import
 | Audio | `audio` | `questions.json`, `drills.json`, `deck_rules.json` | `audio.json`, `audio/` | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) |
 | Letters | `letters` | `drills.json`, `letter_recordings.json` | `letters.json`, `audio/letters/` | [Wikimedia Commons](https://commons.wikimedia.org/): Wiktionary's recordings of the letter names |
 | Review | `review` | `questions.json`, `audio.json` | `build/review.html`; with `--approve`, `audio_reviews.json` | your ears, for the listening words |
-| Deck | `deck` | all of the above | `build/dutch_grammar.apkg` | |
+| Translate | `translate --language fa --name "Persian (Farsi)"` | `rules.json`, `deck_rules.json` | `translations/fa.json` | Claude (Sonnet 5.5), with your `ANTHROPIC_API_KEY` |
+| Deck | `deck [--language fa]` | all of the above | `build/dutch_grammar.apkg` (`dutch_grammar_fa.apkg`) | |
 
 How each step works, and the data files written by hand, are described in [docs/pipeline.md](docs/pipeline.md).
 
@@ -146,6 +154,7 @@ uv run dutch-grammar audio
 uv run dutch-grammar letters
 uv run dutch-grammar review
 uv run dutch-grammar deck
+uv run dutch-grammar deck --language fa
 ```
 
 `uv run dutch-grammar samples` renders the sample cards in this README from the built deck (it needs Chrome).
@@ -156,7 +165,7 @@ Downloads are cached in `.cache/` (about 300 MB). The questions step takes under
 ## Releasing
 
 Releases are built by GitHub Actions from the committed data. Pushing a tag `v<date>` builds `dutch_grammar.apkg` and
-publishes it as a release.
+`dutch_grammar_fa.apkg` and publishes them as a release.
 
 ## Development
 

@@ -127,6 +127,16 @@ their voice and text, so an update only adds the clips whose text changed, and c
 deck names the sentence clips with a leading underscore, which keeps Anki's Check Media from deleting them although
 they are only referenced from the questions' data.
 
+## Translate
+
+Translates each rule's explanation (the opening paragraph and the sections behind More) with Claude Sonnet 5.5, into
+any language given by its code and English name; `fa`, `ar`, `he` and `ur` are laid out right to left. The key is read
+from `ANTHROPIC_API_KEY`, or from a gitignored `.env` file. A translation is accepted only when every Dutch fragment
+(the text between underscores) comes back unchanged and the paragraphs, bullets and tables match the English; otherwise
+the step retries once with the problem named, then reports the rule and leaves it out. Each translation records a hash
+of the English, the model and the instructions it was made from, so an update re-translates only what changed, and the
+deck shows the English for a rule until its translation is current. Comparisons with English stay about English.
+
 ## Deck
 
 A note's identity, and with it your progress, comes from its rule ID (`simple-past-regular`), or for a drill, the rule
