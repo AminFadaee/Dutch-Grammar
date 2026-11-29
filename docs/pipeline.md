@@ -133,9 +133,16 @@ Translates each rule's explanation (the opening paragraph and the sections behin
 any language given by its code and English name; `fa`, `ar`, `he` and `ur` are laid out right to left. The key is read
 from `ANTHROPIC_API_KEY`, or from a gitignored `.env` file. A translation is accepted only when every Dutch fragment
 (the text between underscores) comes back unchanged and the paragraphs, bullets and tables match the English; otherwise
-the step retries once with the problem named, then reports the rule and leaves it out. Each translation records a hash
-of the English, the model and the instructions it was made from, so an update re-translates only what changed, and the
-deck shows the English for a rule until its translation is current. Comparisons with English stay about English.
+the step retries once with the problem named, then reports the rule and leaves it out. It runs at medium effort, which
+costs about $0.03 a rule, and prints the tokens it used.
+
+`translations/<code>.glossary.md`, written by hand per language, is added to the instructions: the grammar terms to
+use, meanings that are easy to get wrong, how to spell names, and the headings and labels, so that all rules read as
+one course. The Persian glossary came from a review of the first translation.
+
+Each translation records two hashes: one of the English it was made from, and one of the model, the instructions and
+the glossary. When the English changes, the deck shows the English until the rule is translated again; when only the
+instructions or glossary change, the step translates the rule again but the deck keeps the old translation meanwhile.
 
 ## Deck
 
