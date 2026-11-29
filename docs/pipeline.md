@@ -83,7 +83,11 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
 - **Sounds and spelling:** listening cards (hear a word, choose it from a pair such as *man*/*maan* or *tuin*/*toen*),
   and the spelling mistakes Dutch Fluency warns about, made in real sentences: *boomen*, *ziten*, *mein*, *zecht*,
   *hont*, *aardug*, *nederlands*. A misspelling is never another real word. This chapter's audio is spoken more
-  carefully, and every listening word is approved by ear before it ships.
+  carefully, and every listening word is approved by ear before it ships. At A2: *huisen* and *Ik reiz* from
+  Wiktionary's forms, pairs with and without an *r* (*kaars*/*kaas*), the stressed syllable from Wiktionary's IPA and
+  hyphenation (*beGIN*; these clips are approved by ear too), dropped tremas and hyphens, and misplaced apostrophes.
+- **False friends:** a sentence with one of Dutch Fluency's false friends or its true counterpart, in the form the
+  sentence needs, with the English translation on the front, since only the meaning tells them apart.
 - **The future with *gaan*:** like modal verbs, with *gaan* plus an infinitive, and Dutch Fluency's two mistakes
   (*gaat te regenen*, *ga kopen een fiets*).
 - **Finding the mistake in the irregular past:** takes the same kind of sentence and shows it either as it is or with

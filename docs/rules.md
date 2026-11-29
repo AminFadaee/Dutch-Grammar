@@ -555,6 +555,44 @@ of a one-syllable word (*will*, *stoppt*). Only after a stressed vowel, so not *
 **Built: one card, find the mistake:** a language or name without its capital (*nederlands*), an ordinary noun with one
 (*Fiets*), and *Ij* for *IJ*. Days and months are on the dates card, the polite *u* on the *u or jij* card.
 
+## False friends between Dutch and English (A2)
+
+**Built: one card, choose**, with the English translation on the front, because the mistake is one of meaning: both
+words fit the grammar, and only the English shows which one is meant (*___ heb ik een baan gevonden*, "In the end I
+found a job": *uiteindelijk* or *eventueel*). The pairs are Dutch Fluency's (*slim*/*slank*, *eventueel*/*uiteindelijk*,
+*actueel*/*eigenlijk*, *brutaal*/*wreed* and *bruut*, *kind*/*aardig*, *door*/*deur*, *bellen*/*noemen*), asked both
+ways and in the form the sentence needs (*gebeld*/*genoemd*, *uiteindelijke*/*eventuele*). About 14 questions per pair.
+
+## v and f, z and s: huis and huizen (A2)
+
+**Built: one card, find the mistake**, from Wiktionary's forms: a plural or an adjective with *-e* that switches back to
+*s* or *f* (*huisen*, *liefe*), a stem that keeps the *z* or *v* (*Ik reiz*), and a word that never switches, switched
+(*menzen*, *fotograven*).
+
+## The Dutch r (A2)
+
+**Built: one card, listen:** hear a word and choose it from a pair where one has an *r* the other lacks (*kaars*/*kaas*,
+*broer*/*boer*, *lekker*/*lekke*), the mistake Dutch Fluency warns about. 54 questions. There is nothing to write here.
+
+## Word stress (A2)
+
+**Built: one card, choose** where the stress falls, written in capitals as Dutch Fluency does (*begin*: *BEgin* or
+*beGIN*). The stressed syllable comes from Wiktionary's IPA, and the syllables from its hyphenation; a word is used only
+when the two agree on the number of syllables. Spread over Dutch Fluency's cases: unstressed *be-/ge-/ver-/ont-/her-*,
+stressed separable prefixes (verbs only), stressed endings (*-ij, -in, -es, -teit, -eren*), stress at the end
+(mostly loanwords), first-syllable words, and others. The back plays the word, so its clip is approved by ear like the
+listening words. Choices that differ only in capitals are checked exactly.
+
+## The trema in ë and ï, and the hyphen (A2)
+
+**Built: one card, find the mistake:** the dots dropped (*geinteresseerd*, *ideeen*), the hyphen of a compound dropped
+(*autoongeluk*) or replaced by dots (*chocoladeïjs*). Hyphens only where both halves are Dutch words, so not *make-up*.
+
+## When Dutch uses an apostrophe (A2)
+
+**Built: one card, find the mistake:** the apostrophe dropped after a single vowel or an abbreviation (*autos*, *cds*),
+added after a vowel pair or *é* (*cadeau's*, *café's*), a name with the English *'s* (*Tom's fiets*), and *s'avonds*.
+
 ## Simple past and past participles (standalone groups)
 
 **Built**, on the same pattern as the conjugation group: every A1 verb, and above A1 only the verbs that don't
