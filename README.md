@@ -122,8 +122,9 @@ Suspend cards rather than deleting them: deleted cards come back when you import
 
 ### In Persian (Farsi)
 
-`dutch_grammar_fa.apkg` is the same deck with the rule explanations in Persian (Farsi), translated from Dutch Fluency's
-English by Claude, with every Dutch example kept as written. The questions and the sentences' English translations
+`uv run dutch-grammar deck --language fa` builds `build/dutch_grammar_fa.apkg` locally (it isn't released): the same
+deck with the rule explanations in Persian (Farsi), translated from Dutch Fluency's English by Claude, with every Dutch
+example kept as written. The questions and the sentences' English translations
 stay as they are. Both packages share their notes, so pick one per Anki profile; importing the other later swaps the
 explanations and keeps your progress. A rule whose translation is missing or out of date shows the English.
 
@@ -165,7 +166,7 @@ Downloads are cached in `.cache/` (about 300 MB). The questions step takes under
 ## Releasing
 
 Releases are built by GitHub Actions from the committed data. Pushing a tag `v<date>` builds `dutch_grammar.apkg` and
-`dutch_grammar_fa.apkg` and publishes them as a release.
+publishes it as a release.
 
 ## Development
 
