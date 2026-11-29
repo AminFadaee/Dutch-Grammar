@@ -10,6 +10,13 @@ The rules marked `"audio": "careful"` in `deck_rules.json` (sounds and spelling)
 quality. Their listening words ship only once approved by ear: `review` writes a page of the words not yet heard, and
 `review --approve [--first N] --reject "<word>" …` approves those heard and records the rejected ones.
 
+`written_examples.json` holds example sentences written for the Forms drills whose word Tatoeba has no sentence for
+(at the end of A2: participles, simple pasts, irregular plurals and separable verbs), with their English and the part
+to highlight. A drill uses one only when Tatoeba gives it none, and the card says "Example written for this deck"
+instead of linking to Tatoeba. The drills step fails when a written example doesn't contain the drilled form, or, for a
+separable verb, doesn't split the verb from its particle. Wiktionary's usage examples were tried first, but they
+covered too few (18 of 187) and were often archaic. Each `drills` run lists the drills still without an example.
+
 `form_overrides.json` removes forms Wiktionary lists that the deck shouldn't accept (*u is*, next to *u bent*). The
 build fails when Wiktionary no longer lists a form it removes.
 

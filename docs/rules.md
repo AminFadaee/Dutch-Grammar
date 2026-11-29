@@ -36,15 +36,26 @@ about the present tense instead of in no lesson at all.
 
 Things deliberately left for the end of the build:
 
-- **Missing example sentences:** some drills have no example sentence because Tatoeba lacks one (34 simple pasts and
-  143 participles so far; each `drills` run lists them). To fill at the end, from another source or written for the
-  deck, labelled as such on the card.
 - **Size:** the package (about 160 MB at the end of A2) is checked against AnkiWeb's 100 MB limit at the end. The fallbacks are audio only on the
   Forms drills, or fewer questions per card.
 - **Separable verbs at B1 and B2:** the vocabulary notes stop at A2 for now (NT2Lex has 115 more at B1 and 48 at B2);
   widen the level range when those levels are built.
 - **Er as one topic:** at B1, tag the six *er* rules together (`DG::Topic::er`) and give *The four jobs of er* a card
   that asks which job an underlined *er* is doing.
+
+## The auxiliary on participle drills
+
+A participle drill shows the auxiliary of the perfect (*vallen · is gevallen*). Wiktionary names it in its
+conjugation template, except for its irregular verbs (*zijn, hebben, doen, kunnen…*) and for many regular and strong
+verbs, where the parser used to assume *hebben*. Where the auxiliary was missing or assumed, Tatoeba decides: the
+auxiliary found before the participle in at least 80% of at least 4 sentences. That gives *zijn · is geweest* and *doen
+· heeft gedaan*. When Tatoeba contradicts an assumed *hebben*, the card shows no auxiliary rather than a guess: the
+sentences can't tell a perfect (*hij is gevallen*) from a passive or a state (*de deur is gesloten*), so they're
+trusted to fill a gap but not to overrule. 23 verbs show no auxiliary for now (*vallen, sluiten, vertrekken…*).
+
+Separable verbs that Wiktionary also lists as inseparable (*onderhouden, voorkomen, doorlopen*) are left out of the
+separable vocabulary: Wiktionary's glosses can't be split by sense, so the card would pair the separable forms with
+the inseparable meaning.
 
 ## Overlap with Duolingo Dutch
 

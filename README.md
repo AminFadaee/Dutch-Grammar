@@ -46,8 +46,9 @@ rule on Dutch Fluency.
 
 The answers are real sentences written by native speakers on [Tatoeba](https://tatoeba.org/). Only the question is
 generated, mechanically, and code checks that each one turns back into its sentence and shows the rule. The exceptions
-are labelled on the card: the clock drill, made from Dutch Fluency's rule for telling the time, and the listening
-cards, which play single words from Wiktionary.
+are labelled on the card: the clock drill, made from Dutch Fluency's rule for telling the time, the listening
+cards, which play single words from Wiktionary, and the example sentences of the Forms drills whose word Tatoeba has
+no sentence for, written for the deck by Claude.
 For example, the simple-past questions take a real past-tense sentence and put its verb in the present using the
 verb forms in Wiktionary.
 
