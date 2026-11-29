@@ -104,6 +104,8 @@ class Reading:
 class Adjective:
     base: str
     inflected: str
+    comparative: str = ""
+    superlative: str = ""
 
 
 @dataclass
@@ -132,6 +134,7 @@ class Lexicon:
     compounds: dict[str, tuple[str, ...]] = field(default_factory=dict)
     noun_glosses: dict[str, str] = field(default_factory=dict)
     reflexive: dict[str, bool] = field(default_factory=dict)
+    compared: dict[str, list[Adjective]] = field(default_factory=lambda: defaultdict(list))
 
     def add_verb(self, verb: Verb) -> None:
         self.verbs[verb.infinitive].append(verb)
@@ -232,7 +235,9 @@ def parse_adjective(entry: dict) -> Adjective | None:
     base, inflected = forms.get(BASE_TAGS), forms.get(INFLECTED_TAGS)
     if not base or not inflected or base == inflected or " " in base + inflected or "-" in (base, inflected):
         return None
-    return Adjective(base, inflected)
+    comparative = next((form["form"] for form in entry.get("forms", []) if form.get("tags") == ["comparative"] and " " not in form["form"]), "")
+    superlative = next((form["form"] for form in entry.get("forms", []) if form.get("tags") == ["superlative"] and " " not in form["form"]), "")
+    return Adjective(base, inflected, comparative, superlative)
 
 
 def noun_articles(entry: dict) -> set[str]:
@@ -341,6 +346,10 @@ def build_lexicon(entries: Iterable[dict]) -> Lexicon:
             for form in (adjective.base, adjective.inflected):
                 if adjective not in lexicon.adjectives[form]:
                     lexicon.adjectives[form].append(adjective)
+            for degree in filter(None, (adjective.comparative, adjective.superlative)):
+                for form in (degree, f"{degree}e"):
+                    if adjective not in lexicon.compared[form]:
+                        lexicon.compared[form].append(adjective)
         elif pos == "verb" and (verb := parse_verb(entry)):
             lexicon.add_verb(verb)
             if gloss := first_gloss(entry):

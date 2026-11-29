@@ -225,6 +225,8 @@ GRID_DECKS = {
     Drill.REFLEXIVES: pronouns,
     Drill.ALPHABET: (alphabet := DrillDeck(1_764_327_612, f"{FORMS_DECK_NAME}::Alphabet")),
     Drill.SPELLING: alphabet,
+    Drill.ADJECTIVES: (adjectives := DrillDeck(1_764_327_616, f"{FORMS_DECK_NAME}::Adjectives")),
+    Drill.IRREGULAR_COMPARISON: adjectives,
 }
 ROTATING_DRILLS = {Drill.CLOCK: ("clock", Prompt(QuestionType.CHANGE_FORM, "Say the time in Dutch."))}
 

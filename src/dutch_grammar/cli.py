@@ -67,6 +67,16 @@ def run_questions(args: argparse.Namespace) -> None:
         LikingQuestions,
         PredicativeQuestions,
     )
+    from dutch_grammar.adjectives_a2 import (
+        AdjectiveSpellingQuestions,
+        AdverbQuestions,
+        ComparisonQuestions,
+        DanAlsQuestions,
+        IntensifierQuestions,
+        IrregularComparisonQuestions,
+        QuantityQuestions,
+        irregular_forms,
+    )
     from dutch_grammar.articles import (
         ArticleQuestions,
         compound_clue,
@@ -194,6 +204,7 @@ def run_questions(args: argparse.Namespace) -> None:
     articles = ArticleQuestions(lexicon)
     written = frozenset(token.lower for pair in corpus for token in tokenize(pair.dutch.text))
     order_index = OrderIndex(corpus)
+    irregular = irregular_forms(rules["irregular-comparison"])
     generators = {
         ("de-or-het", QuestionType.CHOOSE): articles,
         ("een", QuestionType.FIND_MISTAKE): EenQuestions(lexicon, vocabulary),
@@ -263,6 +274,20 @@ def run_questions(args: argparse.Namespace) -> None:
         },
         ("capital-letters", QuestionType.FIND_MISTAKE): CapitalQuestions(lexicon, vocabulary, written),
         ("no-article", QuestionType.FIND_MISTAKE): NoArticleQuestions(lexicon, vocabulary),
+        ("adjective-spelling", QuestionType.CHANGE_FORM): AdjectiveSpellingQuestions(lexicon, vocabulary),
+        ("adjective-spelling", QuestionType.FIND_MISTAKE): AdjectiveSpellingQuestions(lexicon, vocabulary, True, written),
+        ("comparatives", QuestionType.CHANGE_FORM): ComparisonQuestions(lexicon, vocabulary, "comparative"),
+        ("comparatives", QuestionType.FIND_MISTAKE): ComparisonQuestions(lexicon, vocabulary, "comparative", True, written),
+        ("superlatives", QuestionType.CHANGE_FORM): ComparisonQuestions(lexicon, vocabulary, "superlative"),
+        ("superlatives", QuestionType.FIND_MISTAKE): ComparisonQuestions(lexicon, vocabulary, "superlative", True, written),
+        ("irregular-comparison", QuestionType.CHANGE_FORM): IrregularComparisonQuestions(lexicon, vocabulary, irregular),
+        ("irregular-comparison", QuestionType.FIND_MISTAKE): IrregularComparisonQuestions(lexicon, vocabulary, irregular, True, written),
+        ("adverbs-no-ly", QuestionType.FIND_MISTAKE): AdverbQuestions(lexicon, vocabulary, True, written),
+        ("intensifiers", QuestionType.FIND_MISTAKE): IntensifierQuestions(lexicon, vocabulary, True, written),
+        ("comparing-dan-als", QuestionType.CHOOSE): DanAlsQuestions(lexicon, vocabulary),
+        ("comparing-dan-als", QuestionType.FIND_MISTAKE): DanAlsQuestions(lexicon, vocabulary, True, written),
+        ("quantities", QuestionType.CHOOSE): QuantityQuestions(lexicon, vocabulary),
+        ("quantities", QuestionType.FIND_MISTAKE): QuantityQuestions(lexicon, vocabulary, True, written),
         ("time-manner-place", QuestionType.CHOOSE): TimeMannerPlaceQuestions(lexicon, vocabulary),
         ("niet-position", QuestionType.FIND_MISTAKE): NietQuestions(lexicon, vocabulary, mistakes=True),
         ("coordinating-conjunctions", QuestionType.FIND_MISTAKE): CoordinatingQuestions(lexicon, vocabulary, mistakes=True),
@@ -357,9 +382,12 @@ def run_questions(args: argparse.Namespace) -> None:
 
 
 def run_drills(args: argparse.Namespace) -> None:
+    from dutch_grammar.adjectives_a2 import irregular_forms
     from dutch_grammar.clauses import CONJUNCTIONS, OrderChoices
     from dutch_grammar.deck_rules import Drill, check_rules, read_deck_rules, read_rules
     from dutch_grammar.drills import (
+        ADJECTIVE_TAG,
+        adjective_grids,
         alphabet_grids,
         by_level,
         calendar_grids,
@@ -368,6 +396,7 @@ def run_drills(args: argparse.Namespace) -> None:
         demonstrative_grid,
         dt_grid,
         examples_by_verb,
+        irregular_comparison_grid,
         irregular_plural_group,
         number_grids,
         participle_group,
@@ -432,6 +461,14 @@ def run_drills(args: argparse.Namespace) -> None:
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
             elif drill is Drill.QUESTION_WORDS:
                 grid = question_word_grid(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
+            elif drill is Drill.ADJECTIVES:
+                tag = ADJECTIVE_TAG
+                grids = adjective_grids(lexicon, first_spread_levels(nt2lex.path, tag), total_frequencies(nt2lex.path, tag))
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid) for grid in grids]
+                print(f"{deck_rule.id}/{drill.value}: {len(grids)} adjectives", file=sys.stderr)
+            elif drill is Drill.IRREGULAR_COMPARISON:
+                grid = irregular_comparison_grid(irregular_forms(rules[deck_rule.dutch_fluency[0]]))
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
             elif drill is Drill.SEPARABLE:
                 verbs = separable_group(lexicon, levels, frequencies, corpus, vocabulary)

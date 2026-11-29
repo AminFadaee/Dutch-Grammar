@@ -29,6 +29,8 @@ class Drill(Enum):
     DT = "dt"
     SEPARABLE = "separable"
     MAIN_CONJUNCTIONS = "main-conjunctions"
+    ADJECTIVES = "adjectives"
+    IRREGULAR_COMPARISON = "irregular-comparison"
 
 
 @dataclass(frozen=True)

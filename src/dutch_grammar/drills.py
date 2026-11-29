@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from random import Random
 
 from dutch_grammar.dutch_fluency import Rule
-from dutch_grammar.lexicon import Clause, Lexicon, Number, Person, Verb
+from dutch_grammar.lexicon import Adjective, Clause, Lexicon, Number, Person, Verb
 from dutch_grammar.nouns import (
     OTHER_PLURAL,
     irregular_pattern,
@@ -561,3 +561,44 @@ def separable_group(
 
 
 SEPARABLE_RULES = ("separable-verbs", "separable-in-subclauses")
+
+
+ADJECTIVE_TAG = "ADJ"
+ADJECTIVE_LEVEL = "A2"
+ADJECTIVE_RULES = ("adjective-spelling", "comparatives", "superlatives")
+IRREGULAR_ADJECTIVES = ("goed", "veel", "weinig", "graag")
+
+
+def regular_forms(adjective: Adjective) -> bool:
+    base = adjective.base
+    return (adjective.inflected, adjective.comparative, adjective.superlative) == (f"{base}e", f"{base}{'d' if base.endswith('r') else ''}er", f"{base}st")
+
+
+def adjective_grids(lexicon: Lexicon, levels: dict[str, str], frequencies: dict[str, int]) -> list[GridDrill]:
+    chosen = []
+    for word, level in levels.items():
+        adjective = next((adjective for adjective in lexicon.adjectives.get(word, []) if adjective.base == word), None)
+        if adjective is None or word in IRREGULAR_ADJECTIVES or not (adjective.comparative and adjective.superlative):
+            continue
+        if level not in SEPARABLE_LEVELS or (level != FIRST_LEVEL and regular_forms(adjective)):
+            continue
+        chosen.append((LEVELS.index(level), -frequencies.get(word, 0), word, adjective))
+    return [
+        GridDrill(
+            f"adjective/{word}", word, "Adjective forms", "Fill in the forms", higher(ADJECTIVE_LEVEL, LEVELS[level]),
+            [("with -e", (adjective.inflected,)), ("comparative", (adjective.comparative,)), ("superlative", (adjective.superlative,))],
+            f"{word}, {adjective.inflected}, {adjective.comparative}, {adjective.superlative}.", ADJECTIVE_RULES,
+        )
+        for level, _, word, adjective in sorted(chosen)
+    ]
+
+
+def irregular_comparison_grid(forms: list[Adjective]) -> GridDrill:
+    cells = []
+    for adjective in forms:
+        cells += [(f"{adjective.base}, comparative", (adjective.comparative,)), (f"{adjective.base}, superlative", (adjective.superlative,))]
+    spoken = ". ".join(f"{word.split(',')[0]}, {forms_[0]}" for word, forms_ in cells) + "."
+    return GridDrill(
+        "adjective/irregular", ", ".join(adjective.base for adjective in forms), "Irregular comparison", "Fill in the forms", ADJECTIVE_LEVEL,
+        cells, spoken, ("irregular-comparison",),
+    )
