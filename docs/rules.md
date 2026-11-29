@@ -62,7 +62,7 @@ the inseparable meaning.
 `DG::In_Duolingo_Dutch` marks the cards that ask exactly what a Duolingo Dutch card asks, so learners using both can
 suspend them here. Duolingo Dutch drills single words, Dutch to English and back, so the only exact counterparts are
 the separable-verb vocabulary notes whose verb is a Duolingo Dutch entry, written without its separator and without
-a leading *zich* (*op|staan*, *zich aankleden*): 28 of 163. Entries that only share the lemma are different cards and
+a leading *zich* (*op|staan*, *zich aankleden*): 27 of 156. Entries that only share the lemma are different cards and
 stay untagged: nouns and adjectives (*het inkomen*, *uitgeput*) and fixed phrases (*pas op*). The grids ask a whole
 table, and the Forms drills ask a form Duolingo Dutch only shows on the back, so neither is tagged.
 
@@ -876,7 +876,7 @@ single verb.
 
 1. **Find the mistake:** the verb split at the end (*dat je staat op*), written as two words (*door ga*), the particle
    after an infinitive or a participle (*passen op*, *gestaan op*).
-2. **Separable verbs** (`Forms::Separable verbs`): one note per separable verb of NT2Lex up to A2 (163), plain
+2. **Separable verbs** (`Forms::Separable verbs`): one note per separable verb of NT2Lex up to A2 (156, without the seven that are also inseparable verbs), plain
    vocabulary: the verb on the front, and on the back its meaning, both shapes (*ik denk … na · omdat ik nadenk*), its
    participle and a real sentence where it is split (105 have one). Nothing is typed, because English meanings aren't
    unique enough to check. An example form that also belongs to another verb is skipped (*Layla was Sami te slim af*
