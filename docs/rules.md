@@ -755,6 +755,51 @@ the connector.
 2. **Put in order** the end of a *zijn + aan het* sentence (*Ik ben ___* → *een boek aan het lezen*).
 3. **Find the mistake:** *aan koken*, *aan het te koken*, *aan het lezen een boek*, *Ik zit lezen*.
 
+## Verbs in time (A2)
+
+The participle forms are drilled in `Forms::Past participles`, built in the pilot: every irregular participle and every
+participle without *ge-* from A2 up, with its auxiliary. A participle that differs from the regular one only by a trema
+(*geëindigd*) counts as regular. This round adds sentence cards, and reworks the two simple-past rules from the pilot.
+
+## Irregular past participles (A2)
+
+**Built: two cards.**
+
+1. **Change the form:** the infinitive in place of an irregular participle with *ge-* (*Ik heb jou [kiezen]* →
+   *gekozen*), spread over *ge- + infinitive*, *-en* with a vowel change, *-cht*, and the one-offs. Prefixed irregular
+   verbs (*begonnen*, *verkocht*) belong to the next rule but one; verbs whose participle is the infinitive (*vergeten*)
+   are left out, as the question would be the sentence itself.
+2. **Find the mistake:** the regular-looking participle, built the way learners do, from the stem they see
+   (*geschrijft*, *geloopt*, *gekoopt*), never a real word.
+
+## Hebben or zijn in the perfect tense (A2)
+
+**Built: two cards**, only for verbs Wiktionary gives a single auxiliary. Verbs that take either (*trouwen*: *Ik ben
+getrouwd*, *Hij heeft hen getrouwd*; *zwemmen*: with or without a destination) are left out, so Dutch Fluency's
+movement-verb case isn't practised. Passives (*Het huis is gebouwd*) drop out with the same check.
+
+1. **Choose** the auxiliary in the same person (*heeft/is*, *hebben/zijn*, *had/was*…).
+2. **Find the mistake:** the other one (*De rivier heeft gestegen*, *Je bent al gegeten*).
+
+## Participles without ge- (A2)
+
+**Built: two cards.**
+
+1. **Change the form:** the infinitive in place of the participle of a verb with an unstressed prefix (*bewaard*,
+   *begonnen*), a separable verb (*opgelost*, *deelgenomen*), or a loan verb in *-eren* stressed on its *-e-*
+   (*geprotesteerd*; the stress is checked in Wiktionary's IPA, so *geleverd* isn't counted).
+2. **Find the mistake:** *gebetaald*, *geaanvallen* (*ge-* before the particle), *accepteerd* (*ge-* dropped).
+
+## Perfectum and imperfectum (A2)
+
+**Built: two cards.**
+
+1. **Choose** the participle or the simple past, from real sentences of both: *Wie heeft Hamlet ___?* → *geschreven*
+   (not *schreef*); *Het bedrijf ___ failliet* → *ging* (not *gegaan*). Adjectives that look like participles
+   (*dronken*, *verleden*) are left out.
+2. **Find the mistake:** the participle with *-e* (*Ik heb gewachte*), one *t* or *d* for two (*zete*), and a plural
+   without *-n*.
+
 ## Simple past and past participles (standalone groups)
 
 **Built**, on the same pattern as the conjugation group: every A1 verb, and above A1 only the verbs that don't
@@ -813,10 +858,15 @@ be checked from its form.
 
 ## The simple past of regular verbs (A2)
 
-**Decided: no drills.** The form follows from the rule ('t kofschip), so drilling verb by verb would replace the rule
-with rote memorisation. Instead, the sentence questions are spread over the rule's sub-cases: *-te* and *-de*, stems
-from *v*/*z* infinitives (*leefde*, *reisde*), stems ending in *t* or *d* (*praatte*, *antwoordde*), and spelling
-changes (*maakte*).
+**Built: two cards, no drills.** The form follows from the rule ('t kofschip), so drilling verb by verb would replace
+the rule with memorisation; A1 verbs are in the simple past drill anyway.
+
+1. **Change the form:** the present in place of the past, spread over the rule's sub-cases: *-te*, *-de*, stems from
+   *v*/*z* infinitives (*leefde*, *reisde*), stems ending in *t* or *d* (*praatte*, *antwoordde*), and a long vowel that
+   keeps two letters (*maakte*).
+2. **Find the mistake** (added in the A2 *Verbs in time* round): Dutch Fluency's five: *te* for *de* (*woonte*), the
+   *v/z* stem with *te* (*verhuiste*), *wachte* for *wachtte*, *makte* for *maakte* (or a double consonant dropped,
+   *belde* → *bellde*), and a plural without *-n*.
 
 ## The simple past of irregular verbs (A2)
 

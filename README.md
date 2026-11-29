@@ -8,8 +8,8 @@ A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadae
 
 **Status: in progress.** A1 is complete: all 47 rules on nouns, verbs now, verbs in time, word order, adjectives and
 adverbs, small words, pronouns, and sounds and spelling (Dutch Fluency's three study-advice pages are left out). A2 has
-29 of its 56 so far: false friends, its chapters on sounds and spelling, nouns, pronouns and verbs now, the simple past (two) and
-subordinate clauses, with drills for conjugation, the simple past, past participles,
+33 of its 56 so far: false friends, its chapters on sounds and spelling, nouns, pronouns, verbs now and verbs in time
+(the simple past included), and subordinate clauses, with drills for conjugation, the simple past, past participles,
 conjunctions, numbers, the calendar, the clock, pronouns, the alphabet and irregular plurals.
 
 ## The deck
