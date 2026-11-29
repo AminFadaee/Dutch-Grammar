@@ -102,12 +102,19 @@ def run_questions(args: argparse.Namespace) -> None:
     )
     from dutch_grammar.pronouns import (
         DemonstrativeQuestions,
+        DitIsQuestions,
+        DummyHetQuestions,
         FormalQuestions,
+        IndefiniteQuestions,
         ObjectPronounQuestions,
+        OnsQuestions,
         PossessiveQuestions,
         QuestionWordQuestions,
+        ReflexivePronounQuestions,
+        ReflexiveVerbQuestions,
         StressedPronounQuestions,
         SubjectPronounQuestions,
+        WelkQuestions,
     )
     from dutch_grammar.questions import (
         OrderIndex,
@@ -232,6 +239,15 @@ def run_questions(args: argparse.Namespace) -> None:
         },
         ("capital-letters", QuestionType.FIND_MISTAKE): CapitalQuestions(lexicon, vocabulary, written),
         ("no-article", QuestionType.FIND_MISTAKE): NoArticleQuestions(lexicon, vocabulary),
+        ("ons-or-onze", QuestionType.CHOOSE): OnsQuestions(lexicon, vocabulary),
+        ("ons-or-onze", QuestionType.FIND_MISTAKE): OnsQuestions(lexicon, vocabulary, mistakes=True),
+        ("reflexive-pronouns", QuestionType.CHOOSE): ReflexivePronounQuestions(lexicon, vocabulary),
+        ("reflexive-verbs", QuestionType.FIND_MISTAKE): ReflexiveVerbQuestions(lexicon, vocabulary, mistakes=True),
+        ("dit-is-dat-is", QuestionType.FIND_MISTAKE): DitIsQuestions(lexicon, vocabulary, mistakes=True),
+        ("someone-nothing-everyone", QuestionType.FIND_MISTAKE): IndefiniteQuestions(lexicon, vocabulary, mistakes=True),
+        ("dummy-het", QuestionType.FIND_MISTAKE): DummyHetQuestions(lexicon, vocabulary, mistakes=True),
+        ("welk-or-welke", QuestionType.CHOOSE): WelkQuestions(lexicon, vocabulary),
+        ("welk-or-welke", QuestionType.FIND_MISTAKE): WelkQuestions(lexicon, vocabulary, mistakes=True),
         ("irregular-plurals", QuestionType.CHANGE_FORM): PluralQuestions(lexicon, PluralEnding.IRREGULAR, mistakes=False),
         ("irregular-plurals", QuestionType.FIND_MISTAKE): PluralQuestions(lexicon, PluralEnding.IRREGULAR, mistakes=True, written=written),
         ("diminutives", QuestionType.CHANGE_FORM): DiminutiveQuestions(lexicon, vocabulary, written),
@@ -305,6 +321,7 @@ def run_drills(args: argparse.Namespace) -> None:
         participle_group,
         pronoun_grids,
         question_word_grid,
+        reflexive_grid,
         simple_past_group,
         spelling_grids,
     )
@@ -361,6 +378,9 @@ def run_drills(args: argparse.Namespace) -> None:
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
             elif drill is Drill.QUESTION_WORDS:
                 grid = question_word_grid(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
+                built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
+            elif drill is Drill.REFLEXIVES:
+                grid = reflexive_grid(rules[deck_rule.dutch_fluency[0]], deck_rule.id)
                 built.setdefault(deck_rule.id, {})[drill.value] = [asdict(grid)]
             elif drill is Drill.PLURALS:
                 nouns = irregular_plural_group(

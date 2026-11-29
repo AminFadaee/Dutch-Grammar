@@ -25,6 +25,7 @@ class Drill(Enum):
     ALPHABET = "alphabet"
     SPELLING = "spelling"
     PLURALS = "plurals"
+    REFLEXIVES = "reflexives"
 
 
 @dataclass(frozen=True)

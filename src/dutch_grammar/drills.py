@@ -466,3 +466,15 @@ def irregular_plural_group(
         )
         for noun, (plural, plurals) in heads.items()
     ])
+
+
+REFLEXIVE_ITEM = re.compile(r"^- (?P<who>_.+?_)(?: \((?P<note>[^)]*)\))?: (?P<forms>.+)$", re.MULTILINE)
+
+
+def reflexive_grid(rule: Rule, rule_id: str) -> GridDrill:
+    cells = []
+    for match in REFLEXIVE_ITEM.finditer(rule.details.split("## Examples")[0]):
+        who = " / ".join(ITALIC.findall(match["who"])) + (f" ({match['note']})" if match["note"] else "")
+        cells.append((who, tuple(ITALIC.findall(match["forms"]))))
+    spoken = ". ".join(f"{who.split(' ')[0]}, {forms[0]}" for who, forms in cells) + "."
+    return GridDrill("pronouns/reflexive", "reflexive pronouns", "Reflexive pronouns", "Reflexive form", rule.level, cells, spoken, (rule_id,))

@@ -24,6 +24,7 @@ GIVEN_NAME = "given name"
 NAME_GENDER = re.compile(r"\b(female|male) given name")
 NO_PLURAL = "-"
 COMPOUND_TEMPLATES = {"compound", "com", "com+"}
+REFLEXIVE = "reflexive"
 GLOSSED_PARTS = {"noun", "verb", "adj", "adv", "prep", "pron", "num", "conj", "det", "article"}
 
 
@@ -130,6 +131,7 @@ class Lexicon:
     name_genders: dict[str, str] = field(default_factory=dict)
     compounds: dict[str, tuple[str, ...]] = field(default_factory=dict)
     noun_glosses: dict[str, str] = field(default_factory=dict)
+    reflexive: dict[str, bool] = field(default_factory=dict)
 
     def add_verb(self, verb: Verb) -> None:
         self.verbs[verb.infinitive].append(verb)
@@ -247,6 +249,11 @@ def ipa_and_syllables(entry: dict) -> tuple[str, tuple[str, ...]] | None:
     return (ipa, parts) if ipa and parts else None
 
 
+def reflexive_senses(entry: dict) -> list[bool]:
+    marked = [REFLEXIVE in sense.get("tags", []) for sense in entry.get("senses", []) if not sense.get("form_of")]
+    return marked if any(marked) else []
+
+
 def compound_parts(entry: dict) -> tuple[str, ...] | None:
     for template in entry.get("etymology_templates", []):
         if template.get("name") in COMPOUND_TEMPLATES:
@@ -338,6 +345,8 @@ def build_lexicon(entries: Iterable[dict]) -> Lexicon:
             lexicon.add_verb(verb)
             if gloss := first_gloss(entry):
                 lexicon.meanings.setdefault(word, gloss)
+        if pos == "verb" and (marked := reflexive_senses(entry)):
+            lexicon.reflexive[word] = lexicon.reflexive.get(word, True) and all(marked)
     return lexicon
 
 

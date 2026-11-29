@@ -115,7 +115,7 @@ def texts_to_speak(questions: dict, drills: dict, careful_rules: set[str]) -> di
             texts += [item["sentence"]["text"] for item in items]
         for verb in built.get("conjugation", []):
             texts += [verb["infinitive"], table_text(verb["cells"])]
-        for group in ("numbers", "calendar", "pronouns", "demonstratives", "question-words"):
+        for group in ("numbers", "calendar", "pronouns", "demonstratives", "question-words", "reflexives"):
             texts += [grid["spoken"] for grid in built.get(group, [])]
         texts += [item["sentence"]["text"] for item in built.get("clock", [])]
     return {NORMAL: texts, CAREFUL: careful}

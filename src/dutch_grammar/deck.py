@@ -202,6 +202,7 @@ GRID_DECKS = {
     Drill.PRONOUNS: (pronouns := DrillDeck(1_764_327_611, f"{FORMS_DECK_NAME}::Pronouns")),
     Drill.DEMONSTRATIVES: pronouns,
     Drill.QUESTION_WORDS: pronouns,
+    Drill.REFLEXIVES: pronouns,
     Drill.ALPHABET: (alphabet := DrillDeck(1_764_327_612, f"{FORMS_DECK_NAME}::Alphabet")),
     Drill.SPELLING: alphabet,
 }
