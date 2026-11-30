@@ -36,6 +36,9 @@ about the present tense instead of in no lesson at all.
 
 Things deliberately left for the end of the build:
 
+- **Audit leftovers** (docs/audit.md, items 10–12 and 14–16): misleading Wiktionary glosses, non-gradable adjectives
+  in the grids, rare words at A2, the 04:00 rollover, alias ordering, the removed-notes report; and rerun the two
+  audits that stopped on the usage limit (generated questions, docs), from 5 December.
 - **Size:** the package (about 160 MB at the end of A2) is checked against AnkiWeb's 100 MB limit at the end. The fallbacks are audio only on the
   Forms drills, or fewer questions per card.
 - **Separable verbs at B1 and B2:** the vocabulary notes stop at A2 for now (NT2Lex has 115 more at B1 and 48 at B2);

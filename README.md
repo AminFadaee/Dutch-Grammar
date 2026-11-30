@@ -19,9 +19,9 @@ shows the rule on the back.
 
 There is one note per grammar rule, with one card for each kind of question the rule is practised with, so a rule is
 checked from several angles. Each card holds up to 100 questions, drawn from different sentences than the rule's other
-cards. Every review shows a different one: the card picks it from the date, the rule and the card, so the front and
-back always agree and you see every question before any repeats. Reviewing a card twice on the same day shows the same
-question.
+cards. The card picks one from the date, the rule and the card, so the front and back agree: over any 100 days in a
+row each question comes up once, and reviews on different days almost always show different questions. Reviewing a
+card twice on the same day shows the same question.
 
 | Question type | Front | Back |
 |---|---|---|
