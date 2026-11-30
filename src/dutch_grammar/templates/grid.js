@@ -24,6 +24,7 @@
     else if (document.activeElement) document.activeElement.blur();
   }
 
+  if (!back && store) store.clear();
   if (data.sets) {
     var chosen = data.sets[DutchGrammarDaily.pick(data.sets.length, root.getAttribute("data-key"), back)];
     cells = chosen.c;
@@ -79,5 +80,4 @@
     grid.appendChild(row);
   });
 
-  if (!back && store) store.clear();
 })();

@@ -18,8 +18,12 @@
     return node;
   }
 
+  function tidied(text) {
+    return text.replace(/[\u2018\u2019`]/g, "'").replace(/\s+/g, " ").replace(/[.!?,;:]+$/, "").trim();
+  }
+
   function normalized(text) {
-    return text.toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/\s+/g, " ").replace(/[.!?,;:]+$/, "").trim();
+    return tidied(text.toLowerCase());
   }
 
   function caseMatters(question) {
@@ -30,7 +34,7 @@
   }
 
   function correct(response, question) {
-    if (caseMatters(question)) return question.a.indexOf(response.replace(/[\u2018\u2019`]/g, "'").trim()) >= 0;
+    if (caseMatters(question)) return question.a.some(function (answer) { return tidied(answer) === tidied(response); });
     return question.a.some(function (answer) { return normalized(answer) === normalized(response); });
   }
 
@@ -250,12 +254,12 @@
   }
 
   if (!questions.length) return;
+  if (!back && store) store.clear();
   var index = DutchGrammarDaily.pick(questions.length, key, back);
   var storageKey = "dg:" + key + ":" + DutchGrammarDaily.today(key, true) + ":" + index;
   if (back) {
     renderBack(questions[index], storageKey);
   } else {
-    if (store) store.clear();
     renderFront(questions[index], storageKey);
   }
 })();

@@ -145,8 +145,10 @@ class PastQuestions:
             "verb": lemma, "person": person.value, "number": number.value, "present": present.lower(), "past": token.lower,
             "pattern": past_pattern(verb, self.wanted),
         }
+        others = [capitalized_like(form, token.text) for form in verb.past_forms(number) if form != token.lower]
         return Question(
-            pair.dutch, pair.translation, question, (token.start, token.start + len(present)), (token.text,), group=lemma, facts=facts,
+            pair.dutch, pair.translation, question, (token.start, token.start + len(present)), (token.text, *others), group=lemma,
+            facts=facts,
         )
 
     def is_verb_here(self, tokens: list[Token], index: int) -> bool:

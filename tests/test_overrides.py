@@ -37,3 +37,8 @@ def test_aliases_resolve_the_same_way_every_time_and_reject_cycles():
         origins({"a": "b", "c": "b"})
     with pytest.raises(DeckError):
         origins({"a": "b", "b": "a"})
+
+
+def test_a_cycle_away_from_the_start_keys_is_caught():
+    with pytest.raises(DeckError):
+        origins({"x": "y", "a": "b", "b": "a"})

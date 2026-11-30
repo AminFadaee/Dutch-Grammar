@@ -2,6 +2,7 @@ import random
 import re
 from dataclasses import dataclass
 
+from dutch_grammar.lexicon import Clause as LexiconClause
 from dutch_grammar.lexicon import Lexicon, Person
 from dutch_grammar.past import SUBJECTS
 from dutch_grammar.questions import GAP, Question
@@ -134,12 +135,33 @@ class OrderChoices(ClauseFinder):
     def __init__(self, lexicon: Lexicon, conjunction: str):
         super().__init__(lexicon, (conjunction,))
 
+    def split_verb(self, word: str) -> tuple[str, str] | None:
+        joined = [
+            reading for reading in self.lexicon.presents.get(word, []) + self.lexicon.pasts.get(word, [])
+            if reading.verb.particle and reading.clause is LexiconClause.SUBORDINATE
+        ]
+        forms = {
+            (
+                reading.verb.present_form(reading.person, LexiconClause.MAIN) if reading.person is not None
+                else reading.verb.past_form(reading.number, LexiconClause.MAIN),
+                reading.verb.particle,
+            )
+            for reading in joined
+        }
+        return forms.pop() if len(forms) == 1 and None not in next(iter(forms)) else None
+
     def __call__(self, pair: Pair) -> Question | None:
         clause = self.find(pair)
         if clause is None:
             return None
         subject, *rest = clause.words
-        main_order = " ".join(token.text for token in [subject, clause.finite, *(token for token in rest if token is not clause.finite)])
+        others = [token.text for token in rest if token is not clause.finite]
+        split = self.split_verb(clause.finite.lower)
+        if split:
+            finite, particle = split
+            main_order = " ".join([subject.text, finite, *others, particle])
+        else:
+            main_order = " ".join([subject.text, clause.finite.text, *others])
         if main_order in clause.accept:
             return None
         options = [clause.accept[0], main_order]

@@ -406,6 +406,23 @@ def apply_overrides(lexicon: Lexicon, overrides: dict) -> None:
                 stale.append(f"{infinitive} {number_name}: Wiktionary now lists {', '.join(set(forms) & set(current))}")
             alternatives[key] = (*current, *(form for form in forms if form not in current))
         replace_verb(lexicon, verb, replace(verb, past_alternatives=alternatives))
+    for infinitive, numbers in overrides.get("remove_past_forms", {}).items():
+        verb = lexicon.verbs[infinitive][0]
+        alternatives = dict(verb.past_alternatives)
+        for number_name, forms in numbers.items():
+            current = verb.past_forms(Number(number_name))
+            if not set(forms) <= set(current):
+                stale.append(f"{infinitive} {number_name}: Wiktionary no longer lists {', '.join(set(forms) - set(current))}")
+            alternatives[(Number(number_name), Clause.MAIN)] = tuple(form for form in current if form not in forms)
+        replace_verb(lexicon, verb, replace(verb, past_alternatives=alternatives))
+    for noun, plurals in overrides.get("remove_plurals", {}).items():
+        if not set(plurals) <= lexicon.noun_plurals.get(noun, set()):
+            stale.append(f"{noun}: Wiktionary no longer lists the plural {', '.join(plurals)}")
+        lexicon.noun_plurals[noun] -= set(plurals)
+    for noun, plurals in overrides.get("add_plurals", {}).items():
+        if set(plurals) & lexicon.noun_plurals.get(noun, set()):
+            stale.append(f"{noun}: Wiktionary now lists the plural {', '.join(plurals)}")
+        lexicon.noun_plurals[noun] |= set(plurals)
     for infinitive, forms in overrides.get("add_participles", {}).items():
         verb = lexicon.verbs[infinitive][0]
         if set(forms) & set(verb.participles):

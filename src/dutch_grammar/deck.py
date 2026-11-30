@@ -490,6 +490,13 @@ def tag(prefix: str, text: str) -> str:
 
 
 def origins(aliases: dict[str, str]) -> dict[str, str]:
+    for start in sorted(aliases):
+        current, seen = start, {start}
+        while current in aliases:
+            current = aliases[current]
+            if current in seen:
+                raise DeckError(f"guid_aliases.json has a cycle through {current}")
+            seen.add(current)
     found = {}
     for old in sorted(aliases.keys() - set(aliases.values())):
         current, seen = old, {old}
@@ -501,8 +508,6 @@ def origins(aliases: dict[str, str]) -> dict[str, str]:
         if current in found:
             raise DeckError(f"guid_aliases.json maps both {found[current]} and {old} to {current}")
         found[current] = old
-    if aliases and not found:
-        raise DeckError("guid_aliases.json is one cycle")
     return found
 
 
@@ -630,8 +635,10 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path, localization: Loca
                 grid_decks[drill].add_note(note)
                 keys.append(key)
     duplicated = sorted(key for key, count in Counter(keys).items() if count > 1)
+    guids = Counter(note_guid(key, aliases) for key in keys)
+    duplicated += sorted(key for key in keys if guids[note_guid(key, aliases)] > 1 and key not in duplicated)
     if duplicated:
-        raise DeckError("Notes share a key, so they would share a GUID: " + ", ".join(duplicated))
+        raise DeckError("Notes would share a GUID: " + ", ".join(dict.fromkeys(duplicated)))
     recorded = read_json(data_dir / NOTE_KEYS, {"current": [], "retired": []})
     removed = [key for key in recorded["current"] if key not in keys and key not in aliases]
     retired = (set(recorded["retired"]) | set(removed)) - set(keys)
