@@ -17,8 +17,11 @@ instead of linking to Tatoeba. The drills step fails when a written example does
 separable verb, doesn't split the verb from its particle. Wiktionary's usage examples were tried first, but they
 covered too few (18 of 187) and were often archaic. Each `drills` run lists the drills still without an example.
 
-`form_overrides.json` removes forms Wiktionary lists that the deck shouldn't accept (*u is*, next to *u bent*). The
-build fails when Wiktionary no longer lists a form it removes.
+`form_overrides.json` corrects Wiktionary by hand: it removes forms the deck shouldn't accept (*u is*, next to *u
+bent*), adds past and participle forms Wiktionary lacks (*jaagde*, *gehoefd*), sets the perfect auxiliary of verbs
+where it is missing or one-sided, rewrites misleading glosses, and leaves adjectives out of the grids.
+`sentence_overrides.json` skips Tatoeba sentences whose translation is wrong. The
+build fails when an override no longer applies: a removed form Wiktionary dropped, or an added one it now lists.
 
 `deck_rules.json` is written by hand. It names the Dutch Fluency rules each note covers, the kinds of question it is
 practised with, each with the instruction shown on its card, and the drills it has. The build fails when it names a rule Dutch Fluency no longer lists, or one whose license is
@@ -155,5 +158,5 @@ instructions or glossary change, the step translates the rule again but the deck
 
 A note's identity, and with it your progress, comes from its rule ID (`simple-past-regular`), or for a drill, the rule
 and the word (`simple-past-irregular/verb/gaan`, `subordinate-clauses/conjunction/omdat`).
-The step records the notes it built in `note_keys.json` and lists any that disappeared. To rename a rule ID without
+The step records the notes it built in `note_keys.json` (`current`, and the `retired` keys of notes removed earlier) and lists the notes that disappeared since the last build. To rename a rule ID without
 losing progress, map the old key to the new one in `guid_aliases.json`.

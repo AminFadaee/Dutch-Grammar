@@ -4,7 +4,7 @@ Four read-only audits by fresh agents at the end of A2. Two finished (drills, de
 weekly usage limit and should be rerun after it resets on 5 December: **generated questions** (questions.json, wrong
 Dutch taught) and **docs against reality** (README, CLAUDE.md, CREDITS, docs/*, the deck description).
 
-Items 1–9 and 13 were fixed on 2026-11-30 (marked **Fixed**); the rest are on the Later list in docs/rules.md.
+Items 1–9 and 13 were fixed on 2026-11-30 (marked **Fixed**), and the rest the same day by hand (see the end).
 
 ## Critical
 
@@ -91,3 +91,17 @@ field escaping; answer spans; RTL markup in the Farsi build; dark mode selectors
 8. The README says what the date-based pick really does.
 9. Rewritten: *ontbreken*, *bergen*, *participia*.
 13. The description says A1 and A2, with B1 and B2 to come.
+
+## Fixed by hand (2026-11-30)
+
+At the user's request, the remaining items were fixed with hand-written data in `data/form_overrides.json` and
+`data/sentence_overrides.json`, each failing the build once Wiktionary catches up:
+
+10. 57 glosses rewritten (`meanings`), 30 adjectives left out of the grids (non-gradable, or rare at A2), past and
+    participle forms Wiktionary lacks added (*jaagde, krijste, vrijde, gehoefd, gekrijst, gevrijd*), and the
+    auxiliary set for the 25 verbs whose auxiliary was missing, assumed or one-sided (*vallen · is gevallen,
+    vergeten · is/heeft vergeten*). Two Tatoeba sentences with wrong translations are skipped.
+11. The back reuses the day the front picked (`daily.js`), so they agree across the 04:00 rollover.
+12. `origins()` resolves aliases in sorted order and fails on a cycle or two keys aliased to one.
+14. `note_keys.json` keeps the `current` keys and the `retired` ones, so the report lists only what disappeared
+    since the last build.

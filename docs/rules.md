@@ -36,9 +36,8 @@ about the present tense instead of in no lesson at all.
 
 Things deliberately left for the end of the build:
 
-- **Audit leftovers** (docs/audit.md, items 10–12 and 14–16): misleading Wiktionary glosses, non-gradable adjectives
-  in the grids, rare words at A2, the 04:00 rollover, alias ordering, the removed-notes report; and rerun the two
-  audits that stopped on the usage limit (generated questions, docs), from 5 December.
+- **Audits to rerun:** the generated-questions and docs audits stopped on the usage limit; rerun them from 5 December
+  (docs/audit.md).
 - **Size:** the package (about 160 MB at the end of A2) is checked against AnkiWeb's 100 MB limit at the end. The fallbacks are audio only on the
   Forms drills, or fewer questions per card.
 - **Separable verbs at B1 and B2:** the vocabulary notes stop at A2 for now (NT2Lex has 115 more at B1 and 48 at B2);
@@ -899,7 +898,7 @@ single verb.
 **Adjective forms** (`Forms::Adjectives`, a standalone group): a grid per adjective with its *-e* form, comparative
 and superlative from Wiktionary (*groot → grote, groter, grootst*), for NT2Lex's A1 and A2 adjectives. As with
 conjugation, regular adjectives (*mooi → mooie, mooier, mooist*) only at A1; from A2 up only those with a spelling
-change. Tagged A2, the level of these rules. 141 grids.
+change. Tagged A2, the level of these rules. 111 grids, after leaving out 30 by hand: adjectives that are not gradable (*heel* "whole", *dood*, *nationaal*, *kapot*) or rare at A2 (*guur*, *schor*), listed in `form_overrides.json`.
 
 Adjectives whose superlative Wiktionary gives with *meest* (*meest logisch*, *meest vies*) are left out of the grid
 and the superlative cards, and wait for the B1 rule *Meer and meest*. The e-ANS (6.2.4.1.1) says adjectives ending in an
