@@ -20,12 +20,25 @@ var DutchGrammarDaily = (function () {
     };
   }
 
-  function today() {
+  function clock() {
     var now = new Date();
     return Math.floor((now.getTime() - now.getTimezoneOffset() * 60000 - ROLLOVER) / DAY);
   }
 
-  function pick(count, key) {
+  function today(key, back) {
+    var store = window.Persistence && Persistence.isAvailable() ? Persistence : null;
+    var day = clock();
+    if (!store || key === undefined) return day;
+    var name = "dg-day:" + key;
+    if (!back) {
+      store.setItem(name, day);
+      return day;
+    }
+    var shown = store.getItem(name);
+    return typeof shown === "number" && Math.abs(shown - day) <= 1 ? shown : day;
+  }
+
+  function pick(count, key, back) {
     var order = [];
     for (var index = 0; index < count; index++) order.push(index);
     var random = generator(hash(key));
@@ -35,7 +48,7 @@ var DutchGrammarDaily = (function () {
       order[i] = order[j];
       order[j] = swap;
     }
-    return order[today() % order.length];
+    return order[today(key, back) % order.length];
   }
 
   return {today: today, pick: pick};

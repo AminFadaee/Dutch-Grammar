@@ -2,7 +2,7 @@ import json
 import re
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from pathlib import Path
 
@@ -131,6 +131,7 @@ class Lexicon:
     presents: dict[str, list[Reading]] = field(default_factory=lambda: defaultdict(list))
     participles: dict[str, list[Verb]] = field(default_factory=lambda: defaultdict(list))
     meanings: dict[str, str] = field(default_factory=dict)
+    left_out_adjectives: frozenset[str] = frozenset()
     noun_plurals: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
     singulars: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
     adjectives: dict[str, list[Adjective]] = field(default_factory=lambda: defaultdict(list))
@@ -395,5 +396,34 @@ def apply_overrides(lexicon: Lexicon, overrides: dict) -> None:
                 stale.append(f"{infinitive} {person_name}: Wiktionary no longer lists {', '.join(missing)}")
                 continue
             verbs[0].alternatives[key] = tuple(form for form in current if form not in forms)
+    for infinitive, numbers in overrides.get("add_past_forms", {}).items():
+        verb = lexicon.verbs[infinitive][0]
+        alternatives = dict(verb.past_alternatives)
+        for number_name, forms in numbers.items():
+            key = (Number(number_name), Clause.MAIN)
+            current = verb.past_forms(Number(number_name))
+            if set(forms) & set(current):
+                stale.append(f"{infinitive} {number_name}: Wiktionary now lists {', '.join(set(forms) & set(current))}")
+            alternatives[key] = (*current, *(form for form in forms if form not in current))
+        replace_verb(lexicon, verb, replace(verb, past_alternatives=alternatives))
+    for infinitive, forms in overrides.get("add_participles", {}).items():
+        verb = lexicon.verbs[infinitive][0]
+        if set(forms) & set(verb.participles):
+            stale.append(f"{infinitive}: Wiktionary now lists {', '.join(set(forms) & set(verb.participles))}")
+        replace_verb(lexicon, verb, replace(verb, participle_alternatives=(*verb.participles, *(f for f in forms if f not in verb.participles))))
+    for infinitive, auxiliaries in overrides.get("auxiliaries", {}).items():
+        verb = lexicon.verbs[infinitive][0]
+        if not verb.assumed_auxiliary and verb.auxiliaries == tuple(auxiliaries):
+            stale.append(f"{infinitive}: Wiktionary now gives the auxiliary {' and '.join(auxiliaries)}")
+        replace_verb(lexicon, verb, replace(verb, auxiliaries=tuple(auxiliaries), assumed_auxiliary=False))
+    for word, meaning in overrides.get("meanings", {}).items():
+        if word not in lexicon.meanings:
+            stale.append(f"{word}: no longer in Wiktionary")
+        lexicon.meanings[word] = meaning
+    lexicon.left_out_adjectives = frozenset(overrides.get("adjectives_left_out", []))
     if stale:
         raise StaleOverrideError("Overrides that no longer apply:\n" + "\n".join(stale))
+
+
+def replace_verb(lexicon: Lexicon, old: Verb, new: Verb) -> None:
+    lexicon.verbs[old.infinitive] = [new if verb is old else verb for verb in lexicon.verbs[old.infinitive]]

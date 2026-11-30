@@ -25,7 +25,7 @@
   }
 
   if (data.sets) {
-    var chosen = data.sets[DutchGrammarDaily.pick(data.sets.length, root.getAttribute("data-key"))];
+    var chosen = data.sets[DutchGrammarDaily.pick(data.sets.length, root.getAttribute("data-key"), back)];
     cells = chosen.c;
     key += ":" + chosen.t;
     document.getElementById("dgc-title").textContent = chosen.t;

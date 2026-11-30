@@ -10,6 +10,7 @@ BUILD = Path("build")
 QUESTIONS_PER_RULE = 100
 FORM_OVERRIDES = "form_overrides.json"
 WRITTEN_EXAMPLES = "written_examples.json"
+SENTENCE_OVERRIDES = "sentence_overrides.json"
 ZIJN_HEBBEN = frozenset({"zijn", "hebben"})
 GAAN = frozenset({"gaan"})
 IRREGULAR = frozenset({"gaan", "doen", "staan", "slaan", "komen", "willen", "kunnen", "zullen", "mogen"})
@@ -57,7 +58,8 @@ def load_sources(args: argparse.Namespace):
     apply_overrides(lexicon, json.loads((DATA / FORM_OVERRIDES).read_text(encoding="utf-8")))
     vocabulary = Vocabulary(frozenset(read_lemmas(duolingo.path)), lexicon, frozenset(read_words(duolingo.path)))
     print("Reading Tatoeba", file=sys.stderr)
-    corpus = pairs(Files(*(item.path for item in tatoeba)))
+    skipped = {int(id_) for id_ in json.loads((DATA / SENTENCE_OVERRIDES).read_text(encoding="utf-8"))["skip"]}
+    corpus = [pair for pair in pairs(Files(*(item.path for item in tatoeba))) if pair.dutch.id not in skipped]
     sources = {
         "tatoeba": [{"url": item.url, "last_modified": item.last_modified} for item in tatoeba],
         "wiktionary": {"url": wiktionary.url, "last_modified": wiktionary.last_modified},

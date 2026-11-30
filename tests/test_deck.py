@@ -58,7 +58,7 @@ def test_the_deck_has_one_note_per_rule_and_type(tmp_path):
     assert json.loads(fields["ChangeForm"])["q"][0]["a"] == ["werkte"]
     assert fields["FindMistake"] == ""
     assert fields["Explanation"].startswith("<p>Add <i>-te</i>.</p><details><summary><span class=\"more\">More</span>")
-    assert json.loads((tmp_path / "note_keys.json").read_text()) == ["simple-past-regular"]
+    assert json.loads((tmp_path / "note_keys.json").read_text()) == {"current": ["simple-past-regular"], "retired": []}
 
 
 def test_note_identity_survives_a_renamed_rule(tmp_path):

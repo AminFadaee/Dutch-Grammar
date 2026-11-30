@@ -250,8 +250,8 @@
   }
 
   if (!questions.length) return;
-  var index = DutchGrammarDaily.pick(questions.length, key);
-  var storageKey = "dg:" + key + ":" + DutchGrammarDaily.today() + ":" + index;
+  var index = DutchGrammarDaily.pick(questions.length, key, back);
+  var storageKey = "dg:" + key + ":" + DutchGrammarDaily.today(key, true) + ":" + index;
   if (back) {
     renderBack(questions[index], storageKey);
   } else {

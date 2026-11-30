@@ -491,11 +491,18 @@ def tag(prefix: str, text: str) -> str:
 
 def origins(aliases: dict[str, str]) -> dict[str, str]:
     found = {}
-    for old in aliases.keys() - set(aliases.values()):
-        current = old
+    for old in sorted(aliases.keys() - set(aliases.values())):
+        current, seen = old, {old}
         while current in aliases:
             current = aliases[current]
+            if current in seen:
+                raise DeckError(f"guid_aliases.json has a cycle through {current}")
+            seen.add(current)
+        if current in found:
+            raise DeckError(f"guid_aliases.json maps both {found[current]} and {old} to {current}")
         found[current] = old
+    if aliases and not found:
+        raise DeckError("guid_aliases.json is one cycle")
     return found
 
 
@@ -625,9 +632,11 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path, localization: Loca
     duplicated = sorted(key for key, count in Counter(keys).items() if count > 1)
     if duplicated:
         raise DeckError("Notes share a key, so they would share a GUID: " + ", ".join(duplicated))
-    recorded = read_json(data_dir / NOTE_KEYS, [])
-    removed = [key for key in recorded if key not in keys and key not in aliases]
-    (data_dir / NOTE_KEYS).write_text(json.dumps(sorted(set(recorded) | set(keys)), indent=2) + "\n", encoding="utf-8")
+    recorded = read_json(data_dir / NOTE_KEYS, {"current": [], "retired": []})
+    removed = [key for key in recorded["current"] if key not in keys and key not in aliases]
+    retired = (set(recorded["retired"]) | set(removed)) - set(keys)
+    record = {"current": sorted(set(keys)), "retired": sorted(retired)}
+    (data_dir / NOTE_KEYS).write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     build_dir.mkdir(parents=True, exist_ok=True)
     package = genanki.Package([deck, forms, *decks_by_id.values(), *groups.values(), vocabulary])
     package.media_files = sorted(media.files)
