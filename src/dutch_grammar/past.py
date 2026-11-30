@@ -85,6 +85,25 @@ def sentence_lemma(readings: list[Reading], tokens: list[Token], index: int) -> 
     return (separable or plain or sorted(reading.verb.infinitive for reading in readings))[0]
 
 
+NOMINAL = {"noun", "adj", "name"}
+INDEFINITE_SUBJECTS = {"niemand", "iemand", "iedereen", "alles", "niets", "iets", "er"}
+NOUN_PREPOSITIONS = {"in", "op", "aan", "met", "van", "voor", "naar", "uit", "bij", "onder", "over", "door", "zonder", "tegen"}
+INTENSIFIERS = {"heel", "erg", "zo", "zeer", "nogal", "best", "echt", "vrij", "behoorlijk", "te", "beetje"}
+
+
+def nominal_context(lexicon: Lexicon, tokens: list[Token], index: int) -> bool:
+    if not lexicon.parts_of_speech.get(tokens[index].lower, set()) & NOMINAL:
+        return False
+    neighbours = tokens[max(index - 1, 0):index] + tokens[index + 1:index + 2]
+    return not any(subject_like(lexicon, token, token is tokens[0]) for token in neighbours)
+
+
+def subject_like(lexicon: Lexicon, token: Token, first: bool) -> bool:
+    if token.lower != "het" and (token.lower in SUBJECTS or token.lower in INDEFINITE_SUBJECTS):
+        return True
+    return token.text[:1].isupper() and (not first or token.lower not in lexicon.parts_of_speech)
+
+
 class PastQuestions:
     def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, wanted: VerbClass):
         self.lexicon = lexicon
@@ -133,6 +152,8 @@ class PastQuestions:
     def is_verb_here(self, tokens: list[Token], index: int) -> bool:
         word = tokens[index].lower
         if word in self.lexicon.participles or (index > 0 and tokens[index - 1].lower in DETERMINERS):
+            return False
+        if nominal_context(self.lexicon, tokens, index):
             return False
         if index == 0 and (len(tokens) == 1 or tokens[1].lower not in SUBJECTS):
             return False

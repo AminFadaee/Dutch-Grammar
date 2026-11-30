@@ -13,6 +13,9 @@ AFTER_A_VERB_ONLY = {"dat"}
 PERFECT_AUXILIARIES = {"hebben", "zijn"}
 AMBIGUOUS_NUMBER = {"ze", "zij"}
 CLAUSE_END = re.compile(r"[,.!?;:]")
+ABBREVIATION = re.compile(r"\b\w\.\w")
+VERB_WORDS = {"hebben", "zijn", "worden", "kunnen", "moeten", "willen", "mogen", "zullen", "gaan", "komen", "blijven", "laten"}
+OTHER_WORD_TYPES = {"adj", "adv", "noun", "particle", "prep", "num", "pron", "det", "conj", "intj", "name"}
 WORD = re.compile(r"^[^\W\d_]+$")
 MIN_WORDS, MAX_WORDS = 3, 6
 MAX_CLUSTER = 3
@@ -29,6 +32,13 @@ class Clause:
     accept: tuple[str, ...]
 
 
+def plainly_verb(lexicon: Lexicon, word: str) -> bool:
+    readings = lexicon.presents.get(word, []) + lexicon.pasts.get(word, []) + lexicon.participles.get(word, [])
+    infinitives = {reading.verb.infinitive if hasattr(reading, "verb") else reading.infinitive for reading in readings}
+    other = lexicon.parts_of_speech.get(word, set()) & OTHER_WORD_TYPES
+    return not other or bool(infinitives & VERB_WORDS and not other & {"det", "pron"})
+
+
 class ClauseFinder:
     def __init__(self, lexicon: Lexicon, conjunctions: tuple[str, ...] = CONJUNCTIONS):
         self.lexicon = lexicon
@@ -36,6 +46,8 @@ class ClauseFinder:
 
     def find(self, pair: Pair) -> Clause | None:
         tokens = tokenize(pair.dutch.text)
+        if ABBREVIATION.search(pair.dutch.text) or any(first.lower == second.lower for first, second in zip(tokens, tokens[1:])):
+            return None
         for index, token in enumerate(tokens):
             if token.lower in self.conjunctions and (clause := self.clause(pair.dutch.text, tokens, index)):
                 return clause
@@ -51,6 +63,8 @@ class ClauseFinder:
             return None
         words = [token for token in tokens[index + 1:] if token.end <= end]
         if not MIN_WORDS <= len(words) <= MAX_WORDS or words[0].lower not in SUBJECTS:
+            return None
+        if words[0].lower == "het" and self.lexicon.parts_of_speech.get(words[1].lower, set()) & {"noun", "adj"}:
             return None
         if any(token.lower in CONJUNCTIONS or not WORD.match(token.text) for token in words):
             return None
@@ -68,6 +82,9 @@ class ClauseFinder:
     def is_verb(self, word: str) -> bool:
         return self.lexicon.is_finite(word) or word in self.lexicon.participles
 
+    def cluster_verb(self, word: str) -> bool:
+        return self.is_verb(word) and plainly_verb(self.lexicon, word)
+
     def definitely_finite(self, word: str, plural_subject: bool) -> bool:
         if word in self.lexicon.pasts:
             return True
@@ -75,7 +92,7 @@ class ClauseFinder:
 
     def final_cluster(self, words: list[Token], plural_subject: bool) -> list[Token] | None:
         size = 0
-        while size < len(words) - 1 and self.is_verb(words[len(words) - 1 - size].lower):
+        while size < len(words) - 1 and self.cluster_verb(words[len(words) - 1 - size].lower):
             size += 1
         if not 1 <= size <= MAX_CLUSTER:
             return None
