@@ -75,6 +75,8 @@ class Verb:
     imperative: str | None = None
     auxiliaries: tuple[str, ...] = ()
     assumed_auxiliary: bool = False
+    past_alternatives: dict[tuple[Number, Clause], tuple[str, ...]] = field(default_factory=dict)
+    participle_alternatives: tuple[str, ...] = ()
 
     def present_forms(self, person: Person, clause: Clause = Clause.MAIN) -> tuple[str, ...]:
         return self.alternatives.get((person, clause), ())
@@ -84,6 +86,13 @@ class Verb:
 
     def past_form(self, number: Number, clause: Clause) -> str | None:
         return self.past.get((number, clause))
+
+    def past_forms(self, number: Number, clause: Clause = Clause.MAIN) -> tuple[str, ...]:
+        return self.past_alternatives.get((number, clause)) or tuple(filter(None, [self.past_form(number, clause)]))
+
+    @property
+    def participles(self) -> tuple[str, ...]:
+        return self.participle_alternatives or tuple(filter(None, [self.participle]))
 
     @property
     def stem(self) -> str | None:
@@ -198,7 +207,7 @@ def parse_verb(entry: dict) -> Verb | None:
     particle = args.get("sep")
     auxiliary = args.get("aux") or ("hebben" if template in HEBBEN_DEFAULT_TEMPLATES else "")
     present, past, participle, imperative = {}, {}, None, None
-    alternatives = defaultdict(list)
+    alternatives, past_alternatives, participles = defaultdict(list), defaultdict(list), []
     for form in first_table(entry.get("forms", [])):
         tags = set(form.get("tags", []))
         core = frozenset(tags - CLAUSE_TAGS)
@@ -218,8 +227,12 @@ def parse_verb(entry: dict) -> Verb | None:
                         present.setdefault((Person.SECOND_INVERTED, clause), word)
             elif (number := PAST_TAGS.get(core)) is not None:
                 past.setdefault((number, clause), word)
-            elif core == PARTICIPLE_TAGS and participle is None:
-                participle = word
+                if word not in past_alternatives[(number, clause)]:
+                    past_alternatives[(number, clause)].append(word)
+            elif core == PARTICIPLE_TAGS:
+                participle = participle or word
+                if word not in participles:
+                    participles.append(word)
     for clause in Clause:
         if (Person.SECOND_INVERTED, clause) not in present and (Person.FIRST, clause) in present:
             present[(Person.SECOND_INVERTED, clause)] = present[(Person.FIRST, clause)]
@@ -228,7 +241,7 @@ def parse_verb(entry: dict) -> Verb | None:
     frozen = {key: tuple(words) for key, words in alternatives.items()}
     return Verb(
         entry["word"], template, particle, present, past, participle, frozen, imperative, tuple(AUXILIARY.findall(auxiliary)),
-        not args.get("aux"),
+        not args.get("aux"), {key: tuple(words) for key, words in past_alternatives.items()}, tuple(participles),
     )
 
 

@@ -19,16 +19,18 @@
   }
 
   function normalized(text) {
-    return text.toLowerCase().replace(/\s+/g, " ").replace(/[.!?,;:]+$/, "").trim();
+    return text.toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/\s+/g, " ").replace(/[.!?,;:]+$/, "").trim();
   }
 
   function caseMatters(question) {
     var lowered = (question.o || []).map(function (option) { return option.toLowerCase(); });
-    return lowered.some(function (option, index) { return lowered.indexOf(option) !== index; });
+    if (lowered.some(function (option, index) { return lowered.indexOf(option) !== index; })) return true;
+    var shown = question.q.substring(question.s[0], question.s[1]);
+    return question.a.some(function (answer) { return answer !== shown && answer.toLowerCase() === shown.toLowerCase(); });
   }
 
   function correct(response, question) {
-    if (caseMatters(question)) return question.a.indexOf(response) >= 0;
+    if (caseMatters(question)) return question.a.indexOf(response.replace(/[\u2018\u2019`]/g, "'").trim()) >= 0;
     return question.a.some(function (answer) { return normalized(answer) === normalized(response); });
   }
 
@@ -59,6 +61,7 @@
     input.setAttribute("autocomplete", "off");
     input.setAttribute("autocapitalize", "off");
     input.setAttribute("spellcheck", "false");
+    input.setAttribute("autocorrect", "off");
     input.addEventListener("input", function () { save(input.value); });
     input.addEventListener("keydown", function (event) {
       if (event.key === "Enter") submit();
@@ -122,6 +125,7 @@
     input.setAttribute("autocomplete", "off");
     input.setAttribute("autocapitalize", "off");
     input.setAttribute("spellcheck", "false");
+    input.setAttribute("autocorrect", "off");
     input.placeholder = "Correct form";
     fix.appendChild(input);
     fix.style.display = "none";

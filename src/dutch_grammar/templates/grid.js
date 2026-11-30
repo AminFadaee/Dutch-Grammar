@@ -15,7 +15,7 @@
   }
 
   function normalized(text) {
-    return text.toLowerCase().replace(/\s+/g, " ").trim();
+    return text.toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/é/g, "e").replace(/\s+/g, " ").trim();
   }
 
   function submit() {
@@ -62,6 +62,7 @@
       input.setAttribute("autocomplete", "off");
       input.setAttribute("autocapitalize", "off");
       input.setAttribute("spellcheck", "false");
+      input.setAttribute("autocorrect", "off");
       input.addEventListener("input", function () {
         answers[index] = input.value;
         if (store) store.setItem(key, answers);

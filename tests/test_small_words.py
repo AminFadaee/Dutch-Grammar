@@ -51,7 +51,8 @@ def test_compound_numbers_follow_the_rule_and_agree_with_wiktionary(words):
     (ClockTime(2, 30), ("half drie",)),
     (ClockTime(3, 40), ("tien over half vier", "twintig voor vier")),
     (ClockTime(3, 20), ("tien voor half vier", "twintig over drie")),
-    (ClockTime(1, 0), ("één uur", "een uur")),
+    (ClockTime(1, 0), ("een uur", "één uur")),
+    (ClockTime(12, 35), ("vijf over half een", "vijf over half één")),
 ])
 def test_clock_times_are_said_from_the_coming_hour(time, readings):
     assert dutch_times(time) == readings

@@ -175,7 +175,7 @@ def simple_past_group(
     return ordered([
         FormDrill(
             word, lexicon.meanings.get(word, ""), pasts[word],
-            f"{word} · {pasts[word]} · {verb.past_form(Number.PLURAL, Clause.MAIN)}",
+            f"{word} · {' / '.join(verb.past_forms(Number.SINGULAR))} · {' / '.join(verb.past_forms(Number.PLURAL))}",
             higher(SIMPLE_PAST_LEVEL, levels[word]), frequencies.get(word, 0),
             kind is VerbClass.IRREGULAR and shared[pasts[word]] == 1,
             (f"simple-past-{kind.value}",),
@@ -233,7 +233,7 @@ def participle_group(lexicon: Lexicon, levels: dict[str, str], frequencies: dict
     )
     return ordered([
         FormDrill(
-            word, lexicon.meanings.get(word, ""), verb.participle, f"{word} · {auxiliary_forms(auxiliaries[word], verb.participle)}",
+            word, lexicon.meanings.get(word, ""), verb.participle, f"{word} · {auxiliary_forms(auxiliaries[word], ' / '.join(verb.participles))}",
             higher(PARTICIPLE_LEVELS[kind], levels[word]), frequencies.get(word, 0), False,
             (kind.value, "perfect-tense", "hebben-or-zijn"), found.get(word),
         )
@@ -413,10 +413,16 @@ def pronoun_grids(lexicon: Lexicon) -> list[GridDrill]:
     return grids
 
 
+INFLECTED_QUESTION_WORDS = {"welke": ("welk",)}
+
+
 def question_word_grid(rule: Rule, rule_id: str) -> GridDrill:
-    cells = [(match["gloss"], (match["word"],)) for match in LIST_ITEM.finditer(rule.details.split("## Examples")[0])]
+    cells = [
+        (match["gloss"], (match["word"], *INFLECTED_QUESTION_WORDS.get(match["word"], ())))
+        for match in LIST_ITEM.finditer(rule.details.split("## Examples")[0])
+    ]
     spoken = ". ".join(forms[0] for _, forms in cells) + "."
-    return GridDrill("question-words", "question words", "Question words", "In Dutch", rule.level, cells, spoken, (rule_id,))
+    return GridDrill("pronouns/question-words", "question words", "Question words", "In Dutch", rule.level, cells, spoken, (rule_id,))
 
 
 def demonstrative_grid(rule: Rule, rule_id: str) -> GridDrill:
@@ -427,7 +433,7 @@ def demonstrative_grid(rule: Rule, rule_id: str) -> GridDrill:
             cells.append((f"{match['noun'] or noun}, {match['distance']}", (demonstrative,)))
             phrases.append(phrase)
     spoken = ". ".join(phrases) + "."
-    return GridDrill("demonstratives", "this and that", "Deze, die, dit, dat", "Which word?", rule.level, cells, spoken, (rule_id,))
+    return GridDrill("pronouns/demonstratives", "this and that", "Deze, die, dit, dat", "Which word?", rule.level, cells, spoken, (rule_id,))
 
 
 ALPHABET_LINE = re.compile(r"The whole alphabet, out loud: _([^_]+)_")

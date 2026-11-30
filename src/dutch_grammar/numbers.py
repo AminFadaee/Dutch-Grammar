@@ -72,9 +72,18 @@ def hour_word(hour: int) -> str:
 
 
 def dutch_times(time: ClockTime) -> tuple[str, ...]:
+    readings = clock_readings(time)
+    return tuple(dict.fromkeys(variant for reading in readings for variant in (reading, stressed_een(reading))))
+
+
+def stressed_een(reading: str) -> str:
+    return re.sub(r"\been$", "één", reading.removesuffix(" uur")) + (" uur" if reading.endswith(" uur") else "")
+
+
+def clock_readings(time: ClockTime) -> tuple[str, ...]:
     hour, minute, next_hour = time.hour, time.minute, hour_word(time.hour + 1)
     if minute == 0:
-        return ("één uur", "een uur") if hour == 1 else (f"{hour_word(hour)} uur",)
+        return (f"{hour_word(hour)} uur",)
     if minute == 15:
         return (f"kwart over {hour_word(hour)}",)
     if minute == 45:

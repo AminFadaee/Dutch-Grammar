@@ -1,5 +1,6 @@
 import html
 import json
+from collections import Counter
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
@@ -466,7 +467,7 @@ def description(localization: Localization | None = None) -> str:
         if localization else ""
     )
     return f"""
-<p><b>{DECK_NAME}</b>: practise Dutch grammar by applying each rule to real sentences, from A1 to B2.</p>
+<p><b>{DECK_NAME}</b>: practise Dutch grammar by applying each rule to real sentences, A1 and A2 for now, B1 and B2 to come.</p>
 <p>One note per rule, with a card for each kind of question that rule is practised with, each card holding up to 100
 questions; every review shows a different one. Drills for what must be learned word by word, such as irregular verbs,
 are in the Forms subdeck. Notes are tagged with their CEFR level, chapter and rule: to study up to A2, use
@@ -621,6 +622,9 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path, localization: Loca
                 note.due = len(keys)
                 grid_decks[drill].add_note(note)
                 keys.append(key)
+    duplicated = sorted(key for key, count in Counter(keys).items() if count > 1)
+    if duplicated:
+        raise DeckError("Notes share a key, so they would share a GUID: " + ", ".join(duplicated))
     recorded = read_json(data_dir / NOTE_KEYS, [])
     removed = [key for key in recorded if key not in keys and key not in aliases]
     (data_dir / NOTE_KEYS).write_text(json.dumps(sorted(set(recorded) | set(keys)), indent=2) + "\n", encoding="utf-8")
