@@ -1,5 +1,225 @@
 {
   "remove_present_forms": {
-    "zijn": {"formal": ["is"]}
-  }
+    "zijn": {
+      "formal": [
+        "is"
+      ]
+    }
+  },
+  "add_past_forms": {
+    "jagen": {
+      "singular": [
+        "jaagde"
+      ],
+      "plural": [
+        "jaagden"
+      ]
+    },
+    "krijsen": {
+      "singular": [
+        "krijste"
+      ],
+      "plural": [
+        "krijsten"
+      ]
+    },
+    "vrijen": {
+      "singular": [
+        "vrijde"
+      ],
+      "plural": [
+        "vrijden"
+      ]
+    }
+  },
+  "add_participles": {
+    "hoeven": [
+      "gehoefd"
+    ],
+    "krijsen": [
+      "gekrijst"
+    ],
+    "vrijen": [
+      "gevrijd"
+    ]
+  },
+  "auxiliaries": {
+    "willen": [
+      "hebben"
+    ],
+    "moeten": [
+      "hebben"
+    ],
+    "voldoen": [
+      "hebben"
+    ],
+    "trouwen": [
+      "zijn",
+      "hebben"
+    ],
+    "stoppen": [
+      "hebben",
+      "zijn"
+    ],
+    "stappen": [
+      "hebben",
+      "zijn"
+    ],
+    "vallen": [
+      "zijn"
+    ],
+    "springen": [
+      "hebben",
+      "zijn"
+    ],
+    "vertrekken": [
+      "zijn"
+    ],
+    "sluiten": [
+      "hebben"
+    ],
+    "ontstaan": [
+      "zijn"
+    ],
+    "kruipen": [
+      "hebben",
+      "zijn"
+    ],
+    "scheiden": [
+      "hebben",
+      "zijn"
+    ],
+    "verbieden": [
+      "hebben"
+    ],
+    "verdrinken": [
+      "zijn",
+      "hebben"
+    ],
+    "verdenken": [
+      "hebben"
+    ],
+    "genezen": [
+      "hebben",
+      "zijn"
+    ],
+    "bevallen": [
+      "zijn"
+    ],
+    "laden": [
+      "hebben"
+    ],
+    "betrekken": [
+      "hebben"
+    ],
+    "verbinden": [
+      "hebben"
+    ],
+    "onderscheiden": [
+      "hebben"
+    ],
+    "bederven": [
+      "hebben",
+      "zijn"
+    ],
+    "vergeten": [
+      "zijn",
+      "hebben"
+    ],
+    "verblijven": [
+      "hebben",
+      "zijn"
+    ]
+  },
+  "meanings": {
+    "aangaan": "to concern; to turn on (of a device)",
+    "aanlopen": "to drop by, to call in",
+    "aanmelden": "to sign up, to register",
+    "aannemen": "to accept, to take on; to assume",
+    "aanpakken": "to tackle, to deal with",
+    "aanzien": "to look at; aanzien voor: to mistake for",
+    "aflopen": "to end, to turn out",
+    "afslaan": "to turn (left or right); to turn down",
+    "afwassen": "to do the dishes, to wash up",
+    "bedenken": "to think up, to come up with",
+    "bellen": "to call (on the phone), to ring",
+    "beschrijven": "to describe",
+    "besturen": "to steer, to drive; to run, to govern",
+    "bevallen": "to give birth; to please",
+    "bevinden": "zich bevinden: to be (somewhere)",
+    "doorvertellen": "to pass on (to others)",
+    "hardlopen": "to run (as a sport), to jog",
+    "hoeven": "to have to (niet hoeven: not to have to)",
+    "inhalen": "to catch up with, to overtake; to make up for",
+    "innemen": "to take (medicine); to take in",
+    "inwonen": "to live in, to lodge (with someone)",
+    "laten": "to let, to allow; to leave",
+    "lopen": "to walk; to run (of things)",
+    "loslopen": "to run loose; het loopt wel los: it'll be fine",
+    "meemaken": "to experience, to go through",
+    "moeten": "must, to have to",
+    "mogen": "may, to be allowed to",
+    "omgaan": "omgaan met: to deal with; to go around",
+    "opgaan": "to go up; to be used up",
+    "ophalen": "to pick up, to collect",
+    "opmaken": "to use up; to make (a bed); to make up",
+    "opnemen": "to pick up (the phone); to record; to take up",
+    "oplossen": "to solve; to dissolve",
+    "opruimen": "to tidy up, to clear away",
+    "overgaan": "to pass, to wear off; overgaan in: to turn into",
+    "passen": "to fit; to try on",
+    "rijden": "to drive, to ride",
+    "roepen": "to call, to shout",
+    "scheiden": "to separate; to divorce",
+    "stappen": "to step, to walk",
+    "steken": "to stab, to sting; to put, to stick",
+    "stoten": "to bump, to knock",
+    "strijken": "to iron; to stroke",
+    "sturen": "to send; to steer",
+    "tegenspreken": "to contradict, to talk back",
+    "treden": "to step, to tread",
+    "uitgeven": "to spend; to publish",
+    "uithalen": "to take out; to get up to (mischief)",
+    "uitkomen": "to come out; to work out, to suit",
+    "uitlopen": "to run out; to overrun",
+    "uitmaken": "to matter (het maakt niet uit); to break up",
+    "uitzien": "to look (have a look); uitzien naar: to look forward to",
+    "verkiezen": "to prefer; to elect",
+    "verlopen": "to go, to proceed; to expire",
+    "vrijen": "to make out, to make love",
+    "zetten": "to put, to set; to make (coffee, tea)",
+    "zullen": "shall, will (the future)"
+  },
+  "adjectives_left_out": [
+    "heel",
+    "echt",
+    "nodig",
+    "dood",
+    "middelbaar",
+    "maximaal",
+    "minimaal",
+    "nationaal",
+    "internationaal",
+    "illegaal",
+    "officieel",
+    "absoluut",
+    "dichtbij",
+    "kapot",
+    "vuurrood",
+    "beeldschoon",
+    "onzichtbaar",
+    "inclusief",
+    "openbaar",
+    "raak",
+    "moe",
+    "klaar",
+    "guur",
+    "straf",
+    "zat",
+    "gaar",
+    "kil",
+    "lam",
+    "mal",
+    "schor"
+  ]
 }

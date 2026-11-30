@@ -464,6 +464,11 @@
       "sentence": "Ze zijn een week in Rome verbleven.",
       "translation": "They stayed in Rome for a week.",
       "highlight": "verbleven"
+    },
+    "grijpen": {
+      "sentence": "Het kind heeft mijn hand gegrepen.",
+      "translation": "The child has grabbed my hand.",
+      "highlight": "gegrepen"
     }
   },
   "simple-past": {

@@ -294,7 +294,7 @@
         },
         {
           "infinitive": "moeten",
-          "meaning": "to be necessary, to be required",
+          "meaning": "must, to have to",
           "level": "A1",
           "frequency": 1703,
           "cells": [
@@ -378,7 +378,7 @@
         },
         {
           "infinitive": "zullen",
-          "meaning": "used to form the future tense of a verb, together with an infinitive; will, going to",
+          "meaning": "shall, will (the future)",
           "level": "A1",
           "frequency": 1477,
           "cells": [
@@ -880,7 +880,7 @@
         },
         {
           "infinitive": "lopen",
-          "meaning": "to run, go fast on one's own legs",
+          "meaning": "to walk; to run (of things)",
           "level": "A1",
           "frequency": 766,
           "cells": [
@@ -1003,7 +1003,7 @@
         },
         {
           "infinitive": "laten",
-          "meaning": "to leave, to cause to remain in the same position or state",
+          "meaning": "to let, to allow; to leave",
           "level": "A1",
           "frequency": 540,
           "cells": [
@@ -1332,7 +1332,7 @@
         },
         {
           "infinitive": "mogen",
-          "meaning": "to be allowed",
+          "meaning": "may, to be allowed to",
           "level": "A1",
           "frequency": 361,
           "cells": [
@@ -2564,7 +2564,7 @@
         },
         {
           "infinitive": "rijden",
-          "meaning": "to ride",
+          "meaning": "to drive, to ride",
           "level": "A1",
           "frequency": 157,
           "cells": [
@@ -2606,7 +2606,7 @@
         },
         {
           "infinitive": "zetten",
-          "meaning": "to set, to put",
+          "meaning": "to put, to set; to make (coffee, tea)",
           "level": "A1",
           "frequency": 157,
           "cells": [
@@ -2811,7 +2811,7 @@
         },
         {
           "infinitive": "passen",
-          "meaning": "to fit (have the right size)",
+          "meaning": "to fit; to try on",
           "level": "A1",
           "frequency": 122,
           "cells": [
@@ -2893,7 +2893,7 @@
         },
         {
           "infinitive": "bellen",
-          "meaning": "to ring, like using a bell",
+          "meaning": "to call (on the phone), to ring",
           "level": "A1",
           "frequency": 108,
           "cells": [
@@ -3016,7 +3016,7 @@
         },
         {
           "infinitive": "sturen",
-          "meaning": "to steer, guide",
+          "meaning": "to send; to steer",
           "level": "A1",
           "frequency": 92,
           "cells": [
@@ -3098,7 +3098,7 @@
         },
         {
           "infinitive": "stappen",
-          "meaning": "to march",
+          "meaning": "to step, to walk",
           "level": "A1",
           "frequency": 86,
           "cells": [
@@ -3795,7 +3795,7 @@
         },
         {
           "infinitive": "besturen",
-          "meaning": "to steer",
+          "meaning": "to steer, to drive; to run, to govern",
           "level": "A1",
           "frequency": 13,
           "cells": [
@@ -4618,7 +4618,7 @@
           "infinitive": "willen",
           "meaning": "to want, desire",
           "form": "gewild",
-          "forms": "willen · gewild",
+          "forms": "willen · heeft gewild",
           "level": "A1",
           "frequency": 1390,
           "reverse": false,
@@ -5096,7 +5096,7 @@
         },
         {
           "infinitive": "zetten",
-          "meaning": "to set, to put",
+          "meaning": "to put, to set; to make (coffee, tea)",
           "form": "gezet",
           "forms": "zetten · heeft gezet",
           "level": "A1",
@@ -5130,7 +5130,7 @@
           "infinitive": "trouwen",
           "meaning": "to marry",
           "form": "getrouwd",
-          "forms": "trouwen · getrouwd",
+          "forms": "trouwen · is/heeft getrouwd",
           "level": "A1",
           "frequency": 143,
           "reverse": false,
@@ -5256,7 +5256,7 @@
         },
         {
           "infinitive": "passen",
-          "meaning": "to fit (have the right size)",
+          "meaning": "to fit; to try on",
           "form": "gepast",
           "forms": "passen · heeft gepast",
           "level": "A1",
@@ -5290,7 +5290,7 @@
           "infinitive": "stoppen",
           "meaning": "to stop, to halt",
           "form": "gestopt",
-          "forms": "stoppen · gestopt",
+          "forms": "stoppen · heeft/is gestopt",
           "level": "A1",
           "frequency": 120,
           "reverse": false,
@@ -5320,7 +5320,7 @@
         },
         {
           "infinitive": "bellen",
-          "meaning": "to ring, like using a bell",
+          "meaning": "to call (on the phone), to ring",
           "form": "gebeld",
           "forms": "bellen · heeft gebeld",
           "level": "A1",
@@ -5416,7 +5416,7 @@
         },
         {
           "infinitive": "sturen",
-          "meaning": "to steer, guide",
+          "meaning": "to send; to steer",
           "form": "gestuurd",
           "forms": "sturen · heeft gestuurd",
           "level": "A1",
@@ -5448,9 +5448,9 @@
         },
         {
           "infinitive": "stappen",
-          "meaning": "to march",
+          "meaning": "to step, to walk",
           "form": "gestapt",
-          "forms": "stappen · gestapt",
+          "forms": "stappen · heeft/is gestapt",
           "level": "A1",
           "frequency": 86,
           "reverse": false,
@@ -5960,9 +5960,9 @@
         },
         {
           "infinitive": "moeten",
-          "meaning": "to be necessary, to be required",
+          "meaning": "must, to have to",
           "form": "gemoeten",
-          "forms": "moeten · gemoeten",
+          "forms": "moeten · heeft gemoeten",
           "level": "A2",
           "frequency": 1703,
           "reverse": false,
@@ -6280,7 +6280,7 @@
         },
         {
           "infinitive": "lopen",
-          "meaning": "to run, go fast on one's own legs",
+          "meaning": "to walk; to run (of things)",
           "form": "gelopen",
           "forms": "lopen · heeft gelopen",
           "level": "A2",
@@ -6376,7 +6376,7 @@
         },
         {
           "infinitive": "laten",
-          "meaning": "to leave, to cause to remain in the same position or state",
+          "meaning": "to let, to allow; to leave",
           "form": "gelaten",
           "forms": "laten · heeft gelaten",
           "level": "A2",
@@ -6568,7 +6568,7 @@
         },
         {
           "infinitive": "roepen",
-          "meaning": "to cry, shout",
+          "meaning": "to call, to shout",
           "form": "geroepen",
           "forms": "roepen · heeft geroepen",
           "level": "A2",
@@ -6632,7 +6632,7 @@
         },
         {
           "infinitive": "mogen",
-          "meaning": "to be allowed",
+          "meaning": "may, to be allowed to",
           "form": "gemogen",
           "forms": "mogen · heeft gemogen",
           "level": "A2",
@@ -6858,7 +6858,7 @@
           "infinitive": "vallen",
           "meaning": "to fall, to tumble",
           "form": "gevallen",
-          "forms": "vallen · gevallen",
+          "forms": "vallen · is gevallen",
           "level": "A2",
           "frequency": 215,
           "reverse": false,
@@ -7272,7 +7272,7 @@
         },
         {
           "infinitive": "rijden",
-          "meaning": "to ride",
+          "meaning": "to drive, to ride",
           "form": "gereden",
           "forms": "rijden · heeft gereden",
           "level": "A2",
@@ -7400,9 +7400,9 @@
         },
         {
           "infinitive": "hoeven",
-          "meaning": "to be necessary",
+          "meaning": "to have to (niet hoeven: not to have to)",
           "form": "gehoeven",
-          "forms": "hoeven · heeft gehoeven",
+          "forms": "hoeven · heeft gehoeven / gehoefd",
           "level": "A2",
           "frequency": 116,
           "reverse": false,
@@ -7560,7 +7560,7 @@
         },
         {
           "infinitive": "steken",
-          "meaning": "to prick, sting",
+          "meaning": "to stab, to sting; to put, to stick",
           "form": "gestoken",
           "forms": "steken · heeft gestoken",
           "level": "A2",
@@ -7690,7 +7690,7 @@
           "infinitive": "springen",
           "meaning": "to jump, to leap",
           "form": "gesprongen",
-          "forms": "springen · gesprongen",
+          "forms": "springen · heeft/is gesprongen",
           "level": "A2",
           "frequency": 82,
           "reverse": false,
@@ -7754,7 +7754,7 @@
           "infinitive": "vertrekken",
           "meaning": "to depart, to leave",
           "form": "vertrokken",
-          "forms": "vertrekken · vertrokken",
+          "forms": "vertrekken · is vertrokken",
           "level": "A2",
           "frequency": 79,
           "reverse": false,
@@ -7818,7 +7818,7 @@
           "infinitive": "sluiten",
           "meaning": "to close",
           "form": "gesloten",
-          "forms": "sluiten · gesloten",
+          "forms": "sluiten · heeft gesloten",
           "level": "A2",
           "frequency": 76,
           "reverse": false,
@@ -7829,18 +7829,18 @@
           ],
           "example": {
             "sentence": {
-              "id": 779930,
-              "text": "Deze deur is gesloten.",
-              "author": "martinod"
+              "id": 6138638,
+              "text": "Ik heb het gesloten.",
+              "author": "Mandalay"
             },
             "translation": {
-              "id": 60822,
-              "text": "This door is locked.",
-              "author": "CK"
+              "id": 5101355,
+              "text": "I closed it.",
+              "author": "TaTu"
             },
             "span": [
-              13,
-              21
+              11,
+              19
             ],
             "written": false
           },
@@ -7850,7 +7850,7 @@
           "infinitive": "vergeten",
           "meaning": "to forget (lose remembrance of)",
           "form": "vergeten",
-          "forms": "vergeten · is vergeten",
+          "forms": "vergeten · is/heeft vergeten",
           "level": "A2",
           "frequency": 68,
           "reverse": false,
@@ -8008,7 +8008,7 @@
         },
         {
           "infinitive": "bedenken",
-          "meaning": "to bethink",
+          "meaning": "to think up, to come up with",
           "form": "bedacht",
           "forms": "bedenken · heeft bedacht",
           "level": "A2",
@@ -8309,20 +8309,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 8234758,
-              "text": "Ik heb het verkeerd gegrepen.",
-              "author": "meshbags"
+              "id": 0,
+              "text": "Het kind heeft mijn hand gegrepen.",
+              "author": ""
             },
             "translation": {
-              "id": 2111802,
-              "text": "I misunderstood.",
-              "author": "CK"
+              "id": 0,
+              "text": "The child has grabbed my hand.",
+              "author": ""
             },
             "span": [
-              20,
-              28
+              25,
+              33
             ],
-            "written": false
+            "written": true
           },
           "duolingo": false
         },
@@ -8330,7 +8330,7 @@
           "infinitive": "ontstaan",
           "meaning": "to arise, to come into being",
           "form": "ontstaan",
-          "forms": "ontstaan · ontstaan",
+          "forms": "ontstaan · is ontstaan",
           "level": "A2",
           "frequency": 41,
           "reverse": false,
@@ -8362,7 +8362,7 @@
           "infinitive": "kruipen",
           "meaning": "to crawl",
           "form": "gekropen",
-          "forms": "kruipen · gekropen",
+          "forms": "kruipen · heeft/is gekropen",
           "level": "A2",
           "frequency": 39,
           "reverse": false,
@@ -9000,9 +9000,9 @@
         },
         {
           "infinitive": "scheiden",
-          "meaning": "to separate",
+          "meaning": "to separate; to divorce",
           "form": "gescheiden",
-          "forms": "scheiden · gescheiden",
+          "forms": "scheiden · heeft/is gescheiden",
           "level": "A2",
           "frequency": 24,
           "reverse": false,
@@ -9128,7 +9128,7 @@
         },
         {
           "infinitive": "beschrijven",
-          "meaning": "to write on",
+          "meaning": "to describe",
           "form": "beschreven",
           "forms": "beschrijven · heeft beschreven",
           "level": "A2",
@@ -9418,7 +9418,7 @@
           "infinitive": "verbieden",
           "meaning": "to forbid, prohibit",
           "form": "verboden",
-          "forms": "verbieden · verboden",
+          "forms": "verbieden · heeft verboden",
           "level": "A2",
           "frequency": 20,
           "reverse": false,
@@ -9429,20 +9429,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 7673731,
-              "text": "Roken is hier verboden.",
-              "author": "MarijnKp"
+              "id": 0,
+              "text": "Mijn moeder heeft het me verboden.",
+              "author": ""
             },
             "translation": {
-              "id": 2644078,
-              "text": "Smoking is prohibited here.",
-              "author": "CK"
+              "id": 0,
+              "text": "My mother forbade me to do it.",
+              "author": ""
             },
             "span": [
-              14,
-              22
+              25,
+              33
             ],
-            "written": false
+            "written": true
           },
           "duolingo": false
         },
@@ -9832,7 +9832,7 @@
         },
         {
           "infinitive": "strijken",
-          "meaning": "to stroke",
+          "meaning": "to iron; to stroke",
           "form": "gestreken",
           "forms": "strijken · heeft gestreken",
           "level": "A2",
@@ -9992,7 +9992,7 @@
         },
         {
           "infinitive": "besturen",
-          "meaning": "to steer",
+          "meaning": "to steer, to drive; to run, to govern",
           "form": "bestuurd",
           "forms": "besturen · heeft bestuurd",
           "level": "A2",
@@ -10154,7 +10154,7 @@
           "infinitive": "verdrinken",
           "meaning": "to drown (to (cause to) die of suffocation while submerged)",
           "form": "verdronken",
-          "forms": "verdrinken · verdronken",
+          "forms": "verdrinken · is/heeft verdronken",
           "level": "A2",
           "frequency": 12,
           "reverse": false,
@@ -10184,7 +10184,7 @@
         },
         {
           "infinitive": "verlopen",
-          "meaning": "to proceed, to go by",
+          "meaning": "to go, to proceed; to expire",
           "form": "verlopen",
           "forms": "verlopen · is verlopen",
           "level": "A2",
@@ -10216,9 +10216,9 @@
         },
         {
           "infinitive": "vrijen",
-          "meaning": "to make love, to have sex",
+          "meaning": "to make out, to make love",
           "form": "gevreeën",
-          "forms": "vrijen · heeft gevreeën",
+          "forms": "vrijen · heeft gevreeën / gevrijd",
           "level": "A2",
           "frequency": 12,
           "reverse": false,
@@ -10344,7 +10344,7 @@
         },
         {
           "infinitive": "treden",
-          "meaning": "to tread, step",
+          "meaning": "to step, to tread",
           "form": "getreden",
           "forms": "treden · heeft getreden",
           "level": "A2",
@@ -10442,7 +10442,7 @@
           "infinitive": "verdenken",
           "meaning": "to suspect (that someone is guilty)",
           "form": "verdacht",
-          "forms": "verdenken · verdacht",
+          "forms": "verdenken · heeft verdacht",
           "level": "A2",
           "frequency": 10,
           "reverse": false,
@@ -10570,7 +10570,7 @@
           "infinitive": "genezen",
           "meaning": "to heal",
           "form": "genezen",
-          "forms": "genezen · genezen",
+          "forms": "genezen · heeft/is genezen",
           "level": "A2",
           "frequency": 8,
           "reverse": false,
@@ -10664,7 +10664,7 @@
         },
         {
           "infinitive": "stoten",
-          "meaning": "to push",
+          "meaning": "to bump, to knock",
           "form": "gestoten",
           "forms": "stoten · heeft gestoten",
           "level": "A2",
@@ -10728,9 +10728,9 @@
         },
         {
           "infinitive": "bevallen",
-          "meaning": "to please, satisfy",
+          "meaning": "to give birth; to please",
           "form": "bevallen",
-          "forms": "bevallen · bevallen",
+          "forms": "bevallen · is bevallen",
           "level": "A2",
           "frequency": 7,
           "reverse": false,
@@ -11018,7 +11018,7 @@
           "infinitive": "laden",
           "meaning": "to load (cargo, a weapon, data)",
           "form": "geladen",
-          "forms": "laden · geladen",
+          "forms": "laden · heeft geladen",
           "level": "A2",
           "frequency": 5,
           "reverse": false,
@@ -11029,20 +11029,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 641658,
-              "text": "Deze batterij is geladen.",
-              "author": "martinod"
+              "id": 0,
+              "text": "We hebben de vrachtwagen vanochtend geladen.",
+              "author": ""
             },
             "translation": {
-              "id": 57703,
-              "text": "This battery is charged.",
-              "author": "CK"
+              "id": 0,
+              "text": "We loaded the lorry this morning.",
+              "author": ""
             },
             "span": [
-              17,
-              24
+              36,
+              43
             ],
-            "written": false
+            "written": true
           },
           "duolingo": false
         },
@@ -11370,7 +11370,7 @@
           "infinitive": "betrekken",
           "meaning": "to involve, to implicate",
           "form": "betrokken",
-          "forms": "betrekken · betrokken",
+          "forms": "betrekken · heeft betrokken",
           "level": "B1",
           "frequency": 20,
           "reverse": false,
@@ -11381,20 +11381,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 9463460,
-              "text": "We zijn erbij betrokken.",
-              "author": "Micsmithel"
+              "id": 0,
+              "text": "Ze heeft ons bij het plan betrokken.",
+              "author": ""
             },
             "translation": {
-              "id": 2203037,
-              "text": "We're involved.",
-              "author": "CK"
+              "id": 0,
+              "text": "She involved us in the plan.",
+              "author": ""
             },
             "span": [
-              14,
-              23
+              26,
+              35
             ],
-            "written": false
+            "written": true
           },
           "duolingo": false
         },
@@ -11402,7 +11402,7 @@
           "infinitive": "voldoen",
           "meaning": "to satisfy, to meet",
           "form": "voldaan",
-          "forms": "voldoen · voldaan",
+          "forms": "voldoen · heeft voldaan",
           "level": "B1",
           "frequency": 18,
           "reverse": false,
@@ -11464,7 +11464,7 @@
         },
         {
           "infinitive": "bevinden",
-          "meaning": "to discover, to find",
+          "meaning": "zich bevinden: to be (somewhere)",
           "form": "bevonden",
           "forms": "bevinden · heeft bevonden",
           "level": "B1",
@@ -11530,7 +11530,7 @@
           "infinitive": "verbinden",
           "meaning": "to connect, link up",
           "form": "verbonden",
-          "forms": "verbinden · verbonden",
+          "forms": "verbinden · heeft verbonden",
           "level": "B1",
           "frequency": 13,
           "reverse": false,
@@ -11541,20 +11541,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 12997831,
-              "text": "Alles is met elkaar verbonden.",
-              "author": "MarijnKp"
+              "id": 0,
+              "text": "Ik heb de printer met de computer verbonden.",
+              "author": ""
             },
             "translation": {
-              "id": 4827671,
-              "text": "Everything is connected.",
-              "author": "Hybrid"
+              "id": 0,
+              "text": "I've connected the printer to the computer.",
+              "author": ""
             },
             "span": [
-              20,
-              29
+              34,
+              43
             ],
-            "written": false
+            "written": true
           },
           "duolingo": false
         },
@@ -11850,7 +11850,7 @@
           "infinitive": "onderscheiden",
           "meaning": "to distinguish, to discriminate",
           "form": "onderscheiden",
-          "forms": "onderscheiden · onderscheiden",
+          "forms": "onderscheiden · heeft onderscheiden",
           "level": "B1",
           "frequency": 8,
           "reverse": false,
@@ -11861,20 +11861,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 7684269,
-              "text": "Ik ben kleurenblind. Ik kan rood niet van groen onderscheiden.",
-              "author": "MarijnKp"
+              "id": 0,
+              "text": "Het kind heeft alle kleuren goed onderscheiden.",
+              "author": ""
             },
             "translation": {
-              "id": 1630373,
-              "text": "I'm colorblind. I can't tell red from green.",
-              "author": "caprolix"
+              "id": 0,
+              "text": "The child told all the colours apart correctly.",
+              "author": ""
             },
             "span": [
-              48,
-              61
+              33,
+              46
             ],
-            "written": false
+            "written": true
           },
           "duolingo": false
         },
@@ -11978,7 +11978,7 @@
           "infinitive": "verblijven",
           "meaning": "to stay, to reside (to remain in a particular place)",
           "form": "verbleven",
-          "forms": "verblijven · is verbleven",
+          "forms": "verblijven · heeft/is verbleven",
           "level": "B1",
           "frequency": 6,
           "reverse": false,
@@ -11989,20 +11989,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 0,
-              "text": "Ze zijn een week in Rome verbleven.",
-              "author": ""
+              "id": 13299515,
+              "text": "Ik heb drie weken in New York verbleven.",
+              "author": "PaulP"
             },
             "translation": {
-              "id": 0,
-              "text": "They stayed in Rome for a week.",
-              "author": ""
+              "id": 13297670,
+              "text": "I stayed in New York for three weeks.",
+              "author": "frpzzd"
             },
             "span": [
-              25,
-              34
+              30,
+              39
             ],
-            "written": true
+            "written": false
           },
           "duolingo": false
         },
@@ -12106,7 +12106,7 @@
           "infinitive": "bederven",
           "meaning": "to spoil, to go off, to go bad",
           "form": "bedorven",
-          "forms": "bederven · bedorven",
+          "forms": "bederven · heeft/is bedorven",
           "level": "B1",
           "frequency": 4,
           "reverse": false,
@@ -12138,7 +12138,7 @@
           "infinitive": "krijsen",
           "meaning": "to scream, shriek",
           "form": "gekresen",
-          "forms": "krijsen · heeft gekresen",
+          "forms": "krijsen · heeft gekresen / gekrijst",
           "level": "B1",
           "frequency": 4,
           "reverse": false,
@@ -12552,7 +12552,7 @@
         },
         {
           "infinitive": "verkiezen",
-          "meaning": "to prefer",
+          "meaning": "to prefer; to elect",
           "form": "verkozen",
           "forms": "verkiezen · heeft verkozen",
           "level": "B2",
@@ -16973,18 +16973,18 @@
           ],
           "example": {
             "sentence": {
-              "id": 730158,
-              "text": "Zijn gezicht werd rood.",
-              "author": "martinod"
+              "id": 950827,
+              "text": "Gelukkig werd niemand nat.",
+              "author": "simonbr"
             },
             "translation": {
-              "id": 309153,
-              "text": "Her face turned red.",
+              "id": 240768,
+              "text": "Luckily nobody got wet.",
               "author": "CK"
             },
             "span": [
-              13,
-              17
+              9,
+              13
             ],
             "written": false
           },
@@ -16992,7 +16992,7 @@
         },
         {
           "infinitive": "moeten",
-          "meaning": "to be necessary, to be required",
+          "meaning": "must, to have to",
           "form": "moest",
           "forms": "moeten · moest · moesten",
           "level": "A2",
@@ -17382,7 +17382,7 @@
         },
         {
           "infinitive": "lopen",
-          "meaning": "to run, go fast on one's own legs",
+          "meaning": "to walk; to run (of things)",
           "form": "liep",
           "forms": "lopen · liep · liepen",
           "level": "A2",
@@ -17472,7 +17472,7 @@
         },
         {
           "infinitive": "laten",
-          "meaning": "to leave, to cause to remain in the same position or state",
+          "meaning": "to let, to allow; to leave",
           "form": "liet",
           "forms": "laten · liet · lieten",
           "level": "A2",
@@ -17682,7 +17682,7 @@
         },
         {
           "infinitive": "roepen",
-          "meaning": "to cry, shout",
+          "meaning": "to call, to shout",
           "form": "riep",
           "forms": "roepen · riep · riepen",
           "level": "A2",
@@ -17742,7 +17742,7 @@
         },
         {
           "infinitive": "mogen",
-          "meaning": "to be allowed",
+          "meaning": "may, to be allowed to",
           "form": "mocht",
           "forms": "mogen · mocht · mochten",
           "level": "A2",
@@ -18672,7 +18672,7 @@
         },
         {
           "infinitive": "rijden",
-          "meaning": "to ride",
+          "meaning": "to drive, to ride",
           "form": "reed",
           "forms": "rijden · reed · reden",
           "level": "A2",
@@ -18732,7 +18732,7 @@
         },
         {
           "infinitive": "zetten",
-          "meaning": "to set, to put",
+          "meaning": "to put, to set; to make (coffee, tea)",
           "form": "zette",
           "forms": "zetten · zette · zetten",
           "level": "A2",
@@ -18882,7 +18882,7 @@
         },
         {
           "infinitive": "passen",
-          "meaning": "to fit (have the right size)",
+          "meaning": "to fit; to try on",
           "form": "paste",
           "forms": "passen · paste · pasten",
           "level": "A2",
@@ -19062,7 +19062,7 @@
         },
         {
           "infinitive": "bellen",
-          "meaning": "to ring, like using a bell",
+          "meaning": "to call (on the phone), to ring",
           "form": "belde",
           "forms": "bellen · belde · belden",
           "level": "A2",
@@ -19212,7 +19212,7 @@
         },
         {
           "infinitive": "steken",
-          "meaning": "to prick, sting",
+          "meaning": "to stab, to sting; to put, to stick",
           "form": "stak",
           "forms": "steken · stak · staken",
           "level": "A2",
@@ -19242,7 +19242,7 @@
         },
         {
           "infinitive": "sturen",
-          "meaning": "to steer, guide",
+          "meaning": "to send; to steer",
           "form": "stuurde",
           "forms": "sturen · stuurde · stuurden",
           "level": "A2",
@@ -19332,7 +19332,7 @@
         },
         {
           "infinitive": "stappen",
-          "meaning": "to march",
+          "meaning": "to step, to walk",
           "form": "stapte",
           "forms": "stappen · stapte · stapten",
           "level": "A2",
@@ -19842,7 +19842,7 @@
         },
         {
           "infinitive": "bedenken",
-          "meaning": "to bethink",
+          "meaning": "to think up, to come up with",
           "form": "bedacht",
           "forms": "bedenken · bedacht · bedachten",
           "level": "A2",
@@ -20982,7 +20982,7 @@
         },
         {
           "infinitive": "beschrijven",
-          "meaning": "to write on",
+          "meaning": "to describe",
           "form": "beschreef",
           "forms": "beschrijven · beschreef · beschreven",
           "level": "A2",
@@ -21642,7 +21642,7 @@
         },
         {
           "infinitive": "strijken",
-          "meaning": "to stroke",
+          "meaning": "to iron; to stroke",
           "form": "streek",
           "forms": "strijken · streek · streken",
           "level": "A2",
@@ -21792,7 +21792,7 @@
         },
         {
           "infinitive": "besturen",
-          "meaning": "to steer",
+          "meaning": "to steer, to drive; to run, to govern",
           "form": "bestuurde",
           "forms": "besturen · bestuurde · bestuurden",
           "level": "A2",
@@ -21824,7 +21824,7 @@
           "infinitive": "jagen",
           "meaning": "to hunt",
           "form": "joeg",
-          "forms": "jagen · joeg · joegen",
+          "forms": "jagen · joeg / jaagde · joegen / jaagden",
           "level": "A2",
           "frequency": 13,
           "reverse": true,
@@ -21972,7 +21972,7 @@
         },
         {
           "infinitive": "verlopen",
-          "meaning": "to proceed, to go by",
+          "meaning": "to go, to proceed; to expire",
           "form": "verliep",
           "forms": "verlopen · verliep · verliepen",
           "level": "A2",
@@ -22002,9 +22002,9 @@
         },
         {
           "infinitive": "vrijen",
-          "meaning": "to make love, to have sex",
+          "meaning": "to make out, to make love",
           "form": "vree",
-          "forms": "vrijen · vree · vreeën",
+          "forms": "vrijen · vree / vrijde · vreeën / vrijden",
           "level": "A2",
           "frequency": 12,
           "reverse": true,
@@ -22092,7 +22092,7 @@
         },
         {
           "infinitive": "treden",
-          "meaning": "to tread, step",
+          "meaning": "to step, to tread",
           "form": "trad",
           "forms": "treden · trad · traden",
           "level": "A2",
@@ -22422,7 +22422,7 @@
         },
         {
           "infinitive": "bevallen",
-          "meaning": "to please, satisfy",
+          "meaning": "to give birth; to please",
           "form": "beviel",
           "forms": "bevallen · beviel · bevielen",
           "level": "A2",
@@ -22962,7 +22962,7 @@
         },
         {
           "infinitive": "bevinden",
-          "meaning": "to discover, to find",
+          "meaning": "zich bevinden: to be (somewhere)",
           "form": "bevond",
           "forms": "bevinden · bevond · bevonden",
           "level": "B1",
@@ -23594,7 +23594,7 @@
           "infinitive": "krijsen",
           "meaning": "to scream, shriek",
           "form": "krees",
-          "forms": "krijsen · krees · kresen",
+          "forms": "krijsen · krees / krijste · kresen / krijsten",
           "level": "B1",
           "frequency": 4,
           "reverse": true,
@@ -23982,7 +23982,7 @@
         },
         {
           "infinitive": "verkiezen",
-          "meaning": "to prefer",
+          "meaning": "to prefer; to elect",
           "form": "verkoos",
           "forms": "verkiezen · verkoos · verkozen",
           "level": "B2",
@@ -47267,7 +47267,7 @@
       "separable": [
         {
           "infinitive": "inwonen",
-          "meaning": "to move in",
+          "meaning": "to live in, to lodge (with someone)",
           "form": "inwonen",
           "forms": "ik woon … in · omdat ik inwoon · ingewoond",
           "level": "A1",
@@ -47422,7 +47422,7 @@
         },
         {
           "infinitive": "aflopen",
-          "meaning": "to walk down",
+          "meaning": "to end, to turn out",
           "form": "aflopen",
           "forms": "ik loop … af · omdat ik afloop · afgelopen",
           "level": "A2",
@@ -47670,7 +47670,7 @@
         },
         {
           "infinitive": "opnemen",
-          "meaning": "to pick up, to raise",
+          "meaning": "to pick up (the phone); to record; to take up",
           "form": "opnemen",
           "forms": "ik neem … op · omdat ik opneem · opgenomen",
           "level": "A2",
@@ -47763,7 +47763,7 @@
         },
         {
           "infinitive": "meemaken",
-          "meaning": "to participate in, attend",
+          "meaning": "to experience, to go through",
           "form": "meemaken",
           "forms": "ik maak … mee · omdat ik meemaak · meegemaakt",
           "level": "A2",
@@ -47794,7 +47794,7 @@
         },
         {
           "infinitive": "omgaan",
-          "meaning": "to go around",
+          "meaning": "omgaan met: to deal with; to go around",
           "form": "omgaan",
           "forms": "ik ga … om · omdat ik omga · omgegaan",
           "level": "A2",
@@ -48073,7 +48073,7 @@
         },
         {
           "infinitive": "aanlopen",
-          "meaning": "to encounter, meet",
+          "meaning": "to drop by, to call in",
           "form": "aanlopen",
           "forms": "ik loop … aan · omdat ik aanloop · aangelopen",
           "level": "A2",
@@ -48197,7 +48197,7 @@
         },
         {
           "infinitive": "uitzien",
-          "meaning": "to look forward to",
+          "meaning": "to look (have a look); uitzien naar: to look forward to",
           "form": "uitzien",
           "forms": "ik zie … uit · omdat ik uitzie · uitgezien",
           "level": "A2",
@@ -48445,7 +48445,7 @@
         },
         {
           "infinitive": "aannemen",
-          "meaning": "to take",
+          "meaning": "to accept, to take on; to assume",
           "form": "aannemen",
           "forms": "ik neem … aan · omdat ik aanneem · aangenomen",
           "level": "A2",
@@ -48507,7 +48507,7 @@
         },
         {
           "infinitive": "uitgeven",
-          "meaning": "to spend",
+          "meaning": "to spend; to publish",
           "form": "uitgeven",
           "forms": "ik geef … uit · omdat ik uitgeef · uitgegeven",
           "level": "A2",
@@ -48724,7 +48724,7 @@
         },
         {
           "infinitive": "aanpakken",
-          "meaning": "to take, to hold, to take over (when something is handed over)",
+          "meaning": "to tackle, to deal with",
           "form": "aanpakken",
           "forms": "ik pak … aan · omdat ik aanpak · aangepakt",
           "level": "A2",
@@ -48848,7 +48848,7 @@
         },
         {
           "infinitive": "oplossen",
-          "meaning": "to dissolve",
+          "meaning": "to solve; to dissolve",
           "form": "oplossen",
           "forms": "ik los … op · omdat ik oplos · opgelost",
           "level": "A2",
@@ -49065,7 +49065,7 @@
         },
         {
           "infinitive": "uitmaken",
-          "meaning": "to break up a relationship",
+          "meaning": "to matter (het maakt niet uit); to break up",
           "form": "uitmaken",
           "forms": "ik maak … uit · omdat ik uitmaak · uitgemaakt",
           "level": "A2",
@@ -49127,7 +49127,7 @@
         },
         {
           "infinitive": "innemen",
-          "meaning": "to take, swallow (a medicine, (dated also) food and drink)",
+          "meaning": "to take (medicine); to take in",
           "form": "innemen",
           "forms": "ik neem … in · omdat ik inneem · ingenomen",
           "level": "A2",
@@ -49251,7 +49251,7 @@
         },
         {
           "infinitive": "uitkomen",
-          "meaning": "to be able to figure out or find a solution for",
+          "meaning": "to come out; to work out, to suit",
           "form": "uitkomen",
           "forms": "ik kom … uit · omdat ik uitkom · uitgekomen",
           "level": "A2",
@@ -49313,7 +49313,7 @@
         },
         {
           "infinitive": "ophalen",
-          "meaning": "to haul up, to raise",
+          "meaning": "to pick up, to collect",
           "form": "ophalen",
           "forms": "ik haal … op · omdat ik ophaal · opgehaald",
           "level": "A2",
@@ -49344,7 +49344,7 @@
         },
         {
           "infinitive": "opruimen",
-          "meaning": "to clean (something) up,",
+          "meaning": "to tidy up, to clear away",
           "form": "opruimen",
           "forms": "ik ruim … op · omdat ik opruim · opgeruimd",
           "level": "A2",
@@ -49716,7 +49716,7 @@
         },
         {
           "infinitive": "opmaken",
-          "meaning": "to use up (e.g. money) or eat up (all that's left to eat)",
+          "meaning": "to use up; to make (a bed); to make up",
           "form": "opmaken",
           "forms": "ik maak … op · omdat ik opmaak · opgemaakt",
           "level": "A2",
@@ -49871,7 +49871,7 @@
         },
         {
           "infinitive": "aanmelden",
-          "meaning": "to apply, to announce",
+          "meaning": "to sign up, to register",
           "form": "aanmelden",
           "forms": "ik meld … aan · omdat ik aanmeld · aangemeld",
           "level": "A2",
@@ -49995,7 +49995,7 @@
         },
         {
           "infinitive": "afwassen",
-          "meaning": "to wash off",
+          "meaning": "to do the dishes, to wash up",
           "form": "afwassen",
           "forms": "ik was … af · omdat ik afwas · afgewassen",
           "level": "A2",
@@ -50119,7 +50119,7 @@
         },
         {
           "infinitive": "overgaan",
-          "meaning": "to turn into",
+          "meaning": "to pass, to wear off; overgaan in: to turn into",
           "form": "overgaan",
           "forms": "ik ga … over · omdat ik overga · overgegaan",
           "level": "A2",
@@ -50212,7 +50212,7 @@
         },
         {
           "infinitive": "uithalen",
-          "meaning": "to lash out, strike out",
+          "meaning": "to take out; to get up to (mischief)",
           "form": "uithalen",
           "forms": "ik haal … uit · omdat ik uithaal · uitgehaald",
           "level": "A2",
@@ -50243,7 +50243,7 @@
         },
         {
           "infinitive": "uitlopen",
-          "meaning": "to walk out",
+          "meaning": "to run out; to overrun",
           "form": "uitlopen",
           "forms": "ik loop … uit · omdat ik uitloop · uitgelopen",
           "level": "A2",
@@ -50336,7 +50336,7 @@
         },
         {
           "infinitive": "inhalen",
-          "meaning": "to fetch, bring in(side); harvest",
+          "meaning": "to catch up with, to overtake; to make up for",
           "form": "inhalen",
           "forms": "ik haal … in · omdat ik inhaal · ingehaald",
           "level": "A2",
@@ -50677,7 +50677,7 @@
         },
         {
           "infinitive": "aangaan",
-          "meaning": "to be a concern to, to concern",
+          "meaning": "to concern; to turn on (of a device)",
           "form": "aangaan",
           "forms": "ik ga … aan · omdat ik aanga · aangegaan",
           "level": "A2",
@@ -50739,7 +50739,7 @@
         },
         {
           "infinitive": "aanzien",
-          "meaning": "to watch, to view",
+          "meaning": "to look at; aanzien voor: to mistake for",
           "form": "aanzien",
           "forms": "ik zie … aan · omdat ik aanzie · aangezien",
           "level": "A2",
@@ -50863,7 +50863,7 @@
         },
         {
           "infinitive": "afslaan",
-          "meaning": "to decline, to reject",
+          "meaning": "to turn (left or right); to turn down",
           "form": "afslaan",
           "forms": "ik sla … af · omdat ik afsla · afgeslagen",
           "level": "A2",
@@ -50894,7 +50894,7 @@
         },
         {
           "infinitive": "doorvertellen",
-          "meaning": "to continue telling (a story)",
+          "meaning": "to pass on (to others)",
           "form": "doorvertellen",
           "forms": "ik vertel … door · omdat ik doorvertel · doorverteld",
           "level": "A2",
@@ -51235,7 +51235,7 @@
         },
         {
           "infinitive": "hardlopen",
-          "meaning": "to run fast, race on foot",
+          "meaning": "to run (as a sport), to jog",
           "form": "hardlopen",
           "forms": "ik loop … hard · omdat ik hardloop · hardgelopen",
           "level": "A2",
@@ -51390,7 +51390,7 @@
         },
         {
           "infinitive": "opgaan",
-          "meaning": "to go up, ascend",
+          "meaning": "to go up; to be used up",
           "form": "opgaan",
           "forms": "ik ga … op · omdat ik opga · opgegaan",
           "level": "A2",
@@ -51514,7 +51514,7 @@
         },
         {
           "infinitive": "tegenspreken",
-          "meaning": "to talk back, to sass",
+          "meaning": "to contradict, to talk back",
           "form": "tegenspreken",
           "forms": "ik spreek … tegen · omdat ik tegenspreek · tegengesproken",
           "level": "A2",
@@ -51855,7 +51855,7 @@
         },
         {
           "infinitive": "loslopen",
-          "meaning": "to walk without support",
+          "meaning": "to run loose; het loopt wel los: it'll be fine",
           "form": "loslopen",
           "forms": "ik loop … los · omdat ik losloop · losgelopen",
           "level": "A2",
@@ -52106,40 +52106,6 @@
     "adjective-spelling": {
       "adjectives": [
         {
-          "key": "adjective/heel",
-          "title": "heel",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "hele"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "heler"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "heelst"
-              ]
-            ]
-          ],
-          "spoken": "heel, hele, heler, heelst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
           "key": "adjective/groot",
           "title": "groot",
           "header": "Adjective forms",
@@ -52234,40 +52200,6 @@
             ]
           ],
           "spoken": "lang, lange, langer, langst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/echt",
-          "title": "echt",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "echte"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "echter"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "echtst"
-              ]
-            ]
-          ],
-          "spoken": "echt, echte, echter, echtst.",
           "rules": [
             "adjective-spelling",
             "comparatives",
@@ -52718,40 +52650,6 @@
           "letters": []
         },
         {
-          "key": "adjective/nodig",
-          "title": "nodig",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "nodige"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "nodiger"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "nodigst"
-              ]
-            ]
-          ],
-          "spoken": "nodig, nodige, nodiger, nodigst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
           "key": "adjective/blij",
           "title": "blij",
           "header": "Adjective forms",
@@ -52990,40 +52888,6 @@
           "letters": []
         },
         {
-          "key": "adjective/moe",
-          "title": "moe",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "moeë"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "moeër"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "moest"
-              ]
-            ]
-          ],
-          "spoken": "moe, moeë, moeër, moest.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
           "key": "adjective/moeilijk",
           "title": "moeilijk",
           "header": "Adjective forms",
@@ -53186,40 +53050,6 @@
             ]
           ],
           "spoken": "fijn, fijne, fijner, fijnst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/klaar",
-          "title": "klaar",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "klare"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "klaarder"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "klaarst"
-              ]
-            ]
-          ],
-          "spoken": "klaar, klare, klaarder, klaarst.",
           "rules": [
             "adjective-spelling",
             "comparatives",
@@ -54078,40 +53908,6 @@
           "letters": []
         },
         {
-          "key": "adjective/dood",
-          "title": "dood",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "dode"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "doder"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "doodst"
-              ]
-            ]
-          ],
-          "spoken": "dood, dode, doder, doodst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
           "key": "adjective/hoog",
           "title": "hoog",
           "header": "Adjective forms",
@@ -54520,40 +54316,6 @@
           "letters": []
         },
         {
-          "key": "adjective/officieel",
-          "title": "officieel",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "officiële"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "officiëler"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "officieelst"
-              ]
-            ]
-          ],
-          "spoken": "officieel, officiële, officiëler, officieelst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
           "key": "adjective/vlug",
           "title": "vlug",
           "header": "Adjective forms",
@@ -54656,40 +54418,6 @@
           "letters": []
         },
         {
-          "key": "adjective/openbaar",
-          "title": "openbaar",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "openbare"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "openbaarder"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "openbaarst"
-              ]
-            ]
-          ],
-          "spoken": "openbaar, openbare, openbaarder, openbaarst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
           "key": "adjective/algemeen",
           "title": "algemeen",
           "header": "Adjective forms",
@@ -54716,74 +54444,6 @@
             ]
           ],
           "spoken": "algemeen, algemene, algemener, algemeenst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/dichtbij",
-          "title": "dichtbij",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "dichtbije"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "dichterbij"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "dichtstbij"
-              ]
-            ]
-          ],
-          "spoken": "dichtbij, dichtbije, dichterbij, dichtstbij.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/internationaal",
-          "title": "internationaal",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "internationale"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "internationaler"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "internationaalst"
-              ]
-            ]
-          ],
-          "spoken": "internationaal, internationale, internationaler, internationaalst.",
           "rules": [
             "adjective-spelling",
             "comparatives",
@@ -55132,40 +54792,6 @@
           "letters": []
         },
         {
-          "key": "adjective/middelbaar",
-          "title": "middelbaar",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "middelbare"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "middelbaarder"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "middelbaarst"
-              ]
-            ]
-          ],
-          "spoken": "middelbaar, middelbare, middelbaarder, middelbaarst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
           "key": "adjective/zwak",
           "title": "zwak",
           "header": "Adjective forms",
@@ -55302,40 +54928,6 @@
           "letters": []
         },
         {
-          "key": "adjective/kapot",
-          "title": "kapot",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "kapotte"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "kapotter"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "kapotst"
-              ]
-            ]
-          ],
-          "spoken": "kapot, kapotte, kapotter, kapotst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
           "key": "adjective/strak",
           "title": "strak",
           "header": "Adjective forms",
@@ -55362,40 +54954,6 @@
             ]
           ],
           "spoken": "strak, strakke, strakker, strakst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/absoluut",
-          "title": "absoluut",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "absolute"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "absoluter"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "absoluutst"
-              ]
-            ]
-          ],
-          "spoken": "absoluut, absolute, absoluter, absoluutst.",
           "rules": [
             "adjective-spelling",
             "comparatives",
@@ -55506,40 +55064,6 @@
           "letters": []
         },
         {
-          "key": "adjective/maximaal",
-          "title": "maximaal",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "maximale"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "maximaler"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "maximaalst"
-              ]
-            ]
-          ],
-          "spoken": "maximaal, maximale, maximaler, maximaalst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
           "key": "adjective/traditioneel",
           "title": "traditioneel",
           "header": "Adjective forms",
@@ -55600,74 +55124,6 @@
             ]
           ],
           "spoken": "lokaal, lokale, lokaler, lokaalst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/minimaal",
-          "title": "minimaal",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "minimale"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "minimaler"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "minimaalst"
-              ]
-            ]
-          ],
-          "spoken": "minimaal, minimale, minimaler, minimaalst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/nationaal",
-          "title": "nationaal",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "nationale"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "nationaler"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "nationaalst"
-              ]
-            ]
-          ],
-          "spoken": "nationaal, nationale, nationaler, nationaalst.",
           "rules": [
             "adjective-spelling",
             "comparatives",
@@ -56050,40 +55506,6 @@
           "letters": []
         },
         {
-          "key": "adjective/illegaal",
-          "title": "illegaal",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "illegale"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "illegaler"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "illegaalst"
-              ]
-            ]
-          ],
-          "spoken": "illegaal, illegale, illegaler, illegaalst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
           "key": "adjective/smal",
           "title": "smal",
           "header": "Adjective forms",
@@ -56246,40 +55668,6 @@
             ]
           ],
           "spoken": "tof, toffe, toffer, tofst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/guur",
-          "title": "guur",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "gure"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "guurder"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "guurst"
-              ]
-            ]
-          ],
-          "spoken": "guur, gure, guurder, guurst.",
           "rules": [
             "adjective-spelling",
             "comparatives",
@@ -56458,40 +55846,6 @@
           "letters": []
         },
         {
-          "key": "adjective/inclusief",
-          "title": "inclusief",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "inclusieve"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "inclusiever"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "inclusiefst"
-              ]
-            ]
-          ],
-          "spoken": "inclusief, inclusieve, inclusiever, inclusiefst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
           "key": "adjective/zuur",
           "title": "zuur",
           "header": "Adjective forms",
@@ -56518,380 +55872,6 @@
             ]
           ],
           "spoken": "zuur, zure, zuurder, zuurst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/straf",
-          "title": "straf",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "straffe"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "straffer"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "strafst"
-              ]
-            ]
-          ],
-          "spoken": "straf, straffe, straffer, strafst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/zat",
-          "title": "zat",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "zatte"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "zatter"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "zatst"
-              ]
-            ]
-          ],
-          "spoken": "zat, zatte, zatter, zatst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/gaar",
-          "title": "gaar",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "gare"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "gaarder"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "gaarst"
-              ]
-            ]
-          ],
-          "spoken": "gaar, gare, gaarder, gaarst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/kil",
-          "title": "kil",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "kille"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "killer"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "kilst"
-              ]
-            ]
-          ],
-          "spoken": "kil, kille, killer, kilst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/lam",
-          "title": "lam",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "lamme"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "lammer"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "lamst"
-              ]
-            ]
-          ],
-          "spoken": "lam, lamme, lammer, lamst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/mal",
-          "title": "mal",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "malle"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "maller"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "malst"
-              ]
-            ]
-          ],
-          "spoken": "mal, malle, maller, malst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/raak",
-          "title": "raak",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "rake"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "raker"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "raakst"
-              ]
-            ]
-          ],
-          "spoken": "raak, rake, raker, raakst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/schor",
-          "title": "schor",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "schorre"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "schorder"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "schorst"
-              ]
-            ]
-          ],
-          "spoken": "schor, schorre, schorder, schorst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/vuurrood",
-          "title": "vuurrood",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "vuurrode"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "vuurroder"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "vuurroodst"
-              ]
-            ]
-          ],
-          "spoken": "vuurrood, vuurrode, vuurroder, vuurroodst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/beeldschoon",
-          "title": "beeldschoon",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "beeldschone"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "beeldschoner"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "beeldschoonst"
-              ]
-            ]
-          ],
-          "spoken": "beeldschoon, beeldschone, beeldschoner, beeldschoonst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/onzichtbaar",
-          "title": "onzichtbaar",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "onzichtbare"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "onzichtbaarder"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "onzichtbaarst"
-              ]
-            ]
-          ],
-          "spoken": "onzichtbaar, onzichtbare, onzichtbaarder, onzichtbaarst.",
           "rules": [
             "adjective-spelling",
             "comparatives",

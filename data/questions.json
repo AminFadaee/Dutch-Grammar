@@ -115541,31 +115541,31 @@
         },
         {
           "sentence": {
-            "id": 730158,
-            "text": "Zijn gezicht werd rood.",
+            "id": 741289,
+            "text": "De kamer was warm.",
             "author": "martinod"
           },
           "translation": {
-            "id": 309153,
-            "text": "Her face turned red.",
+            "id": 319577,
+            "text": "The room was warm.",
             "author": "CK"
           },
-          "question": "Zijn gezicht werd ___.",
+          "question": "De kamer was ___.",
           "span": [
-            18,
-            21
+            13,
+            16
           ],
           "accept": [
-            "rood"
+            "warm"
           ],
-          "group": "rood",
+          "group": "warm",
           "options": [
-            "rood",
-            "rode"
+            "warm",
+            "warme"
           ],
           "words": [],
           "facts": {
-            "adjective": "rood",
+            "adjective": "warm",
             "pattern": "after the verb"
           }
         },
@@ -115601,31 +115601,31 @@
         },
         {
           "sentence": {
-            "id": 741289,
-            "text": "De kamer was warm.",
+            "id": 745104,
+            "text": "Er is geen fout.",
             "author": "martinod"
           },
           "translation": {
-            "id": 319577,
-            "text": "The room was warm.",
+            "id": 525684,
+            "text": "There's no mistake.",
             "author": "CK"
           },
-          "question": "De kamer was ___.",
+          "question": "Er is geen ___.",
           "span": [
-            13,
-            16
+            11,
+            14
           ],
           "accept": [
-            "warm"
+            "fout"
           ],
-          "group": "warm",
+          "group": "fout",
           "options": [
-            "warm",
-            "warme"
+            "fout",
+            "foute"
           ],
           "words": [],
           "facts": {
-            "adjective": "warm",
+            "adjective": "fout",
             "pattern": "after the verb"
           }
         },
@@ -115661,31 +115661,31 @@
         },
         {
           "sentence": {
-            "id": 745104,
-            "text": "Er is geen fout.",
+            "id": 752819,
+            "text": "Mijn temperatuur is normaal.",
             "author": "martinod"
           },
           "translation": {
-            "id": 525684,
-            "text": "There's no mistake.",
+            "id": 320167,
+            "text": "My temperature is normal.",
             "author": "CK"
           },
-          "question": "Er is geen ___.",
+          "question": "Mijn temperatuur is ___.",
           "span": [
-            11,
-            14
+            20,
+            23
           ],
           "accept": [
-            "fout"
+            "normaal"
           ],
-          "group": "fout",
+          "group": "normaal",
           "options": [
-            "fout",
-            "foute"
+            "normale",
+            "normaal"
           ],
           "words": [],
           "facts": {
-            "adjective": "fout",
+            "adjective": "normaal",
             "pattern": "after the verb"
           }
         },
@@ -115721,31 +115721,31 @@
         },
         {
           "sentence": {
-            "id": 752819,
-            "text": "Mijn temperatuur is normaal.",
+            "id": 767626,
+            "text": "Wat is er nieuw?",
             "author": "martinod"
           },
           "translation": {
-            "id": 320167,
-            "text": "My temperature is normal.",
+            "id": 25029,
+            "text": "What's new?",
             "author": "CK"
           },
-          "question": "Mijn temperatuur is ___.",
+          "question": "Wat is er ___?",
           "span": [
-            20,
-            23
+            10,
+            13
           ],
           "accept": [
-            "normaal"
+            "nieuw"
           ],
-          "group": "normaal",
+          "group": "nieuw",
           "options": [
-            "normale",
-            "normaal"
+            "nieuw",
+            "nieuwe"
           ],
           "words": [],
           "facts": {
-            "adjective": "normaal",
+            "adjective": "nieuw",
             "pattern": "after the verb"
           }
         },
@@ -115781,31 +115781,31 @@
         },
         {
           "sentence": {
-            "id": 767626,
-            "text": "Wat is er nieuw?",
+            "id": 774614,
+            "text": "Deze kamer is rustig.",
             "author": "martinod"
           },
           "translation": {
-            "id": 25029,
-            "text": "What's new?",
-            "author": "CK"
+            "id": 391397,
+            "text": "This room is quiet.",
+            "author": "Sushiman"
           },
-          "question": "Wat is er ___?",
+          "question": "Deze kamer is ___.",
           "span": [
-            10,
-            13
+            14,
+            17
           ],
           "accept": [
-            "nieuw"
+            "rustig"
           ],
-          "group": "nieuw",
+          "group": "rustig",
           "options": [
-            "nieuw",
-            "nieuwe"
+            "rustige",
+            "rustig"
           ],
           "words": [],
           "facts": {
-            "adjective": "nieuw",
+            "adjective": "rustig",
             "pattern": "after the verb"
           }
         },
@@ -115841,31 +115841,31 @@
         },
         {
           "sentence": {
-            "id": 774614,
-            "text": "Deze kamer is rustig.",
-            "author": "martinod"
+            "id": 781386,
+            "text": "Deze tafel is schoon.",
+            "author": "slavneui"
           },
           "translation": {
-            "id": 391397,
-            "text": "This room is quiet.",
-            "author": "Sushiman"
+            "id": 431039,
+            "text": "This table is clean.",
+            "author": "CM"
           },
-          "question": "Deze kamer is ___.",
+          "question": "Deze tafel is ___.",
           "span": [
             14,
             17
           ],
           "accept": [
-            "rustig"
+            "schoon"
           ],
-          "group": "rustig",
+          "group": "schoon",
           "options": [
-            "rustige",
-            "rustig"
+            "schone",
+            "schoon"
           ],
           "words": [],
           "facts": {
-            "adjective": "rustig",
+            "adjective": "schoon",
             "pattern": "after the verb"
           }
         },
@@ -115901,14 +115901,14 @@
         },
         {
           "sentence": {
-            "id": 781386,
-            "text": "Deze tafel is schoon.",
-            "author": "slavneui"
+            "id": 782425,
+            "text": "Deze tafel is zwaar.",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 431039,
-            "text": "This table is clean.",
-            "author": "CM"
+            "id": 464216,
+            "text": "This table is heavy.",
+            "author": "lukaszpp"
           },
           "question": "Deze tafel is ___.",
           "span": [
@@ -115916,16 +115916,16 @@
             17
           ],
           "accept": [
-            "schoon"
+            "zwaar"
           ],
-          "group": "schoon",
+          "group": "zwaar",
           "options": [
-            "schone",
-            "schoon"
+            "zwaar",
+            "zware"
           ],
           "words": [],
           "facts": {
-            "adjective": "schoon",
+            "adjective": "zwaar",
             "pattern": "after the verb"
           }
         },
@@ -115961,31 +115961,31 @@
         },
         {
           "sentence": {
-            "id": 782425,
-            "text": "Deze tafel is zwaar.",
-            "author": "Citrine"
+            "id": 783998,
+            "text": "Dat boek is klein.",
+            "author": "martinod"
           },
           "translation": {
-            "id": 464216,
-            "text": "This table is heavy.",
-            "author": "lukaszpp"
+            "id": 56916,
+            "text": "This book is small.",
+            "author": "CK"
           },
-          "question": "Deze tafel is ___.",
+          "question": "Dat boek is ___.",
           "span": [
-            14,
-            17
+            12,
+            15
           ],
           "accept": [
-            "zwaar"
+            "klein"
           ],
-          "group": "zwaar",
+          "group": "klein",
           "options": [
-            "zwaar",
-            "zware"
+            "klein",
+            "kleine"
           ],
           "words": [],
           "facts": {
-            "adjective": "zwaar",
+            "adjective": "klein",
             "pattern": "after the verb"
           }
         },
@@ -116021,31 +116021,31 @@
         },
         {
           "sentence": {
-            "id": 783998,
-            "text": "Dat boek is klein.",
+            "id": 787560,
+            "text": "Ik ben daarvoor verantwoordelijk.",
             "author": "martinod"
           },
           "translation": {
-            "id": 56916,
-            "text": "This book is small.",
-            "author": "CK"
+            "id": 453291,
+            "text": "The responsibility is mine.",
+            "author": "blay_paul"
           },
-          "question": "Dat boek is ___.",
+          "question": "Ik ben daarvoor ___.",
           "span": [
-            12,
-            15
+            16,
+            19
           ],
           "accept": [
-            "klein"
+            "verantwoordelijk"
           ],
-          "group": "klein",
+          "group": "verantwoordelijk",
           "options": [
-            "klein",
-            "kleine"
+            "verantwoordelijke",
+            "verantwoordelijk"
           ],
           "words": [],
           "facts": {
-            "adjective": "klein",
+            "adjective": "verantwoordelijk",
             "pattern": "after the verb"
           }
         },
@@ -116081,31 +116081,31 @@
         },
         {
           "sentence": {
-            "id": 787560,
-            "text": "Ik ben daarvoor verantwoordelijk.",
-            "author": "martinod"
+            "id": 825455,
+            "text": "Ik ben graag alleen.",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 453291,
-            "text": "The responsibility is mine.",
-            "author": "blay_paul"
+            "id": 256057,
+            "text": "I like being alone.",
+            "author": "CK"
           },
-          "question": "Ik ben daarvoor ___.",
+          "question": "Ik ben graag ___.",
           "span": [
-            16,
-            19
+            13,
+            16
           ],
           "accept": [
-            "verantwoordelijk"
+            "alleen"
           ],
-          "group": "verantwoordelijk",
+          "group": "alleen",
           "options": [
-            "verantwoordelijke",
-            "verantwoordelijk"
+            "alleen",
+            "allene"
           ],
           "words": [],
           "facts": {
-            "adjective": "verantwoordelijk",
+            "adjective": "alleen",
             "pattern": "after the verb"
           }
         },
@@ -116141,31 +116141,31 @@
         },
         {
           "sentence": {
-            "id": 825455,
-            "text": "Ik ben graag alleen.",
-            "author": "Citrine"
+            "id": 941675,
+            "text": "Dat is heel romantisch!",
+            "author": "martinod"
           },
           "translation": {
-            "id": 256057,
-            "text": "I like being alone.",
-            "author": "CK"
+            "id": 359445,
+            "text": "It's very romantic!",
+            "author": "alberto"
           },
-          "question": "Ik ben graag ___.",
+          "question": "Dat is heel ___!",
           "span": [
-            13,
-            16
+            12,
+            15
           ],
           "accept": [
-            "alleen"
+            "romantisch"
           ],
-          "group": "alleen",
+          "group": "romantisch",
           "options": [
-            "alleen",
-            "allene"
+            "romantische",
+            "romantisch"
           ],
           "words": [],
           "facts": {
-            "adjective": "alleen",
+            "adjective": "romantisch",
             "pattern": "after the verb"
           }
         },
@@ -116201,31 +116201,31 @@
         },
         {
           "sentence": {
-            "id": 941675,
-            "text": "Dat is heel romantisch!",
-            "author": "martinod"
+            "id": 950827,
+            "text": "Gelukkig werd niemand nat.",
+            "author": "simonbr"
           },
           "translation": {
-            "id": 359445,
-            "text": "It's very romantic!",
-            "author": "alberto"
+            "id": 240768,
+            "text": "Luckily nobody got wet.",
+            "author": "CK"
           },
-          "question": "Dat is heel ___!",
+          "question": "Gelukkig werd niemand ___.",
           "span": [
-            12,
-            15
+            22,
+            25
           ],
           "accept": [
-            "romantisch"
+            "nat"
           ],
-          "group": "romantisch",
+          "group": "nat",
           "options": [
-            "romantische",
-            "romantisch"
+            "natte",
+            "nat"
           ],
           "words": [],
           "facts": {
-            "adjective": "romantisch",
+            "adjective": "nat",
             "pattern": "after the verb"
           }
         },
@@ -116261,31 +116261,31 @@
         },
         {
           "sentence": {
-            "id": 950827,
-            "text": "Gelukkig werd niemand nat.",
-            "author": "simonbr"
+            "id": 1083998,
+            "text": "Deze bes is lekker.",
+            "author": "martinod"
           },
           "translation": {
-            "id": 240768,
-            "text": "Luckily nobody got wet.",
-            "author": "CK"
+            "id": 8553770,
+            "text": "This berry's tasty.",
+            "author": "sundown"
           },
-          "question": "Gelukkig werd niemand ___.",
+          "question": "Deze bes is ___.",
           "span": [
-            22,
-            25
+            12,
+            15
           ],
           "accept": [
-            "nat"
+            "lekker"
           ],
-          "group": "nat",
+          "group": "lekker",
           "options": [
-            "natte",
-            "nat"
+            "lekker",
+            "lekkere"
           ],
           "words": [],
           "facts": {
-            "adjective": "nat",
+            "adjective": "lekker",
             "pattern": "after the verb"
           }
         },
@@ -116321,31 +116321,31 @@
         },
         {
           "sentence": {
-            "id": 1083998,
-            "text": "Deze bes is lekker.",
-            "author": "martinod"
+            "id": 1110998,
+            "text": "Mijn oom is boos.",
+            "author": "megamanenm"
           },
           "translation": {
-            "id": 8553770,
-            "text": "This berry's tasty.",
-            "author": "sundown"
+            "id": 1003043,
+            "text": "My uncle is angry.",
+            "author": "Shishir"
           },
-          "question": "Deze bes is ___.",
+          "question": "Mijn oom is ___.",
           "span": [
             12,
             15
           ],
           "accept": [
-            "lekker"
+            "boos"
           ],
-          "group": "lekker",
+          "group": "boos",
           "options": [
-            "lekker",
-            "lekkere"
+            "boos",
+            "boze"
           ],
           "words": [],
           "facts": {
-            "adjective": "lekker",
+            "adjective": "boos",
             "pattern": "after the verb"
           }
         },
@@ -116381,31 +116381,31 @@
         },
         {
           "sentence": {
-            "id": 1110998,
-            "text": "Mijn oom is boos.",
+            "id": 1133942,
+            "text": "De koffie is bitter.",
             "author": "megamanenm"
           },
           "translation": {
-            "id": 1003043,
-            "text": "My uncle is angry.",
-            "author": "Shishir"
+            "id": 1133803,
+            "text": "The coffee is bitter.",
+            "author": "Eldad"
           },
-          "question": "Mijn oom is ___.",
+          "question": "De koffie is ___.",
           "span": [
-            12,
-            15
+            13,
+            16
           ],
           "accept": [
-            "boos"
+            "bitter"
           ],
-          "group": "boos",
+          "group": "bitter",
           "options": [
-            "boos",
-            "boze"
+            "bitter",
+            "bittere"
           ],
           "words": [],
           "facts": {
-            "adjective": "boos",
+            "adjective": "bitter",
             "pattern": "after the verb"
           }
         },
@@ -116441,31 +116441,31 @@
         },
         {
           "sentence": {
-            "id": 1133942,
-            "text": "De koffie is bitter.",
-            "author": "megamanenm"
+            "id": 1305166,
+            "text": "Vandaag ben ik jarig.",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 1133803,
-            "text": "The coffee is bitter.",
-            "author": "Eldad"
+            "id": 985108,
+            "text": "Today is my birthday.",
+            "author": "riccioberto"
           },
-          "question": "De koffie is ___.",
+          "question": "Vandaag ben ik ___.",
           "span": [
-            13,
-            16
+            15,
+            18
           ],
           "accept": [
-            "bitter"
+            "jarig"
           ],
-          "group": "bitter",
+          "group": "jarig",
           "options": [
-            "bitter",
-            "bittere"
+            "jarige",
+            "jarig"
           ],
           "words": [],
           "facts": {
-            "adjective": "bitter",
+            "adjective": "jarig",
             "pattern": "after the verb"
           }
         },
@@ -116501,31 +116501,31 @@
         },
         {
           "sentence": {
-            "id": 1305166,
-            "text": "Vandaag ben ik jarig.",
+            "id": 1348937,
+            "text": "De kat is zwart.",
             "author": "Citrine"
           },
           "translation": {
-            "id": 985108,
-            "text": "Today is my birthday.",
-            "author": "riccioberto"
+            "id": 1107280,
+            "text": "The cat is black.",
+            "author": "CK"
           },
-          "question": "Vandaag ben ik ___.",
+          "question": "De kat is ___.",
           "span": [
-            15,
-            18
+            10,
+            13
           ],
           "accept": [
-            "jarig"
+            "zwart"
           ],
-          "group": "jarig",
+          "group": "zwart",
           "options": [
-            "jarige",
-            "jarig"
+            "zwart",
+            "zwarte"
           ],
           "words": [],
           "facts": {
-            "adjective": "jarig",
+            "adjective": "zwart",
             "pattern": "after the verb"
           }
         },
@@ -116561,31 +116561,31 @@
         },
         {
           "sentence": {
-            "id": 1348937,
-            "text": "De kat is zwart.",
+            "id": 1474051,
+            "text": "Die kat is bruin.",
             "author": "Citrine"
           },
           "translation": {
-            "id": 1107280,
-            "text": "The cat is black.",
-            "author": "CK"
+            "id": 982233,
+            "text": "That cat is brown.",
+            "author": "Arraroak"
           },
-          "question": "De kat is ___.",
+          "question": "Die kat is ___.",
           "span": [
-            10,
-            13
+            11,
+            14
           ],
           "accept": [
-            "zwart"
+            "bruin"
           ],
-          "group": "zwart",
+          "group": "bruin",
           "options": [
-            "zwart",
-            "zwarte"
+            "bruin",
+            "bruine"
           ],
           "words": [],
           "facts": {
-            "adjective": "zwart",
+            "adjective": "bruin",
             "pattern": "after the verb"
           }
         },
@@ -116621,31 +116621,31 @@
         },
         {
           "sentence": {
-            "id": 1474051,
-            "text": "Die kat is bruin.",
-            "author": "Citrine"
+            "id": 1474939,
+            "text": "De olifant is grijs.",
+            "author": "pimmhogeling"
           },
           "translation": {
-            "id": 982233,
-            "text": "That cat is brown.",
-            "author": "Arraroak"
+            "id": 819042,
+            "text": "The elephant is grey.",
+            "author": "sundown"
           },
-          "question": "Die kat is ___.",
+          "question": "De olifant is ___.",
           "span": [
-            11,
-            14
+            14,
+            17
           ],
           "accept": [
-            "bruin"
+            "grijs"
           ],
-          "group": "bruin",
+          "group": "grijs",
           "options": [
-            "bruin",
-            "bruine"
+            "grijze",
+            "grijs"
           ],
           "words": [],
           "facts": {
-            "adjective": "bruin",
+            "adjective": "grijs",
             "pattern": "after the verb"
           }
         },
@@ -116681,31 +116681,31 @@
         },
         {
           "sentence": {
-            "id": 1474939,
-            "text": "De olifant is grijs.",
-            "author": "pimmhogeling"
+            "id": 1477619,
+            "text": "Het is heel donker.",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 819042,
-            "text": "The elephant is grey.",
-            "author": "sundown"
+            "id": 1476581,
+            "text": "It's very dark.",
+            "author": "Spamster"
           },
-          "question": "De olifant is ___.",
+          "question": "Het is heel ___.",
           "span": [
-            14,
-            17
+            12,
+            15
           ],
           "accept": [
-            "grijs"
+            "donker"
           ],
-          "group": "grijs",
+          "group": "donker",
           "options": [
-            "grijze",
-            "grijs"
+            "donkere",
+            "donker"
           ],
           "words": [],
           "facts": {
-            "adjective": "grijs",
+            "adjective": "donker",
             "pattern": "after the verb"
           }
         },
@@ -116741,31 +116741,31 @@
         },
         {
           "sentence": {
-            "id": 1477619,
-            "text": "Het is heel donker.",
-            "author": "Citrine"
+            "id": 1540418,
+            "text": "Het kind is vies.",
+            "author": "Globetrotter"
           },
           "translation": {
-            "id": 1476581,
-            "text": "It's very dark.",
-            "author": "Spamster"
+            "id": 68340,
+            "text": "The child is dirty.",
+            "author": "CK"
           },
-          "question": "Het is heel ___.",
+          "question": "Het kind is ___.",
           "span": [
             12,
             15
           ],
           "accept": [
-            "donker"
+            "vies"
           ],
-          "group": "donker",
+          "group": "vies",
           "options": [
-            "donkere",
-            "donker"
+            "vieze",
+            "vies"
           ],
           "words": [],
           "facts": {
-            "adjective": "donker",
+            "adjective": "vies",
             "pattern": "after the verb"
           }
         },
@@ -116801,31 +116801,31 @@
         },
         {
           "sentence": {
-            "id": 1540418,
-            "text": "Het kind is vies.",
-            "author": "Globetrotter"
+            "id": 1593591,
+            "text": "De wasmachine is kapot.",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 68340,
-            "text": "The child is dirty.",
+            "id": 3826016,
+            "text": "The washing machine is broken.",
             "author": "CK"
           },
-          "question": "Het kind is ___.",
+          "question": "De wasmachine is ___.",
           "span": [
-            12,
-            15
+            17,
+            20
           ],
           "accept": [
-            "vies"
+            "kapot"
           ],
-          "group": "vies",
+          "group": "kapot",
           "options": [
-            "vieze",
-            "vies"
+            "kapot",
+            "kapotte"
           ],
           "words": [],
           "facts": {
-            "adjective": "vies",
+            "adjective": "kapot",
             "pattern": "after the verb"
           }
         },
@@ -116861,31 +116861,31 @@
         },
         {
           "sentence": {
-            "id": 1593591,
-            "text": "De wasmachine is kapot.",
-            "author": "Citrine"
+            "id": 2078006,
+            "text": "Hij is zo vrolijk.",
+            "author": "martinod"
           },
           "translation": {
-            "id": 3826016,
-            "text": "The washing machine is broken.",
-            "author": "CK"
+            "id": 8044282,
+            "text": "He's so cheerful.",
+            "author": "deniko"
           },
-          "question": "De wasmachine is ___.",
+          "question": "Hij is zo ___.",
           "span": [
-            17,
-            20
+            10,
+            13
           ],
           "accept": [
-            "kapot"
+            "vrolijk"
           ],
-          "group": "kapot",
+          "group": "vrolijk",
           "options": [
-            "kapot",
-            "kapotte"
+            "vrolijke",
+            "vrolijk"
           ],
           "words": [],
           "facts": {
-            "adjective": "kapot",
+            "adjective": "vrolijk",
             "pattern": "after the verb"
           }
         },
@@ -116921,31 +116921,31 @@
         },
         {
           "sentence": {
-            "id": 2078006,
-            "text": "Hij is zo vrolijk.",
-            "author": "martinod"
+            "id": 2088718,
+            "text": "Het leven is prachtig!",
+            "author": "Dorenda"
           },
           "translation": {
-            "id": 8044282,
-            "text": "He's so cheerful.",
-            "author": "deniko"
+            "id": 1829,
+            "text": "Life is beautiful.",
+            "author": "CK"
           },
-          "question": "Hij is zo ___.",
+          "question": "Het leven is ___!",
           "span": [
-            10,
-            13
+            13,
+            16
           ],
           "accept": [
-            "vrolijk"
+            "prachtig"
           ],
-          "group": "vrolijk",
+          "group": "prachtig",
           "options": [
-            "vrolijke",
-            "vrolijk"
+            "prachtig",
+            "prachtige"
           ],
           "words": [],
           "facts": {
-            "adjective": "vrolijk",
+            "adjective": "prachtig",
             "pattern": "after the verb"
           }
         },
@@ -116981,31 +116981,31 @@
         },
         {
           "sentence": {
-            "id": 2088718,
-            "text": "Het leven is prachtig!",
-            "author": "Dorenda"
+            "id": 2772636,
+            "text": "De tafel is groen.",
+            "author": "PaulP"
           },
           "translation": {
-            "id": 1829,
-            "text": "Life is beautiful.",
-            "author": "CK"
+            "id": 819041,
+            "text": "The table is green.",
+            "author": "CM"
           },
-          "question": "Het leven is ___!",
+          "question": "De tafel is ___.",
           "span": [
-            13,
-            16
+            12,
+            15
           ],
           "accept": [
-            "prachtig"
+            "groen"
           ],
-          "group": "prachtig",
+          "group": "groen",
           "options": [
-            "prachtig",
-            "prachtige"
+            "groen",
+            "groene"
           ],
           "words": [],
           "facts": {
-            "adjective": "prachtig",
+            "adjective": "groen",
             "pattern": "after the verb"
           }
         },
@@ -117041,31 +117041,31 @@
         },
         {
           "sentence": {
-            "id": 2772636,
-            "text": "De tafel is groen.",
-            "author": "PaulP"
+            "id": 2783694,
+            "text": "Meisjes zijn niet welkom.",
+            "author": "martinod"
           },
           "translation": {
-            "id": 819041,
-            "text": "The table is green.",
-            "author": "CM"
+            "id": 1737356,
+            "text": "Girls aren't welcome.",
+            "author": "Spamster"
           },
-          "question": "De tafel is ___.",
+          "question": "Meisjes zijn niet ___.",
           "span": [
-            12,
-            15
+            18,
+            21
           ],
           "accept": [
-            "groen"
+            "welkom"
           ],
-          "group": "groen",
+          "group": "welkom",
           "options": [
-            "groen",
-            "groene"
+            "welkome",
+            "welkom"
           ],
           "words": [],
           "facts": {
-            "adjective": "groen",
+            "adjective": "welkom",
             "pattern": "after the verb"
           }
         },
@@ -117101,31 +117101,31 @@
         },
         {
           "sentence": {
-            "id": 2783694,
-            "text": "Meisjes zijn niet welkom.",
-            "author": "martinod"
+            "id": 3007578,
+            "text": "Jullie waren gewoon ongelooflijk.",
+            "author": "megamanenm"
           },
           "translation": {
-            "id": 1737356,
-            "text": "Girls aren't welcome.",
-            "author": "Spamster"
+            "id": 3007261,
+            "text": "You guys were just incredible.",
+            "author": "CM"
           },
-          "question": "Meisjes zijn niet ___.",
+          "question": "Jullie waren gewoon ___.",
           "span": [
-            18,
-            21
+            20,
+            23
           ],
           "accept": [
-            "welkom"
+            "ongelooflijk"
           ],
-          "group": "welkom",
+          "group": "ongelooflijk",
           "options": [
-            "welkome",
-            "welkom"
+            "ongelooflijk",
+            "ongelooflijke"
           ],
           "words": [],
           "facts": {
-            "adjective": "welkom",
+            "adjective": "ongelooflijk",
             "pattern": "after the verb"
           }
         },
@@ -117161,31 +117161,31 @@
         },
         {
           "sentence": {
-            "id": 3007578,
-            "text": "Jullie waren gewoon ongelooflijk.",
-            "author": "megamanenm"
+            "id": 3037077,
+            "text": "Zijn man is rijk.",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 3007261,
-            "text": "You guys were just incredible.",
-            "author": "CM"
+            "id": 3018693,
+            "text": "His husband is rich.",
+            "author": ""
           },
-          "question": "Jullie waren gewoon ___.",
+          "question": "Zijn man is ___.",
           "span": [
-            20,
-            23
+            12,
+            15
           ],
           "accept": [
-            "ongelooflijk"
+            "rijk"
           ],
-          "group": "ongelooflijk",
+          "group": "rijk",
           "options": [
-            "ongelooflijk",
-            "ongelooflijke"
+            "rijke",
+            "rijk"
           ],
           "words": [],
           "facts": {
-            "adjective": "ongelooflijk",
+            "adjective": "rijk",
             "pattern": "after the verb"
           }
         },
@@ -117221,31 +117221,31 @@
         },
         {
           "sentence": {
-            "id": 3037077,
-            "text": "Zijn man is rijk.",
-            "author": "Citrine"
+            "id": 3114055,
+            "text": "Mijn koffer is stuk.",
+            "author": "PaulP"
           },
           "translation": {
-            "id": 3018693,
-            "text": "His husband is rich.",
-            "author": ""
+            "id": 250589,
+            "text": "My suitcase is broken.",
+            "author": "CK"
           },
-          "question": "Zijn man is ___.",
+          "question": "Mijn koffer is ___.",
           "span": [
-            12,
-            15
+            15,
+            18
           ],
           "accept": [
-            "rijk"
+            "stuk"
           ],
-          "group": "rijk",
+          "group": "stuk",
           "options": [
-            "rijke",
-            "rijk"
+            "stuk",
+            "stukke"
           ],
           "words": [],
           "facts": {
-            "adjective": "rijk",
+            "adjective": "stuk",
             "pattern": "after the verb"
           }
         },
@@ -201950,37 +201950,6 @@
         },
         {
           "sentence": {
-            "id": 730158,
-            "text": "Zijn gezicht werd rood.",
-            "author": "martinod"
-          },
-          "translation": {
-            "id": 309153,
-            "text": "Her face turned red.",
-            "author": "CK"
-          },
-          "question": "Zijn gezicht wordt rood.",
-          "span": [
-            13,
-            18
-          ],
-          "accept": [
-            "werd"
-          ],
-          "group": "worden",
-          "options": [],
-          "words": [],
-          "facts": {
-            "verb": "worden",
-            "person": "3sg",
-            "number": "singular",
-            "present": "wordt",
-            "past": "werd",
-            "pattern": "o → e"
-          }
-        },
-        {
-          "sentence": {
             "id": 745164,
             "text": "Ze riep om hulp.",
             "author": "martinod"
@@ -202008,6 +201977,37 @@
             "present": "roept",
             "past": "riep",
             "pattern": "oe → ie"
+          }
+        },
+        {
+          "sentence": {
+            "id": 771486,
+            "text": "We werden onmiddellijk vrienden.",
+            "author": "martinod"
+          },
+          "translation": {
+            "id": 749284,
+            "text": "We instantly became friends.",
+            "author": "Serhiy"
+          },
+          "question": "We worden onmiddellijk vrienden.",
+          "span": [
+            3,
+            9
+          ],
+          "accept": [
+            "werden"
+          ],
+          "group": "worden",
+          "options": [],
+          "words": [],
+          "facts": {
+            "verb": "worden",
+            "person": "pl",
+            "number": "plural",
+            "present": "worden",
+            "past": "werden",
+            "pattern": "o → e"
           }
         },
         {
@@ -204587,30 +204587,30 @@
       "find-mistake": [
         {
           "sentence": {
-            "id": 771486,
-            "text": "We werden onmiddellijk vrienden.",
-            "author": "martinod"
+            "id": 813574,
+            "text": "Hij sloot de ogen.",
+            "author": "simonbr"
           },
           "translation": {
-            "id": 749284,
-            "text": "We instantly became friends.",
-            "author": "Serhiy"
+            "id": 304198,
+            "text": "He closed his eyes.",
+            "author": "CK"
           },
-          "question": "We werden onmiddellijk vrienden.",
+          "question": "Hij sloot de ogen.",
           "span": [
-            3,
+            4,
             9
           ],
           "accept": [
-            "werden"
+            "sloot"
           ],
-          "group": "worden",
+          "group": "sluiten",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "worden",
-            "past": "werden",
-            "wrong": "wordden",
+            "verb": "sluiten",
+            "past": "sloot",
+            "wrong": "sluitte",
             "pattern": "regular ending"
           },
           "correct": true
@@ -204737,30 +204737,30 @@
         },
         {
           "sentence": {
-            "id": 813574,
-            "text": "Hij sloot de ogen.",
-            "author": "simonbr"
+            "id": 918690,
+            "text": "Ik had een idee.",
+            "author": "martinod"
           },
           "translation": {
-            "id": 304198,
-            "text": "He closed his eyes.",
-            "author": "CK"
+            "id": 454398,
+            "text": "I had an idea.",
+            "author": "CM"
           },
-          "question": "Hij sloot de ogen.",
+          "question": "Ik had een idee.",
           "span": [
-            4,
-            9
+            3,
+            6
           ],
           "accept": [
-            "sloot"
+            "had"
           ],
-          "group": "sluiten",
+          "group": "hebben",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "sluiten",
-            "past": "sloot",
-            "wrong": "sluitte",
+            "verb": "hebben",
+            "past": "had",
+            "wrong": "hebde",
             "pattern": "regular ending"
           },
           "correct": true
@@ -204887,30 +204887,30 @@
         },
         {
           "sentence": {
-            "id": 918690,
-            "text": "Ik had een idee.",
-            "author": "martinod"
+            "id": 1478386,
+            "text": "Ik sprak met haar.",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 454398,
-            "text": "I had an idea.",
-            "author": "CM"
+            "id": 1457695,
+            "text": "I talked to her.",
+            "author": "CK"
           },
-          "question": "Ik had een idee.",
+          "question": "Ik sprak met haar.",
           "span": [
             3,
-            6
+            8
           ],
           "accept": [
-            "had"
+            "sprak"
           ],
-          "group": "hebben",
+          "group": "spreken",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "hebben",
-            "past": "had",
-            "wrong": "hebde",
+            "verb": "spreken",
+            "past": "sprak",
+            "wrong": "spreekte",
             "pattern": "regular ending"
           },
           "correct": true
@@ -205037,30 +205037,30 @@
         },
         {
           "sentence": {
-            "id": 1478386,
-            "text": "Ik sprak met haar.",
+            "id": 1478464,
+            "text": "Ik begon te huilen.",
             "author": "Citrine"
           },
           "translation": {
-            "id": 1457695,
-            "text": "I talked to her.",
-            "author": "CK"
+            "id": 1454226,
+            "text": "I began to cry.",
+            "author": "raghebaraby"
           },
-          "question": "Ik sprak met haar.",
+          "question": "Ik begon te huilen.",
           "span": [
             3,
             8
           ],
           "accept": [
-            "sprak"
+            "begon"
           ],
-          "group": "spreken",
+          "group": "beginnen",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "spreken",
-            "past": "sprak",
-            "wrong": "spreekte",
+            "verb": "beginnen",
+            "past": "begon",
+            "wrong": "beginde",
             "pattern": "regular ending"
           },
           "correct": true
@@ -205187,30 +205187,30 @@
         },
         {
           "sentence": {
-            "id": 1478464,
-            "text": "Ik begon te huilen.",
+            "id": 1484152,
+            "text": "Natuurlijk werd hij boos.",
             "author": "Citrine"
           },
           "translation": {
-            "id": 1454226,
-            "text": "I began to cry.",
-            "author": "raghebaraby"
+            "id": 284042,
+            "text": "Naturally he got angry.",
+            "author": ""
           },
-          "question": "Ik begon te huilen.",
+          "question": "Natuurlijk werd hij boos.",
           "span": [
-            3,
-            8
+            11,
+            15
           ],
           "accept": [
-            "begon"
+            "werd"
           ],
-          "group": "beginnen",
+          "group": "worden",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "beginnen",
-            "past": "begon",
-            "wrong": "beginde",
+            "verb": "worden",
+            "past": "werd",
+            "wrong": "wordde",
             "pattern": "regular ending"
           },
           "correct": true
@@ -324946,22 +324946,22 @@
         },
         {
           "sentence": {
-            "id": 730158,
-            "text": "Zijn gezicht werd rood.",
+            "id": 771486,
+            "text": "We werden onmiddellijk vrienden.",
             "author": "martinod"
           },
           "translation": {
-            "id": 309153,
-            "text": "Her face turned red.",
-            "author": "CK"
+            "id": 749284,
+            "text": "We instantly became friends.",
+            "author": "Serhiy"
           },
-          "question": "Zijn gezicht werd rood.",
+          "question": "We werden onmiddellijk vrienden.",
           "span": [
-            13,
-            17
+            3,
+            9
           ],
           "accept": [
-            "werd"
+            "werden"
           ],
           "group": "worden",
           "options": [],
