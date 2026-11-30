@@ -105,3 +105,14 @@ At the user's request, the remaining items were fixed with hand-written data in 
 12. `origins()` resolves aliases in sorted order and fails on a cycle or two keys aliased to one.
 14. `note_keys.json` keeps the `current` keys and the `retired` ones, so the report lists only what disappeared
     since the last build.
+
+## Second round (2026-11-30)
+
+A verification agent checked the fixes above. Fixed after it: the front and back now share the day (the stored state
+was cleared after the pick); separable verbs are split in the wrong conjunction option (*ik kom Tom tegen*); 20 more
+bad sentences are skipped in `sentence_overrides.json`; verbs of motion take both auxiliaries; *uitzien*,
+*aanpakken*, *loslopen* and *bevinden* glosses; *lokaal* left out; *zegde* and *kinders* removed; *wou* accepted on
+the past-tense rule cards; the case-sensitive check still tidies spaces and punctuation; every alias cycle is caught
+and the duplicate check compares GUIDs. Left: Anki's own typed answer on the Forms cards compares with one form, so
+alternatives shown on the back (*wou*, *snedes*) still show as a mismatch; *winkelcentrums* isn't added, because a
+regular -s plural would drop the noun from the irregular-plural drill. No further agent audit was run, to save usage.
