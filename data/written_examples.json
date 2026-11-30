@@ -386,8 +386,8 @@
       "highlight": "gerezen"
     },
     "ontbreken": {
-      "sentence": "Ze heeft nog nooit op een les ontbroken.",
-      "translation": "She has never missed a single lesson.",
+      "sentence": "Het heeft ons nooit aan geld ontbroken.",
+      "translation": "We have never been short of money.",
       "highlight": "ontbroken"
     },
     "vergaan": {
@@ -406,8 +406,8 @@
       "highlight": "verdrongen"
     },
     "bergen": {
-      "sentence": "Ik heb de winterkleren op zolder geborgen.",
-      "translation": "I've stored the winter clothes in the attic.",
+      "sentence": "De duikers hebben het wrak geborgen.",
+      "translation": "The divers have salvaged the wreck.",
       "highlight": "geborgen"
     },
     "versmelten": {
@@ -429,6 +429,41 @@
       "sentence": "De politie heeft hem zijn rijbewijs ontnomen.",
       "translation": "The police took away his driving licence.",
       "highlight": "ontnomen"
+    },
+    "dragen": {
+      "sentence": "Ik heb de tas de hele dag gedragen.",
+      "translation": "I've carried the bag all day.",
+      "highlight": "gedragen"
+    },
+    "verzinnen": {
+      "sentence": "Hij heeft dat verhaal verzonnen.",
+      "translation": "He made that story up.",
+      "highlight": "verzonnen"
+    },
+    "onderhouden": {
+      "sentence": "Wie heeft de tuin onderhouden?",
+      "translation": "Who has kept up the garden?",
+      "highlight": "onderhouden"
+    },
+    "onthouden": {
+      "sentence": "Ik heb haar naam niet onthouden.",
+      "translation": "I didn't remember her name.",
+      "highlight": "onthouden"
+    },
+    "spannen": {
+      "sentence": "Hij heeft het touw strak gespannen.",
+      "translation": "He has pulled the rope tight.",
+      "highlight": "gespannen"
+    },
+    "vergelijken": {
+      "sentence": "We hebben de prijzen vergeleken.",
+      "translation": "We've compared the prices.",
+      "highlight": "vergeleken"
+    },
+    "verblijven": {
+      "sentence": "Ze zijn een week in Rome verbleven.",
+      "translation": "They stayed in Rome for a week.",
+      "highlight": "verbleven"
     }
   },
   "simple-past": {
@@ -601,6 +636,46 @@
       "sentence": "De twee kleuren versmolten langzaam tot één.",
       "translation": "The two colours slowly blended into one.",
       "highlight": "versmolten"
+    },
+    "buigen": {
+      "sentence": "Hij boog zich over het kind.",
+      "translation": "He bent over the child.",
+      "highlight": "boog"
+    },
+    "graven": {
+      "sentence": "De kinderen groeven een gat in het zand.",
+      "translation": "The children dug a hole in the sand.",
+      "highlight": "groeven"
+    },
+    "sluipen": {
+      "sentence": "De kat sloop door de tuin.",
+      "translation": "The cat crept through the garden.",
+      "highlight": "sloop"
+    },
+    "doorlopen": {
+      "sentence": "Ze doorliep de opleiding in drie jaar.",
+      "translation": "She went through the course in three years.",
+      "highlight": "doorliep"
+    },
+    "doorvaren": {
+      "sentence": "Het schip doorvoer de hele rivier.",
+      "translation": "The ship sailed the whole length of the river.",
+      "highlight": "doorvoer"
+    },
+    "verwijzen": {
+      "sentence": "De dokter verwees me naar het ziekenhuis.",
+      "translation": "The doctor referred me to the hospital.",
+      "highlight": "verwees"
+    },
+    "bergen": {
+      "sentence": "Hij borg de papieren in een kist.",
+      "translation": "He stored the papers in a chest.",
+      "highlight": "borg"
+    },
+    "varen": {
+      "sentence": "Gisteren voeren we met de boot naar Texel.",
+      "translation": "Yesterday we went to Texel by boat.",
+      "highlight": "voeren"
     }
   },
   "plurals": {
@@ -635,8 +710,8 @@
       "highlight": "lammeren"
     },
     "participium": {
-      "sentence": "In deze les leren we de participia.",
-      "translation": "In this lesson we learn the participles.",
+      "sentence": "Voltooide deelwoorden heten ook participia.",
+      "translation": "Past participles are also called participia.",
       "highlight": "participia"
     },
     "zilversmid": {
@@ -935,6 +1010,86 @@
       "sentence": "De politie sleepte mijn auto weg.",
       "translation": "The police towed my car away.",
       "highlight": "sleepte mijn auto weg"
+    },
+    "overstappen": {
+      "sentence": "In Utrecht stap ik over op de bus.",
+      "translation": "In Utrecht I change to the bus.",
+      "highlight": "stap ik over"
+    },
+    "binnenkomen": {
+      "sentence": "Kom maar binnen!",
+      "translation": "Come on in!",
+      "highlight": "Kom maar binnen"
+    },
+    "afspreken": {
+      "sentence": "We spreken morgen af.",
+      "translation": "We're meeting up tomorrow.",
+      "highlight": "spreken morgen af"
+    },
+    "teleurstellen": {
+      "sentence": "Je stelt me echt teleur.",
+      "translation": "You really disappoint me.",
+      "highlight": "stelt me echt teleur"
+    },
+    "weglopen": {
+      "sentence": "De hond liep plotseling weg.",
+      "translation": "The dog suddenly ran off.",
+      "highlight": "liep plotseling weg"
+    },
+    "aanpassen": {
+      "sentence": "Ik pas mijn plan aan.",
+      "translation": "I'm adjusting my plan.",
+      "highlight": "pas mijn plan aan"
+    },
+    "bijkomen": {
+      "sentence": "Na een uur kwam hij weer bij.",
+      "translation": "After an hour he came round again.",
+      "highlight": "kwam hij weer bij"
+    },
+    "meebrengen": {
+      "sentence": "Ik breng een taart mee.",
+      "translation": "I'm bringing a cake.",
+      "highlight": "breng een taart mee"
+    },
+    "overgaan": {
+      "sentence": "De regen gaat in sneeuw over.",
+      "translation": "The rain is turning into snow.",
+      "highlight": "gaat in sneeuw over"
+    },
+    "uitdoen": {
+      "sentence": "Ik doe mijn jas uit.",
+      "translation": "I'm taking off my coat.",
+      "highlight": "doe mijn jas uit"
+    },
+    "aansteken": {
+      "sentence": "Hij stak een kaars aan.",
+      "translation": "He lit a candle.",
+      "highlight": "stak een kaars aan"
+    },
+    "afdoen": {
+      "sentence": "Ze deed haar bril af.",
+      "translation": "She took off her glasses.",
+      "highlight": "deed haar bril af"
+    },
+    "afkomen": {
+      "sentence": "Hoe kom je ervan af?",
+      "translation": "How do you get rid of it?",
+      "highlight": "kom je ervan af"
+    },
+    "opluchten": {
+      "sentence": "Dat nieuws lucht me echt op.",
+      "translation": "That news really relieves me.",
+      "highlight": "lucht me echt op"
+    },
+    "weglaten": {
+      "sentence": "Ik laat de suiker weg.",
+      "translation": "I'm leaving out the sugar.",
+      "highlight": "laat de suiker weg"
+    },
+    "afspringen": {
+      "sentence": "Ik spring er niet af.",
+      "translation": "I'm not jumping off it.",
+      "highlight": "spring er niet af"
     }
   }
 }
