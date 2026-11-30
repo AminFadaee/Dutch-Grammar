@@ -681,6 +681,16 @@
       "sentence": "Gisteren voeren we met de boot naar Texel.",
       "translation": "Yesterday we went to Texel by boat.",
       "highlight": "voeren"
+    },
+    "onderhouden": {
+      "sentence": "Hij onderhield de tuin heel goed.",
+      "translation": "He kept the garden very well.",
+      "highlight": "onderhield"
+    },
+    "zwerven": {
+      "sentence": "De hond zwierf dagenlang door het bos.",
+      "translation": "The dog roamed the woods for days.",
+      "highlight": "zwierf"
     }
   },
   "plurals": {

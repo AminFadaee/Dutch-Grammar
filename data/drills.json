@@ -5386,7 +5386,7 @@
           "infinitive": "rennen",
           "meaning": "to run, to move fast",
           "form": "gerend",
-          "forms": "rennen · heeft gerend",
+          "forms": "rennen · heeft/is gerend",
           "level": "A1",
           "frequency": 98,
           "reverse": false,
@@ -5642,7 +5642,7 @@
           "infinitive": "fietsen",
           "meaning": "to ride or cycle a bicycle, to bike",
           "form": "gefietst",
-          "forms": "fietsen · heeft gefietst",
+          "forms": "fietsen · heeft/is gefietst",
           "level": "A1",
           "frequency": 48,
           "reverse": false,
@@ -6282,7 +6282,7 @@
           "infinitive": "lopen",
           "meaning": "to walk; to run (of things)",
           "form": "gelopen",
-          "forms": "lopen · heeft gelopen",
+          "forms": "lopen · heeft/is gelopen",
           "level": "A2",
           "frequency": 766,
           "reverse": false,
@@ -6293,18 +6293,18 @@
           ],
           "example": {
             "sentence": {
-              "id": 11556584,
-              "text": "Hoeveel kilometer heb je gelopen?",
-              "author": "megamanenm"
+              "id": 5929990,
+              "text": "Hij is naar huis gelopen.",
+              "author": "Raizin"
             },
             "translation": {
-              "id": 9807224,
-              "text": "How many kilometers did you walk?",
+              "id": 294415,
+              "text": "He walked home.",
               "author": "CK"
             },
             "span": [
-              25,
-              32
+              17,
+              24
             ],
             "written": false
           },
@@ -7221,18 +7221,18 @@
           ],
           "example": {
             "sentence": {
-              "id": 13875020,
-              "text": "Heeft ons betekenisloos bestaan überhaupt een doel?",
-              "author": "casperdewith"
+              "id": 8005336,
+              "text": "Alle details van het project hebben reden van bestaan.",
+              "author": "Elsofie"
             },
             "translation": {
-              "id": 12771813,
-              "text": "Is there even a purpose to our meaningless existence?",
-              "author": "LoverofEnglish"
+              "id": 11164956,
+              "text": "All details of the project have a reason for existence.",
+              "author": "SunnyMoon"
             },
             "span": [
-              24,
-              31
+              46,
+              53
             ],
             "written": false
           },
@@ -7274,7 +7274,7 @@
           "infinitive": "rijden",
           "meaning": "to drive, to ride",
           "form": "gereden",
-          "forms": "rijden · heeft gereden",
+          "forms": "rijden · heeft/is gereden",
           "level": "A2",
           "frequency": 157,
           "reverse": false,
@@ -7285,18 +7285,18 @@
           ],
           "example": {
             "sentence": {
-              "id": 7919350,
-              "text": "Heb je ooit paard gereden?",
-              "author": "Elsofie"
+              "id": 5322319,
+              "text": "Ik ben naar Rome gereden.",
+              "author": "PaulP"
             },
             "translation": {
-              "id": 282370,
-              "text": "Have you ever ridden a horse?",
-              "author": "CK"
+              "id": 10326790,
+              "text": "I drove to Rome.",
+              "author": "doemaar14"
             },
             "span": [
-              18,
-              25
+              17,
+              24
             ],
             "written": false
           },
@@ -7882,7 +7882,7 @@
           "infinitive": "vliegen",
           "meaning": "to fly",
           "form": "gevlogen",
-          "forms": "vliegen · heeft gevlogen",
+          "forms": "vliegen · heeft/is gevlogen",
           "level": "A2",
           "frequency": 68,
           "reverse": false,
@@ -8042,7 +8042,7 @@
           "infinitive": "zwemmen",
           "meaning": "to swim",
           "form": "gezwommen",
-          "forms": "zwemmen · heeft gezwommen",
+          "forms": "zwemmen · heeft/is gezwommen",
           "level": "A2",
           "frequency": 58,
           "reverse": false,
@@ -8074,7 +8074,7 @@
           "infinitive": "varen",
           "meaning": "to sail, to go by boat, to navigate",
           "form": "gevaren",
-          "forms": "varen · heeft gevaren",
+          "forms": "varen · heeft/is gevaren",
           "level": "A2",
           "frequency": 56,
           "reverse": false,
@@ -8085,20 +8085,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 0,
-              "text": "We hebben de hele dag op het meer gevaren.",
-              "author": ""
+              "id": 771954,
+              "text": "Mij kamer is vol gevaren.",
+              "author": "martinod"
             },
             "translation": {
-              "id": 0,
-              "text": "We spent the whole day sailing on the lake.",
-              "author": ""
+              "id": 516438,
+              "text": "My room is teeming with danger.",
+              "author": "FeuDRenais"
             },
             "span": [
-              34,
-              41
+              17,
+              24
             ],
-            "written": true
+            "written": false
           },
           "duolingo": false
         },
@@ -8746,7 +8746,7 @@
           "infinitive": "klimmen",
           "meaning": "to climb",
           "form": "geklommen",
-          "forms": "klimmen · heeft geklommen",
+          "forms": "klimmen · heeft/is geklommen",
           "level": "A2",
           "frequency": 30,
           "reverse": false,
@@ -8757,20 +8757,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 0,
-              "text": "We hebben in de bergen veel geklommen.",
-              "author": ""
+              "id": 9476739,
+              "text": "Ze zijn naar de top van een klif geklommen.",
+              "author": "Micsmithel"
             },
             "translation": {
-              "id": 0,
-              "text": "We did a lot of climbing in the mountains.",
-              "author": ""
+              "id": 305351,
+              "text": "They climbed to the top of a cliff.",
+              "author": "Luornu"
             },
             "span": [
-              28,
-              37
+              33,
+              42
             ],
-            "written": true
+            "written": false
           },
           "duolingo": false
         },
@@ -9386,7 +9386,7 @@
           "infinitive": "drijven",
           "meaning": "to float",
           "form": "gedreven",
-          "forms": "drijven · heeft gedreven",
+          "forms": "drijven · heeft/is gedreven",
           "level": "A2",
           "frequency": 20,
           "reverse": false,
@@ -9610,7 +9610,7 @@
           "infinitive": "sluipen",
           "meaning": "to sneak, to move stealthily",
           "form": "geslopen",
-          "forms": "sluipen · heeft geslopen",
+          "forms": "sluipen · heeft/is geslopen",
           "level": "A2",
           "frequency": 18,
           "reverse": false,
@@ -9770,7 +9770,7 @@
           "infinitive": "duiken",
           "meaning": "to dive",
           "form": "gedoken",
-          "forms": "duiken · heeft gedoken",
+          "forms": "duiken · heeft/is gedoken",
           "level": "A2",
           "frequency": 16,
           "reverse": false,
@@ -9802,7 +9802,7 @@
           "infinitive": "glijden",
           "meaning": "to slide",
           "form": "gegleden",
-          "forms": "glijden · heeft gegleden",
+          "forms": "glijden · heeft/is gegleden",
           "level": "A2",
           "frequency": 16,
           "reverse": false,
@@ -11338,7 +11338,7 @@
           "infinitive": "zwerven",
           "meaning": "to wander, to roam",
           "form": "gezworven",
-          "forms": "zwerven · heeft gezworven",
+          "forms": "zwerven · heeft/is gezworven",
           "level": "A2",
           "frequency": 2,
           "reverse": false,
@@ -11464,7 +11464,7 @@
         },
         {
           "infinitive": "bevinden",
-          "meaning": "zich bevinden: to be (somewhere)",
+          "meaning": "to find (to be); zich bevinden: to be (somewhere)",
           "form": "bevonden",
           "forms": "bevinden · heeft bevonden",
           "level": "B1",
@@ -16874,7 +16874,7 @@
           "infinitive": "zeggen",
           "meaning": "to say, tell",
           "form": "zei",
-          "forms": "zeggen · zei / zegde · zeiden / zegden",
+          "forms": "zeggen · zei · zeiden",
           "level": "A2",
           "frequency": 3044,
           "reverse": true,
@@ -18743,18 +18743,18 @@
           ],
           "example": {
             "sentence": {
-              "id": 626103,
-              "text": "Hij zette zich naast haar.",
+              "id": 685796,
+              "text": "Ik zette mij naast hem.",
               "author": "martinod"
             },
             "translation": {
-              "id": 1909003,
-              "text": "He sat down next to her.",
-              "author": "Spamster"
+              "id": 505904,
+              "text": "I sat next to him.",
+              "author": "wma"
             },
             "span": [
-              4,
-              9
+              3,
+              8
             ],
             "written": false
           },
@@ -21923,20 +21923,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 7052759,
-              "text": "Zijn verhalen onderhielden ons gedurende uren.",
-              "author": "Micsmithel"
+              "id": 0,
+              "text": "Hij onderhield de tuin heel goed.",
+              "author": ""
             },
             "translation": {
-              "id": 287856,
-              "text": "His stories entertained us for hours.",
-              "author": "CK"
+              "id": 0,
+              "text": "He kept the garden very well.",
+              "author": ""
             },
             "span": [
-              14,
-              26
+              4,
+              14
             ],
-            "written": false
+            "written": true
           },
           "duolingo": false
         },
@@ -22853,20 +22853,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 4228484,
-              "text": "De oermens zwierf uit naar alle delen van de wereld.",
-              "author": "PaulP"
+              "id": 0,
+              "text": "De hond zwierf dagenlang door het bos.",
+              "author": ""
             },
             "translation": {
-              "id": 267044,
-              "text": "Early man migrated to all parts of the world.",
+              "id": 0,
+              "text": "The dog roamed the woods for days.",
               "author": ""
             },
             "span": [
-              11,
-              17
+              8,
+              14
             ],
-            "written": false
+            "written": true
           },
           "duolingo": false
         },
@@ -22962,7 +22962,7 @@
         },
         {
           "infinitive": "bevinden",
-          "meaning": "zich bevinden: to be (somewhere)",
+          "meaning": "to find (to be); zich bevinden: to be (somewhere)",
           "form": "bevond",
           "forms": "bevinden · bevond · bevonden",
           "level": "B1",
@@ -24263,20 +24263,20 @@
           ],
           "example": {
             "sentence": {
-              "id": 5900326,
-              "text": "Tom zei dat hij niet voor Marie borg kon staan.",
-              "author": "PaulP"
+              "id": 0,
+              "text": "Hij borg de papieren in een kist.",
+              "author": ""
             },
             "translation": {
-              "id": 1093049,
-              "text": "Tom said that he couldn't vouch for Mary.",
-              "author": "CK"
+              "id": 0,
+              "text": "He stored the papers in a chest.",
+              "author": ""
             },
             "span": [
-              32,
-              36
+              4,
+              8
             ],
-            "written": false
+            "written": true
           },
           "duolingo": false
         },
@@ -25147,12 +25147,12 @@
             "group": "nadenkt",
             "options": [
               "je daarover nadenkt",
-              "je nadenkt daarover"
+              "je denkt daarover na"
             ],
             "words": [],
             "facts": {
               "conjunction": "dat",
-              "wrong": "je nadenkt daarover"
+              "wrong": "je denkt daarover na"
             }
           },
           {
@@ -25243,36 +25243,6 @@
             "facts": {
               "conjunction": "dat",
               "wrong": "jullie helpen mij altijd"
-            }
-          },
-          {
-            "sentence": {
-              "id": 10734776,
-              "text": "Ze zei dat ze wou gaan.",
-              "author": "megamanenm"
-            },
-            "translation": {
-              "id": 7400934,
-              "text": "She said that she wanted to go.",
-              "author": "CH"
-            },
-            "question": "Ze zei dat ___.",
-            "span": [
-              11,
-              14
-            ],
-            "accept": [
-              "ze wou gaan"
-            ],
-            "group": "gaan",
-            "options": [
-              "ze wou gaan",
-              "ze gaan wou"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "dat",
-              "wrong": "ze gaan wou"
             }
           },
           {
@@ -25787,36 +25757,6 @@
           },
           {
             "sentence": {
-              "id": 1593567,
-              "text": "Wij tweeën weten dat jullie tweeën liegen.",
-              "author": "Citrine"
-            },
-            "translation": {
-              "id": 1593148,
-              "text": "We two know that you two lie.",
-              "author": "aandrusiak"
-            },
-            "question": "Wij tweeën weten dat ___.",
-            "span": [
-              21,
-              24
-            ],
-            "accept": [
-              "jullie tweeën liegen"
-            ],
-            "group": "liegen",
-            "options": [
-              "jullie tweeën liegen",
-              "jullie liegen tweeën"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "dat",
-              "wrong": "jullie liegen tweeën"
-            }
-          },
-          {
-            "sentence": {
               "id": 3120226,
               "text": "Ik denk dat het vandaag gaat regenen.",
               "author": "PaulP"
@@ -26047,13 +25987,13 @@
             ],
             "group": "tegenkom",
             "options": [
-              "ik tegenkom Tom",
+              "ik kom Tom tegen",
               "ik Tom tegenkom"
             ],
             "words": [],
             "facts": {
               "conjunction": "dat",
-              "wrong": "ik tegenkom Tom"
+              "wrong": "ik kom Tom tegen"
             }
           },
           {
@@ -26809,36 +26749,6 @@
           },
           {
             "sentence": {
-              "id": 10638455,
-              "text": "Ik denk dat we iemand zijn vergeten.",
-              "author": "rose_d"
-            },
-            "translation": {
-              "id": 2475754,
-              "text": "I think we forgot someone.",
-              "author": "Hybrid"
-            },
-            "question": "Ik denk dat ___.",
-            "span": [
-              12,
-              15
-            ],
-            "accept": [
-              "we iemand zijn vergeten"
-            ],
-            "group": "vergeten",
-            "options": [
-              "we vergeten iemand zijn",
-              "we iemand zijn vergeten"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "dat",
-              "wrong": "we vergeten iemand zijn"
-            }
-          },
-          {
-            "sentence": {
               "id": 10784011,
               "text": "Ik wil niet dat je ervan geniet.",
               "author": "megamanenm"
@@ -27158,13 +27068,13 @@
             ],
             "group": "voorkwamen",
             "options": [
-              "ze voorkwamen me bekend",
+              "ze kwamen me bekend voor",
               "ze me bekend voorkwamen"
             ],
             "words": [],
             "facts": {
               "conjunction": "dat",
-              "wrong": "ze voorkwamen me bekend"
+              "wrong": "ze kwamen me bekend voor"
             }
           },
           {
@@ -27218,13 +27128,13 @@
             ],
             "group": "uitmaakte",
             "options": [
-              "het uitmaakte hem niets",
+              "het maakte hem niets uit",
               "het hem niets uitmaakte"
             ],
             "words": [],
             "facts": {
               "conjunction": "dat",
-              "wrong": "het uitmaakte hem niets"
+              "wrong": "het maakte hem niets uit"
             }
           },
           {
@@ -27398,13 +27308,103 @@
             ],
             "group": "aankomen",
             "options": [
-              "we aankomen op tijd",
+              "we komen op tijd aan",
               "we op tijd aankomen"
             ],
             "words": [],
             "facts": {
               "conjunction": "dat",
-              "wrong": "we aankomen op tijd"
+              "wrong": "we komen op tijd aan"
+            }
+          },
+          {
+            "sentence": {
+              "id": 4509283,
+              "text": "Ze lachte zo hard dat ze ervan huilde.",
+              "author": "Raizin"
+            },
+            "translation": {
+              "id": 4356693,
+              "text": "She laughed so hard she cried.",
+              "author": "CH"
+            },
+            "question": "Ze lachte zo hard dat ___.",
+            "span": [
+              22,
+              25
+            ],
+            "accept": [
+              "ze ervan huilde"
+            ],
+            "group": "huilde",
+            "options": [
+              "ze ervan huilde",
+              "ze huilde ervan"
+            ],
+            "words": [],
+            "facts": {
+              "conjunction": "dat",
+              "wrong": "ze huilde ervan"
+            }
+          },
+          {
+            "sentence": {
+              "id": 4595265,
+              "text": "Dat is de reden dat hij boos werd.",
+              "author": "Raizin"
+            },
+            "translation": {
+              "id": 1396375,
+              "text": "That's the reason he became angry.",
+              "author": "CK"
+            },
+            "question": "Dat is de reden dat ___.",
+            "span": [
+              20,
+              23
+            ],
+            "accept": [
+              "hij boos werd"
+            ],
+            "group": "werd",
+            "options": [
+              "hij boos werd",
+              "hij werd boos"
+            ],
+            "words": [],
+            "facts": {
+              "conjunction": "dat",
+              "wrong": "hij werd boos"
+            }
+          },
+          {
+            "sentence": {
+              "id": 4950262,
+              "text": "Ik denk niet dat het Tom wat uitmaakt.",
+              "author": "Raizin"
+            },
+            "translation": {
+              "id": 2546219,
+              "text": "I don't think Tom cares.",
+              "author": "CK"
+            },
+            "question": "Ik denk niet dat ___.",
+            "span": [
+              17,
+              20
+            ],
+            "accept": [
+              "het Tom wat uitmaakt"
+            ],
+            "group": "uitmaakt",
+            "options": [
+              "het maakt Tom wat uit",
+              "het Tom wat uitmaakt"
+            ],
+            "words": [],
+            "facts": {
+              "conjunction": "dat",
+              "wrong": "het maakt Tom wat uit"
             }
           }
         ],
@@ -27821,12 +27821,12 @@
             "group": "uitziet",
             "options": [
               "je er moe uitziet",
-              "je uitziet er moe"
+              "je ziet er moe uit"
             ],
             "words": [],
             "facts": {
               "conjunction": "omdat",
-              "wrong": "je uitziet er moe"
+              "wrong": "je ziet er moe uit"
             }
           },
           {
@@ -27978,36 +27978,6 @@
             "facts": {
               "conjunction": "omdat",
               "wrong": "ik bedroog haar"
-            }
-          },
-          {
-            "sentence": {
-              "id": 8237859,
-              "text": "Tom kreeg een reprimande omdat hij te laat was.",
-              "author": "Elsofie"
-            },
-            "translation": {
-              "id": 8049502,
-              "text": "Tom was scolded for being late.",
-              "author": "CK"
-            },
-            "question": "Tom kreeg een reprimande omdat ___.",
-            "span": [
-              31,
-              34
-            ],
-            "accept": [
-              "hij te laat was"
-            ],
-            "group": "laat",
-            "options": [
-              "hij te laat was",
-              "hij laat te was"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "omdat",
-              "wrong": "hij laat te was"
             }
           },
           {
@@ -29599,12 +29569,12 @@
             "group": "oversteekt",
             "options": [
               "je de weg oversteekt",
-              "je oversteekt de weg"
+              "je steekt de weg over"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "je oversteekt de weg"
+              "wrong": "je steekt de weg over"
             }
           },
           {
@@ -30168,13 +30138,13 @@
             ],
             "group": "aankomt",
             "options": [
-              "je aankomt daar",
+              "je komt daar aan",
               "je daar aankomt"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "je aankomt daar"
+              "wrong": "je komt daar aan"
             }
           },
           {
@@ -30349,12 +30319,12 @@
             "group": "uitga",
             "options": [
               "ik met Tom uitga",
-              "ik uitga met Tom"
+              "ik ga met Tom uit"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "ik uitga met Tom"
+              "wrong": "ik ga met Tom uit"
             }
           },
           {
@@ -30739,12 +30709,12 @@
             "group": "tegenkom",
             "options": [
               "ik een beer tegenkom",
-              "ik tegenkom een beer"
+              "ik kom een beer tegen"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "ik tegenkom een beer"
+              "wrong": "ik kom een beer tegen"
             }
           },
           {
@@ -30799,12 +30769,12 @@
             "group": "tegenkomen",
             "options": [
               "ze elkaar tegenkomen",
-              "ze tegenkomen elkaar"
+              "ze komen elkaar tegen"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "ze tegenkomen elkaar"
+              "wrong": "ze komen elkaar tegen"
             }
           },
           {
@@ -30919,12 +30889,12 @@
             "group": "uitgaat",
             "options": [
               "je de kamer uitgaat",
-              "je uitgaat de kamer"
+              "je gaat de kamer uit"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "je uitgaat de kamer"
+              "wrong": "je gaat de kamer uit"
             }
           },
           {
@@ -31098,13 +31068,13 @@
             ],
             "group": "aankomen",
             "options": [
-              "we aankomen daar",
+              "we komen daar aan",
               "we daar aankomen"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "we aankomen daar"
+              "wrong": "we komen daar aan"
             }
           },
           {
@@ -31559,36 +31529,6 @@
           },
           {
             "sentence": {
-              "id": 6852766,
-              "text": "Neem zoveel als je hart begeert.",
-              "author": "Micsmithel"
-            },
-            "translation": {
-              "id": 10218139,
-              "text": "Take as much as your heart desires.",
-              "author": "megamanenm"
-            },
-            "question": "Neem zoveel als ___.",
-            "span": [
-              16,
-              19
-            ],
-            "accept": [
-              "je hart begeert"
-            ],
-            "group": "begeert",
-            "options": [
-              "je hart begeert",
-              "je begeert hart"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "als",
-              "wrong": "je begeert hart"
-            }
-          },
-          {
-            "sentence": {
               "id": 9672599,
               "text": "Sorry als ik je heb gekwetst.",
               "author": "megamanenm"
@@ -31729,13 +31669,13 @@
             ],
             "group": "omkeert",
             "options": [
-              "u omkeert de kleuren",
+              "u keert de kleuren om",
               "u de kleuren omkeert"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "u omkeert de kleuren"
+              "wrong": "u keert de kleuren om"
             }
           },
           {
@@ -31850,12 +31790,12 @@
             "group": "meega",
             "options": [
               "ik met jullie meega",
-              "ik meega met jullie"
+              "ik ga met jullie mee"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "ik meega met jullie"
+              "wrong": "ik ga met jullie mee"
             }
           },
           {
@@ -31909,13 +31849,13 @@
             ],
             "group": "opendoe",
             "options": [
-              "ik opendoe de deur",
+              "ik doe de deur open",
               "ik de deur opendoe"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "ik opendoe de deur"
+              "wrong": "ik doe de deur open"
             }
           },
           {
@@ -32030,12 +31970,12 @@
             "group": "wegging",
             "options": [
               "je nu wegging",
-              "je wegging nu"
+              "je ging nu weg"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "je wegging nu"
+              "wrong": "je ging nu weg"
             }
           },
           {
@@ -32089,13 +32029,13 @@
             ],
             "group": "uitnodigt",
             "options": [
-              "hij uitnodigt me",
+              "hij nodigt me uit",
               "hij me uitnodigt"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "hij uitnodigt me"
+              "wrong": "hij nodigt me uit"
             }
           },
           {
@@ -32119,13 +32059,13 @@
             ],
             "group": "opdrinkt",
             "options": [
-              "je opdrinkt die medicijn",
+              "je drinkt die medicijn op",
               "je die medicijn opdrinkt"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "je opdrinkt die medicijn"
+              "wrong": "je drinkt die medicijn op"
             }
           },
           {
@@ -32180,12 +32120,12 @@
             "group": "afslaat",
             "options": [
               "je rechts afslaat",
-              "je afslaat rechts"
+              "je slaat rechts af"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "je afslaat rechts"
+              "wrong": "je slaat rechts af"
             }
           },
           {
@@ -32209,13 +32149,13 @@
             ],
             "group": "langskomt",
             "options": [
-              "ze langskomt bij me",
+              "ze komt bij me langs",
               "ze bij me langskomt"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "ze langskomt bij me"
+              "wrong": "ze komt bij me langs"
             }
           },
           {
@@ -32239,13 +32179,13 @@
             ],
             "group": "doorzoek",
             "options": [
-              "ik doorzoek Toms kamer",
+              "ik zoek Toms kamer door",
               "ik Toms kamer doorzoek"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "ik doorzoek Toms kamer"
+              "wrong": "ik zoek Toms kamer door"
             }
           },
           {
@@ -32270,12 +32210,12 @@
             "group": "overzwem",
             "options": [
               "ik de rivier overzwem",
-              "ik overzwem de rivier"
+              "ik zwem de rivier over"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "ik overzwem de rivier"
+              "wrong": "ik zwem de rivier over"
             }
           },
           {
@@ -32390,12 +32330,12 @@
             "group": "tegenkomt",
             "options": [
               "je nieuwe woorden tegenkomt",
-              "je tegenkomt nieuwe woorden"
+              "je komt nieuwe woorden tegen"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "je tegenkomt nieuwe woorden"
+              "wrong": "je komt nieuwe woorden tegen"
             }
           },
           {
@@ -32509,13 +32449,13 @@
             ],
             "group": "afspeel",
             "options": [
-              "ik afspeel wat muziek",
+              "ik speel wat muziek af",
               "ik wat muziek afspeel"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "ik afspeel wat muziek"
+              "wrong": "ik speel wat muziek af"
             }
           },
           {
@@ -32540,12 +32480,12 @@
             "group": "voortgaan",
             "options": [
               "we zo voortgaan",
-              "we voortgaan zo"
+              "we gaan zo voort"
             ],
             "words": [],
             "facts": {
               "conjunction": "als",
-              "wrong": "we voortgaan zo"
+              "wrong": "we gaan zo voort"
             }
           },
           {
@@ -32576,6 +32516,36 @@
             "facts": {
               "conjunction": "als",
               "wrong": "hij blijft u bedreigen"
+            }
+          },
+          {
+            "sentence": {
+              "id": 11901853,
+              "text": "Hoe zou je het vinden als ik je dom noemde?",
+              "author": "purple_ice"
+            },
+            "translation": {
+              "id": 5848176,
+              "text": "How would you like it if I called you stupid?",
+              "author": "CK"
+            },
+            "question": "Hoe zou je het vinden als ___?",
+            "span": [
+              26,
+              29
+            ],
+            "accept": [
+              "ik je dom noemde"
+            ],
+            "group": "noemde",
+            "options": [
+              "ik noemde je dom",
+              "ik je dom noemde"
+            ],
+            "words": [],
+            "facts": {
+              "conjunction": "als",
+              "wrong": "ik noemde je dom"
             }
           }
         ],
@@ -32722,12 +32692,12 @@
             "group": "aankwam",
             "options": [
               "ik daar aankwam",
-              "ik aankwam daar"
+              "ik kwam daar aan"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "ik aankwam daar"
+              "wrong": "ik kwam daar aan"
             }
           },
           {
@@ -32878,36 +32848,6 @@
             "facts": {
               "conjunction": "toen",
               "wrong": "hij ontmoette haar"
-            }
-          },
-          {
-            "sentence": {
-              "id": 10636596,
-              "text": "Hoe oud was je toen je ouders gingen scheiden?",
-              "author": "rose_d"
-            },
-            "translation": {
-              "id": 4016371,
-              "text": "How old were you when your parents got divorced?",
-              "author": "CK"
-            },
-            "question": "Hoe oud was je toen ___?",
-            "span": [
-              20,
-              23
-            ],
-            "accept": [
-              "je ouders gingen scheiden"
-            ],
-            "group": "gingen",
-            "options": [
-              "je gingen ouders scheiden",
-              "je ouders gingen scheiden"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "toen",
-              "wrong": "je gingen ouders scheiden"
             }
           },
           {
@@ -33111,13 +33051,13 @@
             ],
             "group": "openmaakte",
             "options": [
-              "ik openmaakte hem",
+              "ik maakte hem open",
               "ik hem openmaakte"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "ik openmaakte hem"
+              "wrong": "ik maakte hem open"
             }
           },
           {
@@ -33201,13 +33141,13 @@
             ],
             "group": "binnenliep",
             "options": [
-              "ze binnenliep de keuken",
+              "ze liep de keuken binnen",
               "ze de keuken binnenliep"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "ze binnenliep de keuken"
+              "wrong": "ze liep de keuken binnen"
             }
           },
           {
@@ -33262,12 +33202,12 @@
             "group": "uitging",
             "options": [
               "ik het treinstation uitging",
-              "ik uitging het treinstation"
+              "ik ging het treinstation uit"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "ik uitging het treinstation"
+              "wrong": "ik ging het treinstation uit"
             }
           },
           {
@@ -33291,13 +33231,13 @@
             ],
             "group": "tegenkwam",
             "options": [
-              "ik tegenkwam hem op straat",
+              "ik kwam hem op straat tegen",
               "ik hem op straat tegenkwam"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "ik tegenkwam hem op straat"
+              "wrong": "ik kwam hem op straat tegen"
             }
           },
           {
@@ -33381,13 +33321,13 @@
             ],
             "group": "aankwamen",
             "options": [
-              "we aankwamen op het perron",
+              "we kwamen op het perron aan",
               "we op het perron aankwamen"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "we aankwamen op het perron"
+              "wrong": "we kwamen op het perron aan"
             }
           },
           {
@@ -33472,12 +33412,12 @@
             "group": "aanraakte",
             "options": [
               "ik hem aanraakte",
-              "ik aanraakte hem"
+              "ik raakte hem aan"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "ik aanraakte hem"
+              "wrong": "ik raakte hem aan"
             }
           },
           {
@@ -33543,36 +33483,6 @@
           },
           {
             "sentence": {
-              "id": 3316168,
-              "text": "Het leek alsof ze zich verveelde toen we aan het vrijen waren.",
-              "author": "PaulP"
-            },
-            "translation": {
-              "id": 327754,
-              "text": "She looked bored while we were making love.",
-              "author": "papabear"
-            },
-            "question": "Het leek alsof ze zich verveelde toen ___.",
-            "span": [
-              38,
-              41
-            ],
-            "accept": [
-              "we aan het vrijen waren"
-            ],
-            "group": "vrijen",
-            "options": [
-              "we aan het vrijen waren",
-              "we vrijen aan het waren"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "toen",
-              "wrong": "we vrijen aan het waren"
-            }
-          },
-          {
-            "sentence": {
               "id": 9937178,
               "text": "Heb je ooit naalden gedeeld toen je intraveneuze drugs gebruikte?",
               "author": "Micsmithel"
@@ -33622,13 +33532,13 @@
             ],
             "group": "opendeed",
             "options": [
-              "hij opendeed de deur",
+              "hij deed de deur open",
               "hij de deur opendeed"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "hij opendeed de deur"
+              "wrong": "hij deed de deur open"
             }
           },
           {
@@ -33773,12 +33683,12 @@
             "group": "aankwam",
             "options": [
               "ik daar aankwam",
-              "ik aankwam daar"
+              "ik kwam daar aan"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "ik aankwam daar"
+              "wrong": "ik kwam daar aan"
             }
           },
           {
@@ -34072,13 +33982,13 @@
             ],
             "group": "tegenkwam",
             "options": [
-              "ik tegenkwam hem",
+              "ik kwam hem tegen",
               "ik hem tegenkwam"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "ik tegenkwam hem"
+              "wrong": "ik kwam hem tegen"
             }
           },
           {
@@ -34222,13 +34132,13 @@
             ],
             "group": "aankwam",
             "options": [
-              "ik aankwam bij het restaurant",
+              "ik kwam bij het restaurant aan",
               "ik bij het restaurant aankwam"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "ik aankwam bij het restaurant"
+              "wrong": "ik kwam bij het restaurant aan"
             }
           },
           {
@@ -34373,12 +34283,12 @@
             "group": "tegenkwam",
             "options": [
               "ik gister toevallig Tom tegenkwam",
-              "ik tegenkwam gister toevallig Tom"
+              "ik kwam gister toevallig Tom tegen"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "ik tegenkwam gister toevallig Tom"
+              "wrong": "ik kwam gister toevallig Tom tegen"
             }
           },
           {
@@ -34493,12 +34403,12 @@
             "group": "aankwam",
             "options": [
               "ik op de vlieghaven aankwam",
-              "ik aankwam op de vlieghaven"
+              "ik kwam op de vlieghaven aan"
             ],
             "words": [],
             "facts": {
               "conjunction": "toen",
-              "wrong": "ik aankwam op de vlieghaven"
+              "wrong": "ik kwam op de vlieghaven aan"
             }
           },
           {
@@ -35580,6 +35490,66 @@
               "conjunction": "toen",
               "wrong": "hij zag Maria"
             }
+          },
+          {
+            "sentence": {
+              "id": 13758358,
+              "text": "Ik stond altijd vroeg op toen ik student was.",
+              "author": "kroeckx"
+            },
+            "translation": {
+              "id": 5852028,
+              "text": "I always got up early when I was a student.",
+              "author": "CK"
+            },
+            "question": "Ik stond altijd vroeg op toen ___.",
+            "span": [
+              30,
+              33
+            ],
+            "accept": [
+              "ik student was"
+            ],
+            "group": "was",
+            "options": [
+              "ik student was",
+              "ik was student"
+            ],
+            "words": [],
+            "facts": {
+              "conjunction": "toen",
+              "wrong": "ik was student"
+            }
+          },
+          {
+            "sentence": {
+              "id": 4654640,
+              "text": "Hij was erg bang toen hij deze grote slang zag.",
+              "author": "doemaar14"
+            },
+            "translation": {
+              "id": 765918,
+              "text": "He was very scared when he saw this big snake.",
+              "author": "Dunbab"
+            },
+            "question": "Hij was erg bang toen ___.",
+            "span": [
+              22,
+              25
+            ],
+            "accept": [
+              "hij deze grote slang zag"
+            ],
+            "group": "zag",
+            "options": [
+              "hij zag deze grote slang",
+              "hij deze grote slang zag"
+            ],
+            "words": [],
+            "facts": {
+              "conjunction": "toen",
+              "wrong": "hij zag deze grote slang"
+            }
           }
         ],
         "terwijl": [
@@ -35816,12 +35786,12 @@
             "group": "voorleest",
             "options": [
               "jij voor me voorleest",
-              "jij voorleest voor me"
+              "jij leest voor me voor"
             ],
             "words": [],
             "facts": {
               "conjunction": "terwijl",
-              "wrong": "jij voorleest voor me"
+              "wrong": "jij leest voor me voor"
             }
           },
           {
@@ -35876,42 +35846,12 @@
             "group": "klaarmaak",
             "options": [
               "ik het eten klaarmaak",
-              "ik klaarmaak het eten"
+              "ik maak het eten klaar"
             ],
             "words": [],
             "facts": {
               "conjunction": "terwijl",
-              "wrong": "ik klaarmaak het eten"
-            }
-          },
-          {
-            "sentence": {
-              "id": 7681002,
-              "text": "Spreek niet tegen de bestuurder terwijl hij aan het rijden is.",
-              "author": "MarijnKp"
-            },
-            "translation": {
-              "id": 26579,
-              "text": "Don't speak to the driver while he is driving.",
-              "author": "CK"
-            },
-            "question": "Spreek niet tegen de bestuurder terwijl ___.",
-            "span": [
-              40,
-              43
-            ],
-            "accept": [
-              "hij aan het rijden is"
-            ],
-            "group": "rijden",
-            "options": [
-              "hij rijden aan het is",
-              "hij aan het rijden is"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "terwijl",
-              "wrong": "hij rijden aan het is"
+              "wrong": "ik maak het eten klaar"
             }
           },
           {
@@ -35942,36 +35882,6 @@
             "facts": {
               "conjunction": "terwijl",
               "wrong": "hij schudde zijn hoofd"
-            }
-          },
-          {
-            "sentence": {
-              "id": 3832407,
-              "text": "Maria heeft zich gesneden terwijl ze uien aan het fijnhakken was.",
-              "author": "PaulP"
-            },
-            "translation": {
-              "id": 3777701,
-              "text": "Mary cut herself while she was mincing onions.",
-              "author": ""
-            },
-            "question": "Maria heeft zich gesneden terwijl ___.",
-            "span": [
-              34,
-              37
-            ],
-            "accept": [
-              "ze uien aan het fijnhakken was"
-            ],
-            "group": "fijnhakken",
-            "options": [
-              "ze fijnhakken uien aan het was",
-              "ze uien aan het fijnhakken was"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "terwijl",
-              "wrong": "ze fijnhakken uien aan het was"
             }
           },
           {
@@ -36025,13 +35935,13 @@
             ],
             "group": "schoonmaakte",
             "options": [
-              "hij schoonmaakte zijn vuurwapen",
+              "hij maakte zijn vuurwapen schoon",
               "hij zijn vuurwapen schoonmaakte"
             ],
             "words": [],
             "facts": {
               "conjunction": "terwijl",
-              "wrong": "hij schoonmaakte zijn vuurwapen"
+              "wrong": "hij maakte zijn vuurwapen schoon"
             }
           },
           {
@@ -37033,36 +36943,6 @@
           },
           {
             "sentence": {
-              "id": 6712822,
-              "text": "Schiet op of we komen te laat!",
-              "author": "benscheelings"
-            },
-            "translation": {
-              "id": 6718787,
-              "text": "Hurry up or we'll be late!",
-              "author": "Micsmithel"
-            },
-            "question": "Schiet op of ___!",
-            "span": [
-              13,
-              16
-            ],
-            "accept": [
-              "we komen te laat"
-            ],
-            "group": "laat",
-            "options": [
-              "we komen te laat",
-              "we laat komen te"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "of",
-              "wrong": "we laat komen te"
-            }
-          },
-          {
-            "sentence": {
               "id": 11028275,
               "text": "Het leek wel of ze een nachtmerrie had.",
               "author": "megamanenm"
@@ -37203,12 +37083,12 @@
             "group": "meeging",
             "options": [
               "ik met hem meeging",
-              "ik meeging met hem"
+              "ik ging met hem mee"
             ],
             "words": [],
             "facts": {
               "conjunction": "of",
-              "wrong": "ik meeging met hem"
+              "wrong": "ik ging met hem mee"
             }
           },
           {
@@ -38064,7 +37944,7 @@
           "infinitive": "kind",
           "meaning": "child, kid, non-adult human",
           "form": "kinderen",
-          "forms": "het kind · de kinderen / kinders",
+          "forms": "het kind · de kinderen",
           "level": "A2",
           "frequency": 563,
           "reverse": true,
@@ -40924,36 +40804,6 @@
           },
           {
             "sentence": {
-              "id": 7694160,
-              "text": "Dit is een Hebreeuws woord en het betekent \"vriend\".",
-              "author": "MarijnKp"
-            },
-            "translation": {
-              "id": 1840836,
-              "text": "This is a Hebrew word and it means \"friend\".",
-              "author": "Amastan"
-            },
-            "question": "Dit is een Hebreeuws woord en ___\".",
-            "span": [
-              30,
-              33
-            ],
-            "accept": [
-              "het betekent \"vriend"
-            ],
-            "group": "betekent",
-            "options": [
-              "het vriend betekent",
-              "het betekent \"vriend"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "en",
-              "wrong": "het vriend betekent"
-            }
-          },
-          {
-            "sentence": {
               "id": 8466733,
               "text": "Ik woon in Duitsland en ik werk in Luxemburg.",
               "author": "MarijnKp"
@@ -41104,36 +40954,6 @@
           },
           {
             "sentence": {
-              "id": 422897,
-              "text": "Zijn broer en hij zijn twee handen op één buik.",
-              "author": "Dorenda"
-            },
-            "translation": {
-              "id": 2585815,
-              "text": "He and his brother are two peas in a pod.",
-              "author": "breadandroses89"
-            },
-            "question": "Zijn broer en ___.",
-            "span": [
-              14,
-              17
-            ],
-            "accept": [
-              "hij zijn twee handen op één buik"
-            ],
-            "group": "zijn",
-            "options": [
-              "hij zijn twee handen op één buik",
-              "hij twee handen op één buik zijn"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "en",
-              "wrong": "hij twee handen op één buik zijn"
-            }
-          },
-          {
-            "sentence": {
               "id": 1399818,
               "text": "Zijn haar is blond en hij ziet er jong uit.",
               "author": "DjWLaan"
@@ -41160,6 +40980,36 @@
             "facts": {
               "conjunction": "en",
               "wrong": "hij er jong uit ziet"
+            }
+          },
+          {
+            "sentence": {
+              "id": 3062043,
+              "text": "Ze heeft vier dochters, en ze zijn alle vier mooi.",
+              "author": "Citrine"
+            },
+            "translation": {
+              "id": 2464624,
+              "text": "She has four daughters, and all four are pretty.",
+              "author": "FeuDRenais2"
+            },
+            "question": "Ze heeft vier dochters, en ___.",
+            "span": [
+              27,
+              30
+            ],
+            "accept": [
+              "ze zijn alle vier mooi"
+            ],
+            "group": "zijn",
+            "options": [
+              "ze zijn alle vier mooi",
+              "ze alle vier mooi zijn"
+            ],
+            "words": [],
+            "facts": {
+              "conjunction": "en",
+              "wrong": "ze alle vier mooi zijn"
             }
           },
           {
@@ -41520,36 +41370,6 @@
             "facts": {
               "conjunction": "en",
               "wrong": "het behoorlijk bloedt"
-            }
-          },
-          {
-            "sentence": {
-              "id": 9826530,
-              "text": "De bal is rond, en het spel duurt negentig minuten.",
-              "author": "martinod"
-            },
-            "translation": {
-              "id": 9951570,
-              "text": "The ball is round, and the game lasts ninety minutes.",
-              "author": "sundown"
-            },
-            "question": "De bal is rond, en ___.",
-            "span": [
-              19,
-              22
-            ],
-            "accept": [
-              "het spel duurt negentig minuten"
-            ],
-            "group": "spel",
-            "options": [
-              "het duurt negentig minuten spel",
-              "het spel duurt negentig minuten"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "en",
-              "wrong": "het duurt negentig minuten spel"
             }
           },
           {
@@ -41974,32 +41794,32 @@
           },
           {
             "sentence": {
-              "id": 3062043,
-              "text": "Ze heeft vier dochters, en ze zijn alle vier mooi.",
-              "author": "Citrine"
+              "id": 7318575,
+              "text": "We leven in een islamitisch land en we zijn heel gelukkig.",
+              "author": "MarijnKp"
             },
             "translation": {
-              "id": 2464624,
-              "text": "She has four daughters, and all four are pretty.",
-              "author": "FeuDRenais2"
+              "id": 6360008,
+              "text": "We live in a Muslim country and we are very happy.",
+              "author": "OsoHombre"
             },
-            "question": "Ze heeft vier dochters, en ___.",
+            "question": "We leven in een islamitisch land en ___.",
             "span": [
-              27,
-              30
+              36,
+              39
             ],
             "accept": [
-              "ze zijn alle vier mooi"
+              "we zijn heel gelukkig"
             ],
             "group": "zijn",
             "options": [
-              "ze zijn alle vier mooi",
-              "ze alle vier mooi zijn"
+              "we heel gelukkig zijn",
+              "we zijn heel gelukkig"
             ],
             "words": [],
             "facts": {
               "conjunction": "en",
-              "wrong": "ze alle vier mooi zijn"
+              "wrong": "we heel gelukkig zijn"
             }
           },
           {
@@ -42180,36 +42000,6 @@
             "facts": {
               "conjunction": "en",
               "wrong": "hij heel sterk is"
-            }
-          },
-          {
-            "sentence": {
-              "id": 7318575,
-              "text": "We leven in een islamitisch land en we zijn heel gelukkig.",
-              "author": "MarijnKp"
-            },
-            "translation": {
-              "id": 6360008,
-              "text": "We live in a Muslim country and we are very happy.",
-              "author": "OsoHombre"
-            },
-            "question": "We leven in een islamitisch land en ___.",
-            "span": [
-              36,
-              39
-            ],
-            "accept": [
-              "we zijn heel gelukkig"
-            ],
-            "group": "zijn",
-            "options": [
-              "we heel gelukkig zijn",
-              "we zijn heel gelukkig"
-            ],
-            "words": [],
-            "facts": {
-              "conjunction": "en",
-              "wrong": "we heel gelukkig zijn"
             }
           },
           {
@@ -45366,32 +45156,32 @@
           },
           {
             "sentence": {
-              "id": 7547641,
-              "text": "Ik woon in Boston, maar ik kom uit L.A.",
-              "author": "MarijnKp"
+              "id": 9765525,
+              "text": "Ik moet ervandoor, maar ik kom later terug.",
+              "author": "megamanenm"
             },
             "translation": {
-              "id": 6054861,
-              "text": "I live in Boston but I'm from L.A.",
-              "author": "Ricardo14"
+              "id": 8786185,
+              "text": "I must go now, but I will come back.",
+              "author": "Ergulis"
             },
-            "question": "Ik woon in Boston, maar ___.A.",
+            "question": "Ik moet ervandoor, maar ___.",
             "span": [
               24,
               27
             ],
             "accept": [
-              "ik kom uit L"
+              "ik kom later terug"
             ],
             "group": "kom",
             "options": [
-              "ik kom uit L",
-              "ik uit L kom"
+              "ik kom later terug",
+              "ik later terug kom"
             ],
             "words": [],
             "facts": {
               "conjunction": "maar",
-              "wrong": "ik uit L kom"
+              "wrong": "ik later terug kom"
             }
           },
           {
@@ -48197,7 +47987,7 @@
         },
         {
           "infinitive": "uitzien",
-          "meaning": "to look (have a look); uitzien naar: to look forward to",
+          "meaning": "to look, to appear (er goed uitzien); uitzien naar: to look forward to",
           "form": "uitzien",
           "forms": "ik zie … uit · omdat ik uitzie · uitgezien",
           "level": "A2",
@@ -48519,18 +48309,18 @@
           ],
           "example": {
             "sentence": {
-              "id": 5383386,
-              "text": "Deze deur geeft op de tuin uit.",
-              "author": "PaulP"
+              "id": 9752660,
+              "text": "Hoeveel geld geef je zo in een maand uit?",
+              "author": "megamanenm"
             },
             "translation": {
-              "id": 12056132,
-              "text": "This door gives access to the garden.",
-              "author": "sundown"
+              "id": 9752661,
+              "text": "How much money do you spend in a month?",
+              "author": "megamanenm"
             },
             "span": [
-              10,
-              30
+              13,
+              40
             ],
             "written": false
           },
@@ -48724,7 +48514,7 @@
         },
         {
           "infinitive": "aanpakken",
-          "meaning": "to tackle, to deal with",
+          "meaning": "to take (from someone); to tackle, to deal with",
           "form": "aanpakken",
           "forms": "ik pak … aan · omdat ik aanpak · aangepakt",
           "level": "A2",
@@ -51855,7 +51645,7 @@
         },
         {
           "infinitive": "loslopen",
-          "meaning": "to run loose; het loopt wel los: it'll be fine",
+          "meaning": "to walk on one's own; to run loose; het loopt wel los: it'll be fine",
           "form": "loslopen",
           "forms": "ik loop … los · omdat ik losloop · losgelopen",
           "level": "A2",
@@ -55090,40 +54880,6 @@
             ]
           ],
           "spoken": "traditioneel, traditionele, traditioneler, traditioneelst.",
-          "rules": [
-            "adjective-spelling",
-            "comparatives",
-            "superlatives"
-          ],
-          "letters": []
-        },
-        {
-          "key": "adjective/lokaal",
-          "title": "lokaal",
-          "header": "Adjective forms",
-          "prompt": "Fill in the forms",
-          "level": "A2",
-          "cells": [
-            [
-              "with -e",
-              [
-                "lokale"
-              ]
-            ],
-            [
-              "comparative",
-              [
-                "lokaler"
-              ]
-            ],
-            [
-              "superlative",
-              [
-                "lokaalst"
-              ]
-            ]
-          ],
-          "spoken": "lokaal, lokale, lokaler, lokaalst.",
           "rules": [
             "adjective-spelling",
             "comparatives",

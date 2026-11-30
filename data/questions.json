@@ -74090,27 +74090,27 @@
         },
         {
           "sentence": {
-            "id": 626103,
-            "text": "Hij zette zich naast haar.",
+            "id": 685796,
+            "text": "Ik zette mij naast hem.",
             "author": "martinod"
           },
           "translation": {
-            "id": 1909003,
-            "text": "He sat down next to her.",
-            "author": "Spamster"
+            "id": 505904,
+            "text": "I sat next to him.",
+            "author": "wma"
           },
-          "question": "Hij ___ zich naast haar.",
+          "question": "Ik ___ mij naast hem.",
           "span": [
-            4,
-            7
+            3,
+            6
           ],
           "accept": [
             "zette"
           ],
           "group": "zetten",
           "options": [
-            "zette",
-            "zete"
+            "zete",
+            "zette"
           ],
           "words": [],
           "facts": {
@@ -195394,7 +195394,8 @@
             6
           ],
           "accept": [
-            "wilde"
+            "wilde",
+            "wou"
           ],
           "group": "willen",
           "options": [],
@@ -197022,19 +197023,19 @@
         },
         {
           "sentence": {
-            "id": 626103,
-            "text": "Hij zette zich naast haar.",
+            "id": 685796,
+            "text": "Ik zette mij naast hem.",
             "author": "martinod"
           },
           "translation": {
-            "id": 1909003,
-            "text": "He sat down next to her.",
-            "author": "Spamster"
+            "id": 505904,
+            "text": "I sat next to him.",
+            "author": "wma"
           },
-          "question": "Hij zet zich naast haar.",
+          "question": "Ik zet mij naast hem.",
           "span": [
-            4,
-            7
+            3,
+            6
           ],
           "accept": [
             "zette"
@@ -197044,7 +197045,7 @@
           "words": [],
           "facts": {
             "verb": "zetten",
-            "person": "3sg",
+            "person": "1sg",
             "number": "singular",
             "present": "zet",
             "past": "zette",
@@ -198871,28 +198872,28 @@
         },
         {
           "sentence": {
-            "id": 685796,
-            "text": "Ik zette mij naast hem.",
-            "author": "martinod"
+            "id": 12356944,
+            "text": "Hij zette alles op alles.",
+            "author": "megamanenm"
           },
           "translation": {
-            "id": 505904,
-            "text": "I sat next to him.",
-            "author": "wma"
+            "id": 10543202,
+            "text": "He gave his all.",
+            "author": "AmarMecheri"
           },
-          "question": "Ik zette mij naast hem.",
+          "question": "Hij zette alles op alles.",
           "span": [
-            3,
-            8
+            4,
+            9
           ],
           "accept": [
             "zette"
           ],
-          "group": "zetten",
+          "group": "opzetten",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "zetten",
+            "verb": "opzetten",
             "past": "zette",
             "wrong": "zete",
             "pattern": "tt or dd"
@@ -199021,30 +199022,30 @@
         },
         {
           "sentence": {
-            "id": 12356944,
-            "text": "Hij zette alles op alles.",
-            "author": "megamanenm"
+            "id": 9429322,
+            "text": "Hij raadde aan om voorzichtig te zijn.",
+            "author": "Micsmithel"
           },
           "translation": {
-            "id": 10543202,
-            "text": "He gave his all.",
-            "author": "AmarMecheri"
+            "id": 304516,
+            "text": "He advised caution.",
+            "author": "CM"
           },
-          "question": "Hij zette alles op alles.",
+          "question": "Hij raadde aan om voorzichtig te zijn.",
           "span": [
             4,
-            9
+            10
           ],
           "accept": [
-            "zette"
+            "raadde"
           ],
-          "group": "opzetten",
+          "group": "aanraden",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "opzetten",
-            "past": "zette",
-            "wrong": "zete",
+            "verb": "aanraden",
+            "past": "raadde",
+            "wrong": "raade",
             "pattern": "tt or dd"
           },
           "correct": true
@@ -199171,30 +199172,30 @@
         },
         {
           "sentence": {
-            "id": 9429322,
-            "text": "Hij raadde aan om voorzichtig te zijn.",
-            "author": "Micsmithel"
+            "id": 10862816,
+            "text": "Ze zette hem bij het huis van zijn vriend af.",
+            "author": "megamanenm"
           },
           "translation": {
-            "id": 304516,
-            "text": "He advised caution.",
-            "author": "CM"
+            "id": 8532613,
+            "text": "She dropped him off at his friend's house.",
+            "author": "CH"
           },
-          "question": "Hij raadde aan om voorzichtig te zijn.",
+          "question": "Ze zette hem bij het huis van zijn vriend af.",
           "span": [
-            4,
-            10
+            3,
+            8
           ],
           "accept": [
-            "raadde"
+            "zette"
           ],
-          "group": "aanraden",
+          "group": "afzetten",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "aanraden",
-            "past": "raadde",
-            "wrong": "raade",
+            "verb": "afzetten",
+            "past": "zette",
+            "wrong": "zete",
             "pattern": "tt or dd"
           },
           "correct": true
@@ -199321,30 +199322,30 @@
         },
         {
           "sentence": {
-            "id": 10862816,
-            "text": "Ze zette hem bij het huis van zijn vriend af.",
-            "author": "megamanenm"
+            "id": 7459436,
+            "text": "Hij stootte zijn teen.",
+            "author": "MarijnKp"
           },
           "translation": {
-            "id": 8532613,
-            "text": "She dropped him off at his friend's house.",
+            "id": 7386220,
+            "text": "He stubbed his toe.",
             "author": "CH"
           },
-          "question": "Ze zette hem bij het huis van zijn vriend af.",
+          "question": "Hij stootte zijn teen.",
           "span": [
-            3,
-            8
+            4,
+            11
           ],
           "accept": [
-            "zette"
+            "stootte"
           ],
-          "group": "afzetten",
+          "group": "stoten",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "afzetten",
-            "past": "zette",
-            "wrong": "zete",
+            "verb": "stoten",
+            "past": "stootte",
+            "wrong": "stoote",
             "pattern": "tt or dd"
           },
           "correct": true
@@ -199471,30 +199472,30 @@
         },
         {
           "sentence": {
-            "id": 7459436,
-            "text": "Hij stootte zijn teen.",
-            "author": "MarijnKp"
+            "id": 8537688,
+            "text": "Hun zoon heette Edward.",
+            "author": "simonbr"
           },
           "translation": {
-            "id": 7386220,
-            "text": "He stubbed his toe.",
-            "author": "CH"
+            "id": 305249,
+            "text": "Their boy was named Edward.",
+            "author": "CN"
           },
-          "question": "Hij stootte zijn teen.",
+          "question": "Hun zoon heette Edward.",
           "span": [
-            4,
-            11
+            9,
+            15
           ],
           "accept": [
-            "stootte"
+            "heette"
           ],
-          "group": "stoten",
+          "group": "heten",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "stoten",
-            "past": "stootte",
-            "wrong": "stoote",
+            "verb": "heten",
+            "past": "heette",
+            "wrong": "heete",
             "pattern": "tt or dd"
           },
           "correct": true
@@ -199621,30 +199622,30 @@
         },
         {
           "sentence": {
-            "id": 8537688,
-            "text": "Hun zoon heette Edward.",
-            "author": "simonbr"
+            "id": 9481994,
+            "text": "Tom raadde het verkeerd.",
+            "author": "Micsmithel"
           },
           "translation": {
-            "id": 305249,
-            "text": "Their boy was named Edward.",
-            "author": "CN"
+            "id": 1516360,
+            "text": "Tom guessed wrong.",
+            "author": "Spamster"
           },
-          "question": "Hun zoon heette Edward.",
+          "question": "Tom raadde het verkeerd.",
           "span": [
-            9,
-            15
+            4,
+            10
           ],
           "accept": [
-            "heette"
+            "raadde"
           ],
-          "group": "heten",
+          "group": "raden",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "heten",
-            "past": "heette",
-            "wrong": "heete",
+            "verb": "raden",
+            "past": "raadde",
+            "wrong": "raade",
             "pattern": "tt or dd"
           },
           "correct": true
@@ -199771,30 +199772,30 @@
         },
         {
           "sentence": {
-            "id": 9481994,
-            "text": "Tom raadde het verkeerd.",
-            "author": "Micsmithel"
+            "id": 4202080,
+            "text": "Tom zette de computer aan.",
+            "author": "erikv"
           },
           "translation": {
-            "id": 1516360,
-            "text": "Tom guessed wrong.",
-            "author": "Spamster"
+            "id": 2643167,
+            "text": "Tom switched the computer on.",
+            "author": "CK"
           },
-          "question": "Tom raadde het verkeerd.",
+          "question": "Tom zette de computer aan.",
           "span": [
             4,
-            10
+            9
           ],
           "accept": [
-            "raadde"
+            "zette"
           ],
-          "group": "raden",
+          "group": "aanzetten",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "raden",
-            "past": "raadde",
-            "wrong": "raade",
+            "verb": "aanzetten",
+            "past": "zette",
+            "wrong": "zete",
             "pattern": "tt or dd"
           },
           "correct": true
@@ -199921,30 +199922,30 @@
         },
         {
           "sentence": {
-            "id": 4202080,
-            "text": "Tom zette de computer aan.",
-            "author": "erikv"
+            "id": 8365832,
+            "text": "We laadden onze bagage in de auto.",
+            "author": "Micsmithel"
           },
           "translation": {
-            "id": 2643167,
-            "text": "Tom switched the computer on.",
+            "id": 248489,
+            "text": "We loaded our baggage into the car.",
             "author": "CK"
           },
-          "question": "Tom zette de computer aan.",
+          "question": "We laadden onze bagage in de auto.",
           "span": [
-            4,
-            9
+            3,
+            10
           ],
           "accept": [
-            "zette"
+            "laadden"
           ],
-          "group": "aanzetten",
+          "group": "inladen",
           "options": [],
           "words": [],
           "facts": {
-            "verb": "aanzetten",
-            "past": "zette",
-            "wrong": "zete",
+            "verb": "inladen",
+            "past": "laadden",
+            "wrong": "laaden",
             "pattern": "tt or dd"
           },
           "correct": true
@@ -202399,7 +202400,8 @@
             8
           ],
           "accept": [
-            "liepen"
+            "liepen",
+            "doorliepen"
           ],
           "group": "doorlopen",
           "options": [],
@@ -203360,7 +203362,8 @@
             11
           ],
           "accept": [
-            "reed"
+            "reed",
+            "doorreed"
           ],
           "group": "doorrijden",
           "options": [],
@@ -204073,7 +204076,8 @@
             10
           ],
           "accept": [
-            "trok"
+            "trok",
+            "doortrok"
           ],
           "group": "doortrekken",
           "options": [],
@@ -229395,29 +229399,29 @@
       "change-form": [
         {
           "sentence": {
-            "id": 1657477,
-            "text": "Waar zijn je kleinkinderen?",
-            "author": "Citrine"
+            "id": 377893,
+            "text": "Neem uw kinderen mee.",
+            "author": "Dorenda"
           },
           "translation": {
-            "id": 1657201,
-            "text": "Where are your grandchildren?",
+            "id": 245682,
+            "text": "Bring your children along.",
             "author": "CK"
           },
-          "question": "Waar zijn je kleinkind?",
+          "question": "Neem uw kind mee.",
           "span": [
-            13,
-            22
+            8,
+            12
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren"
           }
         },
@@ -229507,29 +229511,29 @@
         },
         {
           "sentence": {
-            "id": 4256253,
-            "text": "We hebben tien runderen.",
-            "author": "davidvdb"
+            "id": 1657477,
+            "text": "Waar zijn je kleinkinderen?",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 5154802,
-            "text": "We have ten cows.",
-            "author": "CN"
+            "id": 1657201,
+            "text": "Where are your grandchildren?",
+            "author": "CK"
           },
-          "question": "We hebben tien rund.",
+          "question": "Waar zijn je kleinkind?",
           "span": [
-            15,
-            19
+            13,
+            22
           ],
           "accept": [
-            "runderen"
+            "kleinkinderen"
           ],
-          "group": "rund",
+          "group": "kleinkind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "rund",
-            "plural": "runderen",
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
             "pattern": "-eren"
           }
         },
@@ -229619,29 +229623,29 @@
         },
         {
           "sentence": {
-            "id": 9499628,
-            "text": "Ik hou van kerstliederen.",
-            "author": "Micsmithel"
+            "id": 4256253,
+            "text": "We hebben tien runderen.",
+            "author": "davidvdb"
           },
           "translation": {
-            "id": 3689846,
-            "text": "I love Christmas carols.",
-            "author": "AlgideAmygdale"
+            "id": 5154802,
+            "text": "We have ten cows.",
+            "author": "CN"
           },
-          "question": "Ik hou van kerstlied.",
+          "question": "We hebben tien rund.",
           "span": [
-            11,
-            20
+            15,
+            19
           ],
           "accept": [
-            "kerstliederen"
+            "runderen"
           ],
-          "group": "kerstlied",
+          "group": "rund",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kerstlied",
-            "plural": "kerstliederen",
+            "noun": "rund",
+            "plural": "runderen",
             "pattern": "-eren"
           }
         },
@@ -229731,29 +229735,29 @@
         },
         {
           "sentence": {
-            "id": 9764829,
-            "text": "Toen waren ze schoolkinderen.",
-            "author": "megamanenm"
+            "id": 9499628,
+            "text": "Ik hou van kerstliederen.",
+            "author": "Micsmithel"
           },
           "translation": {
-            "id": 5162669,
-            "text": "They were schoolchildren then.",
-            "author": "AlanF_US"
+            "id": 3689846,
+            "text": "I love Christmas carols.",
+            "author": "AlgideAmygdale"
           },
-          "question": "Toen waren ze schoolkind.",
+          "question": "Ik hou van kerstlied.",
           "span": [
-            14,
-            24
+            11,
+            20
           ],
           "accept": [
-            "schoolkinderen"
+            "kerstliederen"
           ],
-          "group": "schoolkind",
+          "group": "kerstlied",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "schoolkind",
-            "plural": "schoolkinderen",
+            "noun": "kerstlied",
+            "plural": "kerstliederen",
             "pattern": "-eren"
           }
         },
@@ -229843,29 +229847,29 @@
         },
         {
           "sentence": {
-            "id": 11580453,
-            "text": "Ik heb vier achterkleinkinderen.",
+            "id": 9764829,
+            "text": "Toen waren ze schoolkinderen.",
             "author": "megamanenm"
           },
           "translation": {
-            "id": 8919291,
-            "text": "I have four great-grandchildren.",
-            "author": "carlosalberto"
+            "id": 5162669,
+            "text": "They were schoolchildren then.",
+            "author": "AlanF_US"
           },
-          "question": "Ik heb vier achterkleinkind.",
+          "question": "Toen waren ze schoolkind.",
           "span": [
-            12,
-            27
+            14,
+            24
           ],
           "accept": [
-            "achterkleinkinderen"
+            "schoolkinderen"
           ],
-          "group": "achterkleinkind",
+          "group": "schoolkind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "achterkleinkind",
-            "plural": "achterkleinkinderen",
+            "noun": "schoolkind",
+            "plural": "schoolkinderen",
             "pattern": "-eren"
           }
         },
@@ -229955,29 +229959,29 @@
         },
         {
           "sentence": {
-            "id": 12947660,
-            "text": "De kippeneieren komen uit.",
-            "author": "MarijnKp"
+            "id": 11580453,
+            "text": "Ik heb vier achterkleinkinderen.",
+            "author": "megamanenm"
           },
           "translation": {
-            "id": 12199561,
-            "text": "The chicken eggs are hatching.",
-            "author": "Miktsoanit"
+            "id": 8919291,
+            "text": "I have four great-grandchildren.",
+            "author": "carlosalberto"
           },
-          "question": "De kippenei komen uit.",
+          "question": "Ik heb vier achterkleinkind.",
           "span": [
-            3,
-            11
+            12,
+            27
           ],
           "accept": [
-            "kippeneieren"
+            "achterkleinkinderen"
           ],
-          "group": "kippenei",
+          "group": "achterkleinkind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kippenei",
-            "plural": "kippeneieren",
+            "noun": "achterkleinkind",
+            "plural": "achterkleinkinderen",
             "pattern": "-eren"
           }
         },
@@ -230067,29 +230071,29 @@
         },
         {
           "sentence": {
-            "id": 7547482,
-            "text": "Ik schilder paaseieren.",
+            "id": 12947660,
+            "text": "De kippeneieren komen uit.",
             "author": "MarijnKp"
           },
           "translation": {
-            "id": 66763,
-            "text": "I'm painting Easter eggs.",
-            "author": "CM"
+            "id": 12199561,
+            "text": "The chicken eggs are hatching.",
+            "author": "Miktsoanit"
           },
-          "question": "Ik schilder paasei.",
+          "question": "De kippenei komen uit.",
           "span": [
-            12,
-            18
+            3,
+            11
           ],
           "accept": [
-            "paaseieren"
+            "kippeneieren"
           ],
-          "group": "paasei",
+          "group": "kippenei",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "paasei",
-            "plural": "paaseieren",
+            "noun": "kippenei",
+            "plural": "kippeneieren",
             "pattern": "-eren"
           }
         },
@@ -230151,29 +230155,29 @@
         },
         {
           "sentence": {
-            "id": 6617163,
-            "text": "Tom koopt alleen scharreleieren.",
-            "author": "Raizin"
+            "id": 7547482,
+            "text": "Ik schilder paaseieren.",
+            "author": "MarijnKp"
           },
           "translation": {
-            "id": 6608810,
-            "text": "Tom only buys free-range eggs.",
-            "author": "Hybrid"
+            "id": 66763,
+            "text": "I'm painting Easter eggs.",
+            "author": "CM"
           },
-          "question": "Tom koopt alleen scharrelei.",
+          "question": "Ik schilder paasei.",
           "span": [
-            17,
-            27
+            12,
+            18
           ],
           "accept": [
-            "scharreleieren"
+            "paaseieren"
           ],
-          "group": "scharrelei",
+          "group": "paasei",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "scharrelei",
-            "plural": "scharreleieren",
+            "noun": "paasei",
+            "plural": "paaseieren",
             "pattern": "-eren"
           }
         },
@@ -230235,29 +230239,29 @@
         },
         {
           "sentence": {
-            "id": 9752069,
-            "text": "Thailand heeft twee volksliederen.",
-            "author": "megamanenm"
+            "id": 6617163,
+            "text": "Tom koopt alleen scharreleieren.",
+            "author": "Raizin"
           },
           "translation": {
-            "id": 9752071,
-            "text": "Thailand has two national anthems.",
-            "author": "megamanenm"
+            "id": 6608810,
+            "text": "Tom only buys free-range eggs.",
+            "author": "Hybrid"
           },
-          "question": "Thailand heeft twee volkslied.",
+          "question": "Tom koopt alleen scharrelei.",
           "span": [
-            20,
-            29
+            17,
+            27
           ],
           "accept": [
-            "volksliederen"
+            "scharreleieren"
           ],
-          "group": "volkslied",
+          "group": "scharrelei",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "volkslied",
-            "plural": "volksliederen",
+            "noun": "scharrelei",
+            "plural": "scharreleieren",
             "pattern": "-eren"
           }
         },
@@ -230319,29 +230323,29 @@
         },
         {
           "sentence": {
-            "id": 4475001,
-            "text": "Sommige weeskinderen zullen geadopteerd worden, maar niet allemaal.",
-            "author": "Raizin"
+            "id": 9752069,
+            "text": "Thailand heeft twee volksliederen.",
+            "author": "megamanenm"
           },
           "translation": {
-            "id": 4474819,
-            "text": "Some orphans will be adopted, but not all.",
-            "author": "LB"
+            "id": 9752071,
+            "text": "Thailand has two national anthems.",
+            "author": "megamanenm"
           },
-          "question": "Sommige weeskind zullen geadopteerd worden, maar niet allemaal.",
+          "question": "Thailand heeft twee volkslied.",
           "span": [
-            8,
-            16
+            20,
+            29
           ],
           "accept": [
-            "weeskinderen"
+            "volksliederen"
           ],
-          "group": "weeskind",
+          "group": "volkslied",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "weeskind",
-            "plural": "weeskinderen",
+            "noun": "volkslied",
+            "plural": "volksliederen",
             "pattern": "-eren"
           }
         },
@@ -230375,29 +230379,29 @@
         },
         {
           "sentence": {
-            "id": 10773266,
-            "text": "Tom was slechts één van Mary's vele stiefkinderen.",
-            "author": "megamanenm"
+            "id": 4475001,
+            "text": "Sommige weeskinderen zullen geadopteerd worden, maar niet allemaal.",
+            "author": "Raizin"
           },
           "translation": {
-            "id": 1092369,
-            "text": "Tom was only one of Mary's many stepchildren.",
-            "author": "CK"
+            "id": 4474819,
+            "text": "Some orphans will be adopted, but not all.",
+            "author": "LB"
           },
-          "question": "Tom was slechts één van Mary's vele stiefkind.",
+          "question": "Sommige weeskind zullen geadopteerd worden, maar niet allemaal.",
           "span": [
-            36,
-            45
+            8,
+            16
           ],
           "accept": [
-            "stiefkinderen"
+            "weeskinderen"
           ],
-          "group": "stiefkind",
+          "group": "weeskind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "stiefkind",
-            "plural": "stiefkinderen",
+            "noun": "weeskind",
+            "plural": "weeskinderen",
             "pattern": "-eren"
           }
         },
@@ -230427,6 +230431,34 @@
             "noun": "omstandigheid",
             "plural": "omstandigheden",
             "pattern": "-heid becomes -heden"
+          }
+        },
+        {
+          "sentence": {
+            "id": 10773266,
+            "text": "Tom was slechts één van Mary's vele stiefkinderen.",
+            "author": "megamanenm"
+          },
+          "translation": {
+            "id": 1092369,
+            "text": "Tom was only one of Mary's many stepchildren.",
+            "author": "CK"
+          },
+          "question": "Tom was slechts één van Mary's vele stiefkind.",
+          "span": [
+            36,
+            45
+          ],
+          "accept": [
+            "stiefkinderen"
+          ],
+          "group": "stiefkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "stiefkind",
+            "plural": "stiefkinderen",
+            "pattern": "-eren"
           }
         },
         {
@@ -230683,29 +230715,29 @@
         },
         {
           "sentence": {
-            "id": 6059564,
-            "text": "Hoeveel kleinkinderen heeft hij?",
-            "author": "Mandalay"
+            "id": 631485,
+            "text": "Hij heeft geen kinderen.",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 8953507,
-            "text": "How many grandchildren does he have?",
-            "author": "Nylez"
+            "id": 284815,
+            "text": "He has no children.",
+            "author": "CK"
           },
-          "question": "Hoeveel kleinkind heeft hij?",
+          "question": "Hij heeft geen kind.",
           "span": [
-            8,
-            17
+            15,
+            19
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren"
           }
         },
@@ -230795,6 +230827,34 @@
         },
         {
           "sentence": {
+            "id": 6059564,
+            "text": "Hoeveel kleinkinderen heeft hij?",
+            "author": "Mandalay"
+          },
+          "translation": {
+            "id": 8953507,
+            "text": "How many grandchildren does he have?",
+            "author": "Nylez"
+          },
+          "question": "Hoeveel kleinkind heeft hij?",
+          "span": [
+            8,
+            17
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren"
+          }
+        },
+        {
+          "sentence": {
             "id": 7914729,
             "text": "Ze kent de belangrijkste hoofdsteden.",
             "author": "MarijnKp"
@@ -230847,34 +230907,6 @@
             "noun": "vaardigheid",
             "plural": "vaardigheden",
             "pattern": "-heid becomes -heden"
-          }
-        },
-        {
-          "sentence": {
-            "id": 9513647,
-            "text": "Hoeveel kerstliederen kun je uit je hoofd zingen?",
-            "author": "Micsmithel"
-          },
-          "translation": {
-            "id": 5679157,
-            "text": "How many Christmas carols can you sing by heart?",
-            "author": "CK"
-          },
-          "question": "Hoeveel kerstlied kun je uit je hoofd zingen?",
-          "span": [
-            8,
-            17
-          ],
-          "accept": [
-            "kerstliederen"
-          ],
-          "group": "kerstlied",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "kerstlied",
-            "plural": "kerstliederen",
-            "pattern": "-eren"
           }
         },
         {
@@ -230935,29 +230967,29 @@
         },
         {
           "sentence": {
-            "id": 9764830,
-            "text": "Ze waren toen schoolkinderen.",
-            "author": "megamanenm"
+            "id": 9513647,
+            "text": "Hoeveel kerstliederen kun je uit je hoofd zingen?",
+            "author": "Micsmithel"
           },
           "translation": {
-            "id": 5162669,
-            "text": "They were schoolchildren then.",
-            "author": "AlanF_US"
+            "id": 5679157,
+            "text": "How many Christmas carols can you sing by heart?",
+            "author": "CK"
           },
-          "question": "Ze waren toen schoolkind.",
+          "question": "Hoeveel kerstlied kun je uit je hoofd zingen?",
           "span": [
-            14,
-            24
+            8,
+            17
           ],
           "accept": [
-            "schoolkinderen"
+            "kerstliederen"
           ],
-          "group": "schoolkind",
+          "group": "kerstlied",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "schoolkind",
-            "plural": "schoolkinderen",
+            "noun": "kerstlied",
+            "plural": "kerstliederen",
             "pattern": "-eren"
           }
         },
@@ -231019,6 +231051,34 @@
         },
         {
           "sentence": {
+            "id": 9764830,
+            "text": "Ze waren toen schoolkinderen.",
+            "author": "megamanenm"
+          },
+          "translation": {
+            "id": 5162669,
+            "text": "They were schoolchildren then.",
+            "author": "AlanF_US"
+          },
+          "question": "Ze waren toen schoolkind.",
+          "span": [
+            14,
+            24
+          ],
+          "accept": [
+            "schoolkinderen"
+          ],
+          "group": "schoolkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "schoolkind",
+            "plural": "schoolkinderen",
+            "pattern": "-eren"
+          }
+        },
+        {
+          "sentence": {
             "id": 701366,
             "text": "Iedereen heeft zwakheden.",
             "author": "LaraCroft"
@@ -231047,34 +231107,6 @@
         },
         {
           "sentence": {
-            "id": 12947648,
-            "text": "Eendeneieren zijn voedzamer dan kippeneieren.",
-            "author": "MarijnKp"
-          },
-          "translation": {
-            "id": 10578796,
-            "text": "Duck eggs are more nutritious than chicken eggs.",
-            "author": "Amastan"
-          },
-          "question": "Eendeneieren zijn voedzamer dan kippenei.",
-          "span": [
-            32,
-            40
-          ],
-          "accept": [
-            "kippeneieren"
-          ],
-          "group": "kippenei",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "kippenei",
-            "plural": "kippeneieren",
-            "pattern": "-eren"
-          }
-        },
-        {
-          "sentence": {
             "id": 797493,
             "text": "Waarom hebben de massamedia daar niets over gemeld?",
             "author": "martinod"
@@ -231099,6 +231131,34 @@
             "noun": "massamedium",
             "plural": "massamedia",
             "pattern": "Latin"
+          }
+        },
+        {
+          "sentence": {
+            "id": 12947648,
+            "text": "Eendeneieren zijn voedzamer dan kippeneieren.",
+            "author": "MarijnKp"
+          },
+          "translation": {
+            "id": 10578796,
+            "text": "Duck eggs are more nutritious than chicken eggs.",
+            "author": "Amastan"
+          },
+          "question": "Eendeneieren zijn voedzamer dan kippenei.",
+          "span": [
+            32,
+            40
+          ],
+          "accept": [
+            "kippeneieren"
+          ],
+          "group": "kippenei",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kippenei",
+            "plural": "kippeneieren",
+            "pattern": "-eren"
           }
         },
         {
@@ -231355,29 +231415,29 @@
         },
         {
           "sentence": {
-            "id": 7320700,
-            "text": "Waar zijn jouw kleinkinderen?",
-            "author": "MarijnKp"
+            "id": 674882,
+            "text": "Veel kinderen, veel handen.",
+            "author": "martinod"
           },
           "translation": {
-            "id": 1657201,
-            "text": "Where are your grandchildren?",
-            "author": "CK"
+            "id": 667136,
+            "text": "More kids, more hands.",
+            "author": "Zifre"
           },
-          "question": "Waar zijn jouw kleinkind?",
+          "question": "Veel kind, veel handen.",
           "span": [
-            15,
-            24
+            5,
+            9
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren"
           }
         },
@@ -231467,6 +231527,34 @@
         },
         {
           "sentence": {
+            "id": 7320700,
+            "text": "Waar zijn jouw kleinkinderen?",
+            "author": "MarijnKp"
+          },
+          "translation": {
+            "id": 1657201,
+            "text": "Where are your grandchildren?",
+            "author": "CK"
+          },
+          "question": "Waar zijn jouw kleinkind?",
+          "span": [
+            15,
+            24
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren"
+          }
+        },
+        {
+          "sentence": {
             "id": 7463081,
             "text": "Duitsland heeft twee hoofdsteden.",
             "author": "MarijnKp"
@@ -231519,34 +231607,6 @@
             "noun": "vaardigheid",
             "plural": "vaardigheden",
             "pattern": "-heid becomes -heden"
-          }
-        },
-        {
-          "sentence": {
-            "id": 9513648,
-            "text": "Hoeveel kerstliederen kunt u uit uw hoofd zingen?",
-            "author": "Micsmithel"
-          },
-          "translation": {
-            "id": 5679157,
-            "text": "How many Christmas carols can you sing by heart?",
-            "author": "CK"
-          },
-          "question": "Hoeveel kerstlied kunt u uit uw hoofd zingen?",
-          "span": [
-            8,
-            17
-          ],
-          "accept": [
-            "kerstliederen"
-          ],
-          "group": "kerstlied",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "kerstlied",
-            "plural": "kerstliederen",
-            "pattern": "-eren"
           }
         },
         {
@@ -231607,29 +231667,29 @@
         },
         {
           "sentence": {
-            "id": 853006,
-            "text": "Zij waren schoolkinderen in die tijd.",
-            "author": "martinod"
+            "id": 9513648,
+            "text": "Hoeveel kerstliederen kunt u uit uw hoofd zingen?",
+            "author": "Micsmithel"
           },
           "translation": {
-            "id": 305706,
-            "text": "They were school children then.",
+            "id": 5679157,
+            "text": "How many Christmas carols can you sing by heart?",
             "author": "CK"
           },
-          "question": "Zij waren schoolkind in die tijd.",
+          "question": "Hoeveel kerstlied kunt u uit uw hoofd zingen?",
           "span": [
-            10,
-            20
+            8,
+            17
           ],
           "accept": [
-            "schoolkinderen"
+            "kerstliederen"
           ],
-          "group": "schoolkind",
+          "group": "kerstlied",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "schoolkind",
-            "plural": "schoolkinderen",
+            "noun": "kerstlied",
+            "plural": "kerstliederen",
             "pattern": "-eren"
           }
         },
@@ -231691,6 +231751,34 @@
         },
         {
           "sentence": {
+            "id": 853006,
+            "text": "Zij waren schoolkinderen in die tijd.",
+            "author": "martinod"
+          },
+          "translation": {
+            "id": 305706,
+            "text": "They were school children then.",
+            "author": "CK"
+          },
+          "question": "Zij waren schoolkind in die tijd.",
+          "span": [
+            10,
+            20
+          ],
+          "accept": [
+            "schoolkinderen"
+          ],
+          "group": "schoolkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "schoolkind",
+            "plural": "schoolkinderen",
+            "pattern": "-eren"
+          }
+        },
+        {
+          "sentence": {
             "id": 10734326,
             "text": "De spion zocht naar zwakheden.",
             "author": "megamanenm"
@@ -231719,34 +231807,6 @@
         },
         {
           "sentence": {
-            "id": 7447277,
-            "text": "Een struisvogelei weegt evenveel als vierentwintig kippeneieren.",
-            "author": "MarijnKp"
-          },
-          "translation": {
-            "id": 3304378,
-            "text": "An ostrich egg weighs as much as twenty-four chicken eggs.",
-            "author": "pne"
-          },
-          "question": "Een struisvogelei weegt evenveel als vierentwintig kippenei.",
-          "span": [
-            51,
-            59
-          ],
-          "accept": [
-            "kippeneieren"
-          ],
-          "group": "kippenei",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "kippenei",
-            "plural": "kippeneieren",
-            "pattern": "-eren"
-          }
-        },
-        {
-          "sentence": {
             "id": 2148076,
             "text": "In die werkgroep ben ik verantwoordelijk voor digitale zaken en massamedia.",
             "author": "GrizaLeono"
@@ -231771,6 +231831,34 @@
             "noun": "massamedium",
             "plural": "massamedia",
             "pattern": "Latin"
+          }
+        },
+        {
+          "sentence": {
+            "id": 7447277,
+            "text": "Een struisvogelei weegt evenveel als vierentwintig kippeneieren.",
+            "author": "MarijnKp"
+          },
+          "translation": {
+            "id": 3304378,
+            "text": "An ostrich egg weighs as much as twenty-four chicken eggs.",
+            "author": "pne"
+          },
+          "question": "Een struisvogelei weegt evenveel als vierentwintig kippenei.",
+          "span": [
+            51,
+            59
+          ],
+          "accept": [
+            "kippeneieren"
+          ],
+          "group": "kippenei",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kippenei",
+            "plural": "kippeneieren",
+            "pattern": "-eren"
           }
         },
         {
@@ -231831,29 +231919,29 @@
         },
         {
           "sentence": {
-            "id": 8435918,
-            "text": "Hoeveel kleinkinderen heb je?",
-            "author": "MarijnKp"
+            "id": 687164,
+            "text": "Meer kinderen, meer handen.",
+            "author": "martinod"
           },
           "translation": {
-            "id": 8416883,
-            "text": "How many grandchildren do you have?",
-            "author": "CK"
+            "id": 667136,
+            "text": "More kids, more hands.",
+            "author": "Zifre"
           },
-          "question": "Hoeveel kleinkind heb je?",
+          "question": "Meer kind, meer handen.",
           "span": [
-            8,
-            17
+            5,
+            9
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren"
           }
         },
@@ -231943,6 +232031,34 @@
         },
         {
           "sentence": {
+            "id": 8435918,
+            "text": "Hoeveel kleinkinderen heb je?",
+            "author": "MarijnKp"
+          },
+          "translation": {
+            "id": 8416883,
+            "text": "How many grandchildren do you have?",
+            "author": "CK"
+          },
+          "question": "Hoeveel kleinkind heb je?",
+          "span": [
+            8,
+            17
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren"
+          }
+        },
+        {
+          "sentence": {
             "id": 7495815,
             "text": "Tom is al in alle Europese hoofdsteden geweest.",
             "author": "MarijnKp"
@@ -231995,34 +232111,6 @@
             "noun": "vaardigheid",
             "plural": "vaardigheden",
             "pattern": "-heid becomes -heden"
-          }
-        },
-        {
-          "sentence": {
-            "id": 9513652,
-            "text": "Hoeveel kerstliederen kunnen jullie uit jullie hoofd zingen?",
-            "author": "Micsmithel"
-          },
-          "translation": {
-            "id": 5679157,
-            "text": "How many Christmas carols can you sing by heart?",
-            "author": "CK"
-          },
-          "question": "Hoeveel kerstlied kunnen jullie uit jullie hoofd zingen?",
-          "span": [
-            8,
-            17
-          ],
-          "accept": [
-            "kerstliederen"
-          ],
-          "group": "kerstlied",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "kerstlied",
-            "plural": "kerstliederen",
-            "pattern": "-eren"
           }
         },
         {
@@ -232083,143 +232171,59 @@
         },
         {
           "sentence": {
-            "id": 9492176,
-            "text": "Alle schoolkinderen zijn in de kerstvakantie voor de halve prijs.",
+            "id": 9513652,
+            "text": "Hoeveel kerstliederen kunnen jullie uit jullie hoofd zingen?",
             "author": "Micsmithel"
           },
           "translation": {
-            "id": 3756458,
-            "text": "All schoolchildren are half price during Christmas break.",
-            "author": "Lindoula"
+            "id": 5679157,
+            "text": "How many Christmas carols can you sing by heart?",
+            "author": "CK"
           },
-          "question": "Alle schoolkind zijn in de kerstvakantie voor de halve prijs.",
+          "question": "Hoeveel kerstlied kunnen jullie uit jullie hoofd zingen?",
           "span": [
-            5,
-            15
+            8,
+            17
           ],
           "accept": [
-            "schoolkinderen"
+            "kerstliederen"
           ],
-          "group": "schoolkind",
+          "group": "kerstlied",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "schoolkind",
-            "plural": "schoolkinderen",
+            "noun": "kerstlied",
+            "plural": "kerstliederen",
             "pattern": "-eren"
-          }
-        },
-        {
-          "sentence": {
-            "id": 11747597,
-            "text": "We hebben allemaal rechten en verantwoordelijkheden.",
-            "author": "doemaar14"
-          },
-          "translation": {
-            "id": 10057148,
-            "text": "We all have rights and responsibilities.",
-            "author": "DJ_Saidez"
-          },
-          "question": "We hebben allemaal rechten en verantwoordelijkheid.",
-          "span": [
-            30,
-            50
-          ],
-          "accept": [
-            "verantwoordelijkheden"
-          ],
-          "group": "verantwoordelijkheid",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "verantwoordelijkheid",
-            "plural": "verantwoordelijkheden",
-            "pattern": "-heid becomes -heden"
-          }
-        },
-        {
-          "sentence": {
-            "id": 12947661,
-            "text": "Vaccins worden geproduceerd met behulp van kippeneieren.",
-            "author": "MarijnKp"
-          },
-          "translation": {
-            "id": 4977034,
-            "text": "Vaccines are produced using chicken eggs.",
-            "author": "Hybrid"
-          },
-          "question": "Vaccins worden geproduceerd met behulp van kippenei.",
-          "span": [
-            43,
-            51
-          ],
-          "accept": [
-            "kippeneieren"
-          ],
-          "group": "kippenei",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "kippenei",
-            "plural": "kippeneieren",
-            "pattern": "-eren"
-          }
-        },
-        {
-          "sentence": {
-            "id": 782190,
-            "text": "De omstandigheden lieten mij niet toe naar het buitenland te gaan.",
-            "author": "martinod"
-          },
-          "translation": {
-            "id": 22200,
-            "text": "The circumstances did not allow me to go abroad.",
-            "author": "Swift"
-          },
-          "question": "De omstandigheid lieten mij niet toe naar het buitenland te gaan.",
-          "span": [
-            3,
-            16
-          ],
-          "accept": [
-            "omstandigheden"
-          ],
-          "group": "omstandigheid",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "omstandigheid",
-            "plural": "omstandigheden",
-            "pattern": "-heid becomes -heden"
           }
         }
       ],
       "find-mistake": [
         {
           "sentence": {
-            "id": 12331956,
-            "text": "We hebben dertien kleinkinderen.",
-            "author": "doemaar14"
+            "id": 1227036,
+            "text": "Ik heb geen kinderen.",
+            "author": "martinod"
           },
           "translation": {
-            "id": 4493639,
-            "text": "We have 13 grandchildren.",
+            "id": 4397642,
+            "text": "I have no kids.",
             "author": "CK"
           },
-          "question": "We hebben dertien kleinkinderen.",
+          "question": "Ik heb geen kinderen.",
           "span": [
-            18,
-            31
+            12,
+            20
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
             "mistake": "none"
           },
@@ -232317,29 +232321,29 @@
         },
         {
           "sentence": {
-            "id": 9491894,
-            "text": "Tom en Maria zongen samen kerstliederen.",
-            "author": "Micsmithel"
+            "id": 12331956,
+            "text": "We hebben dertien kleinkinderen.",
+            "author": "doemaar14"
           },
           "translation": {
-            "id": 6569011,
-            "text": "Tom and Mary sang Christmas carols together.",
+            "id": 4493639,
+            "text": "We have 13 grandchildren.",
             "author": "CK"
           },
-          "question": "Tom en Maria zongen samen kerstliederen.",
+          "question": "We hebben dertien kleinkinderen.",
           "span": [
-            26,
-            39
+            18,
+            31
           ],
           "accept": [
-            "kerstliederen"
+            "kleinkinderen"
           ],
-          "group": "kerstlied",
+          "group": "kleinkind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kerstlied",
-            "plural": "kerstliederen",
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
             "pattern": "-eren",
             "mistake": "none"
           },
@@ -232407,6 +232411,36 @@
         },
         {
           "sentence": {
+            "id": 9491894,
+            "text": "Tom en Maria zongen samen kerstliederen.",
+            "author": "Micsmithel"
+          },
+          "translation": {
+            "id": 6569011,
+            "text": "Tom and Mary sang Christmas carols together.",
+            "author": "CK"
+          },
+          "question": "Tom en Maria zongen samen kerstliederen.",
+          "span": [
+            26,
+            39
+          ],
+          "accept": [
+            "kerstliederen"
+          ],
+          "group": "kerstlied",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kerstlied",
+            "plural": "kerstliederen",
+            "pattern": "-eren",
+            "mistake": "none"
+          },
+          "correct": true
+        },
+        {
+          "sentence": {
             "id": 4272228,
             "text": "Ze hebben met alle mogelijkheden rekening gehouden.",
             "author": "PaulP"
@@ -232431,6 +232465,36 @@
             "noun": "mogelijkheid",
             "plural": "mogelijkheden",
             "pattern": "-heid becomes -heden",
+            "mistake": "none"
+          },
+          "correct": true
+        },
+        {
+          "sentence": {
+            "id": 9492176,
+            "text": "Alle schoolkinderen zijn in de kerstvakantie voor de halve prijs.",
+            "author": "Micsmithel"
+          },
+          "translation": {
+            "id": 3756458,
+            "text": "All schoolchildren are half price during Christmas break.",
+            "author": "Lindoula"
+          },
+          "question": "Alle schoolkinderen zijn in de kerstvakantie voor de halve prijs.",
+          "span": [
+            5,
+            19
+          ],
+          "accept": [
+            "schoolkinderen"
+          ],
+          "group": "schoolkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "schoolkind",
+            "plural": "schoolkinderen",
+            "pattern": "-eren",
             "mistake": "none"
           },
           "correct": true
@@ -232467,16 +232531,16 @@
         },
         {
           "sentence": {
-            "id": 6058654,
-            "text": "De omstandigheden zijn gunstig.",
-            "author": "Mandalay"
+            "id": 782190,
+            "text": "De omstandigheden lieten mij niet toe naar het buitenland te gaan.",
+            "author": "martinod"
           },
           "translation": {
-            "id": 7431229,
-            "text": "The conditions are favorable.",
-            "author": "MarijnKp"
+            "id": 22200,
+            "text": "The circumstances did not allow me to go abroad.",
+            "author": "Swift"
           },
-          "question": "De omstandigheden zijn gunstig.",
+          "question": "De omstandigheden lieten mij niet toe naar het buitenland te gaan.",
           "span": [
             3,
             17
@@ -232497,29 +232561,29 @@
         },
         {
           "sentence": {
-            "id": 13668298,
-            "text": "Mijn vader heeft zeventien kleinkinderen.",
-            "author": "Tom9358"
+            "id": 1358534,
+            "text": "Heeft u al kinderen?",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 13668302,
-            "text": "My father has seventeen grandchildren.",
-            "author": "Tom9358"
+            "id": 1120515,
+            "text": "Do you have children already?",
+            "author": "CM"
           },
-          "question": "Mijn vader heeft zeventien kleinkinderen.",
+          "question": "Heeft u al kinderen?",
           "span": [
-            27,
-            40
+            11,
+            19
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
             "mistake": "none"
           },
@@ -232617,6 +232681,36 @@
         },
         {
           "sentence": {
+            "id": 13668298,
+            "text": "Mijn vader heeft zeventien kleinkinderen.",
+            "author": "Tom9358"
+          },
+          "translation": {
+            "id": 13668302,
+            "text": "My father has seventeen grandchildren.",
+            "author": "Tom9358"
+          },
+          "question": "Mijn vader heeft zeventien kleinkinderen.",
+          "span": [
+            27,
+            40
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren",
+            "mistake": "none"
+          },
+          "correct": true
+        },
+        {
+          "sentence": {
             "id": 10736998,
             "text": "Werkt een van uw vrienden of familieleden hier?",
             "author": "megamanenm"
@@ -232707,19 +232801,19 @@
         },
         {
           "sentence": {
-            "id": 944426,
-            "text": "Hij beschreef de omstandigheden in detail.",
-            "author": "simonbr"
+            "id": 6058654,
+            "text": "De omstandigheden zijn gunstig.",
+            "author": "Mandalay"
           },
           "translation": {
-            "id": 4491095,
-            "text": "He described the circumstances in detail.",
-            "author": "AlanF_US"
+            "id": 7431229,
+            "text": "The conditions are favorable.",
+            "author": "MarijnKp"
           },
-          "question": "Hij beschreef de omstandigheden in detail.",
+          "question": "De omstandigheden zijn gunstig.",
           "span": [
-            17,
-            31
+            3,
+            17
           ],
           "accept": [
             "omstandigheden"
@@ -232737,29 +232831,29 @@
         },
         {
           "sentence": {
-            "id": 7535294,
-            "text": "Ik heb kleinkinderen die in Australië wonen.",
-            "author": "MarijnKp"
+            "id": 2467836,
+            "text": "Ik heb twee kinderen.",
+            "author": "PaulP"
           },
           "translation": {
-            "id": 7180541,
-            "text": "I have grandchildren who live in Australia.",
-            "author": "CK"
+            "id": 1431363,
+            "text": "I have two children.",
+            "author": "marcelostockle"
           },
-          "question": "Ik heb kleinkinderen die in Australië wonen.",
+          "question": "Ik heb twee kinderen.",
           "span": [
-            7,
+            12,
             20
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
             "mistake": "none"
           },
@@ -232857,6 +232951,36 @@
         },
         {
           "sentence": {
+            "id": 7535294,
+            "text": "Ik heb kleinkinderen die in Australië wonen.",
+            "author": "MarijnKp"
+          },
+          "translation": {
+            "id": 7180541,
+            "text": "I have grandchildren who live in Australia.",
+            "author": "CK"
+          },
+          "question": "Ik heb kleinkinderen die in Australië wonen.",
+          "span": [
+            7,
+            20
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren",
+            "mistake": "none"
+          },
+          "correct": true
+        },
+        {
+          "sentence": {
             "id": 13646980,
             "text": "Tom is door een van zijn familieleden ontvoerd.",
             "author": "doemaar14"
@@ -232947,19 +233071,19 @@
         },
         {
           "sentence": {
-            "id": 1478778,
-            "text": "Hij kon zich niet aan nieuwe omstandigheden aanpassen.",
-            "author": "Citrine"
+            "id": 944426,
+            "text": "Hij beschreef de omstandigheden in detail.",
+            "author": "simonbr"
           },
           "translation": {
-            "id": 299870,
-            "text": "He couldn't adapt to new circumstances.",
-            "author": "CK"
+            "id": 4491095,
+            "text": "He described the circumstances in detail.",
+            "author": "AlanF_US"
           },
-          "question": "Hij kon zich niet aan nieuwe omstandigheden aanpassen.",
+          "question": "Hij beschreef de omstandigheden in detail.",
           "span": [
-            29,
-            43
+            17,
+            31
           ],
           "accept": [
             "omstandigheden"
@@ -232977,29 +233101,29 @@
         },
         {
           "sentence": {
-            "id": 12771906,
-            "text": "Ik heb een boek voor mijn kleinkinderen.",
-            "author": "Tom9358"
+            "id": 3691242,
+            "text": "Ze heeft twintig kinderen.",
+            "author": "PaulP"
           },
           "translation": {
-            "id": 12771907,
-            "text": "I have a book for my grandchildren.",
-            "author": "Tom9358"
+            "id": 3091046,
+            "text": "She has twenty children.",
+            "author": "mraz"
           },
-          "question": "Ik heb een boek voor mijn kleinkinderen.",
+          "question": "Ze heeft twintig kinderen.",
           "span": [
-            26,
-            39
+            17,
+            25
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
             "mistake": "none"
           },
@@ -233097,6 +233221,36 @@
         },
         {
           "sentence": {
+            "id": 12771906,
+            "text": "Ik heb een boek voor mijn kleinkinderen.",
+            "author": "Tom9358"
+          },
+          "translation": {
+            "id": 12771907,
+            "text": "I have a book for my grandchildren.",
+            "author": "Tom9358"
+          },
+          "question": "Ik heb een boek voor mijn kleinkinderen.",
+          "span": [
+            26,
+            39
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren",
+            "mistake": "none"
+          },
+          "correct": true
+        },
+        {
+          "sentence": {
             "id": 8229376,
             "text": "De lerares was jaloers op mijn artistieke vaardigheden.",
             "author": "meshbags"
@@ -233127,19 +233281,19 @@
         },
         {
           "sentence": {
-            "id": 1058700,
-            "text": "De omstandigheden van deze verdwijning sloegen de bevoegde diensten met verstomming.",
-            "author": "martinod"
+            "id": 1478778,
+            "text": "Hij kon zich niet aan nieuwe omstandigheden aanpassen.",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 11173824,
-            "text": "The circumstances of this disappearance struck the opposing authorities.",
-            "author": "SunnyMoon"
+            "id": 299870,
+            "text": "He couldn't adapt to new circumstances.",
+            "author": "CK"
           },
-          "question": "De omstandigheden van deze verdwijning sloegen de bevoegde diensten met verstomming.",
+          "question": "Hij kon zich niet aan nieuwe omstandigheden aanpassen.",
           "span": [
-            3,
-            17
+            29,
+            43
           ],
           "accept": [
             "omstandigheden"
@@ -233157,29 +233311,29 @@
         },
         {
           "sentence": {
-            "id": 7684766,
-            "text": "Ik wist niet dat jouw kleinkinderen in Boston woonden.",
-            "author": "MarijnKp"
+            "id": 4230048,
+            "text": "Zijn dat jouw kinderen?",
+            "author": "megamanenm"
           },
           "translation": {
-            "id": 3024354,
-            "text": "I didn't know your grandchildren lived in Boston.",
+            "id": 2647734,
+            "text": "Are those your kids?",
             "author": "CK"
           },
-          "question": "Ik wist niet dat jouw kleinkinderen in Boston woonden.",
+          "question": "Zijn dat jouw kinderen?",
           "span": [
-            22,
-            35
+            14,
+            22
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
             "mistake": "none"
           },
@@ -233277,6 +233431,36 @@
         },
         {
           "sentence": {
+            "id": 7684766,
+            "text": "Ik wist niet dat jouw kleinkinderen in Boston woonden.",
+            "author": "MarijnKp"
+          },
+          "translation": {
+            "id": 3024354,
+            "text": "I didn't know your grandchildren lived in Boston.",
+            "author": "CK"
+          },
+          "question": "Ik wist niet dat jouw kleinkinderen in Boston woonden.",
+          "span": [
+            22,
+            35
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren",
+            "mistake": "none"
+          },
+          "correct": true
+        },
+        {
+          "sentence": {
             "id": 10539484,
             "text": "Je kunt nieuwe vaardigheden leren naarmate je verder komt in het spel.",
             "author": "doemaar14"
@@ -233307,19 +233491,19 @@
         },
         {
           "sentence": {
-            "id": 9006400,
-            "text": "Wegens onvoorziene omstandigheden zullen alle lessen dit semester online plaatsvinden.",
-            "author": "Nylez"
+            "id": 1058700,
+            "text": "De omstandigheden van deze verdwijning sloegen de bevoegde diensten met verstomming.",
+            "author": "martinod"
           },
           "translation": {
-            "id": 8997453,
-            "text": "Due to unforeseen circumstances, all classes will be held online this semester.",
-            "author": "mccarras"
+            "id": 11173824,
+            "text": "The circumstances of this disappearance struck the opposing authorities.",
+            "author": "SunnyMoon"
           },
-          "question": "Wegens onvoorziene omstandigheden zullen alle lessen dit semester online plaatsvinden.",
+          "question": "De omstandigheden van deze verdwijning sloegen de bevoegde diensten met verstomming.",
           "span": [
-            19,
-            33
+            3,
+            17
           ],
           "accept": [
             "omstandigheden"
@@ -233337,29 +233521,29 @@
         },
         {
           "sentence": {
-            "id": 13844876,
-            "text": "Dat deed hij omdat hij me over zijn kleinkinderen wou vertellen.",
-            "author": "Tom9358"
+            "id": 4722980,
+            "text": "Hij heeft twintig kinderen.",
+            "author": "OpenSystemenHOGent"
           },
           "translation": {
-            "id": 13844877,
-            "text": "He did that because he wanted to tell me about his grandchildren.",
-            "author": "Tom9358"
+            "id": 4706631,
+            "text": "He has twenty children.",
+            "author": "shekitten"
           },
-          "question": "Dat deed hij omdat hij me over zijn kleinkinderen wou vertellen.",
+          "question": "Hij heeft twintig kinderen.",
           "span": [
-            36,
-            49
+            18,
+            26
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
             "mistake": "none"
           },
@@ -233457,6 +233641,36 @@
         },
         {
           "sentence": {
+            "id": 13844876,
+            "text": "Dat deed hij omdat hij me over zijn kleinkinderen wou vertellen.",
+            "author": "Tom9358"
+          },
+          "translation": {
+            "id": 13844877,
+            "text": "He did that because he wanted to tell me about his grandchildren.",
+            "author": "Tom9358"
+          },
+          "question": "Dat deed hij omdat hij me over zijn kleinkinderen wou vertellen.",
+          "span": [
+            36,
+            49
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren",
+            "mistake": "none"
+          },
+          "correct": true
+        },
+        {
+          "sentence": {
             "id": 9283320,
             "text": "Mannen overschatten soms hun seksuele vaardigheden.",
             "author": "Nylez"
@@ -233487,331 +233701,31 @@
         },
         {
           "sentence": {
-            "id": 7320698,
-            "text": "Heb je kleinkinderen?",
-            "author": "MarijnKp"
+            "id": 701041,
+            "text": "Wij hebben twee kinderen.",
+            "author": "martinod"
           },
           "translation": {
-            "id": 1561530,
-            "text": "Do you have any grandchildren?",
+            "id": 408163,
+            "text": "We have two kids.",
             "author": "CM"
           },
-          "question": "Heb je kleinkinderen?",
+          "question": "Wij hebben twee kinden.",
           "span": [
-            7,
-            20
+            16,
+            22
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
-            "mistake": "none"
-          },
-          "correct": true
-        },
-        {
-          "sentence": {
-            "id": 7645128,
-            "text": "Het melkmeisje is allergisch voor koeien.",
-            "author": "MarijnKp"
-          },
-          "translation": {
-            "id": 5798229,
-            "text": "The milkmaid is allergic to cows.",
-            "author": "Eccles17"
-          },
-          "question": "Het melkmeisje is allergisch voor koeien.",
-          "span": [
-            34,
-            40
-          ],
-          "accept": [
-            "koeien"
-          ],
-          "group": "koe",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "koe",
-            "plural": "koeien",
-            "pattern": "vowel change",
-            "mistake": "none"
-          },
-          "correct": true
-        },
-        {
-          "sentence": {
-            "id": 10817996,
-            "text": "Mensen vergelijken politici vaak met wolven.",
-            "author": "megamanenm"
-          },
-          "translation": {
-            "id": 10817995,
-            "text": "People often compare politicians to wolves.",
-            "author": "megamanenm"
-          },
-          "question": "Mensen vergelijken politici vaak met wolven.",
-          "span": [
-            19,
-            27
-          ],
-          "accept": [
-            "politici"
-          ],
-          "group": "politicus",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "politicus",
-            "plural": "politici",
-            "pattern": "Latin",
-            "mistake": "none"
-          },
-          "correct": true
-        },
-        {
-          "sentence": {
-            "id": 4639982,
-            "text": "Het spijt me. Ik overschatte mijn vaardigheden.",
-            "author": "LinguisticFusion"
-          },
-          "translation": {
-            "id": 4635413,
-            "text": "I'm sorry. I overestimated my abilities.",
-            "author": "mactrey"
-          },
-          "question": "Het spijt me. Ik overschatte mijn vaardigheden.",
-          "span": [
-            34,
-            46
-          ],
-          "accept": [
-            "vaardigheden"
-          ],
-          "group": "vaardigheid",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "vaardigheid",
-            "plural": "vaardigheden",
-            "pattern": "-heid becomes -heden",
-            "mistake": "none"
-          },
-          "correct": true
-        },
-        {
-          "sentence": {
-            "id": 11508088,
-            "text": "Tom heeft twee kleinkinderen.",
-            "author": "megamanenm"
-          },
-          "translation": {
-            "id": 11127345,
-            "text": "Tom has two grandchildren.",
-            "author": "shekitten"
-          },
-          "question": "Tom heeft twee kleinkinderen.",
-          "span": [
-            15,
-            28
-          ],
-          "accept": [
-            "kleinkinderen"
-          ],
-          "group": "kleinkind",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
-            "pattern": "-eren",
-            "mistake": "none"
-          },
-          "correct": true
-        },
-        {
-          "sentence": {
-            "id": 8437848,
-            "text": "Hij fokt koeien op zijn boerderij.",
-            "author": "Elsofie"
-          },
-          "translation": {
-            "id": 302375,
-            "text": "He is breeding cattle on his farm.",
-            "author": "sundown"
-          },
-          "question": "Hij fokt koeien op zijn boerderij.",
-          "span": [
-            9,
-            15
-          ],
-          "accept": [
-            "koeien"
-          ],
-          "group": "koe",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "koe",
-            "plural": "koeien",
-            "pattern": "vowel change",
-            "mistake": "none"
-          },
-          "correct": true
-        },
-        {
-          "sentence": {
-            "id": 6615922,
-            "text": "U kunt nieuwe vaardigheden aanleren naarmate u in het spel vordert.",
-            "author": "Micsmithel"
-          },
-          "translation": {
-            "id": 6167796,
-            "text": "You can learn new abilities as you progress through the game.",
-            "author": "sabretou"
-          },
-          "question": "U kunt nieuwe vaardigheden aanleren naarmate u in het spel vordert.",
-          "span": [
-            14,
-            26
-          ],
-          "accept": [
-            "vaardigheden"
-          ],
-          "group": "vaardigheid",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "vaardigheid",
-            "plural": "vaardigheden",
-            "pattern": "-heid becomes -heden",
-            "mistake": "none"
-          },
-          "correct": true
-        },
-        {
-          "sentence": {
-            "id": 7548958,
-            "text": "Sami speelde met zijn kleinkinderen.",
-            "author": "MarijnKp"
-          },
-          "translation": {
-            "id": 6699492,
-            "text": "Sami played with his grandchildren.",
-            "author": "OsoHombre"
-          },
-          "question": "Sami speelde met zijn kleinkinderen.",
-          "span": [
-            22,
-            35
-          ],
-          "accept": [
-            "kleinkinderen"
-          ],
-          "group": "kleinkind",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
-            "pattern": "-eren",
-            "mistake": "none"
-          },
-          "correct": true
-        },
-        {
-          "sentence": {
-            "id": 7268352,
-            "text": "U kunt wachten tot de koeien thuiskomen!",
-            "author": "Micsmithel"
-          },
-          "translation": {
-            "id": 824767,
-            "text": "You can wait until the cows come home!",
-            "author": "sundown"
-          },
-          "question": "U kunt wachten tot de koeien thuiskomen!",
-          "span": [
-            22,
-            28
-          ],
-          "accept": [
-            "koeien"
-          ],
-          "group": "koe",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "koe",
-            "plural": "koeien",
-            "pattern": "vowel change",
-            "mistake": "none"
-          },
-          "correct": true
-        },
-        {
-          "sentence": {
-            "id": 8560234,
-            "text": "Ze zat omringd door haar kleinkinderen.",
-            "author": "Elsofie"
-          },
-          "translation": {
-            "id": 315613,
-            "text": "She sat surrounded by her grandchildren.",
-            "author": "Liface"
-          },
-          "question": "Ze zat omringd door haar kleinkinderen.",
-          "span": [
-            25,
-            38
-          ],
-          "accept": [
-            "kleinkinderen"
-          ],
-          "group": "kleinkind",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
-            "pattern": "-eren",
-            "mistake": "none"
-          },
-          "correct": true
-        },
-        {
-          "sentence": {
-            "id": 8435919,
-            "text": "Hoeveel kleinkinderen heeft u?",
-            "author": "MarijnKp"
-          },
-          "translation": {
-            "id": 8416883,
-            "text": "How many grandchildren do you have?",
-            "author": "CK"
-          },
-          "question": "Hoeveel kleinkinder heeft u?",
-          "span": [
-            8,
-            19
-          ],
-          "accept": [
-            "kleinkinderen"
-          ],
-          "group": "kleinkind",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
-            "pattern": "-eren",
-            "mistake": "kleinkinder"
+            "mistake": "kinden"
           },
           "correct": false
         },
@@ -233907,31 +233821,31 @@
         },
         {
           "sentence": {
-            "id": 9492161,
-            "text": "Alle schoolkinderen betalen de helft van de prijs tijdens de kerstvakantie.",
-            "author": "Micsmithel"
+            "id": 8435919,
+            "text": "Hoeveel kleinkinderen heeft u?",
+            "author": "MarijnKp"
           },
           "translation": {
-            "id": 3756458,
-            "text": "All schoolchildren are half price during Christmas break.",
-            "author": "Lindoula"
+            "id": 8416883,
+            "text": "How many grandchildren do you have?",
+            "author": "CK"
           },
-          "question": "Alle schoolkinden betalen de helft van de prijs tijdens de kerstvakantie.",
+          "question": "Hoeveel kleinkinder heeft u?",
           "span": [
-            5,
-            17
+            8,
+            19
           ],
           "accept": [
-            "schoolkinderen"
+            "kleinkinderen"
           ],
-          "group": "schoolkind",
+          "group": "kleinkind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "schoolkind",
-            "plural": "schoolkinderen",
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
             "pattern": "-eren",
-            "mistake": "schoolkinden"
+            "mistake": "kleinkinder"
           },
           "correct": false
         },
@@ -233997,31 +233911,31 @@
         },
         {
           "sentence": {
-            "id": 9526141,
-            "text": "Tom ging met andere leden van zijn kerkkoor kerstliederen zingen.",
+            "id": 9492161,
+            "text": "Alle schoolkinderen betalen de helft van de prijs tijdens de kerstvakantie.",
             "author": "Micsmithel"
           },
           "translation": {
-            "id": 5681159,
-            "text": "Tom went Christmas caroling with other members of his church choir.",
-            "author": "CK"
+            "id": 3756458,
+            "text": "All schoolchildren are half price during Christmas break.",
+            "author": "Lindoula"
           },
-          "question": "Tom ging met andere leden van zijn kerkkoor kerstlieds zingen.",
+          "question": "Alle schoolkinden betalen de helft van de prijs tijdens de kerstvakantie.",
           "span": [
-            44,
-            54
+            5,
+            17
           ],
           "accept": [
-            "kerstliederen"
+            "schoolkinderen"
           ],
-          "group": "kerstlied",
+          "group": "schoolkind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kerstlied",
-            "plural": "kerstliederen",
+            "noun": "schoolkind",
+            "plural": "schoolkinderen",
             "pattern": "-eren",
-            "mistake": "kerstlieds"
+            "mistake": "schoolkinden"
           },
           "correct": false
         },
@@ -234057,6 +233971,66 @@
         },
         {
           "sentence": {
+            "id": 11747597,
+            "text": "We hebben allemaal rechten en verantwoordelijkheden.",
+            "author": "doemaar14"
+          },
+          "translation": {
+            "id": 10057148,
+            "text": "We all have rights and responsibilities.",
+            "author": "DJ_Saidez"
+          },
+          "question": "We hebben allemaal rechten en verantwoordelijkheids.",
+          "span": [
+            30,
+            51
+          ],
+          "accept": [
+            "verantwoordelijkheden"
+          ],
+          "group": "verantwoordelijkheid",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "verantwoordelijkheid",
+            "plural": "verantwoordelijkheden",
+            "pattern": "-heid becomes -heden",
+            "mistake": "verantwoordelijkheids"
+          },
+          "correct": false
+        },
+        {
+          "sentence": {
+            "id": 9526141,
+            "text": "Tom ging met andere leden van zijn kerkkoor kerstliederen zingen.",
+            "author": "Micsmithel"
+          },
+          "translation": {
+            "id": 5681159,
+            "text": "Tom went Christmas caroling with other members of his church choir.",
+            "author": "CK"
+          },
+          "question": "Tom ging met andere leden van zijn kerkkoor kerstlieds zingen.",
+          "span": [
+            44,
+            54
+          ],
+          "accept": [
+            "kerstliederen"
+          ],
+          "group": "kerstlied",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kerstlied",
+            "plural": "kerstliederen",
+            "pattern": "-eren",
+            "mistake": "kerstlieds"
+          },
+          "correct": false
+        },
+        {
+          "sentence": {
             "id": 2969181,
             "text": "Zonder moeilijkheden was ik in Italië aangekomen.",
             "author": "megamanenm"
@@ -234087,31 +234061,31 @@
         },
         {
           "sentence": {
-            "id": 11046451,
-            "text": "Ik ben me bewust van mijn verantwoordelijkheden.",
-            "author": "marijke84"
+            "id": 12947661,
+            "text": "Vaccins worden geproduceerd met behulp van kippeneieren.",
+            "author": "MarijnKp"
           },
           "translation": {
-            "id": 2540974,
-            "text": "I'm aware of my responsibilities.",
-            "author": "CK"
+            "id": 4977034,
+            "text": "Vaccines are produced using chicken eggs.",
+            "author": "Hybrid"
           },
-          "question": "Ik ben me bewust van mijn verantwoordelijkheiden.",
+          "question": "Vaccins worden geproduceerd met behulp van kippeneis.",
           "span": [
-            26,
-            48
+            43,
+            52
           ],
           "accept": [
-            "verantwoordelijkheden"
+            "kippeneieren"
           ],
-          "group": "verantwoordelijkheid",
+          "group": "kippenei",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "verantwoordelijkheid",
-            "plural": "verantwoordelijkheden",
-            "pattern": "-heid becomes -heden",
-            "mistake": "verantwoordelijkheiden"
+            "noun": "kippenei",
+            "plural": "kippeneieren",
+            "pattern": "-eren",
+            "mistake": "kippeneis"
           },
           "correct": false
         },
@@ -234147,31 +234121,31 @@
         },
         {
           "sentence": {
-            "id": 8435921,
-            "text": "Hoeveel kleinkinderen hebben jullie?",
-            "author": "MarijnKp"
+            "id": 4780543,
+            "text": "Ze heeft twee kinderen.",
+            "author": "Raizin"
           },
           "translation": {
-            "id": 8416883,
-            "text": "How many grandchildren do you have?",
-            "author": "CK"
+            "id": 2476341,
+            "text": "She has two children.",
+            "author": "AlanF_US"
           },
-          "question": "Hoeveel kleinkinden hebben jullie?",
+          "question": "Ze heeft twee kinden.",
           "span": [
-            8,
-            19
+            14,
+            20
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
-            "mistake": "kleinkinden"
+            "mistake": "kinden"
           },
           "correct": false
         },
@@ -234267,6 +234241,36 @@
         },
         {
           "sentence": {
+            "id": 8435921,
+            "text": "Hoeveel kleinkinderen hebben jullie?",
+            "author": "MarijnKp"
+          },
+          "translation": {
+            "id": 8416883,
+            "text": "How many grandchildren do you have?",
+            "author": "CK"
+          },
+          "question": "Hoeveel kleinkinden hebben jullie?",
+          "span": [
+            8,
+            19
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren",
+            "mistake": "kleinkinden"
+          },
+          "correct": false
+        },
+        {
+          "sentence": {
             "id": 10736997,
             "text": "Werken er vrienden of familieleden van u hier?",
             "author": "megamanenm"
@@ -234327,36 +234331,6 @@
         },
         {
           "sentence": {
-            "id": 9526143,
-            "text": "Tom is met andere leden van zijn kerkkoor kerstliederen gaan zingen.",
-            "author": "Micsmithel"
-          },
-          "translation": {
-            "id": 5681159,
-            "text": "Tom went Christmas caroling with other members of his church choir.",
-            "author": "CK"
-          },
-          "question": "Tom is met andere leden van zijn kerkkoor kerstlieder gaan zingen.",
-          "span": [
-            42,
-            53
-          ],
-          "accept": [
-            "kerstliederen"
-          ],
-          "group": "kerstlied",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "kerstlied",
-            "plural": "kerstliederen",
-            "pattern": "-eren",
-            "mistake": "kerstlieder"
-          },
-          "correct": false
-        },
-        {
-          "sentence": {
             "id": 7909233,
             "text": "Pretoria, Bloemfontein en Kaapstad zijn de hoofdsteden van Zuid-Afrika.",
             "author": "MarijnKp"
@@ -234382,6 +234356,66 @@
             "plural": "hoofdsteden",
             "pattern": "vowel change",
             "mistake": "hoofdstadden"
+          },
+          "correct": false
+        },
+        {
+          "sentence": {
+            "id": 11046451,
+            "text": "Ik ben me bewust van mijn verantwoordelijkheden.",
+            "author": "marijke84"
+          },
+          "translation": {
+            "id": 2540974,
+            "text": "I'm aware of my responsibilities.",
+            "author": "CK"
+          },
+          "question": "Ik ben me bewust van mijn verantwoordelijkheiden.",
+          "span": [
+            26,
+            48
+          ],
+          "accept": [
+            "verantwoordelijkheden"
+          ],
+          "group": "verantwoordelijkheid",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "verantwoordelijkheid",
+            "plural": "verantwoordelijkheden",
+            "pattern": "-heid becomes -heden",
+            "mistake": "verantwoordelijkheiden"
+          },
+          "correct": false
+        },
+        {
+          "sentence": {
+            "id": 9526143,
+            "text": "Tom is met andere leden van zijn kerkkoor kerstliederen gaan zingen.",
+            "author": "Micsmithel"
+          },
+          "translation": {
+            "id": 5681159,
+            "text": "Tom went Christmas caroling with other members of his church choir.",
+            "author": "CK"
+          },
+          "question": "Tom is met andere leden van zijn kerkkoor kerstlieder gaan zingen.",
+          "span": [
+            42,
+            53
+          ],
+          "accept": [
+            "kerstliederen"
+          ],
+          "group": "kerstlied",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kerstlied",
+            "plural": "kerstliederen",
+            "pattern": "-eren",
+            "mistake": "kerstlieder"
           },
           "correct": false
         },
@@ -234447,31 +234481,31 @@
         },
         {
           "sentence": {
-            "id": 7320707,
-            "text": "De muizen hebben geen kleinkinderen.",
-            "author": "MarijnKp"
+            "id": 4782675,
+            "text": "Ik mis mijn kinderen.",
+            "author": "Raizin"
           },
           "translation": {
-            "id": 4513234,
-            "text": "Mice don't have grandchildren.",
-            "author": "XenoKat"
+            "id": 4500178,
+            "text": "I miss my kids.",
+            "author": "CK"
           },
-          "question": "De muizen hebben geen kleinkindden.",
+          "question": "Ik mis mijn kindden.",
           "span": [
-            22,
-            34
+            12,
+            19
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
-            "mistake": "kleinkindden"
+            "mistake": "kindden"
           },
           "correct": false
         },
@@ -234532,6 +234566,36 @@
             "plural": "politici",
             "pattern": "Latin",
             "mistake": "politicuss"
+          },
+          "correct": false
+        },
+        {
+          "sentence": {
+            "id": 7320707,
+            "text": "De muizen hebben geen kleinkinderen.",
+            "author": "MarijnKp"
+          },
+          "translation": {
+            "id": 4513234,
+            "text": "Mice don't have grandchildren.",
+            "author": "XenoKat"
+          },
+          "question": "De muizen hebben geen kleinkindden.",
+          "span": [
+            22,
+            34
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren",
+            "mistake": "kleinkindden"
           },
           "correct": false
         },
@@ -234657,31 +234721,31 @@
         },
         {
           "sentence": {
-            "id": 13010405,
-            "text": "Zijn kleinkinderen zingen een liedje voor hem.",
-            "author": "Tom9358"
+            "id": 5047999,
+            "text": "Waarom hebben mensen kinderen?",
+            "author": "LinguisticFusion"
           },
           "translation": {
-            "id": 13010408,
-            "text": "His grandchildren sing a song for him.",
-            "author": "Tom9358"
+            "id": 5047965,
+            "text": "Why do people have children?",
+            "author": "Hybrid"
           },
-          "question": "Zijn kleinkinds zingen een liedje voor hem.",
+          "question": "Waarom hebben mensen kinden?",
           "span": [
-            5,
-            15
+            21,
+            27
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
-            "mistake": "kleinkinds"
+            "mistake": "kinden"
           },
           "correct": false
         },
@@ -234712,6 +234776,36 @@
             "plural": "koeien",
             "pattern": "vowel change",
             "mistake": "koeen"
+          },
+          "correct": false
+        },
+        {
+          "sentence": {
+            "id": 13010405,
+            "text": "Zijn kleinkinderen zingen een liedje voor hem.",
+            "author": "Tom9358"
+          },
+          "translation": {
+            "id": 13010408,
+            "text": "His grandchildren sing a song for him.",
+            "author": "Tom9358"
+          },
+          "question": "Zijn kleinkinds zingen een liedje voor hem.",
+          "span": [
+            5,
+            15
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren",
+            "mistake": "kleinkinds"
           },
           "correct": false
         },
@@ -234777,31 +234871,31 @@
         },
         {
           "sentence": {
-            "id": 12827251,
-            "text": "Mijn kinderen hebben het niet geleerd, maar de kleinkinderen misschien wel weer.",
-            "author": "Tom9358"
+            "id": 5462353,
+            "text": "Hoeveel kinderen zijn er?",
+            "author": "sdfke1"
           },
           "translation": {
-            "id": 12827254,
-            "text": "My children haven't learned it, but maybe the grandchildren will again.",
-            "author": "Tom9358"
+            "id": 3873851,
+            "text": "How many children are there?",
+            "author": "CK"
           },
-          "question": "Mijn kinderen hebben het niet geleerd, maar de kleinkindden misschien wel weer.",
+          "question": "Hoeveel kinden zijn er?",
           "span": [
-            47,
-            59
+            8,
+            14
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
-            "mistake": "kleinkindden"
+            "mistake": "kinden"
           },
           "correct": false
         },
@@ -234837,6 +234931,36 @@
         },
         {
           "sentence": {
+            "id": 8579065,
+            "text": "Heeft u kleinkinderen?",
+            "author": "Elsofie"
+          },
+          "translation": {
+            "id": 4015680,
+            "text": "Do you have grandchildren?",
+            "author": "CK"
+          },
+          "question": "Heeft u kleinkinden?",
+          "span": [
+            8,
+            19
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren",
+            "mistake": "kleinkinden"
+          },
+          "correct": false
+        },
+        {
+          "sentence": {
             "id": 12217081,
             "text": "Ze weten niet hoeveel moeilijkheden Tom in zijn jeugd heeft doorgemaakt.",
             "author": "megamanenm"
@@ -234867,31 +234991,31 @@
         },
         {
           "sentence": {
-            "id": 8579065,
-            "text": "Heeft u kleinkinderen?",
-            "author": "Elsofie"
+            "id": 5472779,
+            "text": "Mis je je kinderen?",
+            "author": "sdfke1"
           },
           "translation": {
-            "id": 4015680,
-            "text": "Do you have grandchildren?",
+            "id": 4888483,
+            "text": "Do you miss your kids?",
             "author": "CK"
           },
-          "question": "Heeft u kleinkinden?",
+          "question": "Mis je je kinder?",
           "span": [
-            8,
-            19
+            10,
+            16
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
-            "mistake": "kleinkinden"
+            "mistake": "kinder"
           },
           "correct": false
         },
@@ -234927,6 +235051,36 @@
         },
         {
           "sentence": {
+            "id": 11778421,
+            "text": "Ik wil kleinkinderen.",
+            "author": "Slam4"
+          },
+          "translation": {
+            "id": 6042725,
+            "text": "I want grandkids.",
+            "author": "mailohilohi"
+          },
+          "question": "Ik wil kleinkinds.",
+          "span": [
+            7,
+            17
+          ],
+          "accept": [
+            "kleinkinderen"
+          ],
+          "group": "kleinkind",
+          "options": [],
+          "words": [],
+          "facts": {
+            "noun": "kleinkind",
+            "plural": "kleinkinderen",
+            "pattern": "-eren",
+            "mistake": "kleinkinds"
+          },
+          "correct": false
+        },
+        {
+          "sentence": {
             "id": 12902169,
             "text": "Je moet ondanks alle moeilijkheden de dingen op jouw manier aanpakken.",
             "author": "Tom9358"
@@ -234957,31 +235111,31 @@
         },
         {
           "sentence": {
-            "id": 11778421,
-            "text": "Ik wil kleinkinderen.",
-            "author": "Slam4"
+            "id": 5493275,
+            "text": "Zij heeft twintig kinderen.",
+            "author": "benscheelings"
           },
           "translation": {
-            "id": 6042725,
-            "text": "I want grandkids.",
-            "author": "mailohilohi"
+            "id": 3091046,
+            "text": "She has twenty children.",
+            "author": "mraz"
           },
-          "question": "Ik wil kleinkinds.",
+          "question": "Zij heeft twintig kinder.",
           "span": [
-            7,
-            17
+            18,
+            24
           ],
           "accept": [
-            "kleinkinderen"
+            "kinderen"
           ],
-          "group": "kleinkind",
+          "group": "kind",
           "options": [],
           "words": [],
           "facts": {
-            "noun": "kleinkind",
-            "plural": "kleinkinderen",
+            "noun": "kind",
+            "plural": "kinderen",
             "pattern": "-eren",
-            "mistake": "kleinkinds"
+            "mistake": "kinder"
           },
           "correct": false
         },
@@ -235042,156 +235196,6 @@
             "plural": "moeilijkheden",
             "pattern": "-heid becomes -heden",
             "mistake": "moeilijkheiden"
-          },
-          "correct": false
-        },
-        {
-          "sentence": {
-            "id": 7268349,
-            "text": "Je kunt wachten tot de koeien thuiskomen!",
-            "author": "Micsmithel"
-          },
-          "translation": {
-            "id": 824767,
-            "text": "You can wait until the cows come home!",
-            "author": "sundown"
-          },
-          "question": "Je kunt wachten tot de koeen thuiskomen!",
-          "span": [
-            23,
-            28
-          ],
-          "accept": [
-            "koeien"
-          ],
-          "group": "koe",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "koe",
-            "plural": "koeien",
-            "pattern": "vowel change",
-            "mistake": "koeen"
-          },
-          "correct": false
-        },
-        {
-          "sentence": {
-            "id": 7268353,
-            "text": "Jullie kunnen wachten tot de koeien thuiskomen!",
-            "author": "Micsmithel"
-          },
-          "translation": {
-            "id": 824767,
-            "text": "You can wait until the cows come home!",
-            "author": "sundown"
-          },
-          "question": "Jullie kunnen wachten tot de koeen thuiskomen!",
-          "span": [
-            29,
-            34
-          ],
-          "accept": [
-            "koeien"
-          ],
-          "group": "koe",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "koe",
-            "plural": "koeien",
-            "pattern": "vowel change",
-            "mistake": "koeen"
-          },
-          "correct": false
-        },
-        {
-          "sentence": {
-            "id": 7487927,
-            "text": "Sami molk koeien.",
-            "author": "MarijnKp"
-          },
-          "translation": {
-            "id": 6713722,
-            "text": "Sami milked cows.",
-            "author": "OsoHombre"
-          },
-          "question": "Sami molk koes.",
-          "span": [
-            10,
-            14
-          ],
-          "accept": [
-            "koeien"
-          ],
-          "group": "koe",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "koe",
-            "plural": "koeien",
-            "pattern": "vowel change",
-            "mistake": "koes"
-          },
-          "correct": false
-        },
-        {
-          "sentence": {
-            "id": 6622843,
-            "text": "Er zijn koeien aan het grazen in de wei.",
-            "author": "Raizin"
-          },
-          "translation": {
-            "id": 5258216,
-            "text": "Cows are grazing in the meadow.",
-            "author": "AlanF_US"
-          },
-          "question": "Er zijn koes aan het grazen in de wei.",
-          "span": [
-            8,
-            12
-          ],
-          "accept": [
-            "koeien"
-          ],
-          "group": "koe",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "koe",
-            "plural": "koeien",
-            "pattern": "vowel change",
-            "mistake": "koes"
-          },
-          "correct": false
-        },
-        {
-          "sentence": {
-            "id": 9069223,
-            "text": "U kunt de koeien door de wei zien slenteren.",
-            "author": "Micsmithel"
-          },
-          "translation": {
-            "id": 8860472,
-            "text": "You can watch the cows amble through the pasture.",
-            "author": "AlanF_US"
-          },
-          "question": "U kunt de koes door de wei zien slenteren.",
-          "span": [
-            10,
-            14
-          ],
-          "accept": [
-            "koeien"
-          ],
-          "group": "koe",
-          "options": [],
-          "words": [],
-          "facts": {
-            "noun": "koe",
-            "plural": "koeien",
-            "pattern": "vowel change",
-            "mistake": "koes"
           },
           "correct": false
         }
@@ -326512,30 +326516,30 @@
         },
         {
           "sentence": {
-            "id": 626103,
-            "text": "Hij zette zich naast haar.",
+            "id": 691167,
+            "text": "We zweetten van de hitte.",
             "author": "martinod"
           },
           "translation": {
-            "id": 1909003,
-            "text": "He sat down next to her.",
-            "author": "Spamster"
+            "id": 28788,
+            "text": "We were sweating in the heat.",
+            "author": "CK"
           },
-          "question": "Hij zete zich naast haar.",
+          "question": "We zweeten van de hitte.",
           "span": [
-            4,
-            8
+            3,
+            10
           ],
           "accept": [
-            "zette"
+            "zweetten"
           ],
-          "group": "zetten",
+          "group": "zweten",
           "options": [],
           "words": [],
           "facts": {
             "pattern": "dd or tt",
-            "verb": "zetten",
-            "mistake": "zete"
+            "verb": "zweten",
+            "mistake": "zweeten"
           },
           "correct": false
         },
@@ -326570,30 +326574,30 @@
         },
         {
           "sentence": {
-            "id": 691167,
-            "text": "We zweetten van de hitte.",
-            "author": "martinod"
+            "id": 4759337,
+            "text": "Hij zette een stap vooruit.",
+            "author": "Raizin"
           },
           "translation": {
-            "id": 28788,
-            "text": "We were sweating in the heat.",
+            "id": 288459,
+            "text": "He took a step forward.",
             "author": "CK"
           },
-          "question": "We zweeten van de hitte.",
+          "question": "Hij zete een stap vooruit.",
           "span": [
-            3,
-            10
+            4,
+            8
           ],
           "accept": [
-            "zweetten"
+            "zette"
           ],
-          "group": "zweten",
+          "group": "zetten",
           "options": [],
           "words": [],
           "facts": {
             "pattern": "dd or tt",
-            "verb": "zweten",
-            "mistake": "zweeten"
+            "verb": "zetten",
+            "mistake": "zete"
           },
           "correct": false
         },
@@ -340634,24 +340638,24 @@
         },
         {
           "sentence": {
-            "id": 10734776,
-            "text": "Ze zei dat ze wou gaan.",
+            "id": 11529796,
+            "text": "Ze zeiden dat ze vol zaten.",
             "author": "megamanenm"
           },
           "translation": {
-            "id": 7400934,
-            "text": "She said that she wanted to go.",
+            "id": 7440961,
+            "text": "They said they were full.",
             "author": "CH"
           },
-          "question": "Ze zei dat ze wou gaan.",
+          "question": "Ze zeiden dat ze vol zaten.",
           "span": [
-            11,
-            22
+            14,
+            26
           ],
           "accept": [
-            "ze wou gaan"
+            "ze vol zaten"
           ],
-          "group": "gaan",
+          "group": "zaten",
           "options": [],
           "words": [],
           "facts": {
@@ -340690,24 +340694,24 @@
         },
         {
           "sentence": {
-            "id": 11529796,
-            "text": "Ze zeiden dat ze vol zaten.",
-            "author": "megamanenm"
+            "id": 11905276,
+            "text": "Ik hoop dat je het begrijpt.",
+            "author": "purple_ice"
           },
           "translation": {
-            "id": 7440961,
-            "text": "They said they were full.",
-            "author": "CH"
+            "id": 767454,
+            "text": "I hope you understand.",
+            "author": "U2FS"
           },
-          "question": "Ze zeiden dat ze vol zaten.",
+          "question": "Ik hoop dat je het begrijpt.",
           "span": [
-            14,
-            26
+            12,
+            27
           ],
           "accept": [
-            "ze vol zaten"
+            "je het begrijpt"
           ],
-          "group": "zaten",
+          "group": "begrijpt",
           "options": [],
           "words": [],
           "facts": {
@@ -340746,24 +340750,24 @@
         },
         {
           "sentence": {
-            "id": 11905276,
-            "text": "Ik hoop dat je het begrijpt.",
-            "author": "purple_ice"
+            "id": 12997712,
+            "text": "Ik dacht dat ik u kende.",
+            "author": "MarijnKp"
           },
           "translation": {
-            "id": 767454,
-            "text": "I hope you understand.",
-            "author": "U2FS"
+            "id": 1961249,
+            "text": "I thought I knew you.",
+            "author": "CK"
           },
-          "question": "Ik hoop dat je het begrijpt.",
+          "question": "Ik dacht dat ik u kende.",
           "span": [
-            12,
-            27
+            13,
+            23
           ],
           "accept": [
-            "je het begrijpt"
+            "ik u kende"
           ],
-          "group": "begrijpt",
+          "group": "kende",
           "options": [],
           "words": [],
           "facts": {
@@ -340802,24 +340806,24 @@
         },
         {
           "sentence": {
-            "id": 12997712,
-            "text": "Ik dacht dat ik u kende.",
-            "author": "MarijnKp"
+            "id": 822992,
+            "text": "Ik hoop dat hij op me wacht.",
+            "author": "simonbr"
           },
           "translation": {
-            "id": 1961249,
-            "text": "I thought I knew you.",
-            "author": "CK"
+            "id": 707188,
+            "text": "I hope he'll wait for me.",
+            "author": "papabear"
           },
-          "question": "Ik dacht dat ik u kende.",
+          "question": "Ik hoop dat hij op me wacht.",
           "span": [
-            13,
-            23
+            12,
+            27
           ],
           "accept": [
-            "ik u kende"
+            "hij op me wacht"
           ],
-          "group": "kende",
+          "group": "wacht",
           "options": [],
           "words": [],
           "facts": {
@@ -340858,24 +340862,24 @@
         },
         {
           "sentence": {
-            "id": 822992,
-            "text": "Ik hoop dat hij op me wacht.",
-            "author": "simonbr"
+            "id": 1478828,
+            "text": "Iedereen wist dat ze goed Engels kon.",
+            "author": "Citrine"
           },
           "translation": {
-            "id": 707188,
-            "text": "I hope he'll wait for me.",
-            "author": "papabear"
+            "id": 308184,
+            "text": "Everybody knew she could speak English well.",
+            "author": "CK"
           },
-          "question": "Ik hoop dat hij op me wacht.",
+          "question": "Iedereen wist dat ze goed Engels kon.",
           "span": [
-            12,
-            27
+            18,
+            36
           ],
           "accept": [
-            "hij op me wacht"
+            "ze goed Engels kon"
           ],
-          "group": "wacht",
+          "group": "kon",
           "options": [],
           "words": [],
           "facts": {
@@ -340914,24 +340918,24 @@
         },
         {
           "sentence": {
-            "id": 1478828,
-            "text": "Iedereen wist dat ze goed Engels kon.",
-            "author": "Citrine"
+            "id": 5695240,
+            "text": "Ik denk dat je deze leuker vindt.",
+            "author": "LinguisticFusion"
           },
           "translation": {
-            "id": 308184,
-            "text": "Everybody knew she could speak English well.",
+            "id": 5695037,
+            "text": "I think you'll like this one better.",
             "author": "CK"
           },
-          "question": "Iedereen wist dat ze goed Engels kon.",
+          "question": "Ik denk dat je deze leuker vindt.",
           "span": [
-            18,
-            36
+            12,
+            32
           ],
           "accept": [
-            "ze goed Engels kon"
+            "je deze leuker vindt"
           ],
-          "group": "kon",
+          "group": "vindt",
           "options": [],
           "words": [],
           "facts": {
@@ -340970,24 +340974,24 @@
         },
         {
           "sentence": {
-            "id": 5695240,
-            "text": "Ik denk dat je deze leuker vindt.",
-            "author": "LinguisticFusion"
+            "id": 5984748,
+            "text": "Ik denk dat ik het door heb.",
+            "author": "Raizin"
           },
           "translation": {
-            "id": 5695037,
-            "text": "I think you'll like this one better.",
-            "author": "CK"
+            "id": 778532,
+            "text": "I think I've got it.",
+            "author": "CM"
           },
-          "question": "Ik denk dat je deze leuker vindt.",
+          "question": "Ik denk dat ik het door heb.",
           "span": [
             12,
-            32
+            27
           ],
           "accept": [
-            "je deze leuker vindt"
+            "ik het door heb"
           ],
-          "group": "vindt",
+          "group": "heb",
           "options": [],
           "words": [],
           "facts": {
@@ -341026,24 +341030,24 @@
         },
         {
           "sentence": {
-            "id": 5984748,
-            "text": "Ik denk dat ik het door heb.",
-            "author": "Raizin"
+            "id": 7980432,
+            "text": "Ik hoop dat het een succes wordt.",
+            "author": "Elsofie"
           },
           "translation": {
-            "id": 778532,
-            "text": "I think I've got it.",
+            "id": 65449,
+            "text": "I hope it pans out.",
             "author": "CM"
           },
-          "question": "Ik denk dat ik het door heb.",
+          "question": "Ik hoop dat het een succes wordt.",
           "span": [
             12,
-            27
+            32
           ],
           "accept": [
-            "ik het door heb"
+            "het een succes wordt"
           ],
-          "group": "heb",
+          "group": "wordt",
           "options": [],
           "words": [],
           "facts": {
@@ -341082,24 +341086,24 @@
         },
         {
           "sentence": {
-            "id": 7980432,
-            "text": "Ik hoop dat het een succes wordt.",
+            "id": 8175568,
+            "text": "Je zei dat je van Tom hield.",
             "author": "Elsofie"
           },
           "translation": {
-            "id": 65449,
-            "text": "I hope it pans out.",
-            "author": "CM"
+            "id": 3519720,
+            "text": "You said that you loved Tom.",
+            "author": "CK"
           },
-          "question": "Ik hoop dat het een succes wordt.",
+          "question": "Je zei dat je van Tom hield.",
           "span": [
-            12,
-            32
+            11,
+            27
           ],
           "accept": [
-            "het een succes wordt"
+            "je van Tom hield"
           ],
-          "group": "wordt",
+          "group": "hield",
           "options": [],
           "words": [],
           "facts": {
@@ -341138,24 +341142,24 @@
         },
         {
           "sentence": {
-            "id": 8175568,
-            "text": "Je zei dat je van Tom hield.",
+            "id": 8571388,
+            "text": "Ik dacht dat ik dat goed deed.",
             "author": "Elsofie"
           },
           "translation": {
-            "id": 3519720,
-            "text": "You said that you loved Tom.",
+            "id": 6090257,
+            "text": "I thought I did that well.",
             "author": "CK"
           },
-          "question": "Je zei dat je van Tom hield.",
+          "question": "Ik dacht dat ik dat goed deed.",
           "span": [
-            11,
-            27
+            13,
+            29
           ],
           "accept": [
-            "je van Tom hield"
+            "ik dat goed deed"
           ],
-          "group": "hield",
+          "group": "deed",
           "options": [],
           "words": [],
           "facts": {
@@ -341194,24 +341198,24 @@
         },
         {
           "sentence": {
-            "id": 8571388,
-            "text": "Ik dacht dat ik dat goed deed.",
-            "author": "Elsofie"
+            "id": 10339200,
+            "text": "Ze zeiden dat ze geen hond hadden.",
+            "author": "doemaar14"
           },
           "translation": {
-            "id": 6090257,
-            "text": "I thought I did that well.",
-            "author": "CK"
+            "id": 7406687,
+            "text": "They said they didn't have a dog.",
+            "author": "CH"
           },
-          "question": "Ik dacht dat ik dat goed deed.",
+          "question": "Ze zeiden dat ze geen hond hadden.",
           "span": [
-            13,
-            29
+            14,
+            33
           ],
           "accept": [
-            "ik dat goed deed"
+            "ze geen hond hadden"
           ],
-          "group": "deed",
+          "group": "hadden",
           "options": [],
           "words": [],
           "facts": {
@@ -341250,24 +341254,24 @@
         },
         {
           "sentence": {
-            "id": 10339200,
-            "text": "Ze zeiden dat ze geen hond hadden.",
+            "id": 10339216,
+            "text": "Hij zei dat hij geen advocaat had.",
             "author": "doemaar14"
           },
           "translation": {
-            "id": 7406687,
-            "text": "They said they didn't have a dog.",
+            "id": 7397042,
+            "text": "He says he didn't have a lawyer.",
             "author": "CH"
           },
-          "question": "Ze zeiden dat ze geen hond hadden.",
+          "question": "Hij zei dat hij geen advocaat had.",
           "span": [
-            14,
+            12,
             33
           ],
           "accept": [
-            "ze geen hond hadden"
+            "hij geen advocaat had"
           ],
-          "group": "hadden",
+          "group": "had",
           "options": [],
           "words": [],
           "facts": {
@@ -341306,24 +341310,24 @@
         },
         {
           "sentence": {
-            "id": 10339216,
-            "text": "Hij zei dat hij geen advocaat had.",
-            "author": "doemaar14"
+            "id": 10358608,
+            "text": "Ik dacht dat u uit Boston kwam.",
+            "author": "PaulP"
           },
           "translation": {
-            "id": 7397042,
-            "text": "He says he didn't have a lawyer.",
-            "author": "CH"
+            "id": 11165183,
+            "text": "I thought that you came from Boston.",
+            "author": "SunnyMoon"
           },
-          "question": "Hij zei dat hij geen advocaat had.",
+          "question": "Ik dacht dat u uit Boston kwam.",
           "span": [
-            12,
-            33
+            13,
+            30
           ],
           "accept": [
-            "hij geen advocaat had"
+            "u uit Boston kwam"
           ],
-          "group": "had",
+          "group": "kwam",
           "options": [],
           "words": [],
           "facts": {
@@ -341362,24 +341366,24 @@
         },
         {
           "sentence": {
-            "id": 10358608,
-            "text": "Ik dacht dat u uit Boston kwam.",
-            "author": "PaulP"
+            "id": 10784244,
+            "text": "Ik zei dat je een fout maakte.",
+            "author": "megamanenm"
           },
           "translation": {
-            "id": 11165183,
-            "text": "I thought that you came from Boston.",
-            "author": "SunnyMoon"
+            "id": 2405925,
+            "text": "I said you were making a mistake.",
+            "author": "CK"
           },
-          "question": "Ik dacht dat u uit Boston kwam.",
+          "question": "Ik zei dat je een fout maakte.",
           "span": [
-            13,
-            30
+            11,
+            29
           ],
           "accept": [
-            "u uit Boston kwam"
+            "je een fout maakte"
           ],
-          "group": "kwam",
+          "group": "maakte",
           "options": [],
           "words": [],
           "facts": {
@@ -342342,29 +342346,29 @@
         },
         {
           "sentence": {
-            "id": 1593567,
-            "text": "Wij tweeën weten dat jullie tweeën liegen.",
-            "author": "Citrine"
+            "id": 7307735,
+            "text": "Ik dacht dat ik een geest zag.",
+            "author": "MarijnKp"
           },
           "translation": {
-            "id": 1593148,
-            "text": "We two know that you two lie.",
-            "author": "aandrusiak"
+            "id": 1961261,
+            "text": "I thought I saw a ghost.",
+            "author": "CK"
           },
-          "question": "Wij tweeën weten jullie liegen tweeën.",
+          "question": "Ik dacht ik zag een geest.",
           "span": [
-            17,
-            37
+            9,
+            25
           ],
           "accept": [
-            "dat jullie tweeën liegen"
+            "dat ik een geest zag"
           ],
-          "group": "liegen",
+          "group": "zag",
           "options": [],
           "words": [],
           "facts": {
             "pattern": "dat dropped",
-            "mistake": "jullie liegen tweeën"
+            "mistake": "ik zag een geest"
           },
           "correct": false
         },
@@ -342398,29 +342402,29 @@
         },
         {
           "sentence": {
-            "id": 7307735,
-            "text": "Ik dacht dat ik een geest zag.",
+            "id": 7451551,
+            "text": "Hij zei dat hij Eskimo voorouders had.",
             "author": "MarijnKp"
           },
           "translation": {
-            "id": 1961261,
-            "text": "I thought I saw a ghost.",
-            "author": "CK"
+            "id": 1602145,
+            "text": "He said that he had Eskimo ancestry.",
+            "author": "nonong"
           },
-          "question": "Ik dacht ik zag een geest.",
+          "question": "Hij zei hij had Eskimo voorouders.",
           "span": [
-            9,
-            25
+            8,
+            33
           ],
           "accept": [
-            "dat ik een geest zag"
+            "dat hij Eskimo voorouders had"
           ],
-          "group": "zag",
+          "group": "had",
           "options": [],
           "words": [],
           "facts": {
             "pattern": "dat dropped",
-            "mistake": "ik zag een geest"
+            "mistake": "hij had Eskimo voorouders"
           },
           "correct": false
         },
@@ -342454,29 +342458,29 @@
         },
         {
           "sentence": {
-            "id": 7451551,
-            "text": "Hij zei dat hij Eskimo voorouders had.",
+            "id": 7535207,
+            "text": "Ik dacht dat jullie in Australië woonden.",
             "author": "MarijnKp"
           },
           "translation": {
-            "id": 1602145,
-            "text": "He said that he had Eskimo ancestry.",
-            "author": "nonong"
+            "id": 7163341,
+            "text": "I thought you lived in Australia.",
+            "author": "CK"
           },
-          "question": "Hij zei hij had Eskimo voorouders.",
+          "question": "Ik dacht jullie woonden in Australië.",
           "span": [
-            8,
-            33
+            9,
+            36
           ],
           "accept": [
-            "dat hij Eskimo voorouders had"
+            "dat jullie in Australië woonden"
           ],
-          "group": "had",
+          "group": "woonden",
           "options": [],
           "words": [],
           "facts": {
             "pattern": "dat dropped",
-            "mistake": "hij had Eskimo voorouders"
+            "mistake": "jullie woonden in Australië"
           },
           "correct": false
         },
@@ -342510,29 +342514,29 @@
         },
         {
           "sentence": {
-            "id": 7535207,
-            "text": "Ik dacht dat jullie in Australië woonden.",
-            "author": "MarijnKp"
+            "id": 8371119,
+            "text": "Ze zeiden dat ze probeerden te winnen.",
+            "author": "Elsofie"
           },
           "translation": {
-            "id": 7163341,
-            "text": "I thought you lived in Australia.",
-            "author": "CK"
+            "id": 7440797,
+            "text": "They said they tried to win.",
+            "author": "CH"
           },
-          "question": "Ik dacht jullie woonden in Australië.",
+          "question": "Ze zeiden ze winnen probeerden te.",
           "span": [
-            9,
-            36
+            10,
+            33
           ],
           "accept": [
-            "dat jullie in Australië woonden"
+            "dat ze probeerden te winnen"
           ],
-          "group": "woonden",
+          "group": "winnen",
           "options": [],
           "words": [],
           "facts": {
             "pattern": "dat dropped",
-            "mistake": "jullie woonden in Australië"
+            "mistake": "ze winnen probeerden te"
           },
           "correct": false
         },
@@ -342566,29 +342570,29 @@
         },
         {
           "sentence": {
-            "id": 8371119,
-            "text": "Ze zeiden dat ze probeerden te winnen.",
-            "author": "Elsofie"
+            "id": 10633575,
+            "text": "Ik weet dat je geen Frans spreekt.",
+            "author": "rose_d"
           },
           "translation": {
-            "id": 7440797,
-            "text": "They said they tried to win.",
-            "author": "CH"
+            "id": 3734042,
+            "text": "I know you can't speak French.",
+            "author": "CK"
           },
-          "question": "Ze zeiden ze winnen probeerden te.",
+          "question": "Ik weet je spreekt geen Frans.",
           "span": [
-            10,
-            33
+            8,
+            29
           ],
           "accept": [
-            "dat ze probeerden te winnen"
+            "dat je geen Frans spreekt"
           ],
-          "group": "winnen",
+          "group": "spreekt",
           "options": [],
           "words": [],
           "facts": {
             "pattern": "dat dropped",
-            "mistake": "ze winnen probeerden te"
+            "mistake": "je spreekt geen Frans"
           },
           "correct": false
         },
@@ -342622,29 +342626,29 @@
         },
         {
           "sentence": {
-            "id": 10633575,
-            "text": "Ik weet dat je geen Frans spreekt.",
+            "id": 10658067,
+            "text": "Ik dacht dat we een afspraak hadden.",
             "author": "rose_d"
           },
           "translation": {
-            "id": 3734042,
-            "text": "I know you can't speak French.",
+            "id": 1938918,
+            "text": "I thought we had an agreement.",
             "author": "CK"
           },
-          "question": "Ik weet je spreekt geen Frans.",
+          "question": "Ik dacht we hadden een afspraak.",
           "span": [
-            8,
-            29
+            9,
+            31
           ],
           "accept": [
-            "dat je geen Frans spreekt"
+            "dat we een afspraak hadden"
           ],
-          "group": "spreekt",
+          "group": "hadden",
           "options": [],
           "words": [],
           "facts": {
             "pattern": "dat dropped",
-            "mistake": "je spreekt geen Frans"
+            "mistake": "we hadden een afspraak"
           },
           "correct": false
         },
@@ -342678,29 +342682,29 @@
         },
         {
           "sentence": {
-            "id": 10658067,
-            "text": "Ik dacht dat we een afspraak hadden.",
-            "author": "rose_d"
+            "id": 10793443,
+            "text": "Ze weet dat ze geen keuze heeft.",
+            "author": "megamanenm"
           },
           "translation": {
-            "id": 1938918,
-            "text": "I thought we had an agreement.",
-            "author": "CK"
+            "id": 7399047,
+            "text": "She knows that she has no choice.",
+            "author": "CH"
           },
-          "question": "Ik dacht we hadden een afspraak.",
+          "question": "Ze weet ze heeft geen keuze.",
           "span": [
-            9,
-            31
+            8,
+            27
           ],
           "accept": [
-            "dat we een afspraak hadden"
+            "dat ze geen keuze heeft"
           ],
-          "group": "hadden",
+          "group": "heeft",
           "options": [],
           "words": [],
           "facts": {
             "pattern": "dat dropped",
-            "mistake": "we hadden een afspraak"
+            "mistake": "ze heeft geen keuze"
           },
           "correct": false
         },
@@ -342734,29 +342738,29 @@
         },
         {
           "sentence": {
-            "id": 10793443,
-            "text": "Ze weet dat ze geen keuze heeft.",
+            "id": 11559343,
+            "text": "Ik weet dat het aan Tom ligt.",
             "author": "megamanenm"
           },
           "translation": {
-            "id": 7399047,
-            "text": "She knows that she has no choice.",
-            "author": "CH"
+            "id": 11559346,
+            "text": "I know it's up to Tom.",
+            "author": "megamanenm"
           },
-          "question": "Ze weet ze heeft geen keuze.",
+          "question": "Ik weet het ligt aan Tom.",
           "span": [
             8,
-            27
+            24
           ],
           "accept": [
-            "dat ze geen keuze heeft"
+            "dat het aan Tom ligt"
           ],
-          "group": "heeft",
+          "group": "ligt",
           "options": [],
           "words": [],
           "facts": {
             "pattern": "dat dropped",
-            "mistake": "ze heeft geen keuze"
+            "mistake": "het ligt aan Tom"
           },
           "correct": false
         },
@@ -342790,29 +342794,29 @@
         },
         {
           "sentence": {
-            "id": 11559343,
-            "text": "Ik weet dat het aan Tom ligt.",
-            "author": "megamanenm"
+            "id": 12997035,
+            "text": "Ben zei dat het hem niets uitmaakte.",
+            "author": "Tom9358"
           },
           "translation": {
-            "id": 11559346,
-            "text": "I know it's up to Tom.",
-            "author": "megamanenm"
+            "id": 12997038,
+            "text": "Ben said he felt indifferent about it.",
+            "author": "Tom9358"
           },
-          "question": "Ik weet het ligt aan Tom.",
+          "question": "Ben zei het uitmaakte hem niets.",
           "span": [
             8,
-            24
+            31
           ],
           "accept": [
-            "dat het aan Tom ligt"
+            "dat het hem niets uitmaakte"
           ],
-          "group": "ligt",
+          "group": "uitmaakte",
           "options": [],
           "words": [],
           "facts": {
             "pattern": "dat dropped",
-            "mistake": "het ligt aan Tom"
+            "mistake": "het uitmaakte hem niets"
           },
           "correct": false
         }

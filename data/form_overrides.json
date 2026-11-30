@@ -129,6 +129,58 @@
     "verblijven": [
       "hebben",
       "zijn"
+    ],
+    "lopen": [
+      "hebben",
+      "zijn"
+    ],
+    "rijden": [
+      "hebben",
+      "zijn"
+    ],
+    "vliegen": [
+      "hebben",
+      "zijn"
+    ],
+    "fietsen": [
+      "hebben",
+      "zijn"
+    ],
+    "zwemmen": [
+      "hebben",
+      "zijn"
+    ],
+    "rennen": [
+      "hebben",
+      "zijn"
+    ],
+    "varen": [
+      "hebben",
+      "zijn"
+    ],
+    "klimmen": [
+      "hebben",
+      "zijn"
+    ],
+    "duiken": [
+      "hebben",
+      "zijn"
+    ],
+    "glijden": [
+      "hebben",
+      "zijn"
+    ],
+    "sluipen": [
+      "hebben",
+      "zijn"
+    ],
+    "drijven": [
+      "hebben",
+      "zijn"
+    ],
+    "zwerven": [
+      "hebben",
+      "zijn"
     ]
   },
   "meanings": {
@@ -136,7 +188,7 @@
     "aanlopen": "to drop by, to call in",
     "aanmelden": "to sign up, to register",
     "aannemen": "to accept, to take on; to assume",
-    "aanpakken": "to tackle, to deal with",
+    "aanpakken": "to take (from someone); to tackle, to deal with",
     "aanzien": "to look at; aanzien voor: to mistake for",
     "aflopen": "to end, to turn out",
     "afslaan": "to turn (left or right); to turn down",
@@ -146,7 +198,7 @@
     "beschrijven": "to describe",
     "besturen": "to steer, to drive; to run, to govern",
     "bevallen": "to give birth; to please",
-    "bevinden": "zich bevinden: to be (somewhere)",
+    "bevinden": "to find (to be); zich bevinden: to be (somewhere)",
     "doorvertellen": "to pass on (to others)",
     "hardlopen": "to run (as a sport), to jog",
     "hoeven": "to have to (niet hoeven: not to have to)",
@@ -155,7 +207,7 @@
     "inwonen": "to live in, to lodge (with someone)",
     "laten": "to let, to allow; to leave",
     "lopen": "to walk; to run (of things)",
-    "loslopen": "to run loose; het loopt wel los: it'll be fine",
+    "loslopen": "to walk on one's own; to run loose; het loopt wel los: it'll be fine",
     "meemaken": "to experience, to go through",
     "moeten": "must, to have to",
     "mogen": "may, to be allowed to",
@@ -183,7 +235,7 @@
     "uitkomen": "to come out; to work out, to suit",
     "uitlopen": "to run out; to overrun",
     "uitmaken": "to matter (het maakt niet uit); to break up",
-    "uitzien": "to look (have a look); uitzien naar: to look forward to",
+    "uitzien": "to look, to appear (er goed uitzien); uitzien naar: to look forward to",
     "verkiezen": "to prefer; to elect",
     "verlopen": "to go, to proceed; to expire",
     "vrijen": "to make out, to make love",
@@ -220,6 +272,22 @@
     "kil",
     "lam",
     "mal",
-    "schor"
-  ]
+    "schor",
+    "lokaal"
+  ],
+  "remove_past_forms": {
+    "zeggen": {
+      "singular": [
+        "zegde"
+      ],
+      "plural": [
+        "zegden"
+      ]
+    }
+  },
+  "remove_plurals": {
+    "kind": [
+      "kinders"
+    ]
+  }
 }

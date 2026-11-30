@@ -1,6 +1,26 @@
 {
   "skip": {
     "730158": "Tatoeba's English says her face; zijn gezicht is his face",
-    "8234758": "Tatoeba's English 'I misunderstood' doesn't translate verkeerd gegrepen"
+    "8234758": "Tatoeba's English 'I misunderstood' doesn't translate verkeerd gegrepen",
+    "13875020": "bestaan here is the noun (ons bestaan), not the verb",
+    "626103": "zich zetten naast is Belgian or dated",
+    "7052759": "onderhouden in the sense of entertain is dated",
+    "5900326": "borg here is the noun in borg staan, not the past of bergen",
+    "10734776": "the clause finder misses wou as the finite verb",
+    "1593567": "jullie tweeën is the whole subject; the order card splits it",
+    "10638455": "zijn vergeten has an infinitive-like participle; the order card swaps the wrong words",
+    "8237859": "the order card takes the adjective laat for the verb",
+    "6852766": "je hart is the whole subject; the order card splits it",
+    "10636596": "je ouders is the whole subject; the order card splits it",
+    "3316168": "aan het + infinitive; the order card moves the infinitive",
+    "7681002": "aan het + infinitive; the order card moves the infinitive",
+    "3832407": "aan het + infinitive; the order card moves the infinitive",
+    "6712822": "of here means or (verb second), not whether",
+    "7694160": "the quotation marks break the order card",
+    "422897": "en joins two subjects here, not two clauses",
+    "9826530": "het spel is the whole subject; the order card splits it",
+    "7547641": "the abbreviation L.A. breaks the order card",
+    "5383386": "uitgeven op (to open onto) is Belgian",
+    "4228484": "the verb is uitzwerven, not zwerven"
   }
 }
