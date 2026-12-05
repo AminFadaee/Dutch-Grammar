@@ -14,8 +14,9 @@ verbs and adjective forms.
 
 ## The deck
 
-Cards never ask you to recite a rule. Each one gives you a real sentence to change, complete or put in order, and
-shows the rule on the back.
+Most cards give you a real sentence to change, complete or put in order, and show the rule on the back. Each rule
+also has a few short rule cards for the parts worth knowing by heart: a sentence of the rule with its key hidden, such
+as *No apostrophe after a […]: cadeaus*.
 
 There is one note per grammar rule, with one card for each kind of question the rule is practised with, so a rule is
 checked from several angles. Each card holds up to 100 questions, drawn from different sentences than the rule's other
@@ -30,6 +31,7 @@ card twice on the same day shows the same question.
 | Choose | a sentence with a gap and buttons for the options (*de*/*het*, *werk*/*werkt*) | the same |
 | Find the mistake | a sentence with one word underlined; answer Right or Wrong, and type the correct form if wrong | the real sentence and, if the word was wrong, the correction |
 | Listen | a play button and two words that differ in one sound (*man*/*maan*); press play and choose | your choice marked, and the word with its meaning |
+| Complete the rule | a sentence of the rule with one part hidden | the hidden part, and the rule's explanation with that sentence in bold |
 
 <p>
   <img src="docs/samples/choose.webp" width="49%" alt="Choose card: de or het in Pas op de hond!">
@@ -39,10 +41,18 @@ card twice on the same day shows the same question.
   <img src="docs/samples/listen.webp" width="49%" alt="Listen card: man or maan">
 </p>
 
+A question only asks what its rule decides. Where the rule works from another form of the word, the front shows it:
+the infinitive for a verb ending (*Infinitive: zitten*), the singular for a plural, the base form for an adjective
+ending, the noun for an article. A spelling question shows a related form that gives the answer away by the rule (*ik
+form: zit* for *Wij ziten hier*), and is left out when there is none. Find-the-mistake cards for the sound and
+spelling rules have a Hear it button on the front that plays the word. Where Tatoeba has enough sentences, a card
+prefers the ones whose word is at or below the rule's level in NT2Lex, so you rarely meet a word you have never seen.
+A right sentence names the mistake it could have had (*No mistake here (not mann)*).
+
 Every back plays the real sentence at the press of a button (audio never plays on its own), and shows the English
 translation, the rule as Dutch Fluency explains it in a few sentences, with a More
 button for its pattern, examples, background and common mistakes, and links to the sentence on Tatoeba and the
-rule on Dutch Fluency.
+rule on Dutch Fluency. The part of the pattern the question applies is in bold, and repeated above the More button.
 
 The answers are real sentences written by native speakers on [Tatoeba](https://tatoeba.org/). Only the question is
 generated, mechanically, and code checks that each one turns back into its sentence and shows the rule. The exceptions
@@ -128,21 +138,23 @@ Suspend cards rather than deleting them: deleted cards come back when you import
 
 `uv run dutch-grammar deck --language fa` builds `build/dutch_grammar_fa.apkg` locally (it isn't released): the same
 deck with the rule explanations in Persian (Farsi), translated from Dutch Fluency's English by Claude, with every Dutch
-example kept as written. The questions and the sentences' English translations
+example kept as written, and rule cards made from those translations. The questions and the sentences' English translations
 stay as they are. Both packages share their notes, so pick one per Anki profile; importing the other later swaps the
-explanations and keeps your progress. A rule whose translation is missing or out of date shows the English.
+explanations and keeps your progress. A rule whose translation is missing or out of date shows the English, and so
+does a rule card whose translation is.
 
 ## Pipeline
 
 | Step | Command | Reads | Writes | Source |
 |---|---|---|---|---|
 | Rules | `rules` | | `rules.json` | [Dutch Fluency Grammar](https://www.dutchfluency.com/grammar): rule list, levels and chapters |
-| Questions | `questions` | `deck_rules.json`, `rules.json` | `questions.json` | Tatoeba, English Wiktionary via [kaikki.org](https://kaikki.org/dictionary/Dutch/), Duolingo Dutch's word list |
+| Questions | `questions` | `deck_rules.json`, `rules.json` | `questions.json` | Tatoeba, English Wiktionary via [kaikki.org](https://kaikki.org/dictionary/Dutch/), Duolingo Dutch's word list, NT2Lex |
 | Drills | `drills` | `deck_rules.json`, `rules.json`, `questions.json` | `drills.json` | the same, and [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/) |
 | Audio | `audio` | `questions.json`, `drills.json`, `deck_rules.json` | `audio.json`, `audio/` | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) |
 | Letters | `letters` | `drills.json`, `letter_recordings.json` | `letters.json`, `audio/letters/` | [Wikimedia Commons](https://commons.wikimedia.org/): Wiktionary's recordings of the letter names |
 | Review | `review` | `questions.json`, `audio.json` | `build/review.html`; with `--approve`, `audio_reviews.json` | your ears, for the listening words |
 | Translate | `translate --language fa --name "Persian (Farsi)"` | `rules.json`, `deck_rules.json` | `translations/fa.json` | Claude (Sonnet 5.5), with your `ANTHROPIC_API_KEY` |
+| Points | `points [--language fa]` | `rules.json`, `deck_rules.json`, `questions.json` (`translations/fa.json`) | `points.json` (`translations/fa.points.json`) | Claude (Sonnet 5.5), with your `ANTHROPIC_API_KEY`; or `--export`/`--import` |
 | Deck | `deck [--language fa]` | all of the above | `build/dutch_grammar.apkg` (`dutch_grammar_fa.apkg`) | |
 
 How each step works, and the data files written by hand, are described in [docs/pipeline.md](docs/pipeline.md).
@@ -158,6 +170,7 @@ uv run dutch-grammar drills
 uv run dutch-grammar audio
 uv run dutch-grammar letters
 uv run dutch-grammar review
+uv run dutch-grammar points
 uv run dutch-grammar deck
 uv run dutch-grammar deck --language fa
 ```
@@ -165,7 +178,7 @@ uv run dutch-grammar deck --language fa
 `uv run dutch-grammar samples` renders the sample cards in this README from the built deck (it needs Chrome).
 
 Each step reads the previous step's file, so any step can be rerun on its own. Every command takes `--help`.
-Downloads are cached in `.cache/` (about 300 MB). The questions step takes under a minute.
+Downloads are cached in `.cache/` (about 300 MB). The questions step takes about four minutes.
 
 ## Releasing
 

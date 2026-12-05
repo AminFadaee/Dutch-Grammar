@@ -112,8 +112,11 @@ and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them i
   participle, both orders are accepted.
 
 Every question must turn back into its sentence; the step and the deck build both check it. Among the questions that
-pass, the step prefers sentences of at least four words made of Duolingo Dutch's vocabulary, and spreads them over as
-many different verbs, nouns or conjunctions as possible.
+pass, the step prefers words NT2Lex places at or below the rule's level, then sentences of at least four words made
+of Duolingo Dutch's vocabulary, and spreads them over the rule's cases and as many different verbs, nouns or
+conjunctions as possible. A question also records the hint its front shows (`given`, such as the infinitive) and the
+word played on the front of the sound rules (`heard`), as set per question type in `deck_rules.json`; a right
+sentence records the mistake it could have had.
 
 ## Drills
 
@@ -153,6 +156,19 @@ one course. The Persian glossary came from a review of the first translation.
 Each translation records two hashes: one of the English it was made from, and one of the model, the instructions and
 the glossary. When the English changes, the deck shows the English until the rule is translated again; when only the
 instructions or glossary change, the step translates the rule again but the deck keeps the old translation meanwhile.
+
+## Points
+
+Turns the items of each rule's pattern section (its quote, bullets and paragraphs; tables are left out) into cloze cards,
+and links each question case to the item it applies, with Claude Sonnet 5.5. It gets the rule's items and three sample
+questions per case. A result is accepted only when every card copies its item exactly, apart from the
+`{{c1::…}}` markers, and every case is named; otherwise the step retries once with the problem named. Like Translate,
+it records a hash of what it was made from (the items and the case names) and of the model and instructions, and only
+redoes what changed. With `--language fa`, it carries the cards over to the Persian translation: the same item of the
+translated rule, with the same part hidden.
+
+`--export DIR` writes the instructions and one task per rule instead of calling the API, and `--import DIR` reads
+`<rule>.result.json` answers back through the same checks, so the cards can be made in a Claude Code session.
 
 ## Deck
 

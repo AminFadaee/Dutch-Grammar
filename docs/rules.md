@@ -20,6 +20,45 @@ Decisions that apply to the deck as a whole:
   every card, and the words on drill cards. Never on the front, where it would give the answer away. Rules that would
   benefit from a dedicated listening card are noted below.
 
+## Questions the rule decides
+
+A question must be one the rule answers; one that only a learner who already knows the word could answer is a
+spelling or vocabulary card, not a grammar card. So:
+
+- **What the rule works from is on the front.** `"given"` on a question type in `deck_rules.json` names it, and the
+  front shows it as a hint: the infinitive for verb endings, participles and the simple past (*Infinitive: zitten*), the
+  singular for plurals, the base form for adjective spelling, comparatives and superlatives, the noun for diminutives,
+  and the article and noun for *deze/dit*, *ons/onze*, *welk/welke* and adjective endings (*Noun: het huis*).
+- **Spelling questions need a related form that shows the rule.** Doubling, final devoicing and *ch* for *g* are
+  asked only when Wiktionary gives a form of the same word that settles the spelling: *Wij ziten* shows *ik form: zit*
+  (no, the vowel stays short, so *zitten*), *hont* shows *Plural: honden*. Function words, words that belong to more
+  than one family (*van*/*vannen*), and verbs with more than one infinitive or a separable particle get no hint, and
+  so no question.
+- **Sound rules play the word on the front.** The find-the-mistake cards of the sound and spelling chapter
+  (`"heard": true`) have a Hear it button for the marked word, so the spelling can be worked out from the sound.
+- **Known words first.** Within each case of a rule, the questions whose word NT2Lex places at or below the rule's
+  level come first; the rest still fill the card, so no card shrinks where Tatoeba has few sentences.
+- **A right sentence names its would-be mistake** (*No mistake here (not mann)*), and a right sentence is used only
+  when such a mistake exists.
+- The back marks the bullet of the pattern that the question applies, in bold, and repeats it above More.
+
+## Rule cards
+
+The deck was first built without asking anyone to recite a rule. But the patterns hold conditions worth knowing by
+heart (no apostrophe after a vowel combination: *cadeaus*), so each rule now has a few cloze cards, in the main deck
+next to their rule and tagged like it, not in a subdeck. Each card is one bullet of the rule's pattern, copied exactly,
+with one thing hidden: the condition, the ending, the letter that changes. Two parts are hidden together only when they
+make a pair (*d* as *t* and *b* as *p*); a bullet that lists several facts gives a card for each. The back shows the
+whole explanation with that bullet in bold.
+
+The cards are chosen by Claude (`points`), which also links each question case to the bullet it applies. The step
+checks that every card copies its bullet character for character and that every case is linked; a case no bullet
+decides is left unlinked. The cards were made in Claude Code sessions with batched subagents (`points --export`, then
+`--import`), since the API key had no credit; `points` calls the API the same way as `translate`. A card's identity is
+`rule/point/<key>`, and a new run reuses the keys of the previous one for the same idea. The Persian deck's rule cards
+hide the same part of the same bullet of the Persian translation; a rule card whose translation is missing or out of
+date shows the English.
+
 ## Lessons
 
 `DG::Lesson::NNN_<rule>` numbers the rules in Dutch Fluency's order, for learners who want to go one rule at a time:
@@ -42,6 +81,13 @@ Things deliberately left for the end of the build:
   Forms drills, or fewer questions per card.
 - **Separable verbs at B1 and B2:** the vocabulary notes stop at A2 for now (NT2Lex has 115 more at B1 and 48 at B2);
   widen the level range when those levels are built.
+- **Questions flagged while making the rule cards** (to check, then fix the rule that made them): *Ze vinden* asked
+  as a singular although *ze* can be plural; *sla* (lettuce) read as *slaan*, and object *je*, imperatives and
+  possessive *jullie* read as subjects on the irregular present; *ben*/*ken* as a dropped *-en*; adjectives after a
+  verb counted as adverbs (*Weet je het zeker?*); plurals and languages counted as names with *-s* (*Vlinders*,
+  *Noors*); the preposition *voor* taken as a particle (*nergens bang voor*); *deze/die* and *dit/dat*, where the
+  sentence alone can't show near or far; split chunks in time-manner-place; *-kje* diminutive labels on plain *-je*;
+  zero-width spaces in a few Tatoeba sentences.
 - **Er as one topic:** at B1, tag the six *er* rules together (`DG::Topic::er`) and give *The four jobs of er* a card
   that asks which job an underlined *er* is doing.
 
@@ -264,8 +310,8 @@ sentences ending in the particle.
 2. **Find the mistake:** with Dutch Fluency's mistakes: a *t* added (*Komt binnen, Sanne!*), the *t* dropped before
    *u* (*Kom u binnen*), *ben* for *wees* (*Ben voorzichtig!*).
 
-A command is a sentence that starts with the bare stem, has no subject after it (except *u*) and isn't a question,
-and whose second word isn't a singular verb (*Melk wordt zuur* isn't a command). Where Dutch has two stems (*snij*,
+A command is a sentence that starts with the bare stem, has no subject after it (except *u*), has no question mark
+anywhere (which keeps out quoted questions such as *"Reist u graag?" "Ja."*), and whose second word isn't a singular verb (*Melk wordt zuur* isn't a command). Where Dutch has two stems (*snij*,
 *snijd*) both are accepted. Commands on signs in the infinitive (*Niet roken*) are left out. Of 100, 94 are bare stems,
 5 polite and 1 or 2 *wees*: that's how often Tatoeba has them.
 
@@ -556,7 +602,9 @@ The back plays the spelled answer from the people's recordings. The capital *IJ*
 ## Doubling consonants after a short vowel (A1)
 
 **Built: one card, find the mistake:** the consonant not doubled (*ziten*, *koffie* → *kofie*), or doubled at the end
-of a one-syllable word (*will*, *stoppt*). Only after a stressed vowel, so not *zeggenn*.
+of a one-syllable word (*will*) or before *-t* (*stoppt*). Only after a stressed vowel, so not *zeggenn*. A question
+needs a related form that shows the rule (*ziten*: *ik form: zit*; *will*: *Infinitive: willen*), which drops words like
+*kan*, whose spelling the rule can't decide without knowing the word; the front also plays the word.
 
 ## ui, eu, ij, ei, ou, au, oe, ie (A1)
 
@@ -583,7 +631,7 @@ of a one-syllable word (*will*, *stoppt*). Only after a stressed vowel, so not *
 ## Capital letters (A1)
 
 **Built: one card, find the mistake:** a language or name without its capital (*nederlands*), an ordinary noun with one
-(*Fiets*), and *Ij* for *IJ*. Days and months are on the dates card, the polite *u* on the *u or jij* card.
+(*Fiets*), and *Ij* for *IJ*. A capital that belongs to a letter (*T-shirt*) is not a name. Days and months are on the dates card, the polite *u* on the *u or jij* card.
 
 ## False friends between Dutch and English (A2)
 
@@ -609,8 +657,10 @@ ways and in the form the sentence needs (*gebeld*/*genoemd*, *uiteindelijke*/*ev
 **Built: one card, choose** where the stress falls, written in capitals as Dutch Fluency does (*begin*: *BEgin* or
 *beGIN*). The stressed syllable comes from Wiktionary's IPA, and the syllables from its hyphenation; a word is used only
 when the two agree on the number of syllables. Spread over Dutch Fluency's cases: unstressed *be-/ge-/ver-/ont-/her-*,
-stressed separable prefixes (verbs only), stressed endings (*-ij, -in, -es, -teit, -eren*), stress at the end
-(mostly loanwords), first-syllable words, and others. The back plays the word, so its clip is approved by ear like the
+stressed separable prefixes (verbs only), stressed endings (*-ij, -in, -es, -teit, -eren*), French loanwords
+stressed on the last syllable (*caDEAU*; Wiktionary's etymology names French or Middle French as the first source it
+was borrowed from), and first-syllable words. Words stressed elsewhere for a reason the rule doesn't give (*alLEEN*,
+*daarOM*) are left out. The back plays the word, so its clip is approved by ear like the
 listening words. Choices that differ only in capitals are checked exactly.
 
 ## The trema in ë and ï, and the hyphen (A2)
@@ -931,6 +981,9 @@ Wiktionary doesn't treat *veel* and *graag* as adjectives.
 
 1. **Change the form:** the base in place of the comparative or superlative (*Ik heb [graag] vlees dan vis* → *liever*).
 2. **Find the mistake:** the regular form (*goeder, weiniger, graager*), and the superlative without *-e* before a noun.
+
+*Liefste* is never taken as a form of *graag*, which only goes with a verb: *de liefste dingen* is the superlative of
+*lief*.
 3. **Grid** (`Forms::Adjectives`): the four words with their comparative and superlative.
 
 ## Adverbs: no -ly needed (A2)
@@ -985,7 +1038,8 @@ which the data can't do safely.
 ## Even, maar, eens (A2)
 
 **Built: one card, find the mistake:** the particle before a short pronoun (*help even me*), after the verb or particle
-at the end (*Laat me kijken even*), *maar* for *even* in *Mag ik even…*, and *Even* for *Zelfs*.
+at the end (*Laat me kijken even*), *maar* for *even* in *Mag ik even…*, and *Even* for *Zelfs*. *Het eens zijn* (to
+agree) is left out: its *eens* is not the particle.
 
 ## Ja, nee, jawel and toch wel (A2)
 
