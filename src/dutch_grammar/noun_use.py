@@ -50,8 +50,14 @@ class NoArticleQuestions(WordOrder):
         return mistake_at(self, pair, options)
 
 
-def diminutive_ending(diminutive: str) -> str:
-    return next(f"-{ending}" for ending in DIMINUTIVE_ENDINGS if diminutive.endswith(ending))
+def diminutive_ending(diminutive: str, base: str) -> str:
+    if diminutive.endswith("etje") and diminutive[:-4] in (base, base + base[-1]):
+        return "-etje"
+    if diminutive.endswith("kje") and base.endswith("ng"):
+        return "-kje"
+    if diminutive.endswith("pje") and base.endswith("m"):
+        return "-pje"
+    return "-tje" if diminutive.endswith("tje") else "-je"
 
 
 def diminutive_mistakes(base: str) -> list[str]:
@@ -80,7 +86,7 @@ class DiminutiveQuestions(WordOrder):
             base = self.base(token.text)
             if base is None:
                 continue
-            facts = {"pattern": diminutive_ending(token.text)}
+            facts = {"pattern": diminutive_ending(token.text, base)}
             if not self.mistakes:
                 question = replace(pair.dutch.text, token.start, token.end, base)
                 return Question(

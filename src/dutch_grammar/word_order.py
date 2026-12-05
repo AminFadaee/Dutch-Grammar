@@ -18,6 +18,7 @@ MAX_CHIPS = 7
 MIN_CHIPS = 3
 MAX_FIRST = 3
 MAX_MIDDLE = 4
+PRONOMINAL_ADVERBS = {"er", "daar", "hier", "waar", "ergens", "nergens", "overal"}
 PRONOMINAL = ("er", "daar", "hier", "waar")
 PLACE_ADVERBS = {"daar", "hier", "waar"}
 PHRASE_QUESTION_WORDS = {"welk", "welke", "hoeveel"}
@@ -245,7 +246,10 @@ class VerbBracketQuestions(WordOrder):
         participle_verbs = [verb for verb in self.lexicon.participles.get(last.lower, []) if verb.infinitive in self.vocabulary.lemmas]
         if len(participle_verbs) == 1 and perfect_auxiliary(self.lexicon, tokens[1:2]) in participle_verbs[0].auxiliaries:
             return "participle"
-        if any(reading.verb.particle == last.lower for reading in self.lexicon.presents.get(finite.lower, []) + self.lexicon.pasts.get(finite.lower, [])):
+        readings = self.lexicon.presents.get(finite.lower, []) + self.lexicon.pasts.get(finite.lower, [])
+        if any(reading.verb.particle == last.lower and reading.verb.infinitive in self.vocabulary.lemmas for reading in readings) and not any(
+            token.lower in PRONOMINAL_ADVERBS for token in tokens[2:-1]
+        ):
             return "particle"
         return None
 

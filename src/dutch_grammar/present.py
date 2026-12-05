@@ -13,6 +13,7 @@ VOICED = {"v": "f", "z": "s"}
 INVERTED_JIJ = {"jij", "je"}
 PLURAL_SUBJECTS = {"wij", "we", "jullie", "zij", "ze"}
 UNAMBIGUOUS_PLURAL = {"wij", "we", "jullie"}
+AMBIGUOUS_NUMBER = {"zij", "ze"}
 MODIFIERS = {"adj", "adv"}
 T_KEEPING_SUBJECTS = {"hij", "zij", "ze", "u", "het", "men"}
 NOUN_ONLY = {"noun"}
@@ -185,7 +186,7 @@ class PresentTenseQuestions(PresentReader):
                 continue
             facts = {"verb": verb.infinitive, "pattern": pattern}
             if not self.mistakes:
-                if pattern == "ik":
+                if pattern == "ik" or AMBIGUOUS_NUMBER & {before, after}:
                     continue
                 return cue(pair, token, verb.infinitive, (token.text,), verb.infinitive, facts)
             wrong = {"ik": verb.infinitive, "plural": verb.present_form(Person.THIRD, Clause.MAIN)}.get(pattern)
@@ -250,7 +251,7 @@ class IrregularPresentQuestions(PresentReader):
             verb = readings[0].verb
             before, after = neighbours(tokens, index)
             subject = self.subject(before, after)
-            if subject is None:
+            if subject is None or token.lower not in self.forms_of(verb, subject):
                 continue
             accept = self.accepted(verb, token, subject)
             facts = {"verb": verb.infinitive, "pattern": subject.value}
@@ -261,6 +262,9 @@ class IrregularPresentQuestions(PresentReader):
             wrong = self.mistake(verb, token.lower, subject, {answer.lower() for answer in accept}, pair.dutch.id // 2)
             return judged(pair, token, accept, verb.infinitive, facts, wrong)
         return None
+
+    def forms_of(self, verb: Verb, person: Person) -> set[str]:
+        return {form for clause in Clause for form in (*verb.present_forms(person, clause), verb.present_form(person, clause)) if form}
 
     def subject(self, before: str | None, after: str | None) -> Person | None:
         if after in INVERTED_JIJ:

@@ -87,6 +87,8 @@ def schwa_endings(word: str) -> list[Misspelling]:
 
 
 def dropped_n(word: str) -> list[Misspelling]:
+    if not VOWEL_GROUP.search(word[:-2]):
+        return []
     return swapped(word, "n of -en dropped", r"(?<=[^aeiou])en$", "e")
 
 
@@ -289,7 +291,8 @@ class ApostropheQuestions(WordOrder):
                 found.append((token, token, stem + "s", "apostrophe dropped"))
             elif token.text == token.lower and token.text.endswith(PLAIN_S_ENDINGS) and token.text in self.lexicon.singulars:
                 found.append((token, token, token.text[:-1] + "'s", "apostrophe added"))
-            elif token.text.endswith("s") and token.text[:-1] in self.lexicon.given_names and following and following.text == following.lower:
+            elif (token.text.endswith("s") and token.text[:-1] in self.lexicon.given_names and following and following.text == following.lower
+                  and not {token.text, token.lower} & self.lexicon.parts_of_speech.keys()):
                 found.append((token, token, token.text[:-1] + "'s", "name with -s"))
             elif token.lower == "'s" and following and following.lower in TIME_WORDS:
                 wrong = f"'S {following.lower}" if index == 0 else f"s'{following.text}"

@@ -27,8 +27,10 @@ sentence), and the question patterns the deck practises the rule with, each with
    point to another page, or only describe how something sounds without a rule to apply. Most rules give 2 to 5 cards;
    give none rather than a weak one.
    For each card, copy the item exactly, character for character, and wrap the one thing the learner must recall in
-   {{c1::...}}. Use two spans only for a pair that only makes sense together (d becomes _t_ and b becomes _p_); when
-   an item holds several separate facts, such as a list of endings, make a card for each, from the same item. Blank the key of the rule (the condition, the
+   {{c1::...}}. Use two spans only for a pair that only makes sense together (d becomes _t_ and b becomes _p_). When
+   an item lists several things of the same kind (endings, letters, words, exceptions), hide the whole list in one
+   span: one card for the list, not one per member, since the members left showing would give each other away. When
+   an item holds separate rules, make a card for each, from the same item. Blank the key of the rule (the condition, the
    ending, the letter or word that changes), not a whole sentence and not an English translation. A Dutch example may
    be blanked when it is the form the rule produces (_auto's_), but not the only Dutch word the learner would need to
    work it out. Never change, add or drop any other character.

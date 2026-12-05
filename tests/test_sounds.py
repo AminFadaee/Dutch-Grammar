@@ -7,7 +7,7 @@ from dutch_grammar.lexicon import build_lexicon
 from dutch_grammar.listening import LENGTH_CONTRASTS, VOWEL_CONTRASTS, listening_questions, minimal_pairs
 from dutch_grammar.review import Pending, pending_clips
 from dutch_grammar.spelling import (
-    CapitalQuestions, SpellingQuestions, double_consonants, final_devoicing, g_and_ch, open_closed, schwa_endings, short_long,
+    CapitalQuestions, SpellingQuestions, double_consonants, dropped_n, final_devoicing, g_and_ch, open_closed, schwa_endings, short_long,
     vowel_combinations,
 )
 from helpers import ENTRIES, noun, pair, verb, vocabulary
@@ -140,3 +140,7 @@ def test_a_spelling_mistake_comes_with_the_form_that_shows_the_rule(words):
 
 def test_a_doubling_mistake_without_a_form_that_shows_it_is_left_out(words):
     assert SpellingQuestions(words, vocabulary(words), set(), double_consonants)(pair("Wij kunnen het.", 1)) is None
+
+
+def test_a_one_syllable_word_has_no_en_ending_to_drop():
+    assert dropped_n("ben") == [] and [item.word for item in dropped_n("lopen")] == ["lope"]

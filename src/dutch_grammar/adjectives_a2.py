@@ -11,6 +11,7 @@ from dutch_grammar.word_order import WordOrder
 
 IRREGULAR = {"goed", "veel", "weinig", "graag"}
 ADVERBS_ONLY = {"graag"}
+COMPLEMENT_VERBS = {"vinden", "maken", "noemen", "houden"}
 LONG_VOWEL = re.compile(r"(aa|ee|oo|uu)(?=[^aeiou]$)")
 
 
@@ -177,7 +178,7 @@ class AdverbQuestions(AdjectiveReader):
     def __call__(self, pair: Pair) -> Question | None:
         tokens = tokenize(pair.dutch.text)
         verbs = {reading.verb.infinitive for token in tokens for reading in self.finite(token)}
-        if len(tokens) < 3 or not verbs or verbs & LINKING_VERBS:
+        if len(tokens) < 3 or not verbs or verbs & (LINKING_VERBS | COMPLEMENT_VERBS):
             return None
         options = []
         last = tokens[-1]

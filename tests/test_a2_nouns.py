@@ -3,6 +3,7 @@ import pytest
 from dutch_grammar.articles import ArticleQuestions, compound_clue, de_clue, het_clue
 from dutch_grammar.lexicon import build_lexicon
 from dutch_grammar.noun_use import (
+    diminutive_ending,
     DiminutiveQuestions, NoArticleQuestions, PossessionQuestions, UncountableQuestions, possessive, wrong_possessive,
 )
 from dutch_grammar.nouns import PluralEnding, PluralQuestions, irregular_pattern, plural_mistakes, regular_plural
@@ -113,3 +114,11 @@ def test_possession_in_a_sentence(words):
 def test_a_group_is_capped(words):
     questions = [PossessionQuestions(words, vocabulary(words))(pair("Dit is Toms fiets.", index)) for index in (2, 4, 6)]
     assert len(capped(questions, vocabulary(words), 2)) == 2
+
+
+@pytest.mark.parametrize(("diminutive", "base", "ending"), [
+    ("stukje", "stuk", "-je"), ("balletje", "bal", "-etje"), ("filmpje", "film", "-pje"), ("koninkje", "koning", "-kje"),
+    ("jongetje", "jongen", "-tje"), ("glaasje", "glas", "-je"), ("bloempje", "bloem", "-pje"),
+])
+def test_a_diminutive_is_labelled_by_what_was_added(diminutive, base, ending):
+    assert diminutive_ending(diminutive, base) == ending

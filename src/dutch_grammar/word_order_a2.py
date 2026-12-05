@@ -13,11 +13,14 @@ from dutch_grammar.word_order import WordOrder
 
 TIME_WORDS = {
     "morgen", "vandaag", "gisteren", "vanavond", "vannacht", "vanochtend", "vanmorgen", "vanmiddag", "straks", "overmorgen",
-    "eergisteren", "binnenkort", "later", "nu", "vroeg", "laat", "toen", "dan",
+    "eergisteren", "binnenkort", "later", "nu", "vroeg", "laat", "toen",
 }
 TIME_STARTS = {"elke", "iedere", "volgende", "vorige", "deze"}
 TIME_NOUNS = {"dag", "week", "maand", "jaar", "ochtend", "middag", "avond", "nacht", "weekend", "keer"}
-MANNER_WORDS = {"samen", "snel", "langzaam", "alleen", "hard", "zachtjes"}
+MANNER_WORDS = {"samen", "snel", "langzaam", "hard", "zachtjes"}
+PHRASE_PREPOSITIONS = {"van", "tot", "voor", "sinds", "na"}
+JOINING_WORDS = {"en", "of"}
+OBJECT_PRONOUNS = {"mij", "me", "jou", "je", "hem", "haar", "ons", "jullie", "hen", "hun", "u"}
 PLACE_WORDS = {"thuis", "buiten", "binnen", "hier", "daar", "overal"}
 PLACE_PREPOSITIONS = {"naar", "in", "op", "bij", "uit", "aan"}
 MAX_PHRASE = 4
@@ -54,14 +57,26 @@ class TimeMannerPlaceQuestions(WordOrder):
     def noun_phrase_end(self, tokens: list[Token], index: int) -> int | None:
         for end in range(index, min(index + MAX_PHRASE, len(tokens))):
             token = tokens[end]
-            if self.lexicon.article(token.lower) or self.is_name(token):
+            if end == index and token.lower in OBJECT_PRONOUNS and self.complete(tokens, end + 1):
                 return end
-            if token.lower not in DETERMINERS | {"het"} and token.text not in self.lexicon.adjectives:
+            if token.lower in DETERMINERS | {"het"}:
+                continue
+            if self.lexicon.article(token.lower) or self.is_name(token):
+                return end if self.complete(tokens, end + 1) else None
+            if token.text not in self.lexicon.adjectives:
                 return None
         return None
 
+    def complete(self, tokens: list[Token], following: int) -> bool:
+        if following >= len(tokens):
+            return True
+        token = tokens[following]
+        return token.lower not in JOINING_WORDS and not (token.text == token.lower and self.lexicon.article(token.lower))
+
     def phrase(self, tokens: list[Token], index: int) -> Phrase | None:
         word = tokens[index].lower
+        if index and tokens[index - 1].lower in PHRASE_PREPOSITIONS:
+            return None
         if word in TIME_WORDS or tokens[index].text in {day.lower() for day in DAYS}:
             return Phrase(TIME, index, index)
         if word in TIME_STARTS and index + 1 < len(tokens) and tokens[index + 1].lower in TIME_NOUNS:
@@ -70,7 +85,9 @@ class TimeMannerPlaceQuestions(WordOrder):
             return Phrase(TIME, index, index + 2)
         if word in MANNER_WORDS:
             return Phrase(MANNER, index, index)
-        if word == "met" and (end := self.noun_phrase_end(tokens, index + 1)):
+        if word == "met" and (end := self.noun_phrase_end(tokens, index + 1)) and (
+            end > index + 1 or self.is_name(tokens[end]) or tokens[end].lower in OBJECT_PRONOUNS
+        ):
             return Phrase(MANNER, index, end)
         if word in PLACE_WORDS:
             return Phrase(PLACE, index, index)

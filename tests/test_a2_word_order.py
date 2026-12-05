@@ -67,6 +67,13 @@ def test_time_manner_place_swaps_two_phrases(words):
     assert question.facts["pattern"] == "time and manner"
 
 
+@pytest.mark.parametrize("text", [
+    "Ik ga morgen met de trein en de bus.", "Het is dan samen drie euro.", "Ik ben nu met pensioen.", "Ik zit tot vandaag met de trein.",
+])
+def test_time_manner_place_needs_whole_phrases_that_say_time_and_manner(words, text):
+    assert TimeMannerPlaceQuestions(words, known(words))(pair(text, 2)) is None
+
+
 @pytest.mark.parametrize(("text", "wrongs"), [
     ("Het is niet duur.", {"Het is duur niet."}),
     ("Ik ken Tom niet.", {"Ik ken niet Tom.", "Ik niet ken Tom."}),

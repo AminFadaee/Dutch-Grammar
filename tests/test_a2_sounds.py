@@ -27,6 +27,8 @@ def words():
         verb("reizen", "nl-conj-wk", ["reis", "reist", "reis", "reist", "reizen"], ("reisde", "reisden"), "gereisd"),
         noun("huis", "n", "huizen"), plural_of("huizen", "huis"), noun("mens", "m", "mensen"), plural_of("mensen", "mens"),
         noun("auto", "m", "auto's"), {"word": "Tom", "pos": "name", "senses": [{"glosses": ["a male given name"]}]},
+        {"word": "Noor", "pos": "name", "senses": [{"glosses": ["a female given name"]}]},
+        {"word": "Noors", "pos": "adj", "senses": [{"glosses": ["Norwegian"]}]},
     ])
 
 
@@ -98,3 +100,7 @@ def test_only_words_borrowed_from_french_count_as_french_loanwords():
     ])
     assert lexicon.french_loans == {"cadeau"}
     assert stress_pattern("cadeau", ("ca", "deau"), 1, lexicon) == "French loanword"
+
+
+def test_a_name_plus_s_that_is_a_word_is_not_a_possessive(words):
+    assert ApostropheQuestions(words, vocabulary(words), set())(pair("Ik spreek Noors heel goed.", 1)) is None

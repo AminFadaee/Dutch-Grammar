@@ -17,6 +17,7 @@ NATIVE = "5"
 BELGIAN = "Dutch - Belgium"
 MAINTENANCE_PREFIX = "@"
 NULL = "\\N"
+INVISIBLE = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"))
 
 
 @dataclass(frozen=True)
@@ -51,7 +52,7 @@ def read_sentences(path: Path, wanted: set[int] | None = None) -> dict[int, Sent
         for line in file:
             id_, _, text, author, *_ = line.rstrip("\n").split("\t")
             if wanted is None or int(id_) in wanted:
-                sentences[int(id_)] = Sentence(int(id_), text, "" if author == NULL else author)
+                sentences[int(id_)] = Sentence(int(id_), text.translate(INVISIBLE), "" if author == NULL else author)
     return sentences
 
 

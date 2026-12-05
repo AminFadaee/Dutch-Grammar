@@ -15,6 +15,9 @@ EXTRA = [
     verb("fietsen", "nl-conj-wk", ["fiets", "fietst", "fiets", "fietst", "fietsen"], ("fietste", "fietsten"), "gefietst"),
     verb("wandelen", "nl-conj-wk", ["wandel", "wandelt", "wandel", "wandelt", "wandelen"], ("wandelde", "wandelden"), "gewandeld"),
     verb("opbellen", "nl-conj-wk", ["bel", "belt", "bel", "belt", "bellen"], ("belde", "belden"), "opgebeld", particle="op"),
+    verb("staan", "nl-conj-st", ["sta", "staat", "sta", "staat", "staan"], ("stond", "stonden"), "gestaan"),
+    verb("doen", "nl-conj-st", ["doe", "doet", "doe", "doet", "doen"], ("deed", "deden"), "gedaan"),
+    verb("slaan", "nl-conj-st", ["sla", "slaat", "sla", "slaat", "slaan"], ("sloeg", "sloegen"), "geslagen"),
     {**verb("komen", "nl-conj-st", ["kom", "komt", "kom", "komt", "komen"], ("kwam", "kwamen"), "gekomen")},
     noun("broer", "m", "broers"),
 ]
@@ -149,3 +152,8 @@ def test_conjugation_covers_a1_and_irregular_verbs_only(words):
 
 def test_a_quoted_question_is_not_a_command(words):
     assert ImperativeQuestions(words, known(words), mistakes=False)(pair('"Wees stil?" "Ja."')) is None
+
+
+def test_ze_can_be_plural_so_its_form_is_not_asked(words):
+    assert PresentTenseQuestions(words, known(words), mistakes=False)(pair("Ze vindt het leuk.")) is None
+
