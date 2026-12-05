@@ -10,6 +10,7 @@ from dutch_grammar.vocabulary import Vocabulary
 from dutch_grammar.word_order import WordOrder
 
 IRREGULAR = {"goed", "veel", "weinig", "graag"}
+ADVERBS_ONLY = {"graag"}
 LONG_VOWEL = re.compile(r"(aa|ee|oo|uu)(?=[^aeiou]$)")
 
 
@@ -141,7 +142,9 @@ class IrregularComparisonQuestions(AdjectiveReader):
         super().__init__(lexicon, vocabulary, mistakes, written)
         self.forms = {}
         for adjective in forms:
-            self.forms |= {adjective.comparative: (adjective, True), adjective.superlative: (adjective, False), f"{adjective.superlative}e": (adjective, False)}
+            self.forms |= {adjective.comparative: (adjective, True), adjective.superlative: (adjective, False)}
+            if adjective.base not in ADVERBS_ONLY:
+                self.forms[f"{adjective.superlative}e"] = (adjective, False)
 
     def __call__(self, pair: Pair) -> Question | None:
         tokens = tokenize(pair.dutch.text)

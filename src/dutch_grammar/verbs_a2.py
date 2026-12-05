@@ -7,9 +7,8 @@ from dutch_grammar.present import (
     T_KEEPING_SUBJECTS,
     PresentReader,
     cue,
+    judged,
     neighbours,
-    shown_as_is,
-    with_mistake,
 )
 from dutch_grammar.questions import Question
 from dutch_grammar.tatoeba import Pair
@@ -63,13 +62,13 @@ class DtQuestions(PresentReader):
             return "stem plus t", stem
         return None
 
-    def participle(self, tokens: list[Token], index: int) -> str | None:
+    def participle(self, tokens: list[Token], index: int) -> tuple[Verb, str] | None:
         word = tokens[index].lower
         if index == 0 or tokens[index - 1].lower not in PERFECT_AUXILIARIES or not word.endswith("d"):
             return None
         wrong = f"{word[:-1]}t"
-        verbs = self.lexicon.participles.get(word, [])
-        return wrong if any(verb.present_form(Person.THIRD, Clause.MAIN) == wrong for verb in verbs) else None
+        verbs = [verb for verb in self.lexicon.participles.get(word, []) if verb.present_form(Person.THIRD, Clause.MAIN) == wrong]
+        return (verbs[0], wrong) if verbs else None
 
     def __call__(self, pair: Pair) -> Question | None:
         tokens = tokenize(pair.dutch.text)
@@ -82,14 +81,11 @@ class DtQuestions(PresentReader):
                 facts = {"verb": verb.infinitive, "pattern": pattern}
                 if not self.mistakes:
                     return cue(pair, token, verb.infinitive, (token.text,), verb.infinitive, facts)
-                if pair.dutch.id % 2 == 0:
-                    return shown_as_is(pair, token, (token.text,), verb.infinitive, facts)
-                return with_mistake(pair, token, wrong, verb.infinitive, facts)
-            if self.mistakes and (wrong := self.participle(tokens, index)):
-                facts = {"verb": token.lower, "pattern": "participle with t"}
-                if pair.dutch.id % 2 == 0:
-                    return shown_as_is(pair, token, (token.text,), token.lower, facts)
-                return with_mistake(pair, token, wrong, token.lower, facts)
+                return judged(pair, token, (token.text,), verb.infinitive, facts, wrong)
+            if self.mistakes and (participle := self.participle(tokens, index)):
+                verb, wrong = participle
+                facts = {"verb": verb.infinitive, "pattern": "participle with t"}
+                return judged(pair, token, (token.text,), verb.infinitive, facts, wrong)
         return None
 
 

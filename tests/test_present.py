@@ -145,3 +145,7 @@ def test_conjugation_covers_a1_and_irregular_verbs_only(words):
     assert [(item.infinitive, item.level) for item in found] == [("werken", "A1"), ("kunnen", "A2")]
     assert dict(conjugation_cells(words.verbs["kunnen"][0]))["jij"] == ("kunt", "kan")
     assert found[1].rules == ("present-tense", "irregular-present", "modal-verbs")
+
+
+def test_a_quoted_question_is_not_a_command(words):
+    assert ImperativeQuestions(words, known(words), mistakes=False)(pair('"Wees stil?" "Ja."')) is None

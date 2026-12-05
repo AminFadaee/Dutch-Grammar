@@ -94,6 +94,7 @@ def run_questions(args: argparse.Namespace) -> None:
     from dutch_grammar.clauses import ClauseQuestions
     from dutch_grammar.deck_rules import check_rules, read_deck_rules, read_rules
     from dutch_grammar.false_friends import FalseFriendQuestions, false_friend_pairs
+    from dutch_grammar.given import Familiarity, prepared
     from dutch_grammar.listening import (
         LENGTH_CONTRASTS,
         VOWEL_CONTRASTS,
@@ -109,6 +110,8 @@ def run_questions(args: argparse.Namespace) -> None:
         UncountableQuestions,
     )
     from dutch_grammar.nouns import EenQuestions, PluralEnding, PluralQuestions
+    from dutch_grammar.nt2lex import LICENSE as NT2LEX_LICENSE
+    from dutch_grammar.nt2lex import NT2LEX_URL, first_spread_levels
     from dutch_grammar.participles import (
         IRREGULAR_KINDS,
         WITHOUT_GE_KINDS,
@@ -146,6 +149,7 @@ def run_questions(args: argparse.Namespace) -> None:
         select,
         to_dict,
     )
+    from dutch_grammar.sources import download
     from dutch_grammar.small_words import (
         CalendarQuestions,
         ClockQuestions,
@@ -218,6 +222,9 @@ def run_questions(args: argparse.Namespace) -> None:
     rules = read_rules(args.rules)
     check_rules(deck_rules, rules)
     lexicon, vocabulary, corpus, sources = load_sources(args)
+    nt2lex = download(NT2LEX_URL, args.cache_dir)
+    sources["nt2lex"] = {"url": nt2lex.url, "license": NT2LEX_LICENSE, "last_modified": nt2lex.last_modified}
+    familiarity = Familiarity(first_spread_levels(nt2lex.path, ""), lexicon)
     articles = ArticleQuestions(lexicon)
     written = frozenset(token.lower for pair in corpus for token in tokenize(pair.dutch.text))
     order_index = OrderIndex(corpus)
@@ -389,7 +396,10 @@ def run_questions(args: argparse.Namespace) -> None:
             else:
                 report(f"No generator for {name}", [])
                 continue
-            picked = [order_index.attested(question) for question in select(found, vocabulary, args.limit, used, prompt.max_per_group)]
+            found = [prepared(question, prompt.given, prompt.heard, lexicon) for question in found]
+            level = rules[deck_rule.dutch_fluency[0]].level
+            known = lambda question, level=level: familiarity.known(question, level)
+            picked = [order_index.attested(question) for question in select(found, vocabulary, args.limit, used, prompt.max_per_group, known)]
             used |= {question.sentence.id for question in picked}
             chosen.setdefault(deck_rule.id, {})[prompt.type.value] = picked
             rejected += [f"{name}: {item}" for item in failed]
@@ -629,20 +639,63 @@ def run_translate(args: argparse.Namespace) -> None:
     print(f"Translated {done} rules into {args.name} ({usage['input']} input and {usage['output']} output tokens)", file=sys.stderr)
 
 
+def run_points(args: argparse.Namespace) -> None:
+    from dutch_grammar.deck_rules import read_deck_rules, read_rules
+    from dutch_grammar.points import Task, export_tasks, import_results, points_kind, samples, write_with_claude
+    from dutch_grammar.translate import load_key
+
+    rules = read_rules(args.data_dir / "rules.json")
+    deck_rules = [rule for rule in read_deck_rules(args.data_dir / "deck_rules.json") if not args.rules or rule.id in args.rules]
+    if args.language:
+        kind, tasks = translated_points(args.data_dir, args.language, {rule.id: rules[rule.dutch_fluency[0]] for rule in deck_rules})
+    else:
+        questions = json.loads((args.data_dir / "questions.json").read_text(encoding="utf-8"))["rules"]
+        kind = points_kind(args.data_dir)
+        tasks = [Task(rule.id, rules[rule.dutch_fluency[0]], samples(questions.get(rule.id, {}))) for rule in deck_rules]
+    if args.export:
+        print(f"Wrote {export_tasks(kind, tasks, args.export)} tasks to {args.export}", file=sys.stderr)
+        return
+    if args.import_:
+        done, failed = import_results(kind, tasks, args.import_)
+        report("Not imported", failed)
+        print(f"Imported {done} rules", file=sys.stderr)
+        return
+    load_key(args.env_file)
+    done, failed, usage = write_with_claude(kind, tasks)
+    report("Not written", failed)
+    print(f"Wrote the points of {done} rules ({usage['input']} input and {usage['output']} output tokens)", file=sys.stderr)
+
+
+def translated_points(data_dir: Path, code: str, sources: dict) -> tuple:
+    from dutch_grammar.points import read_points, translated_kind, translation_tasks
+    from dutch_grammar.translate import read_glossary, read_translations
+
+    language = read_language(data_dir, code)
+    points = {rule_id: found for rule_id, found in read_points(data_dir).items() if rule_id in sources}
+    tasks = translation_tasks(points, read_translations(data_dir, language), sources)
+    return translated_kind(data_dir, language, read_glossary(data_dir, language)), tasks
+
+
+def read_language(data_dir: Path, code: str):
+    from dutch_grammar.translate import Language, path_for
+
+    path = path_for(data_dir, Language(code, ""))
+    return Language(code, json.loads(path.read_text(encoding="utf-8"))["name"])
+
+
 def run_deck(args: argparse.Namespace) -> None:
     from dutch_grammar.deck import build_deck
-    from dutch_grammar.translate import (
-        Language,
-        Localization,
-        path_for,
-        read_translations,
-    )
+    from dutch_grammar.deck_rules import read_deck_rules, read_rules
+    from dutch_grammar.points import translated_clozes
+    from dutch_grammar.translate import Localization, read_translations
 
     localization = None
     if args.language:
-        path = path_for(args.data_dir, Language(args.language, ""))
-        language = Language(args.language, json.loads(path.read_text(encoding="utf-8"))["name"])
-        localization = Localization(language, read_translations(args.data_dir, language))
+        language = read_language(args.data_dir, args.language)
+        rules = read_rules(args.data_dir / "rules.json")
+        sources = {rule.id: rules[rule.dutch_fluency[0]] for rule in read_deck_rules(args.data_dir / "deck_rules.json")}
+        kind, tasks = translated_points(args.data_dir, args.language, sources)
+        localization = Localization(language, read_translations(args.data_dir, language), translated_clozes(kind, tasks))
     output = args.output or BUILD / ("dutch_grammar.apkg" if not args.language else f"dutch_grammar_{args.language}.apkg")
     built = build_deck(args.data_dir, args.build_dir, output, localization)
     report("Removed since the last build", built.removed)
@@ -726,6 +779,17 @@ def parser() -> argparse.ArgumentParser:
     translate_parser.add_argument("--limit", type=int, help="translate at most this many rules")
     translate_parser.add_argument("--env-file", type=Path, default=Path(".env"))
     translate_parser.set_defaults(run=run_translate)
+
+    points_parser = commands.add_parser(
+        "points", help="make cloze cards from each rule's pattern and link question patterns to it, with Claude (needs ANTHROPIC_API_KEY)",
+    )
+    points_parser.add_argument("--data-dir", type=Path, default=DATA)
+    points_parser.add_argument("--rules", nargs="+", help="only these deck rules")
+    points_parser.add_argument("--export", type=Path, help="write the outdated rules' tasks to this folder instead of calling Claude")
+    points_parser.add_argument("--import", dest="import_", type=Path, help="read <rule>.result.json answers from this folder")
+    points_parser.add_argument("--language", help="carry the cards over to this translation of the explanations, such as fa")
+    points_parser.add_argument("--env-file", type=Path, default=Path(".env"))
+    points_parser.set_defaults(run=run_points)
     return parser
 
 

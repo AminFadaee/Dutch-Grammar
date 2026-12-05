@@ -4,6 +4,7 @@ from enum import Enum
 from pathlib import Path
 
 from dutch_grammar.dutch_fluency import LICENSE, Rule
+from dutch_grammar.given import Given
 from dutch_grammar.questions import QuestionType
 
 
@@ -40,6 +41,8 @@ class Prompt:
     translated: bool = False
     reviewed: bool = False
     max_per_group: int | None = None
+    given: Given | None = None
+    heard: bool = False
 
 
 @dataclass(frozen=True)
@@ -60,7 +63,7 @@ def read_deck_rules(path: Path) -> list[DeckRule]:
             tuple(
                 Prompt(
                     QuestionType(prompt["type"]), prompt["instruction"], prompt.get("translated", False), prompt.get("reviewed", False),
-                    prompt.get("max_per_group"),
+                    prompt.get("max_per_group"), Given(prompt["given"]) if "given" in prompt else None, prompt.get("heard", False),
                 )
                 for prompt in item["questions"]
             ),

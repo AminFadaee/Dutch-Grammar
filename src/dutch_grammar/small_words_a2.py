@@ -130,13 +130,18 @@ class AgoQuestions(WordOrder):
 
 
 class SoftenerQuestions(WordOrder):
+    def agreeing(self, tokens: list[Token], index: int) -> bool:
+        return tokens[index].lower == "het" and tokens[index + 1].lower == "eens" and any(
+            reading.verb.infinitive == "zijn" for token in tokens for reading in self.finite(token)
+        )
+
     def __call__(self, pair: Pair) -> Question | None:
         tokens = tokenize(pair.dutch.text)
         options = []
         last = tokens[-1] if tokens else None
         for index, token in enumerate(tokens[:-1]):
             following = tokens[index + 1]
-            if token.lower in SHORT_PRONOUNS and following.lower in SOFTENERS and index > 1:
+            if token.lower in SHORT_PRONOUNS and following.lower in SOFTENERS and index > 1 and not self.agreeing(tokens, index):
                 options.append((token.start, following.end, f"{following.text} {token.text}", following.lower, "particle before the pronoun"))
             if token.lower in SOFTENERS and following is last and index > 0 and (last.lower in self.lexicon.verbs or "adv" in self.lexicon.parts_of_speech.get(last.lower, set())):
                 options.append((token.start, last.end, f"{last.text} {token.text}", token.lower, "particle at the end"))

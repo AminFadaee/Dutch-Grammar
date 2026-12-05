@@ -10,7 +10,7 @@ from dutch_grammar.spelling import (
     CapitalQuestions, SpellingQuestions, double_consonants, final_devoicing, g_and_ch, open_closed, schwa_endings, short_long,
     vowel_combinations,
 )
-from helpers import ENTRIES, noun, pair, vocabulary
+from helpers import ENTRIES, noun, pair, verb, vocabulary
 
 
 def wrongs(misspell, word):
@@ -39,7 +39,11 @@ def test_unstressed_vowels_and_w_are_left_alone(misspell, word, not_wrong):
 
 @pytest.fixture(scope="module")
 def words():
-    return build_lexicon([*ENTRIES, noun("fiets", "f", "fietsen"), {"word": "Nederlands", "pos": "adj", "senses": [{"glosses": ["Dutch"]}]}])
+    return build_lexicon([
+        *ENTRIES, noun("fiets", "f", "fietsen"), {"word": "Nederlands", "pos": "adj", "senses": [{"glosses": ["Dutch"]}]},
+        {"word": "T-shirt", "pos": "noun", "senses": [{"glosses": ["T-shirt"]}]},
+        verb("zitten", "nl-conj-st", ["zit", "zit", "zit", "zit", "zitten"], ("zat", "zaten"), "gezeten"),
+    ])
 
 
 def test_a_misspelling_that_is_a_real_word_is_not_used(words):
@@ -54,6 +58,10 @@ def test_a_misspelling_that_is_a_real_word_is_not_used(words):
 ])
 def test_capitals_follow_the_rule(words, text, wrong):
     assert CapitalQuestions(words, vocabulary(words), set())(pair(text, 1)).question == wrong
+
+
+def test_a_capital_from_a_letter_is_not_a_name(words):
+    assert CapitalQuestions(words, vocabulary(words), set())(pair("Mijn T-shirt is rood.", 1)) is None
 
 
 def test_minimal_pairs_need_both_words_and_skip_a_final_schwa():
@@ -121,3 +129,14 @@ def test_only_listening_clips_are_reviewed():
     clips = {"Ik zie je.": "a.mp3", "zon": "b.mp3", "zoon": "c.mp3"}
     assert pending_clips(questions, [("sounds", "listen")], clips, set()) == [Pending("sounds", "listen", "zon", "b.mp3"), Pending("sounds", "listen", "zoon", "c.mp3")]
     assert pending_clips(questions, [("sounds", "listen")], clips, {"b.mp3"}) == [Pending("sounds", "listen", "zoon", "c.mp3")]
+
+
+def test_a_spelling_mistake_comes_with_the_form_that_shows_the_rule(words):
+    found = SpellingQuestions(words, vocabulary(words), set(), double_consonants)(pair("Wij zitten hier.", 1))
+    assert (found.question, found.given) == ("Wij ziten hier.", ("ik form", "zit"))
+    found = SpellingQuestions(words, vocabulary(words), set(), final_devoicing)(pair("Ik heb een hond.", 2))
+    assert (found.question, found.given, found.facts["mistake"]) == ("Ik heb een hond.", ("Plural", "honden"), "hont")
+
+
+def test_a_doubling_mistake_without_a_form_that_shows_it_is_left_out(words):
+    assert SpellingQuestions(words, vocabulary(words), set(), double_consonants)(pair("Wij kunnen het.", 1)) is None

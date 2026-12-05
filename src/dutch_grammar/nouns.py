@@ -30,13 +30,13 @@ class EenQuestions:
             if pair.dutch.id % 4 == 3:
                 mistakes.reverse()
             return next((question for make in mistakes if (question := make())), None)
-        if found is None:
+        if found is None or self.left_out(pair, tokens, *found) is None:
             return None
         article, noun = found
         phrase = pair.dutch.text[article.start:noun.end]
         return Question(
             pair.dutch, pair.translation, pair.dutch.text, (article.start, noun.end), (phrase,), noun.lower,
-            facts={"noun": noun.lower, "mistake": "none"}, correct=True,
+            facts={"noun": noun.lower, "mistake": noun.text}, correct=True,
         )
 
     def countable(self, word: str) -> bool:
@@ -196,11 +196,6 @@ class PluralQuestions:
                     pair.dutch, pair.translation, question, (plural.start, plural.start + len(singular)), (plural.text,),
                     singular, facts=facts,
                 )
-            if pair.dutch.id % 2 == 0:
-                return Question(
-                    pair.dutch, pair.translation, pair.dutch.text, (plural.start, plural.end), (plural.text,), singular,
-                    facts={**facts, "mistake": "none"}, correct=True,
-                )
             wrong = [
                 form for form in plural_mistakes(singular, plural.text, self.ending)
                 if not {form, form.capitalize()} & self.lexicon.lemmas.keys() and form not in self.written
@@ -208,6 +203,11 @@ class PluralQuestions:
             if not wrong:
                 return None
             mistake = wrong[pair.dutch.id // 2 % len(wrong)]
+            if pair.dutch.id % 2 == 0:
+                return Question(
+                    pair.dutch, pair.translation, pair.dutch.text, (plural.start, plural.end), (plural.text,), singular,
+                    facts={**facts, "mistake": mistake}, correct=True,
+                )
             question = replace(pair.dutch.text, plural.start, plural.end, mistake)
             return Question(
                 pair.dutch, pair.translation, question, (plural.start, plural.start + len(mistake)), (plural.text,), singular,

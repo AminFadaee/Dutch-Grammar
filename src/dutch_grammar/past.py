@@ -258,9 +258,9 @@ class MistakeQuestions:
         if not options:
             return None
         wrong, pattern = options[pair.dutch.id // 2 % len(options)]
-        facts = {"verb": found.facts["verb"], "past": past.lower(), "wrong": wrong, "pattern": pattern}
+        wrong = capitalized_like(wrong, past)
+        facts = {"verb": found.facts["verb"], "past": past.lower(), "mistake": wrong, "pattern": pattern}
         if pair.dutch.id % 2 == 0:
             return Question(pair.dutch, pair.translation, pair.dutch.text, (start, end), (past,), found.group, facts=facts, correct=True)
-        wrong = capitalized_like(wrong, past)
         question = replace(pair.dutch.text, start, end, wrong)
         return Question(pair.dutch, pair.translation, question, (start, start + len(wrong)), (past,), found.group, facts=facts, correct=False)

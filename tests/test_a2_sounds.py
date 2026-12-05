@@ -73,15 +73,28 @@ def test_stress_questions_write_the_stressed_syllable_in_capitals():
     lexicon = build_lexicon([{
         "word": "telefoon", "pos": "noun", "senses": [{"glosses": ["telephone"]}],
         "sounds": [{"ipa": "/teː.ləˈfoːn/"}], "hyphenations": [{"parts": ["te", "le", "foon"]}],
+        "etymology_templates": [{"name": "bor", "args": {"1": "nl", "2": "fr", "3": "téléphone"}}],
     }])
     (question,) = stress_questions({"telefoon"}, lexicon)
     assert (question.accept, set(question.options), question.spoken) == (("teleFOON",), {"TElefoon", "teLEfoon", "teleFOON"}, "telefoon")
-    assert question.facts["pattern"] == "stress at the end"
+    assert question.facts["pattern"] == "French loanword"
     assert question.problems() == []
 
 
 def test_stress_patterns_follow_dutch_fluency(words):
     assert stress_pattern("beginnen", ("be", "gin", "nen"), 1, words) == "unstressed prefix"
     assert stress_pattern("vriendin", ("vrien", "din"), 1, words) == "stressed ending"
-    assert stress_pattern("advies", ("ad", "vies"), 1, words) == "stress at the end"
+    assert stress_pattern("advies", ("ad", "vies"), 1, words) is None
+    assert stress_pattern("alleen", ("al", "leen"), 1, words) is None
     assert stress_pattern("leren", ("le", "ren"), 0, words) == "first syllable"
+
+
+def test_only_words_borrowed_from_french_count_as_french_loanwords():
+    lexicon = build_lexicon([
+        {"word": "cadeau", "pos": "noun", "etymology_templates": [{"name": "bor", "args": {"1": "nl", "2": "fr"}}]},
+        {"word": "fabriek", "pos": "noun", "etymology_templates": [
+            {"name": "bor", "args": {"1": "nl", "2": "la"}}, {"name": "bor", "args": {"1": "nl", "2": "fr"}},
+        ]},
+    ])
+    assert lexicon.french_loans == {"cadeau"}
+    assert stress_pattern("cadeau", ("ca", "deau"), 1, lexicon) == "French loanword"

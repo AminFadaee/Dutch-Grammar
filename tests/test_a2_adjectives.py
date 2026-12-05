@@ -86,3 +86,10 @@ def test_adjectives_with_a_meest_superlative_wait_for_b1():
     lexicon = build_lexicon([entry])
     assert lexicon.adjectives["logisch"][0].meest
     assert adjective_grids(lexicon, {"logisch": "A1"}, {}) == []
+
+
+def test_graag_has_no_form_before_a_noun(words):
+    forms = [Adjective("graag", "", "liever", "liefst")]
+    generator = IrregularComparisonQuestions(words, vocabulary(words), forms)
+    assert generator(pair("Je zegt de liefste dingen.", 1)) is None
+    assert generator(pair("Ik eet het liefst vis.", 1)) is not None

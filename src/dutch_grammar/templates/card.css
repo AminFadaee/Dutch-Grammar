@@ -89,3 +89,11 @@ button.play {
 .response.other { color: var(--accent); }
 .note { font-size: 13px; color: var(--muted); margin-top: 4px; }
 button.play.listen { display: block; margin: 18px auto 8px; width: 64px; height: 64px; font-size: 26px; }
+.clues { font-size: 17px; margin-top: 10px; color: var(--soft); }
+.clues .clue-label { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 6px 0 2px; }
+.clues .clue { font-weight: 600; color: var(--text); margin-right: 4px; }
+.clues button.play { margin-right: 2px; }
+.explanation .applied { font-weight: 600; color: var(--text); }
+.explanation .point { border-inline-start: 3px solid var(--accent); padding: 4px 10px; margin: 4px 0 10px; color: var(--text); }
+.point-text { font-size: 20px; line-height: 1.6; max-width: 30em; margin: 0 auto; }
+.point-text .cloze { color: var(--accent); font-weight: 600; }

@@ -37,7 +37,7 @@ def stressed_ending(part: str) -> bool:
     return any(part.endswith(ending) and not NUCLEUS_LETTERS.search(part[:-len(ending)]) for ending in STRESSED_ENDINGS)
 
 
-def stress_pattern(word: str, parts: tuple[str, ...], stressed: int, lexicon: Lexicon) -> str:
+def stress_pattern(word: str, parts: tuple[str, ...], stressed: int, lexicon: Lexicon) -> str | None:
     last = len(parts) - 1
     if stressed and parts[0] in UNSTRESSED_PREFIXES:
         return "unstressed prefix"
@@ -45,9 +45,9 @@ def stress_pattern(word: str, parts: tuple[str, ...], stressed: int, lexicon: Le
         return "separable prefix"
     if (stressed == last and stressed_ending(parts[-1])) or (len(parts) > 2 and stressed == last - 1 and word.endswith("eren")):
         return "stressed ending"
-    if stressed == last:
-        return "stress at the end"
-    return "first syllable" if stressed == 0 else "other"
+    if stressed == last and lexicon.lemmas.get(word, {word}) & lexicon.french_loans:
+        return "French loanword"
+    return "first syllable" if stressed == 0 else None
 
 
 def written_with_stress(parts: tuple[str, ...], stressed: int) -> str:
@@ -63,13 +63,13 @@ def stress_questions(words: set[str], lexicon: Lexicon) -> list[Question]:
         if "".join(parts) != word or not MIN_SYLLABLES <= len(parts) <= MAX_SYLLABLES:
             continue
         stressed = stressed_syllable(ipa, len(parts))
-        if stressed is None:
+        if stressed is None or not (pattern := stress_pattern(word, parts, stressed, lexicon)):
             continue
         answer = written_with_stress(parts, stressed)
         options = [written_with_stress(parts, index) for index in range(len(parts))]
         random.Random(word).shuffle(options)
         questions.append(Question(
             Sentence(0, answer, ""), Sentence(0, meaning(word, lexicon), ""), word, (0, len(word)), (answer,), word,
-            options=tuple(options), facts={"pattern": stress_pattern(word, parts, stressed, lexicon)}, spoken=word,
+            options=tuple(options), facts={"pattern": pattern}, spoken=word,
         ))
     return questions

@@ -59,7 +59,7 @@ class AdjectiveEndingQuestions(AdjectiveReader):
             pattern, _ = found
             adjective = self.adjective(token)
             other = adjective.base if token.text == adjective.inflected else adjective.inflected
-            facts = {"adjective": adjective.base, "pattern": pattern}
+            facts = {"adjective": adjective.base, "noun": tokens[index + 1].lower, "pattern": pattern}
             if not self.mistakes:
                 return self.choice(pair, token.start, token.end, other, adjective.base, facts)
             return self.mistake(pair, token.start, token.end, other, adjective.base, facts)

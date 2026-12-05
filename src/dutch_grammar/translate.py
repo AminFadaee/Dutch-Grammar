@@ -4,7 +4,7 @@ import os
 import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from dutch_grammar.dutch_fluency import Rule
@@ -137,6 +137,7 @@ def finished(translations: dict[str, Translation], rule: Rule, glossary: str) ->
 class Localization:
     language: Language
     translations: dict[str, Translation]
+    points: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def texts(self, rules: list[Rule]) -> list[Translation] | None:
         found = [current(self.translations, rule) for rule in rules]

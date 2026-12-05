@@ -37,6 +37,8 @@ class Question:
     facts: dict[str, str] = field(default_factory=dict)
     correct: bool | None = None
     spoken: str | None = None
+    given: tuple[str, str] | None = None
+    heard: str | None = None
 
     @property
     def audio_text(self) -> str:
@@ -108,6 +110,7 @@ def capped(questions: list[Question], vocabulary: Vocabulary, per_group: int) ->
 
 def select(
     questions: list[Question], vocabulary: Vocabulary, limit: int, used: set[int] = frozenset(), per_group: int | None = None,
+    known: Callable[[Question], bool] | None = None,
 ) -> list[Question]:
     if per_group:
         questions = capped(questions, vocabulary, per_group)
@@ -115,15 +118,15 @@ def select(
     if len(fresh) >= limit:
         questions = fresh
     if all(question.correct is None for question in questions):
-        return round_robin(questions, vocabulary, limit)
-    wrong = round_robin([question for question in questions if question.correct is False], vocabulary, limit // 2)
-    right = round_robin([question for question in questions if question.correct], vocabulary, limit - len(wrong))
+        return round_robin(questions, vocabulary, limit, known)
+    wrong = round_robin([question for question in questions if question.correct is False], vocabulary, limit // 2, known)
+    right = round_robin([question for question in questions if question.correct], vocabulary, limit - len(wrong), known)
     return right + wrong
 
 
-def round_robin(questions: list[Question], vocabulary: Vocabulary, limit: int) -> list[Question]:
+def round_robin(questions: list[Question], vocabulary: Vocabulary, limit: int, known: Callable[[Question], bool] | None = None) -> list[Question]:
     def rank(question: Question) -> tuple:
-        return rank_key(question, vocabulary)
+        return (known is not None and not known(question), *rank_key(question, vocabulary))
 
     groups = defaultdict(list)
     for question in sorted(questions, key=rank):
@@ -155,6 +158,8 @@ def to_dict(question: Question) -> dict:
         "facts": question.facts,
         **({"correct": question.correct} if question.correct is not None else {}),
         **({"spoken": question.spoken} if question.spoken else {}),
+        **({"given": list(question.given)} if question.given else {}),
+        **({"heard": question.heard} if question.heard else {}),
     }
 
 
@@ -171,6 +176,8 @@ def from_dict(item: dict) -> Question:
         item.get("facts", {}),
         item.get("correct"),
         item.get("spoken"),
+        tuple(item["given"]) if item.get("given") else None,
+        item.get("heard"),
     )
 
 

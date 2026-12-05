@@ -194,6 +194,21 @@
     host.appendChild(options);
   }
 
+  function clues(question) {
+    var node = element("div", "clues");
+    if (question.hw) {
+      var player = playButton(question.hw, "play");
+      node.appendChild(player.sound);
+      node.appendChild(player.button);
+      node.appendChild(element("span", "clue-label", "Hear it"));
+    }
+    if (question.g) {
+      node.appendChild(element("span", "clue-label", question.g[0]));
+      node.appendChild(element("span", "clue", question.g[1]));
+    }
+    return node.children.length ? node : null;
+  }
+
   function renderFront(question, storageKey) {
     var save = function (value) { if (store) store.setItem(storageKey, value); };
     if (type === "change-form") renderTyping(question, save);
@@ -201,6 +216,8 @@
     else if (type === "order") renderOrder(question, save);
     else if (type === "find-mistake") renderMistake(question, save);
     else if (type === "listen") renderListen(question, save);
+    var extra = clues(question);
+    if (extra) host.insertBefore(extra, host.children[1] || null);
     if (payload.tf) host.insertBefore(element("div", "translation", question.e), host.children[1] || null);
   }
 
@@ -210,8 +227,20 @@
     return line(question.q, question.s[0], question.s[1], shown);
   }
 
+  function emphasize(point) {
+    var item = root.querySelector('.explanation [data-point="' + point + '"]');
+    if (!item) return;
+    item.classList.add("applied");
+    var callout = element("div", "point");
+    callout.innerHTML = item.innerHTML;
+    var details = root.querySelector(".explanation details");
+    details.parentNode.insertBefore(callout, details);
+  }
+
   function renderBack(question, storageKey) {
     if (type !== "listen") host.appendChild(prompt(question));
+    var extra = clues(question);
+    if (extra) host.appendChild(extra);
     var response = store ? store.getItem(storageKey) : null;
     if (type === "find-mistake") {
       if (response && response.choice) host.appendChild(mistakeResponse(question, response));
@@ -238,11 +267,13 @@
     host.appendChild(answer);
     if (type === "find-mistake") {
       var shown = question.q.slice(question.s[0], question.s[1]);
-      host.appendChild(element("div", "also", shown === question.a[0] ? "No mistake here." : shown + " → " + question.a[0]));
+      var verdict = shown === question.a[0] ? "No mistake here" + (question.m ? " (not " + question.m + ")." : ".") : shown + " → " + question.a[0];
+      host.appendChild(element("div", "also", verdict));
     } else if (question.a.length > 1) {
       host.appendChild(element("div", "also", "Also correct: " + question.a.slice(1).join(" · ")));
     }
     host.appendChild(element("div", "translation", question.e));
+    if (question.p !== undefined) emphasize(question.p);
     var source = document.getElementById("dg-source");
     if (question.src[0]) {
       var link = element("a", "", "Tatoeba");

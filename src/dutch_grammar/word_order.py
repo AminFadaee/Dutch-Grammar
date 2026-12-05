@@ -67,10 +67,10 @@ class WordOrder:
     def mistake(self, pair: Pair, start: int, end: int, wrong: str | None, group: str, facts: dict) -> Question | None:
         text = pair.dutch.text
         answer = text[start:end]
-        if pair.dutch.id % 2 == 0:
-            return Question(pair.dutch, pair.translation, text, (start, end), (answer,), group, facts={**facts, "mistake": "none"}, correct=True)
         if not wrong or wrong == answer:
             return None
+        if pair.dutch.id % 2 == 0:
+            return Question(pair.dutch, pair.translation, text, (start, end), (answer,), group, facts={**facts, "mistake": wrong}, correct=True)
         return Question(
             pair.dutch, pair.translation, replace(text, start, end, wrong), (start, start + len(wrong)), (answer,), group,
             facts={**facts, "mistake": wrong}, correct=False,

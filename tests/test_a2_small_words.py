@@ -48,3 +48,8 @@ def test_dutch_fluencys_mistakes(words, make, text, wrong):
     generator = make(words, known(words), mistakes=True)
     found = {generator(pair(text, id_)).question for id_ in (1, 3, 5, 7)}
     assert wrong in found
+
+
+def test_het_eens_zijn_is_not_the_softener(words):
+    generator = SoftenerQuestions(words, known(words), mistakes=True)
+    assert all(generator(pair("We zijn het eens.", id_)) is None for id_ in (1, 3, 5, 7))

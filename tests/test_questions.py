@@ -35,3 +35,19 @@ def test_belgian_and_flagged_sentences_are_excluded():
     assert excluded({"Dutch - Belgium"})
     assert excluded({"@needs native check"})
     assert not excluded({"proverb"})
+
+
+def test_selection_prefers_known_words_and_fills_up_with_the_rest():
+    questions = [
+        question("Ik werkte.", "Ik werk.", (3, 7), ("werkte",), group="werken", id_=1),
+        question("Ik liep.", "Ik loop.", (3, 7), ("liep",), group="lopen", id_=3),
+        question("Ik begreep.", "Ik begrijp.", (3, 10), ("begreep",), group="begrijpen", id_=5),
+    ]
+    chosen = select(questions, vocabulary(), 3, known=lambda item: item.group == "begrijpen")
+    assert [item.group for item in chosen][0] == "begrijpen"
+    assert len(chosen) == 3
+
+
+def test_given_forms_and_heard_words_survive_serialisation():
+    original = question("Ik kan.", "Ik kann.", (3, 7), ("kan",), given=("Infinitive", "kunnen"), heard="kan")
+    assert from_dict(to_dict(original)) == original

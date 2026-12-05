@@ -55,12 +55,10 @@ class VerbOrder:
         text = pair.dutch.text
         start, end = region[0].start, region[-1].end
         answer = text[start:end]
-        if pair.dutch.id % 2 == 0:
-            return Question(
-                pair.dutch, pair.translation, text, (start, end), (answer,), group, facts={**facts, "mistake": "none"}, correct=True,
-            )
         if wrong is None or wrong == answer:
             return None
+        if pair.dutch.id % 2 == 0:
+            return Question(pair.dutch, pair.translation, text, (start, end), (answer,), group, facts={**facts, "mistake": wrong}, correct=True)
         return Question(
             pair.dutch, pair.translation, replace(text, start, end, wrong), (start, start + len(wrong)), (answer,), group,
             facts={**facts, "mistake": wrong}, correct=False,

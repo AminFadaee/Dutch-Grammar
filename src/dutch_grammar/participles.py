@@ -144,15 +144,15 @@ class ParticipleQuestions(ParticipleReader):
                 shown = capitalized_like(verb.infinitive, token.text)
                 question = replace(pair.dutch.text, token.start, token.end, shown)
                 return Question(pair.dutch, pair.translation, question, (token.start, token.start + len(shown)), (token.text,), verb.infinitive, facts=facts)
-            if pair.dutch.id % 2 == 0:
-                return Question(
-                    pair.dutch, pair.translation, pair.dutch.text, (token.start, token.end), (token.text,), verb.infinitive,
-                    facts={**facts, "mistake": "none"}, correct=True,
-                )
             wrong = self.mistakes_for(verb)
             if not wrong:
                 return None
             mistake = wrong[pair.dutch.id // 2 % len(wrong)]
+            if pair.dutch.id % 2 == 0:
+                return Question(
+                    pair.dutch, pair.translation, pair.dutch.text, (token.start, token.end), (token.text,), verb.infinitive,
+                    facts={**facts, "mistake": mistake}, correct=True,
+                )
             question = replace(pair.dutch.text, token.start, token.end, mistake)
             return Question(
                 pair.dutch, pair.translation, question, (token.start, token.start + len(mistake)), (token.text,), verb.infinitive,

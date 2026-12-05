@@ -24,6 +24,8 @@ GIVEN_NAME = "given name"
 NAME_GENDER = re.compile(r"\b(female|male) given name")
 NO_PLURAL = "-"
 COMPOUND_TEMPLATES = {"compound", "com", "com+"}
+BORROWING_TEMPLATES = {"bor", "bor+", "ubor", "lbor", "slbor"}
+FRENCH = {"fr", "frm"}
 REFLEXIVE = "reflexive"
 MEEST = "meest "
 GLOSSED_PARTS = {"noun", "verb", "adj", "adv", "prep", "pron", "num", "conj", "det", "article"}
@@ -148,6 +150,7 @@ class Lexicon:
     noun_glosses: dict[str, str] = field(default_factory=dict)
     reflexive: dict[str, bool] = field(default_factory=dict)
     compared: dict[str, list[Adjective]] = field(default_factory=lambda: defaultdict(list))
+    french_loans: set[str] = field(default_factory=set)
 
     def add_verb(self, verb: Verb) -> None:
         self.verbs[verb.infinitive].append(verb)
@@ -290,6 +293,13 @@ def compound_parts(entry: dict) -> tuple[str, ...] | None:
     return None
 
 
+def borrowed_from(entry: dict) -> str | None:
+    for template in entry.get("etymology_templates", []):
+        if template.get("name") in BORROWING_TEMPLATES:
+            return template.get("args", {}).get("2")
+    return None
+
+
 def is_uncountable(entry: dict) -> bool:
     plural = entry.get("head_templates", [{}])[0].get("args", {}).get("2")
     senses = entry.get("senses", [])
@@ -322,6 +332,8 @@ def build_lexicon(entries: Iterable[dict]) -> Lexicon:
                     lexicon.lemmas[word].add(target["word"])
             continue
         lexicon.lemmas[word].add(word)
+        if borrowed_from(entry) in FRENCH:
+            lexicon.french_loans.add(word)
         for form in entry.get("forms", []):
             tags = set(form.get("tags", []))
             if not tags & ({TEMPLATE_MARKER, "table-tags", "class"} | EXCLUDED_FORM_TAGS):

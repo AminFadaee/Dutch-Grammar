@@ -110,20 +110,15 @@ def cue(pair: Pair, token: Token, infinitive: str, accept: tuple[str, ...], grou
     return Question(pair.dutch, pair.translation, question, (token.start, token.start + len(shown)), accept, group, facts=facts)
 
 
-def shown_as_is(pair: Pair, token: Token, accept: tuple[str, ...], group: str, facts: dict) -> Question:
-    return Question(
-        pair.dutch, pair.translation, pair.dutch.text, (token.start, token.end), accept, group,
-        facts={**facts, "mistake": "none"}, correct=True,
-    )
-
-
-def with_mistake(pair: Pair, token: Token, wrong: str, group: str, facts: dict) -> Question:
+def judged(pair: Pair, token: Token, accept: tuple[str, ...], group: str, facts: dict, wrong: str | None) -> Question | None:
+    if wrong is None or wrong.lower() == token.lower:
+        return None
     wrong = capitalized_like(wrong, token.text)
+    facts = {**facts, "mistake": wrong.lower()}
+    if pair.dutch.id % 2 == 0:
+        return Question(pair.dutch, pair.translation, pair.dutch.text, (token.start, token.end), accept, group, facts=facts, correct=True)
     question = replace(pair.dutch.text, token.start, token.end, wrong)
-    return Question(
-        pair.dutch, pair.translation, question, (token.start, token.start + len(wrong)), (token.text,), group,
-        facts={**facts, "mistake": wrong.lower()}, correct=False,
-    )
+    return Question(pair.dutch, pair.translation, question, (token.start, token.start + len(wrong)), (token.text,), group, facts=facts, correct=False)
 
 
 class StemQuestions(PresentReader):
@@ -144,14 +139,12 @@ class StemQuestions(PresentReader):
             facts = {"verb": verb.infinitive, "pattern": pattern}
             if not self.mistakes:
                 return cue(pair, token, verb.infinitive, (token.text,), verb.infinitive, facts)
-            if pair.dutch.id % 2 == 0:
-                return shown_as_is(pair, token, (token.text,), verb.infinitive, facts)
             naive = verb.infinitive[:-2]
             if naive == verb.stem:
-                return with_mistake(pair, token, verb.infinitive, verb.infinitive, facts)
+                return judged(pair, token, (token.text,), verb.infinitive, facts, verb.infinitive)
             if {naive, naive.capitalize()} & self.lexicon.lemmas.keys() or naive in self.written:
                 return None
-            return with_mistake(pair, token, naive, verb.infinitive, facts)
+            return judged(pair, token, (token.text,), verb.infinitive, facts, naive)
         return None
 
 
@@ -195,14 +188,10 @@ class PresentTenseQuestions(PresentReader):
                 if pattern == "ik":
                     continue
                 return cue(pair, token, verb.infinitive, (token.text,), verb.infinitive, facts)
-            if pair.dutch.id % 2 == 0:
-                return shown_as_is(pair, token, (token.text,), verb.infinitive, facts)
             wrong = {"ik": verb.infinitive, "plural": verb.present_form(Person.THIRD, Clause.MAIN)}.get(pattern)
             if pattern in ("stem plus t", "stem ends in d"):
                 wrong = stem
-            if wrong is None:
-                return None
-            return with_mistake(pair, token, wrong, verb.infinitive, facts)
+            return judged(pair, token, (token.text,), verb.infinitive, facts, wrong)
         return None
 
 
@@ -269,12 +258,8 @@ class IrregularPresentQuestions(PresentReader):
                 if token.lower == verb.infinitive:
                     continue
                 return cue(pair, token, verb.infinitive, accept, verb.infinitive, facts)
-            if pair.dutch.id % 2 == 0:
-                return shown_as_is(pair, token, accept, verb.infinitive, facts)
             wrong = self.mistake(verb, token.lower, subject, {answer.lower() for answer in accept}, pair.dutch.id // 2)
-            if wrong is None:
-                return None
-            return with_mistake(pair, token, wrong, verb.infinitive, facts)
+            return judged(pair, token, accept, verb.infinitive, facts, wrong)
         return None
 
     def subject(self, before: str | None, after: str | None) -> Person | None:
@@ -339,7 +324,7 @@ class ImperativeQuestions(PresentReader):
 
     def __call__(self, pair: Pair) -> Question | None:
         text = pair.dutch.text.rstrip()
-        if text.endswith("?"):
+        if "?" in text:
             return None
         tokens = tokenize(text)
         if len(tokens) < 2:
@@ -357,16 +342,12 @@ class ImperativeQuestions(PresentReader):
             accept += tuple(capitalized_like(form, first.text) for form in dict.fromkeys((verb.stem, verb.imperative)) if form != first.lower)
         if not self.mistakes:
             return cue(pair, first, verb.infinitive, accept, verb.infinitive, facts)
-        if pair.dutch.id % 2 == 0:
-            return shown_as_is(pair, first, accept, verb.infinitive, facts)
         wrong = {
             "polite": verb.stem,
             "wees": verb.stem,
             "bare stem": None if verb.stem.endswith("t") else f"{verb.stem}t",
         }[pattern]
-        if wrong is None or wrong == first.lower:
-            return None
-        return with_mistake(pair, first, wrong, verb.infinitive, facts)
+        return judged(pair, first, accept, verb.infinitive, facts, wrong)
 
     def singular_finite(self, word: str) -> bool:
         readings = self.lexicon.presents.get(word, []) + self.lexicon.pasts.get(word, [])

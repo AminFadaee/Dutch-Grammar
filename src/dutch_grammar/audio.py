@@ -102,9 +102,16 @@ def spoken(item: dict) -> str:
     return item.get("spoken") or item["sentence"]["text"]
 
 
+def question_texts(item: dict) -> list[str]:
+    return [spoken(item), *filter(None, [item.get("heard")])]
+
+
 def texts_to_speak(questions: dict, drills: dict, careful_rules: set[str]) -> dict[Style, list[str]]:
-    careful = [spoken(item) for rule in careful_rules for items in questions.get(rule, {}).values() for item in items]
-    texts = [spoken(item) for rule, types in questions.items() if rule not in careful_rules for items in types.values() for item in items]
+    careful = [text for rule in careful_rules for items in questions.get(rule, {}).values() for item in items for text in question_texts(item)]
+    texts = [
+        text for rule, types in questions.items() if rule not in careful_rules for items in types.values() for item in items
+        for text in question_texts(item)
+    ]
     for built in drills.values():
         for item in built.get("separable", []):
             texts.append(item["infinitive"])
