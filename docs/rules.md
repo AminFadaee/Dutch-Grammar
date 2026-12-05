@@ -48,7 +48,8 @@ The deck was first built without asking anyone to recite a rule. But the pattern
 heart (no apostrophe after a vowel combination: *cadeaus*), so each rule now has a few cloze cards, in the main deck
 next to their rule and tagged like it, not in a subdeck. Each card is one bullet of the rule's pattern, copied exactly,
 with one thing hidden: the condition, the ending, the letter that changes. Two parts are hidden together only when they
-make a pair (*d* as *t* and *b* as *p*); a bullet that lists several facts gives a card for each. The back shows the
+make a pair (*d* as *t* and *b* as *p*). A list of the same kind (*-el, -em, -en, -er*) is hidden whole, since the
+members left showing would give each other away; a bullet with separate rules gives a card for each. The back shows the
 whole explanation with that bullet in bold.
 
 The cards are chosen by Claude (`points`), which also links each question case to the bullet it applies. The step
@@ -81,13 +82,6 @@ Things deliberately left for the end of the build:
   Forms drills, or fewer questions per card.
 - **Separable verbs at B1 and B2:** the vocabulary notes stop at A2 for now (NT2Lex has 115 more at B1 and 48 at B2);
   widen the level range when those levels are built.
-- **Questions flagged while making the rule cards** (to check, then fix the rule that made them): *Ze vinden* asked
-  as a singular although *ze* can be plural; *sla* (lettuce) read as *slaan*, and object *je*, imperatives and
-  possessive *jullie* read as subjects on the irregular present; *ben*/*ken* as a dropped *-en*; adjectives after a
-  verb counted as adverbs (*Weet je het zeker?*); plurals and languages counted as names with *-s* (*Vlinders*,
-  *Noors*); the preposition *voor* taken as a particle (*nergens bang voor*); *deze/die* and *dit/dat*, where the
-  sentence alone can't show near or far; split chunks in time-manner-place; *-kje* diminutive labels on plain *-je*;
-  zero-width spaces in a few Tatoeba sentences.
 - **Er as one topic:** at B1, tag the six *er* rules together (`DG::Topic::er`) and give *The four jobs of er* a card
   that asks which job an underlined *er* is doing.
 
@@ -235,7 +229,7 @@ double consonant, *v*/*z*, 25 each. A made-up form is never a real word nor writ
 
 1. **Change the form:** a real present-tense sentence with a regular verb, the infinitive in its place:
    *Fatima* [*werken*] *vandaag thuis* → *werkt*. Plural subjects can't be asked this way (the answer would equal the
-   cue), so they come in the second card.
+   cue), so they come in the second card; nor can *ze* and *zij*, which can be plural (*Ze vinden* is right too).
 2. **Find the mistake:** with Dutch Fluency's mistakes: the infinitive after *ik* (*Ik werken*), the *t* missing
    after a singular subject (*Fatima werk*), a singular form after a plural subject (*Sanne en Daan woont*), and the
    *t* missing after a stem in *d* (*Hij vind*).
@@ -276,6 +270,9 @@ the subject.
    accepted (*wilt*/*wil*, *kunt*/*kan*, *zult*/*zal*), as the rule says.
 2. **Find the mistake:** with Dutch Fluency's mistakes: an added *t* (*Hij wilt*, *Je magt*), the *jij* form after
    *hij* (*Hij kunt*), a long vowel (*Ik koom*), the infinitive after *ik* (*Ik gaan*).
+
+The form in the sentence must be the form for the subject found next to it, which keeps out *sla* the noun
+(lettuce), an object *je* (*Zwart staat je goed*), *jullie* meaning "your" and commands.
 
 ## Modal verbs (A1)
 
@@ -387,7 +384,8 @@ rule's order, and such an answer gets the neutral ≈.
 ## The verb bracket (A1)
 
 **Built: one card, put in order,** with longer sentences than the modal, perfect and separable cards (two to four
-words in the middle), rotating through the three endings: infinitive, participle, particle.
+words in the middle), rotating through the three endings: infinitive, participle, particle. A particle must belong to
+a verb in the vocabulary, and a preposition that belongs to *er, daar, nergens*… (*Ze is nergens bang voor*) isn't one.
 
 ## Geen or niet? (A1)
 
@@ -626,7 +624,7 @@ needs a related form that shows the rule (*ziten*: *ik form: zit*; *will*: *Infi
 ## The neutral e and the endings -en, -ig and -lijk (A1)
 
 **Built: one card, find the mistake:** *-ug* for *-ig*, *-luk* for *-lijk*, *eigelijk* for *eigenlijk*, and the *n* of
-*-en* dropped (*lope*).
+*-en* dropped (*lope*), only where *-en* is an ending (not *ben*, *ken*).
 
 ## Capital letters (A1)
 
@@ -672,6 +670,7 @@ listening words. Choices that differ only in capitals are checked exactly.
 
 **Built: one card, find the mistake:** the apostrophe dropped after a single vowel or an abbreviation (*autos*, *cds*),
 added after a vowel pair or *é* (*cadeau's*, *café's*), a name with the English *'s* (*Tom's fiets*), and *s'avonds*.
+A name plus *s* that is a word itself (*Noors*, *Vlinders*) is not taken as a possessive.
 
 ## Nouns and de or het (A2)
 
@@ -708,6 +707,8 @@ the A1 *een* card.
 1. **Change the form:** the noun shown, the diminutive asked (*een klein [dorp]* → *dorpje*), spread over *-je, -tje,
    -pje, -etje, -kje*.
 2. **Find the mistake:** another ending's form (*dorppje*, *spelje*, *bierje*), never a real word.
+
+A diminutive's case is the ending added to its noun (*stuk*, *stukje*: *-je*), not its last letters.
 
 ## Clues that a noun is a het-word (A2)
 
@@ -890,7 +891,10 @@ want, dus* mirror the subordinate ones.
 **Built: one card, choose** between the real order and one with two of its phrases swapped, spread evenly over time
 and manner, time and place, manner and place, and all three. Phrases are recognised by their words: time words
 (*morgen, nu, om acht uur, elke dag*, the days), manner (*met* + a noun phrase, *samen, snel*…) and place (*naar/in/
-op/bij/uit/aan* + a noun phrase, *thuis, hier*…). Only sentences already in time–manner–place order are used.
+op/bij/uit/aan* + a noun phrase, *thuis, hier*…). Only sentences already in time–manner–place order are used. A noun
+phrase must be whole: not followed by another noun (*met Toms moeder*) or *en*, and after *met* it needs a determiner,
+a name or a pronoun, which keeps out fixed phrases (*met pensioen*). *Dan* and *alleen* are left out (they also mean
+"than" and "only"), and so is a time word inside another phrase (*tot op de dag van vandaag*).
 
 ## Where does niet go? (A2)
 
@@ -990,7 +994,8 @@ Wiktionary doesn't treat *veel* and *graag* as adjectives.
 
 **Built: one card, find the mistake:** an adverb given *-e* (*Hij komt zekere niet*), and an adverb after the participle
 (*Hij heeft gespeeld vals*). Only words that are adjectives or adverbs and nothing else, in sentences without a linking
-verb, so *naar* (to) and *Frans* (French) aren't touched.
+verb, so *naar* (to) and *Frans* (French) aren't touched. Sentences with *vinden*, *maken*, *noemen* or *houden* are
+left out too, since there the adjective describes the object (*Ik vind haar vriendelijk*).
 
 ## Heel, erg, echt, best, nogal, vrij (A2)
 

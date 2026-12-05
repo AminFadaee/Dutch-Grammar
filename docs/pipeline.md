@@ -37,7 +37,8 @@ the links.
 ## Questions
 
 Takes the Tatoeba sentences written by authors who list Dutch as their native language, have an English translation,
-and aren't tagged as Belgian Dutch or flagged for review. Each rule turns them into questions:
+and aren't tagged as Belgian Dutch or flagged for review, with invisible characters such as zero-width spaces removed.
+Each rule turns them into questions:
 
 - ***De* or *het*:** blanks the article before a singular noun whose article Wiktionary gives, when the sentence
   agrees with Wiktionary. Sentences where they disagree are listed.
