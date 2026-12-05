@@ -3,7 +3,7 @@
   "rules": {
     "adjective-after-verb": {
       "source": "8b2da503e1bc3a94",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "no-e-after-linking-verb",
@@ -33,7 +33,7 @@
     },
     "adjective-endings": {
       "source": "bcff32c27f50b598",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "de-word-always-e",
@@ -65,7 +65,7 @@
     },
     "adjective-spelling": {
       "source": "e792be4870dfdfa6",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "open-syllable-one-vowel-letter",
@@ -98,12 +98,12 @@
         "f to v, s to z": 4,
         "long vowel loses a letter": 1,
         "other": null,
-        "plain -e": 0
+        "plain -e": 6
       }
     },
     "adverbs-no-ly": {
       "source": "90f0268b371e37f5",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "adverb-dictionary-form",
@@ -122,13 +122,13 @@
         }
       ],
       "patterns": {
-        "-e on an adverb": null,
+        "-e on an adverb": 0,
         "adverb after the participle": 5
       }
     },
     "ago-since-in": {
       "source": "57e799690da3e750",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "geleden-after-amount",
@@ -163,7 +163,7 @@
     },
     "al-nog-pas": {
       "source": "9cd5c9154a3173ca",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "nog-niet-negative-of-al",
@@ -178,7 +178,7 @@
         {
           "key": "pas-not-until-only",
           "item": 5,
-          "cloze": "{{c1::_pas_:}} not until with a time (_pas om tien uur_), only with an amount (_Joris is pas drie_), and only just or recently with the perfect tense (_pas verhuisd_)."
+          "cloze": "_{{c1::pas}}_: not until with a time (_pas om tien uur_), only with an amount (_Joris is pas drie_), and only just or recently with the perfect tense (_pas verhuisd_)."
         },
         {
           "key": "nog-geen-geen-meer",
@@ -203,7 +203,7 @@
     },
     "alphabet": {
       "source": "a7520050761da021",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "vowel-names-long-sound",
@@ -211,49 +211,14 @@
           "cloze": "Dutch vowel letters are named after their {{c1::long sound}} (_aa_, _ee_, _ie_, _oo_, _uu_). Most consonant names combine the consonant sound with a vowel: _bee_, _dee_, _ef_, _em_."
         },
         {
-          "key": "letter-h-name",
+          "key": "letter-names-with-aa",
           "item": 2,
-          "cloze": "With _aa_: {{c1::_haa_}} (h) and _kaa_ (k)."
+          "cloze": "With _aa_: {{c1::_haa_ (h) and _kaa_ (k)}}."
         },
         {
-          "key": "letter-k-name",
-          "item": 2,
-          "cloze": "With _aa_: _haa_ (h) and {{c1::_kaa_}} (k)."
-        },
-        {
-          "key": "letter-g-name",
+          "key": "surprise-letter-names",
           "item": 3,
-          "cloze": "The surprises: {{c1::_gee_}} (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), _kuu_ (q), _vee_ (v), _wee_ (w), _iks_ (x) and _zet_ (z)."
-        },
-        {
-          "key": "letter-j-name",
-          "item": 3,
-          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), {{c1::_jee_}} (j, sounds like \"yay\"), _kuu_ (q), _vee_ (v), _wee_ (w), _iks_ (x) and _zet_ (z)."
-        },
-        {
-          "key": "letter-q-name",
-          "item": 3,
-          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), {{c1::_kuu_}} (q), _vee_ (v), _wee_ (w), _iks_ (x) and _zet_ (z)."
-        },
-        {
-          "key": "letter-v-name",
-          "item": 3,
-          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), _kuu_ (q), {{c1::_vee_}} (v), _wee_ (w), _iks_ (x) and _zet_ (z)."
-        },
-        {
-          "key": "letter-w-name",
-          "item": 3,
-          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), _kuu_ (q), _vee_ (v), {{c1::_wee_}} (w), _iks_ (x) and _zet_ (z)."
-        },
-        {
-          "key": "letter-x-name",
-          "item": 3,
-          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), _kuu_ (q), _vee_ (v), _wee_ (w), {{c1::_iks_}} (x) and _zet_ (z)."
-        },
-        {
-          "key": "letter-z-name",
-          "item": 3,
-          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), _kuu_ (q), _vee_ (v), _wee_ (w), _iks_ (x) and {{c1::_zet_}} (z)."
+          "cloze": "The surprises: {{c1::_gee_ (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), _kuu_ (q), _vee_ (v), _wee_ (w), _iks_ (x) and _zet_ (z)}}."
         },
         {
           "key": "letter-y-name",
@@ -266,21 +231,16 @@
           "cloze": "_ij_ is officially two letters, but it often acts as one. When a word starting with _ij_ needs a capital, {{c1::both letters}} get one: _het IJsselmeer_, _IJsland_. Otherwise you write lowercase _ij_, as in _het ijs_ (ice)."
         },
         {
-          "key": "lange-ij",
+          "key": "lange-ij-korte-ei",
           "item": 6,
-          "cloze": "On the phone, {{c1::_lange ij_}} means i plus j and _korte ei_ means e plus i, because the two sound the same. For extra clarity, add a name: _p van Pieter_."
-        },
-        {
-          "key": "korte-ei",
-          "item": 6,
-          "cloze": "On the phone, _lange ij_ means i plus j and {{c1::_korte ei_}} means e plus i, because the two sound the same. For extra clarity, add a name: _p van Pieter_."
+          "cloze": "On the phone, {{c1::_lange ij_}} means i plus j and {{c1::_korte ei_}} means e plus i, because the two sound the same. For extra clarity, add a name: _p van Pieter_."
         }
       ],
       "patterns": {}
     },
     "apostrophe": {
       "source": "4131c55ffa5d78d7",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "apostrophe-single-vowel",
@@ -295,12 +255,7 @@
         {
           "key": "no-apostrophe-vowel-combination",
           "item": 0,
-          "cloze": "Use an apostrophe before _-s_ when a word or name ends in one vowel letter (_a_, _i_, _o_, _u_, or _y_ after a consonant), and before the plural ending of abbreviations you say letter by letter. After {{c1::vowel combinations}} and after _é_, add a plain _-s_: _cadeaus_, _cafés_."
-        },
-        {
-          "key": "no-apostrophe-after-e-acute",
-          "item": 0,
-          "cloze": "Use an apostrophe before _-s_ when a word or name ends in one vowel letter (_a_, _i_, _o_, _u_, or _y_ after a consonant), and before the plural ending of abbreviations you say letter by letter. After vowel combinations and after {{c1::_é_}}, add a plain _-s_: _cadeaus_, _cafés_."
+          "cloze": "Use an apostrophe before _-s_ when a word or name ends in one vowel letter (_a_, _i_, _o_, _u_, or _y_ after a consonant), and before the plural ending of abbreviations you say letter by letter. After {{c1::vowel combinations and after _é_}}, add a plain _-s_: _cadeaus_, _cafés_."
         },
         {
           "key": "names-plain-s",
@@ -315,19 +270,19 @@
         {
           "key": "time-words-apostrophe-s",
           "item": 7,
-          "cloze": "Fixed time words: _{{c1::'s}} morgens_, _'s middags_, _'s avonds_, _'s nachts_"
+          "cloze": "Fixed time words: {{c1::_'s morgens_, _'s middags_, _'s avonds_, _'s nachts_}}"
         }
       ],
       "patterns": {
         "'s with a time word": 7,
-        "apostrophe added": 2,
+        "apostrophe added": 0,
         "apostrophe dropped": 0,
-        "name with -s": 0
+        "name with -s": 5
       }
     },
     "capital-letters": {
       "source": "66e2cad36d888a83",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "days-months-small",
@@ -363,7 +318,7 @@
     },
     "comparatives": {
       "source": "f0bfd27fd109b594",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "difference-takes-dan",
@@ -373,7 +328,7 @@
         {
           "key": "sameness-takes-als",
           "item": 0,
-          "cloze": "The comparative (the form you use to compare) is the adjective plus _-er_, or plus _-der_ when the adjective ends in r. A difference takes _dan_; sameness takes _{{c1::net zo ... als}}_ or _even ... als_."
+          "cloze": "The comparative (the form you use to compare) is the adjective plus _-er_, or plus _-der_ when the adjective ends in r. A difference takes _dan_; sameness takes {{c1::_net zo ... als_ or _even ... als_}}."
         },
         {
           "key": "der-after-r",
@@ -400,7 +355,7 @@
     },
     "comparing-dan-als": {
       "source": "bf113c8fa827bfc9",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "dan-after-comparative",
@@ -421,7 +376,7 @@
     },
     "compound-gender": {
       "source": "adf659e99c397598",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "article-from-last-part",
@@ -441,7 +396,7 @@
     },
     "coordinating-conjunctions": {
       "source": "f4ba2c7b0cfd4463",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "dus-verb-forward",
@@ -470,14 +425,14 @@
         }
       ],
       "patterns": {
-        "inversion after want": 0,
+        "inversion after want": 2,
         "no inversion after en dan": 3,
-        "verb at the end after want": 0
+        "verb at the end after want": 2
       }
     },
     "d-t-or-dt": {
       "source": "910395ab6dc7f4fa",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "ik-no-ending",
@@ -515,7 +470,7 @@
     },
     "dat-clauses": {
       "source": "b7f15034ae87caf3",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "verbs-to-end",
@@ -551,7 +506,7 @@
     },
     "days-months-dates": {
       "source": "8d08f53134f159e9",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "days-months-lowercase",
@@ -580,14 +535,14 @@
         }
       ],
       "patterns": {
-        "date": 0,
+        "date": null,
         "day": 0,
         "month": 0
       }
     },
     "de-or-het": {
       "source": "2a1f30458cc97f4a",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "plural-always-de",
@@ -614,7 +569,7 @@
     },
     "de-word-patterns": {
       "source": "28e7ec147a48382c",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "de-people",
@@ -627,24 +582,9 @@
           "cloze": "Most words for people, {{c1::all plurals}} and nouns built with _-ing_, _-heid_, _-teit_ or _-tie_ take _de_. If no clue helps, guess _de_."
         },
         {
-          "key": "de-ending-ing",
+          "key": "de-endings-ing-heid-teit-tie",
           "item": 0,
-          "cloze": "Most words for people, all plurals and nouns built with {{c1::_-ing_}}, _-heid_, _-teit_ or _-tie_ take _de_. If no clue helps, guess _de_."
-        },
-        {
-          "key": "de-ending-heid",
-          "item": 0,
-          "cloze": "Most words for people, all plurals and nouns built with _-ing_, {{c1::_-heid_}}, _-teit_ or _-tie_ take _de_. If no clue helps, guess _de_."
-        },
-        {
-          "key": "de-ending-teit",
-          "item": 0,
-          "cloze": "Most words for people, all plurals and nouns built with _-ing_, _-heid_, {{c1::_-teit_}} or _-tie_ take _de_. If no clue helps, guess _de_."
-        },
-        {
-          "key": "de-ending-tie",
-          "item": 0,
-          "cloze": "Most words for people, all plurals and nouns built with _-ing_, _-heid_, _-teit_ or {{c1::_-tie_}} take _de_. If no clue helps, guess _de_."
+          "cloze": "Most words for people, all plurals and nouns built with {{c1::_-ing_, _-heid_, _-teit_ or _-tie_}} take _de_. If no clue helps, guess _de_."
         },
         {
           "key": "de-default-guess",
@@ -652,14 +592,9 @@
           "cloze": "Most words for people, all plurals and nouns built with _-ing_, _-heid_, _-teit_ or _-tie_ take _de_. If no clue helps, guess {{c1::_de_}}."
         },
         {
-          "key": "het-kind-exception",
+          "key": "de-people-exceptions",
           "item": 1,
-          "cloze": "People, usually: _de man_, _de leraar_ (the teacher). Two everyday exceptions: {{c1::_het kind_}} (the child) and _het meisje_ (the girl)."
-        },
-        {
-          "key": "het-meisje-exception",
-          "item": 1,
-          "cloze": "People, usually: _de man_, _de leraar_ (the teacher). Two everyday exceptions: _het kind_ (the child) and {{c1::_het meisje_}} (the girl)."
+          "cloze": "People, usually: _de man_, _de leraar_ (the teacher). Two everyday exceptions: {{c1::_het kind_ (the child) and _het meisje_ (the girl)}}."
         },
         {
           "key": "real-suffix-only",
@@ -687,30 +622,20 @@
           "cloze": "Usually _de_: nouns ending in _-ij_ (_de bakkerij_, the bakery, but _het schilderij_, the painting) or _-nis_ (_de kennis_, knowledge, but {{c1::_het vonnis_}}, the verdict)."
         },
         {
-          "key": "de-trees",
+          "key": "de-trees-fruits-rivers",
           "item": 4,
-          "cloze": "Mostly _de_: {{c1::trees}}, fruits and rivers, such as _de eik_ (the oak), _de appel_, _de Rijn_."
-        },
-        {
-          "key": "de-fruits",
-          "item": 4,
-          "cloze": "Mostly _de_: trees, {{c1::fruits}} and rivers, such as _de eik_ (the oak), _de appel_, _de Rijn_."
-        },
-        {
-          "key": "de-rivers",
-          "item": 4,
-          "cloze": "Mostly _de_: trees, fruits and {{c1::rivers}}, such as _de eik_ (the oak), _de appel_, _de Rijn_."
+          "cloze": "Mostly _de_: {{c1::trees, fruits and rivers}}, such as _de eik_ (the oak), _de appel_, _de Rijn_."
         }
       ],
       "patterns": {
         "-ij or -nis": 3,
         "-ing, -heid, -teit, -tie": 0,
-        "plural": 5
+        "plural": 0
       }
     },
     "demonstratives": {
       "source": "fd92031f18276216",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "close-far",
@@ -736,7 +661,7 @@
     },
     "diminutives": {
       "source": "a5913ed57c2e26a7",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "diminutive-het",
@@ -790,16 +715,16 @@
         }
       ],
       "patterns": {
-        "-etje": 5,
+        "-etje": null,
         "-je": 1,
-        "-kje": 1,
+        "-kje": 6,
         "-pje": 4,
         "-tje": 3
       }
     },
     "dit-is-dat-is": {
       "source": "33f8f046efe49bfa",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "dit-dat-is-any-gender",
@@ -825,7 +750,7 @@
     },
     "double-consonants": {
       "source": "362f7238b11a6909",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "double-before-vowel-ending",
@@ -861,7 +786,7 @@
     },
     "dummy-het": {
       "source": "815f4e70251658a0",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "het-weather-and-time",
@@ -880,14 +805,14 @@
         }
       ],
       "patterns": {
-        "fixed phrase": 0,
+        "fixed phrase": 3,
         "het geeft for er is": null,
         "weather": 0
       }
     },
     "een": {
       "source": "56d4e38961a14054",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "een-same-de-and-het",
@@ -909,7 +834,7 @@
     },
     "er-is-er-zijn": {
       "source": "25b533efb677ef1b",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "er-is-one-or-uncountable",
@@ -961,7 +886,7 @@
     },
     "false-friends": {
       "source": "aeec8e5644b2d98d",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "slim-english-slank",
@@ -1012,7 +937,7 @@
     },
     "final-devoicing": {
       "source": "d7d0f88681a14d33",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "d-t-b-p-at-end",
@@ -1042,7 +967,7 @@
     },
     "frequency-adverbs": {
       "source": "7ff6da2c593b04de",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "after-conjugated-verb",
@@ -1077,7 +1002,7 @@
     },
     "future-gaan": {
       "source": "1906b31ddd45ed81",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "gaan-plus-infinitive",
@@ -1104,7 +1029,7 @@
     },
     "g-and-ch": {
       "source": "9e13a39868c0357b",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "g-ch-one-sound",
@@ -1135,7 +1060,7 @@
     },
     "geen-or-niet": {
       "source": "b594b43d7adae275",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "geen-plural-uncountable",
@@ -1173,22 +1098,12 @@
     },
     "graag": {
       "source": "3681a900fcd64841",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
-          "key": "graag-like-doing",
-          "item": 1,
-          "cloze": "{{c1::_graag_}}: like doing. _liever_: prefer, would rather. _het liefst_: like most of all."
-        },
-        {
-          "key": "liever-prefer",
-          "item": 1,
-          "cloze": "_graag_: like doing. {{c1::_liever_}}: prefer, would rather. _het liefst_: like most of all."
-        },
-        {
-          "key": "het-liefst-like-most",
-          "item": 1,
-          "cloze": "_graag_: like doing. _liever_: prefer, would rather. {{c1::_het liefst_}}: like most of all."
+          "key": "liever-and-het-liefst",
+          "item": 0,
+          "cloze": "Put _graag_ after the verb to say you like doing something. For prefer and like most, use {{c1::_liever_ and _het liefst_}} in the same place."
         },
         {
           "key": "graag-after-verb",
@@ -1207,14 +1122,14 @@
         }
       ],
       "patterns": {
-        "graag": 2,
-        "liever": 2,
+        "graag": 0,
+        "liever": 0,
         "question": 3
       }
     },
     "hebben-or-zijn": {
       "source": "fac0f7f6cb3edb36",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "most-verbs-hebben",
@@ -1245,12 +1160,12 @@
     },
     "het-word-patterns": {
       "source": "4b008cde64fc60aa",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
-          "key": "infinitive-nouns-het",
+          "key": "diminutives-and-infinitives-het",
           "item": 0,
-          "cloze": "In the singular, diminutives and {{c1::verbs used as nouns}} are always het-words. Some beginnings, endings and word groups make _het_ very likely."
+          "cloze": "In the singular, {{c1::diminutives and verbs used as nouns}} are always het-words. Some beginnings, endings and word groups make _het_ very likely."
         },
         {
           "key": "diminutives-het",
@@ -1298,7 +1213,7 @@
     },
     "hoeven": {
       "source": "2790a8383de1cf46",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "hoeven-with-niet",
@@ -1334,7 +1249,7 @@
     },
     "imperative": {
       "source": "38326a03d758e77b",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "imperative-stem",
@@ -1370,7 +1285,7 @@
     },
     "inseparable-verbs": {
       "source": "01b82d3475f09a89",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "inseparable-prefixes",
@@ -1401,12 +1316,12 @@
       "patterns": {
         "ge- added": 0,
         "participle for the present": null,
-        "split like a separable verb": 1
+        "split like a separable verb": 0
       }
     },
     "intensifiers": {
       "source": "56cee30f9feb1ccf",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "intensifier-before-adjective",
@@ -1432,7 +1347,7 @@
     },
     "inversion": {
       "source": "3962f0bf5d883410",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "verb-second",
@@ -1467,7 +1382,7 @@
     },
     "irregular-comparison": {
       "source": "5e395048e670a9c1",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "goed-beter-best",
@@ -1519,7 +1434,7 @@
     },
     "irregular-participles": {
       "source": "d5e5e8b81bce5d0d",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "participles-mostly-en",
@@ -1542,19 +1457,9 @@
           "cloze": "A small group ends in {{c1::_-cht_}}. These are sometimes called mixed verbs, because they combine a change in the stem with a _t_ ending: _brengen_ → _gebracht_, _denken_ → _gedacht_, _kopen_ → _gekocht_, _zoeken_ → _gezocht_."
         },
         {
-          "key": "zijn-geweest",
+          "key": "one-of-a-kind-participles",
           "item": 4,
-          "cloze": "Three very common verbs are one of a kind: _zijn_ → {{c1::_geweest_}}, _hebben_ → _gehad_, _doen_ → _gedaan_."
-        },
-        {
-          "key": "hebben-gehad",
-          "item": 4,
-          "cloze": "Three very common verbs are one of a kind: _zijn_ → _geweest_, _hebben_ → {{c1::_gehad_}}, _doen_ → _gedaan_."
-        },
-        {
-          "key": "doen-gedaan",
-          "item": 4,
-          "cloze": "Three very common verbs are one of a kind: _zijn_ → _geweest_, _hebben_ → _gehad_, _doen_ → {{c1::_gedaan_}}."
+          "cloze": "Three very common verbs are one of a kind: {{c1::_zijn_ → _geweest_, _hebben_ → _gehad_, _doen_ → _gedaan_}}."
         },
         {
           "key": "kofschip-regular-only",
@@ -1571,7 +1476,7 @@
     },
     "irregular-plurals": {
       "source": "81f1d9ea9f284b43",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "short-vowel-long-e",
@@ -1613,7 +1518,7 @@
     },
     "irregular-present": {
       "source": "dc4088d581d3726c",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "plural-uses-infinitive",
@@ -1649,15 +1554,15 @@
       "patterns": {
         "1sg": 0,
         "2sg": null,
-        "2sg-inverted": null,
+        "2sg-inverted": 7,
         "3sg": null,
         "formal": null,
-        "pl": null
+        "pl": 0
       }
     },
     "jij-inversion": {
       "source": "912209a6bc853bb0",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "jij-after-verb-drop-t",
@@ -1688,7 +1593,7 @@
     },
     "kunnen-mogen-durven": {
       "source": "5035588e46b94def",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "kunnen-ability",
@@ -1741,7 +1646,7 @@
     },
     "modal-verbs": {
       "source": "90a988c410ece12a",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "modal-position-two",
@@ -1773,7 +1678,7 @@
     },
     "movement-prepositions": {
       "source": "132c1c89b3d8f9fa",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "naar-to",
@@ -1813,7 +1718,7 @@
     },
     "niet-position": {
       "source": "a7fb4d5a2d2fcc5a",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "after-known-object",
@@ -1858,15 +1763,15 @@
       ],
       "patterns": {
         "after the adjective": 5,
-        "after the place phrase": null,
+        "after the place phrase": 0,
         "after the separable part": 4,
         "before the known object": 1,
-        "before the verb": 0
+        "before the verb": 1
       }
     },
     "no-article": {
       "source": "4e94d76e1e8068cd",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "job-nationality-no-article",
@@ -1901,12 +1806,12 @@
       ],
       "patterns": {
         "een before an adjective": 2,
-        "op werk": 6
+        "op werk": null
       }
     },
     "numbers": {
       "source": "0cbf29a797ba13b6",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "unit-en-ten",
@@ -1968,32 +1873,17 @@
     },
     "object-pronouns": {
       "source": "447f1b3f090740b4",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
-          "key": "ik-mij-me",
+          "key": "object-forms",
+          "item": 0,
+          "cloze": "If a pronoun receives the action, or refers to a person after a preposition, use the object form: {{c1::_mij_, _jou_, _hem_, _haar_, _ons_}}."
+        },
+        {
+          "key": "short-forms-me-je",
           "item": 1,
-          "cloze": "_ik_ gives {{c1::_mij_ or _me_}}, and _jij_ gives _jou_ or _je_. The short forms are the everyday ones."
-        },
-        {
-          "key": "jij-jou-je",
-          "item": 1,
-          "cloze": "_ik_ gives _mij_ or _me_, and _jij_ gives {{c1::_jou_ or _je_}}. The short forms are the everyday ones."
-        },
-        {
-          "key": "hij-hem",
-          "item": 2,
-          "cloze": "_hij_ gives {{c1::_hem_}}, _zij_ (she) gives _haar_, and _wij_ gives _ons_."
-        },
-        {
-          "key": "zij-she-haar",
-          "item": 2,
-          "cloze": "_hij_ gives _hem_, _zij_ (she) gives {{c1::_haar_}}, and _wij_ gives _ons_."
-        },
-        {
-          "key": "wij-ons",
-          "item": 2,
-          "cloze": "_hij_ gives _hem_, _zij_ (she) gives _haar_, and _wij_ gives {{c1::_ons_}}."
+          "cloze": "_ik_ gives _mij_ or {{c1::_me_}}, and _jij_ gives _jou_ or {{c1::_je_}}. The short forms are the everyday ones."
         },
         {
           "key": "u-jullie-unchanged",
@@ -2023,7 +1913,7 @@
     },
     "omdat-or-want": {
       "source": "b255c240064b645a",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "want-normal-order",
@@ -2047,13 +1937,13 @@
         }
       ],
       "patterns": {
-        "omdat: verb at the end": 0,
-        "want: verb second": 0
+        "omdat: verb at the end": 2,
+        "want: verb second": 1
       }
     },
     "ons-or-onze": {
       "source": "0519c642ef5f9329",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "ons-het-onze-de",
@@ -2085,7 +1975,7 @@
     },
     "open-closed-syllables": {
       "source": "5de9caa5d30c249e",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "long-vowel-one-or-two-letters",
@@ -2120,7 +2010,7 @@
     },
     "participles-without-ge": {
       "source": "f15cdc2d96e57203",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "unstressed-prefix-no-ge",
@@ -2156,7 +2046,7 @@
     },
     "perfect-tense": {
       "source": "59a5be90c69582ce",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "auxiliary-position-two",
@@ -2188,7 +2078,7 @@
     },
     "perfectum-imperfectum": {
       "source": "81923cdbaf8f4371",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "imperfectum-stem-te-de",
@@ -2218,14 +2108,14 @@
       ],
       "patterns": {
         "dd or tt": 2,
-        "on its own": 0,
+        "on its own": 4,
         "plural -n dropped": null,
         "with hebben or zijn": 0
       }
     },
     "place-prepositions": {
       "source": "71fc17b6355cb172",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "in-inside",
@@ -2257,7 +2147,7 @@
     },
     "plurals-en": {
       "source": "584af5b91604cb58",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "double-vowel-loses-letter",
@@ -2294,27 +2184,12 @@
     },
     "plurals-s": {
       "source": "3cccd78c5c6ea8d2",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
-          "key": "s-ending-el",
+          "key": "s-weak-endings",
           "item": 0,
-          "cloze": "Most nouns with an unstressed {{c1::_-el_}}, _-em_, _-en_ or _-er_ at the end, all diminutives and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
-        },
-        {
-          "key": "s-ending-em",
-          "item": 0,
-          "cloze": "Most nouns with an unstressed _-el_, {{c1::_-em_}}, _-en_ or _-er_ at the end, all diminutives and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
-        },
-        {
-          "key": "s-ending-en",
-          "item": 0,
-          "cloze": "Most nouns with an unstressed _-el_, _-em_, {{c1::_-en_}} or _-er_ at the end, all diminutives and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
-        },
-        {
-          "key": "s-ending-er",
-          "item": 0,
-          "cloze": "Most nouns with an unstressed _-el_, _-em_, _-en_ or {{c1::_-er_}} at the end, all diminutives and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
+          "cloze": "Most nouns with an unstressed {{c1::_-el_, _-em_, _-en_ or _-er_}} at the end, all diminutives and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
         },
         {
           "key": "s-unstressed-ending",
@@ -2349,7 +2224,7 @@
     },
     "possession": {
       "source": "0865400dd392329d",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "van-owner-after-thing",
@@ -2384,7 +2259,7 @@
     },
     "possessive-pronouns": {
       "source": "a58e45fb1767eca8",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "choose-by-owner",
@@ -2420,7 +2295,7 @@
     },
     "present-tense": {
       "source": "a8c95860f07d71a7",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "ik-bare-stem",
@@ -2458,7 +2333,7 @@
     },
     "progressive": {
       "source": "d80c520bde246fa9",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "zijn-aan-het-infinitive",
@@ -2497,7 +2372,7 @@
     },
     "quantities": {
       "source": "8031e04ab631fac0",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "een-paar-plural",
@@ -2522,19 +2397,19 @@
         {
           "key": "genoeg-before-noun-default",
           "item": 5,
-          "cloze": "_genoeg_ before or after the noun: _genoeg stoelen_ or _stoelen genoeg_. Both are correct; {{c1::before the noun is the safe default}}."
+          "cloze": "_genoeg_ before or after the noun: _genoeg stoelen_ or _stoelen genoeg_. Both are correct; {{c1::before the noun}} is the safe default."
         }
       ],
       "patterns": {
         "een beetje": 0,
         "een paar": 0,
         "teveel as one word": null,
-        "van after veel": 0
+        "van after veel": null
       }
     },
     "question-words": {
       "source": "d1b2856b45148aa3",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "verb-comes-second",
@@ -2544,7 +2419,7 @@
         {
           "key": "welk-singular-het-words",
           "item": 8,
-          "cloze": "_welke_ (which) with _de_ words and all plurals, {{c1::_welk_ with}} singular _het_ words: _welke trein_, _welk huis_ (more in Welk or welke)"
+          "cloze": "_welke_ (which) with _de_ words and all plurals, {{c1::_welk_}} with singular _het_ words: _welke trein_, _welk huis_ (more in Welk or welke)"
         },
         {
           "key": "question-word-subject-no-subject",
@@ -2570,7 +2445,7 @@
     },
     "reflexive-pronouns": {
       "source": "cf31a899151420dc",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "jullie-takes-je",
@@ -2595,17 +2470,17 @@
       ],
       "patterns": {
         "je or jou": 2,
-        "je or jullie": 6,
-        "me or mezelf": 1,
-        "ons or onszelf": 5,
-        "zich or haar": 4,
-        "zich or hem": 4,
-        "zich or hen": 7
+        "je or jullie": 0,
+        "me or mezelf": 8,
+        "ons or onszelf": 8,
+        "zich or haar": 0,
+        "zich or hem": 0,
+        "zich or hen": 0
       }
     },
     "reflexive-verbs": {
       "source": "eede1eb6f5e33ea5",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "pronoun-after-conjugated-verb",
@@ -2636,7 +2511,7 @@
     },
     "regular-participles": {
       "source": "d90c5420e78c3e0e",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "ge-stem-t-or-d",
@@ -2673,7 +2548,7 @@
     },
     "schwa-and-endings": {
       "source": "a4adf4a67da1ab6a",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "unstressed-e-uh",
@@ -2705,7 +2580,7 @@
     },
     "separable-in-subclauses": {
       "source": "620e2b677afb21f9",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "subclause-verb-joins-prefix",
@@ -2731,13 +2606,13 @@
       "patterns": {
         "particle after the infinitive": 3,
         "particle after the participle": 4,
-        "split at the end": 2,
-        "written as two words": 2
+        "split at the end": 0,
+        "written as two words": 0
       }
     },
     "separable-verbs": {
       "source": "5a56f877dcb13a42",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "main-clause-prefix-to-end",
@@ -2766,7 +2641,7 @@
     },
     "short-long-vowels": {
       "source": "436de28deeafe551",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "single-letter-short-double-long",
@@ -2802,7 +2677,7 @@
     },
     "simple-past-irregular": {
       "source": "6c4c852eb9b3804c",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "irregular-past-new-vowel",
@@ -2841,13 +2716,13 @@
         "a → ie": null,
         "a → oe": null,
         "aa → aa": null,
-        "aa → i": 4,
+        "aa → i": null,
         "aa → o": null,
         "aa → oe": null,
         "doubled consonant": 5,
         "e → a": null,
         "e → e": null,
-        "e → ei": 6,
+        "e → ei": null,
         "e → i": null,
         "e → ie": null,
         "e → o": null,
@@ -2857,13 +2732,13 @@
         "i → a": null,
         "i → i": null,
         "i → o": null,
-        "ie → a": 3,
+        "ie → a": null,
         "ie → oo": null,
-        "ij → a": 4,
+        "ij → a": null,
         "ij → ee": null,
-        "o → a": 3,
+        "o → a": null,
         "o → e": null,
-        "o → ie": 3,
+        "o → ie": null,
         "o → o": null,
         "oe → ee": null,
         "oe → ie": null,
@@ -2871,16 +2746,16 @@
         "oe → oe": null,
         "oo → oo": null,
         "ou → ie": null,
-        "plural built from the singular": 5,
+        "plural built from the singular": null,
         "regular ending": 0,
-        "singular for a plural": 2,
-        "u → o": 6,
+        "singular for a plural": 0,
+        "u → o": null,
         "ui → oo": null
       }
     },
     "simple-past-regular": {
       "source": "82fd3a2fb12997ef",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "kofschip-te-otherwise-de",
@@ -2912,7 +2787,7 @@
         "-d": 0,
         "-t": 0,
         "double consonant dropped": 2,
-        "long vowel keeps two letters": 0,
+        "long vowel keeps two letters": 2,
         "stem ends in t or d": 6,
         "te or de": 0,
         "tt or dd": 6,
@@ -2921,7 +2796,7 @@
     },
     "softening-particles": {
       "source": "b2bd43153981e2f3",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "particle-after-verb-pronouns",
@@ -2930,18 +2805,18 @@
         },
         {
           "key": "even-just-quickly",
-          "item": 0,
-          "cloze": "Put _even_, _maar_ or _eens_ early in the sentence, usually after the verb and any short pronouns. {{c1::_Even_}} says \"just quickly\", _maar_ says \"go ahead\" and _eens_ says \"try this\"."
+          "item": 1,
+          "cloze": "_even_: {{c1::a small favour or a short action}}. _Wacht even._ In text messages people often write _ff_: _Ben ff weg._"
         },
         {
           "key": "maar-go-ahead",
-          "item": 0,
-          "cloze": "Put _even_, _maar_ or _eens_ early in the sentence, usually after the verb and any short pronouns. _Even_ says \"just quickly\", {{c1::_maar_}} says \"go ahead\" and _eens_ says \"try this\"."
+          "item": 2,
+          "cloze": "_maar_: {{c1::permission or encouragement}}. _Ga maar zitten._ _Zeg het maar._"
         },
         {
           "key": "eens-try-this",
-          "item": 0,
-          "cloze": "Put _even_, _maar_ or _eens_ early in the sentence, usually after the verb and any short pronouns. _Even_ says \"just quickly\", _maar_ says \"go ahead\" and {{c1::_eens_}} says \"try this\"."
+          "item": 3,
+          "cloze": "_eens_: {{c1::an invitation to look, taste or try}}. _Proef eens._ In speech it often shrinks to _'s_: _Kijk 's._"
         },
         {
           "key": "pronoun-before-particle",
@@ -2962,7 +2837,7 @@
     },
     "someone-nothing-everyone": {
       "source": "b4402907a9731e79",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "indefinite-singular-verb",
@@ -2987,13 +2862,13 @@
       ],
       "patterns": {
         "-s dropped": 7,
-        "alle for alles": 3,
-        "plural verb": 5
+        "alle for alles": null,
+        "plural verb": 0
       }
     },
     "stressed-unstressed": {
       "source": "1334c825fa0f1eec",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "short-form-default",
@@ -3024,7 +2899,7 @@
     },
     "subject-pronouns": {
       "source": "940ec9df2acf4683",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "zij-singular-she-plural-they",
@@ -3054,7 +2929,7 @@
     },
     "subordinate-clauses": {
       "source": "3524126f4dd2d863",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "subclause-verbs-to-back",
@@ -3081,7 +2956,7 @@
     },
     "superlatives": {
       "source": "de0ea7d217297e30",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "superlative-keeps-spelling",
@@ -3096,7 +2971,7 @@
         {
           "key": "superlative-before-noun-e",
           "item": 4,
-          "cloze": "Before a noun, {{c1::the superlative gets -e}}. Usually you use the noun's article: _de grootste stad_, _het mooiste huis_, _de duurste fietsen_. A possessive replaces the article: _haar dikste trui_. Without a possessive, keep the article, even if your language drops it (Arabic says \"biggest city\" with none)."
+          "cloze": "Before a noun, the superlative gets {{c1::-e}}. Usually you use the noun's article: _de grootste stad_, _het mooiste huis_, _de duurste fietsen_. A possessive replaces the article: _haar dikste trui_. Without a possessive, keep the article, even if your language drops it (Arabic says \"biggest city\" with none)."
         },
         {
           "key": "possessive-replaces-article",
@@ -3119,7 +2994,7 @@
     },
     "t-kofschip": {
       "source": "5cb84bad269639cc",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "kofschip-t-te",
@@ -3134,7 +3009,7 @@
         {
           "key": "v-z-means-d",
           "item": 0,
-          "cloze": "If the stem ends in a consonant from _'t kofschip_, use _-t_ in the past participle and _-te_ in the simple past; otherwise use {{c1::_-d_ and _-de_}}. If the stem ends in _f_ or _s_, check the infinitive first: a _v_ or _z_ there means _-d_ and _-de_."
+          "cloze": "If the stem ends in a consonant from _'t kofschip_, use _-t_ in the past participle and _-te_ in the simple past; otherwise use _-d_ and _-de_. If the stem ends in _f_ or _s_, check the infinitive first: {{c1::a _v_ or _z_}} there means _-d_ and _-de_."
         },
         {
           "key": "stem-t-d-ending",
@@ -3159,7 +3034,7 @@
     },
     "telling-time": {
       "source": "e67d7551930d8ac5",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "half-names-coming-hour",
@@ -3186,7 +3061,7 @@
         ":00": 2,
         ":09": 0,
         ":15": 3,
-        ":20": null,
+        ":20": 7,
         ":30": 0,
         ":40": null,
         ":45": 3,
@@ -3196,12 +3071,17 @@
     },
     "the-dutch-r": {
       "source": "2655fee301e8344d",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
+        {
+          "key": "r-used-consistently",
+          "item": 0,
+          "cloze": "Dutch accepts several kinds of r, and all of them are understood. Pick one, use it {{c1::consistently}}, and don't leave the r out."
+        },
         {
           "key": "never-drop-the-r",
           "item": 0,
-          "cloze": "Dutch accepts several kinds of r, and all of them are understood. Pick one, use it {{c1::consistently}}, and {{c1::don't leave the r out}}."
+          "cloze": "Dutch accepts several kinds of r, and all of them are understood. Pick one, use it consistently, and {{c1::don't leave the r out}}."
         },
         {
           "key": "soft-r-syllable-end",
@@ -3227,7 +3107,7 @@
     },
     "time-manner-place": {
       "source": "6a8f5f200739b0d5",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "time-manner-place-order",
@@ -3242,7 +3122,7 @@
         {
           "key": "time-first-inversion",
           "item": 5,
-          "cloze": "The time can also go first. The verb stays {{c1::in second place}} and the subject moves {{c1::behind it}}, which is called inversion: _Morgen ga ik met de trein naar Utrecht._"
+          "cloze": "The time can also go first. The verb stays in second place and the subject moves {{c1::behind it}}, which is called inversion: _Morgen ga ik met de trein naar Utrecht._"
         }
       ],
       "patterns": {
@@ -3254,7 +3134,7 @@
     },
     "time-prepositions": {
       "source": "79396022e0552ba7",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "om-clock-time",
@@ -3298,14 +3178,14 @@
         }
       ],
       "patterns": {
-        "in, month, season or year": 0,
-        "om, clock time": 0,
-        "op, day or date": 0
+        "in, month, season or year": 3,
+        "om, clock time": 1,
+        "op, day or date": 2
       }
     },
     "transport-prepositions": {
       "source": "b1a62a7d36d02e07",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "met-article-vehicle",
@@ -3337,12 +3217,12 @@
     },
     "trema-and-hyphen": {
       "source": "c052691b3572ee82",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "trema-new-syllable",
           "item": 0,
-          "cloze": "Put a trema on a vowel when it {{c1::starts a new syllable}} and would otherwise melt with the vowel before it into one sound. Where two words of a compound meet, use a {{c1::hyphen}} instead."
+          "cloze": "Put a trema on a vowel when it {{c1::starts a new syllable}} and would otherwise melt with the vowel before it into one sound. Where two words of a compound meet, use a hyphen instead."
         },
         {
           "key": "dots-on-third-e",
@@ -3352,7 +3232,7 @@
         {
           "key": "prefixes-take-trema",
           "item": 3,
-          "cloze": "Prefixes such as _ge-_ and _be-_ are {{c1::not words on their own}}, so words that start with them use a {{c1::trema}}: _geëmigreerd_, _beëindigen_."
+          "cloze": "Prefixes such as _ge-_ and _be-_ are not words on their own, so words that start with them use a {{c1::trema}}: _geëmigreerd_, _beëindigen_."
         },
         {
           "key": "compound-hyphen",
@@ -3373,7 +3253,7 @@
     },
     "u-or-jij": {
       "source": "3501e368935c0b3b",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "u-verb-like-jij",
@@ -3409,7 +3289,7 @@
     },
     "uncountable-nouns": {
       "source": "e47c1503e49a4b26",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "uncountable-no-een-no-plural",
@@ -3450,7 +3330,7 @@
     },
     "v-f-z-s": {
       "source": "a2ded25c09830432",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "vowel-ending-v-z",
@@ -3482,7 +3362,7 @@
     },
     "verb-bracket": {
       "source": "c3584a501072d1b2",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "other-verb-parts-at-end",
@@ -3490,19 +3370,9 @@
           "cloze": "In a main clause, the conjugated verb sits in position two and the other verb parts go to {{c1::the end}}. Most other words go in between."
         },
         {
-          "key": "infinitive-at-end",
+          "key": "verb-parts-at-end",
           "item": 1,
-          "cloze": "**The end:** {{c1::an infinitive}} (dictionary form: _fietsen_), a past participle (\"done\" form: _gelezen_) or a separable prefix (the part that breaks off: _op_ from _opbellen_)."
-        },
-        {
-          "key": "past-participle-at-end",
-          "item": 1,
-          "cloze": "**The end:** an infinitive (dictionary form: _fietsen_), {{c1::a past participle}} (\"done\" form: _gelezen_) or a separable prefix (the part that breaks off: _op_ from _opbellen_)."
-        },
-        {
-          "key": "separable-prefix-at-end",
-          "item": 1,
-          "cloze": "**The end:** an infinitive (dictionary form: _fietsen_), a past participle (\"done\" form: _gelezen_) or {{c1::a separable prefix}} (the part that breaks off: _op_ from _opbellen_)."
+          "cloze": "**The end:** {{c1::an infinitive (dictionary form: _fietsen_), a past participle (\"done\" form: _gelezen_) or a separable prefix (the part that breaks off: _op_ from _opbellen_)}}."
         },
         {
           "key": "separable-verb-one-piece",
@@ -3511,14 +3381,14 @@
         }
       ],
       "patterns": {
-        "infinitive": 1,
-        "participle": 1,
-        "particle": 1
+        "infinitive": 0,
+        "participle": 0,
+        "particle": 0
       }
     },
     "verb-second": {
       "source": "9925b6035425cf9d",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "conjugated-verb-second",
@@ -3548,7 +3418,7 @@
     },
     "verb-stem": {
       "source": "e4596755e8e5de6f",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "infinitive-minus-en",
@@ -3585,7 +3455,7 @@
     },
     "vowel-combinations": {
       "source": "4919d19393831800",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "pairs-sharing-a-sound",
@@ -3601,25 +3471,25 @@
       "patterns": {
         "au for ou": null,
         "ei for ij": null,
-        "ei/ee": 1,
-        "eu/ee": 5,
-        "eu/oo": 5,
-        "eu/u": 5,
-        "ie/ee": 4,
+        "ei/ee": null,
+        "eu/ee": null,
+        "eu/oo": null,
+        "eu/u": null,
+        "ie/ee": null,
         "ij for ei": null,
-        "ij/ee": 1,
-        "oe/o": 3,
-        "oe/oo": 3,
+        "ij/ee": null,
+        "oe/o": null,
+        "oe/oo": null,
         "ou for au": null,
-        "ou/oe": 2,
+        "ou/oe": null,
         "u for oe": null,
-        "ui/oe": 6,
-        "ui/ou": 6
+        "ui/oe": null,
+        "ui/ou": null
       }
     },
     "welk-or-welke": {
       "source": "38912ac133e38351",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "wat-voor-what-kind",
@@ -3651,12 +3521,12 @@
         "de-word": 2,
         "het-word": 1,
         "plural": 3,
-        "wat for welke": 2
+        "wat for welke": 0
       }
     },
     "wh-questions": {
       "source": "32d32ec8fb80229c",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "verb-second-after-question-word",
@@ -3697,22 +3567,22 @@
       "patterns": {
         "hoe": 0,
         "hoelang": 0,
-        "hoeveel": 2,
+        "hoeveel": 0,
         "preposition before wie": 5,
-        "preposition with wie": 5,
+        "preposition with wie": 0,
         "verb at the end": 0,
         "waar": 0,
         "waarom": 0,
         "wanneer": 0,
         "wat": 0,
         "welk": 2,
-        "welke": 2,
+        "welke": 0,
         "wie": 0
       }
     },
     "word-stress": {
       "source": "3c3e4a703d92ba77",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "stress-root-first-syllable",
@@ -3745,34 +3615,14 @@
           "cloze": "Many French loanwords stress the {{c1::last syllable}}: _restauRANT_, _caDEAU_, _staTION_, _toiLET_."
         },
         {
-          "key": "stressed-ending-ij",
+          "key": "stressed-endings",
           "item": 6,
-          "cloze": "Some endings take the stress: {{c1::_-ij_}} (_bakkeRIJ_), _-in_ (_vrienDIN_), _-es_ (_leraRES_), _-teit_ (_universiTEIT_) and the verb ending _-eren_ (_stuDEren_)."
-        },
-        {
-          "key": "stressed-ending-in",
-          "item": 6,
-          "cloze": "Some endings take the stress: _-ij_ (_bakkeRIJ_), {{c1::_-in_}} (_vrienDIN_), _-es_ (_leraRES_), _-teit_ (_universiTEIT_) and the verb ending _-eren_ (_stuDEren_)."
-        },
-        {
-          "key": "stressed-ending-es",
-          "item": 6,
-          "cloze": "Some endings take the stress: _-ij_ (_bakkeRIJ_), _-in_ (_vrienDIN_), {{c1::_-es_}} (_leraRES_), _-teit_ (_universiTEIT_) and the verb ending _-eren_ (_stuDEren_)."
-        },
-        {
-          "key": "stressed-ending-teit",
-          "item": 6,
-          "cloze": "Some endings take the stress: _-ij_ (_bakkeRIJ_), _-in_ (_vrienDIN_), _-es_ (_leraRES_), {{c1::_-teit_}} (_universiTEIT_) and the verb ending _-eren_ (_stuDEren_)."
-        },
-        {
-          "key": "stressed-ending-eren",
-          "item": 6,
-          "cloze": "Some endings take the stress: _-ij_ (_bakkeRIJ_), _-in_ (_vrienDIN_), _-es_ (_leraRES_), _-teit_ (_universiTEIT_) and the verb ending {{c1::_-eren_}} (_stuDEren_)."
+          "cloze": "Some endings take the stress: {{c1::_-ij_ (_bakkeRIJ_), _-in_ (_vrienDIN_), _-es_ (_leraRES_), _-teit_ (_universiTEIT_) and the verb ending _-eren_ (_stuDEren_)}}."
         }
       ],
       "patterns": {
         "French loanword": 5,
-        "first syllable": 0,
+        "first syllable": 1,
         "separable prefix": 4,
         "stressed ending": 6,
         "unstressed prefix": 2
@@ -3780,7 +3630,7 @@
     },
     "yes-no-questions": {
       "source": "a9e0cbec512942bc",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "verb-first",
@@ -3815,7 +3665,7 @@
     },
     "zijn-and-hebben": {
       "source": "1affb4aa9b6112b7",
-      "instructions": "132c17f0437bddc9",
+      "instructions": "293b2109928cfdc0",
       "points": [
         {
           "key": "drop-t-after-jij",
@@ -3823,34 +3673,14 @@
           "cloze": "_Zijn_ and _hebben_ have their own forms, which you learn by heart. When _jij_ or _je_ comes after the verb, {{c1::drop the _t_}}: _ben jij_, _heb je_."
         },
         {
-          "key": "zijn-ik-ben",
+          "key": "zijn-forms",
           "item": 1,
-          "cloze": "_zijn_: _ik {{c1::ben}}_, _jij bent_, _u bent_, _hij is_, _zij is_, _het is_, _wij zijn_, _jullie zijn_, _zij zijn_"
+          "cloze": "_zijn_: {{c1::_ik ben_, _jij bent_, _u bent_, _hij is_, _zij is_, _het is_, _wij zijn_, _jullie zijn_, _zij zijn_}}"
         },
         {
-          "key": "zijn-jij-bent",
-          "item": 1,
-          "cloze": "_zijn_: _ik ben_, _jij {{c1::bent}}_, _u bent_, _hij is_, _zij is_, _het is_, _wij zijn_, _jullie zijn_, _zij zijn_"
-        },
-        {
-          "key": "zijn-hij-is",
-          "item": 1,
-          "cloze": "_zijn_: _ik ben_, _jij bent_, _u bent_, _hij {{c1::is}}_, _zij is_, _het is_, _wij zijn_, _jullie zijn_, _zij zijn_"
-        },
-        {
-          "key": "hebben-ik-heb",
+          "key": "hebben-forms",
           "item": 2,
-          "cloze": "_hebben_: _ik {{c1::heb}}_, _jij hebt_, _u hebt_ or _u heeft_, _hij heeft_, _zij heeft_, _het heeft_, _wij hebben_, _jullie hebben_, _zij hebben_"
-        },
-        {
-          "key": "hebben-jij-hebt",
-          "item": 2,
-          "cloze": "_hebben_: _ik heb_, _jij {{c1::hebt}}_, _u hebt_ or _u heeft_, _hij heeft_, _zij heeft_, _het heeft_, _wij hebben_, _jullie hebben_, _zij hebben_"
-        },
-        {
-          "key": "hebben-hij-heeft",
-          "item": 2,
-          "cloze": "_hebben_: _ik heb_, _jij hebt_, _u hebt_ or _u heeft_, _hij {{c1::heeft}}_, _zij heeft_, _het heeft_, _wij hebben_, _jullie hebben_, _zij hebben_"
+          "cloze": "_hebben_: {{c1::_ik heb_, _jij hebt_, _u hebt_ or _u heeft_, _hij heeft_, _zij heeft_, _het heeft_, _wij hebben_, _jullie hebben_, _zij hebben_}}"
         },
         {
           "key": "u-nothing-drops",

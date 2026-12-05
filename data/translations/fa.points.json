@@ -53,47 +53,38 @@
       }
     },
     "al-nog-pas": {
-      "source": "836551b302010767",
+      "source": "e3c8bfedd6eaa4f7",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
-        "nog-niet-negative-of-al": "_nog niet_: «هنوز نه»، منفی _{{c1::al}}_.",
-        "niet-meer-negative-of-nog": "_niet meer_: «دیگر نه»، منفی _{{c1::nog}}_.",
-        "pas-not-until-only": "{{c1::_pas_:}} با زمان یعنی «نه پیش از» (_pas om tien uur_)، با مقدار یعنی «فقط» (_Joris is pas drie_)، و با ماضی نقلی یعنی «تازه» (_pas verhuisd_).",
-        "nog-geen-geen-meer": "جایی که هلندی به‌جای _niet_ به _geen_ نیاز دارد، _{{c1::nog geen}}_ و _{{c1::geen ... meer}}_ می‌آید: _Ik heb nog geen fiets. Er is geen melk meer._",
+        "nog-niet-negative-of-al": "_nog niet_: «هنوز نه»، منفی {{c1::_al_}}.",
+        "niet-meer-negative-of-nog": "_niet meer_: «دیگر نه»، منفی {{c1::_nog_}}.",
+        "pas-not-until-only": "{{c1::_pas_}}: با زمان یعنی «نه پیش از» (_pas om tien uur_)، با مقدار یعنی «فقط» (_Joris is pas drie_)، و با ماضی نقلی یعنی «تازه» (_pas verhuisd_).",
+        "nog-geen-geen-meer": "جایی که هلندی به‌جای _niet_ به _geen_ نیاز دارد، {{c1::_nog geen_}} و {{c1::_geen ... meer_}} می‌آید: _Ik heb nog geen fiets. Er is geen melk meer._",
         "position-before-participle": "این واژه‌ها معمولاً در میانه‌ی جمله می‌آیند، {{c1::پیش از اسم مفعول}} یا واژه‌هایی مثل _klaar_ و _thuis_: _Ik heb al gegeten._"
       }
     },
     "alphabet": {
-      "source": "a4a452fa2cbc5e82",
+      "source": "cd9bc420f161ce2e",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "vowel-names-long-sound": "نام حرف‌های مصوت هلندی از {{c1::صدای بلندشان}} گرفته شده است (_aa_، _ee_، _ie_، _oo_، _uu_). نام بیشتر صامت‌ها ترکیب صدای صامت با یک مصوت است: _bee_، _dee_، _ef_، _em_.",
-        "letter-h-name": "با _aa_: {{c1::_haa_}} (h) و _kaa_ (k).",
-        "letter-k-name": "با _aa_: _haa_ (h) و {{c1::_kaa_}} (k).",
-        "letter-g-name": "موارد غافلگیرکننده: {{c1::_gee_}} (g، با g خشن هلندی از ته گلو)، _jee_ (j، مثل \"yay\")، _kuu_ (q)، _vee_ (v)، _wee_ (w)، _iks_ (x) و _zet_ (z).",
-        "letter-j-name": "موارد غافلگیرکننده: _gee_ (g، با g خشن هلندی از ته گلو)، {{c1::_jee_}} (j، مثل \"yay\")، _kuu_ (q)، _vee_ (v)، _wee_ (w)، _iks_ (x) و _zet_ (z).",
-        "letter-q-name": "موارد غافلگیرکننده: _gee_ (g، با g خشن هلندی از ته گلو)، _jee_ (j، مثل \"yay\")، {{c1::_kuu_}} (q)، _vee_ (v)، _wee_ (w)، _iks_ (x) و _zet_ (z).",
-        "letter-v-name": "موارد غافلگیرکننده: _gee_ (g، با g خشن هلندی از ته گلو)، _jee_ (j، مثل \"yay\")، _kuu_ (q)، {{c1::_vee_}} (v)، _wee_ (w)، _iks_ (x) و _zet_ (z).",
-        "letter-w-name": "موارد غافلگیرکننده: _gee_ (g، با g خشن هلندی از ته گلو)، _jee_ (j، مثل \"yay\")، _kuu_ (q)، _vee_ (v)، {{c1::_wee_}} (w)، _iks_ (x) و _zet_ (z).",
-        "letter-x-name": "موارد غافلگیرکننده: _gee_ (g، با g خشن هلندی از ته گلو)، _jee_ (j، مثل \"yay\")، _kuu_ (q)، _vee_ (v)، _wee_ (w)، {{c1::_iks_}} (x) و _zet_ (z).",
-        "letter-z-name": "موارد غافلگیرکننده: _gee_ (g، با g خشن هلندی از ته گلو)، _jee_ (j، مثل \"yay\")، _kuu_ (q)، _vee_ (v)، _wee_ (w)، _iks_ (x) و {{c1::_zet_}} (z).",
+        "letter-names-with-aa": "با _aa_: {{c1::_haa_ (h) و _kaa_ (k)}}.",
+        "surprise-letter-names": "موارد غافلگیرکننده: {{c1::_gee_ (g، با g خشن هلندی از ته گلو)، _jee_ (j، مثل \"yay\")، _kuu_ (q)، _vee_ (v)، _wee_ (w)، _iks_ (x) و _zet_ (z)}}.",
         "letter-y-name": "حرف y در الفبا {{c1::_ij_}} نامیده می‌شود. هنگام هجی کردن، برای جلوگیری از اشتباه معمولاً می‌گویند _Griekse ij_ («ij یونانی»). ممکن است _ypsilon_ را هم بشنوید.",
         "ij-capital-both-letters": "_ij_ رسماً دو حرف است، اما اغلب مثل یک حرف رفتار می‌کند. وقتی کلمه‌ای که با _ij_ شروع می‌شود حرف بزرگ لازم دارد، {{c1::هر دو حرف}} بزرگ می‌شوند: _het IJsselmeer_، _IJsland_. در غیر این صورت _ij_ کوچک می‌نویسید، مثل _het ijs_ (یخ).",
-        "lange-ij": "پشت تلفن، {{c1::_lange ij_}} یعنی i به‌علاوه‌ی j و _korte ei_ یعنی e به‌علاوه‌ی i، چون این دو یک‌جور تلفظ می‌شوند. برای وضوح بیشتر، یک نام اضافه کنید: _p van Pieter_.",
-        "korte-ei": "پشت تلفن، _lange ij_ یعنی i به‌علاوه‌ی j و {{c1::_korte ei_}} یعنی e به‌علاوه‌ی i، چون این دو یک‌جور تلفظ می‌شوند. برای وضوح بیشتر، یک نام اضافه کنید: _p van Pieter_."
+        "lange-ij-korte-ei": "پشت تلفن، {{c1::_lange ij_}} یعنی i به‌علاوه‌ی j و {{c1::_korte ei_}} یعنی e به‌علاوه‌ی i، چون این دو یک‌جور تلفظ می‌شوند. برای وضوح بیشتر، یک نام اضافه کنید: _p van Pieter_."
       }
     },
     "apostrophe": {
-      "source": "8986f89a1ebcf155",
+      "source": "7d1323e1865a2e09",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "apostrophe-single-vowel": "اگر کلمه یا نامی به {{c1::یک حرف مصوت}} ختم شود (_a_ یا _i_ یا _o_ یا _u_ یا _y_ بعد از صامت)، پیش از _-s_ آپوستروف بگذارید؛ همچنین پیش از پایانه‌ی جمع در مخفف‌هایی که حرف‌به‌حرف خوانده می‌شوند. بعد از ترکیب‌های مصوت و بعد از _é_ فقط _-s_ ساده بیفزایید: _cadeaus_، _cafés_.",
         "apostrophe-abbreviations": "اگر کلمه یا نامی به یک حرف مصوت ختم شود (_a_ یا _i_ یا _o_ یا _u_ یا _y_ بعد از صامت)، پیش از _-s_ آپوستروف بگذارید؛ همچنین پیش از پایانه‌ی جمع در مخفف‌هایی که {{c1::حرف‌به‌حرف}} خوانده می‌شوند. بعد از ترکیب‌های مصوت و بعد از _é_ فقط _-s_ ساده بیفزایید: _cadeaus_، _cafés_.",
-        "no-apostrophe-vowel-combination": "اگر کلمه یا نامی به یک حرف مصوت ختم شود (_a_ یا _i_ یا _o_ یا _u_ یا _y_ بعد از صامت)، پیش از _-s_ آپوستروف بگذارید؛ همچنین پیش از پایانه‌ی جمع در مخفف‌هایی که حرف‌به‌حرف خوانده می‌شوند. بعد از {{c1::ترکیب‌های مصوت}} و بعد از _é_ فقط _-s_ ساده بیفزایید: _cadeaus_، _cafés_.",
-        "no-apostrophe-after-e-acute": "اگر کلمه یا نامی به یک حرف مصوت ختم شود (_a_ یا _i_ یا _o_ یا _u_ یا _y_ بعد از صامت)، پیش از _-s_ آپوستروف بگذارید؛ همچنین پیش از پایانه‌ی جمع در مخفف‌هایی که حرف‌به‌حرف خوانده می‌شوند. بعد از ترکیب‌های مصوت و بعد از {{c1::_é_}} فقط _-s_ ساده بیفزایید: _cadeaus_، _cafés_.",
+        "no-apostrophe-vowel-combination": "اگر کلمه یا نامی به یک حرف مصوت ختم شود (_a_ یا _i_ یا _o_ یا _u_ یا _y_ بعد از صامت)، پیش از _-s_ آپوستروف بگذارید؛ همچنین پیش از پایانه‌ی جمع در مخفف‌هایی که حرف‌به‌حرف خوانده می‌شوند. بعد از {{c1::ترکیب‌های مصوت و بعد از _é_}} فقط _-s_ ساده بیفزایید: _cadeaus_، _cafés_.",
         "names-plain-s": "بیشتر نام‌های دیگر فقط {{c1::_-s_}} می‌گیرند: _Peters fiets_، _Daans jas_، _Sannes tas_",
         "names-s-sound-apostrophe-only": "نام‌هایی که به {{c1::صدای s}} ختم می‌شوند فقط آپوستروف می‌گیرند: _Joris' fiets_",
-        "time-words-apostrophe-s": "قیدهای زمان ثابت: _{{c1::'s}} morgens_، _'s middags_، _'s avonds_، _'s nachts_"
+        "time-words-apostrophe-s": "قیدهای زمان ثابت: {{c1::_'s morgens_، _'s middags_، _'s avonds_، _'s nachts_}}"
       }
     },
     "capital-letters": {
@@ -108,12 +99,12 @@
       }
     },
     "comparatives": {
-      "source": "8ff97d7ce234ebdf",
+      "source": "f7c9d437da1b00fc",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
-        "difference-takes-dan": "صفت تفضیلی (شکلی که برای مقایسه به کار می‌برید) از صفت به‌اضافه‌ی _-er_ ساخته می‌شود، یا به‌اضافه‌ی _-der_ وقتی صفت به r ختم شود. تفاوت با _{{c1::dan}}_ بیان می‌شود؛ برابری با _net zo ... als_ یا _even ... als_.",
-        "sameness-takes-als": "صفت تفضیلی (شکلی که برای مقایسه به کار می‌برید) از صفت به‌اضافه‌ی _-er_ ساخته می‌شود، یا به‌اضافه‌ی _-der_ وقتی صفت به r ختم شود. تفاوت با _dan_ بیان می‌شود؛ برابری با _{{c1::net zo ... als}}_ یا _even ... als_.",
-        "der-after-r": "صفت‌هایی که به r ختم می‌شوند _{{c1::-der}}_ می‌گیرند: _duur, duurder_؛ _zwaar, zwaarder_؛ _ver, verder_؛ _lekker, lekkerder_.",
+        "difference-takes-dan": "صفت تفضیلی (شکلی که برای مقایسه به کار می‌برید) از صفت به‌اضافه‌ی _-er_ ساخته می‌شود، یا به‌اضافه‌ی _-der_ وقتی صفت به r ختم شود. تفاوت با {{c1::_dan_}} بیان می‌شود؛ برابری با _net zo ... als_ یا _even ... als_.",
+        "sameness-takes-als": "صفت تفضیلی (شکلی که برای مقایسه به کار می‌برید) از صفت به‌اضافه‌ی _-er_ ساخته می‌شود، یا به‌اضافه‌ی _-der_ وقتی صفت به r ختم شود. تفاوت با _dan_ بیان می‌شود؛ برابری با {{c1::_net zo ... als_ یا _even ... als_}}.",
+        "der-after-r": "صفت‌هایی که به r ختم می‌شوند {{c1::_-der_}} می‌گیرند: _duur, duurder_؛ _zwaar, zwaarder_؛ _ver, verder_؛ _lekker, lekkerder_.",
         "unstressed-no-doubling": "تغییرهای املایی معمول اعمال می‌شود. aa، ee، oo یا uu دوتایی وقتی در پایان هجا بیایند یکی می‌شوند: _groot, groter_ (_gro-ter_). یک صامت بعد از مصوت کوتاهِ تکیه‌دار دوتایی می‌شود: _dik, dikker_؛ _snel, sneller_. بعد از هجای آخرِ بی‌تکیه {{c1::دوتایی نمی‌شود}}: _makkelijk, makkelijker_. و f و s اغلب به v و z تبدیل می‌شوند: _lief, liever_؛ _vies, viezer_.",
         "plain-after-net-zo": "بعد از _net zo_ یا _even_ صفت {{c1::ساده می‌ماند}}. برای منفی از _niet zo ... als_ استفاده کنید."
       }
@@ -189,26 +180,20 @@
       }
     },
     "de-word-patterns": {
-      "source": "c993a4ee6c73bef6",
+      "source": "9c4fc847362547f1",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "de-people": "بیشتر واژه‌های مربوط به {{c1::آدم‌ها}}، همه‌ی جمع‌ها و اسم‌هایی که با _-ing_ و _-heid_ و _-teit_ و _-tie_ ساخته می‌شوند، _de_ می‌گیرند. اگر هیچ نشانه‌ای کمک نکرد، _de_ را حدس بزنید.",
         "de-plurals": "بیشتر واژه‌های مربوط به آدم‌ها، {{c1::همه‌ی جمع‌ها}} و اسم‌هایی که با _-ing_ و _-heid_ و _-teit_ و _-tie_ ساخته می‌شوند، _de_ می‌گیرند. اگر هیچ نشانه‌ای کمک نکرد، _de_ را حدس بزنید.",
-        "de-ending-ing": "بیشتر واژه‌های مربوط به آدم‌ها، همه‌ی جمع‌ها و اسم‌هایی که با {{c1::_-ing_}} و _-heid_ و _-teit_ و _-tie_ ساخته می‌شوند، _de_ می‌گیرند. اگر هیچ نشانه‌ای کمک نکرد، _de_ را حدس بزنید.",
-        "de-ending-heid": "بیشتر واژه‌های مربوط به آدم‌ها، همه‌ی جمع‌ها و اسم‌هایی که با _-ing_ و {{c1::_-heid_}} و _-teit_ و _-tie_ ساخته می‌شوند، _de_ می‌گیرند. اگر هیچ نشانه‌ای کمک نکرد، _de_ را حدس بزنید.",
-        "de-ending-teit": "بیشتر واژه‌های مربوط به آدم‌ها، همه‌ی جمع‌ها و اسم‌هایی که با _-ing_ و _-heid_ و {{c1::_-teit_}} و _-tie_ ساخته می‌شوند، _de_ می‌گیرند. اگر هیچ نشانه‌ای کمک نکرد، _de_ را حدس بزنید.",
-        "de-ending-tie": "بیشتر واژه‌های مربوط به آدم‌ها، همه‌ی جمع‌ها و اسم‌هایی که با _-ing_ و _-heid_ و _-teit_ و {{c1::_-tie_}} ساخته می‌شوند، _de_ می‌گیرند. اگر هیچ نشانه‌ای کمک نکرد، _de_ را حدس بزنید.",
+        "de-endings-ing-heid-teit-tie": "بیشتر واژه‌های مربوط به آدم‌ها، همه‌ی جمع‌ها و اسم‌هایی که با {{c1::_-ing_ و _-heid_ و _-teit_ و _-tie_}} ساخته می‌شوند، _de_ می‌گیرند. اگر هیچ نشانه‌ای کمک نکرد، _de_ را حدس بزنید.",
         "de-default-guess": "بیشتر واژه‌های مربوط به آدم‌ها، همه‌ی جمع‌ها و اسم‌هایی که با _-ing_ و _-heid_ و _-teit_ و _-tie_ ساخته می‌شوند، _de_ می‌گیرند. اگر هیچ نشانه‌ای کمک نکرد، {{c1::_de_}} را حدس بزنید.",
-        "het-kind-exception": "آدم‌ها، معمولاً: _de man_، _de leraar_ (معلم). دو استثنای رایج: {{c1::_het kind_}} (کودک) و _het meisje_ (دختر).",
-        "het-meisje-exception": "آدم‌ها، معمولاً: _de man_، _de leraar_ (معلم). دو استثنای رایج: _het kind_ (کودک) و {{c1::_het meisje_}} (دختر).",
+        "de-people-exceptions": "آدم‌ها، معمولاً: _de man_، _de leraar_ (معلم). دو استثنای رایج: {{c1::_het kind_ (کودک) و _het meisje_ (دختر)}}.",
         "real-suffix-only": "چهار پایانه: _de woning_ (خانه)، _de vrijheid_ (آزادی)، _de universiteit_، _de informatie_. پایانه باید {{c1::واقعاً پسوند}} (پایانه‌ی واژه‌ساز) باشد: _het ding_ (چیز) فقط شبیه آن است.",
         "de-ending-ij": "معمولاً _de_: اسم‌هایی که به {{c1::_-ij_}} ختم می‌شوند (_de bakkerij_، نانوایی، ولی _het schilderij_، تابلو) یا به _-nis_ (_de kennis_، دانش، ولی _het vonnis_، حکم).",
         "de-ending-nis": "معمولاً _de_: اسم‌هایی که به _-ij_ ختم می‌شوند (_de bakkerij_، نانوایی، ولی _het schilderij_، تابلو) یا به {{c1::_-nis_}} (_de kennis_، دانش، ولی _het vonnis_، حکم).",
         "het-schilderij-exception": "معمولاً _de_: اسم‌هایی که به _-ij_ ختم می‌شوند (_de bakkerij_، نانوایی، ولی {{c1::_het schilderij_}}، تابلو) یا به _-nis_ (_de kennis_، دانش، ولی _het vonnis_، حکم).",
         "het-vonnis-exception": "معمولاً _de_: اسم‌هایی که به _-ij_ ختم می‌شوند (_de bakkerij_، نانوایی، ولی _het schilderij_، تابلو) یا به _-nis_ (_de kennis_، دانش، ولی {{c1::_het vonnis_}}، حکم).",
-        "de-trees": "بیشتر _de_: {{c1::درخت‌ها}}، میوه‌ها و رودها، مانند _de eik_ (بلوط)، _de appel_، _de Rijn_.",
-        "de-fruits": "بیشتر _de_: درخت‌ها، {{c1::میوه‌ها}} و رودها، مانند _de eik_ (بلوط)، _de appel_، _de Rijn_.",
-        "de-rivers": "بیشتر _de_: درخت‌ها، میوه‌ها و {{c1::رودها}}، مانند _de eik_ (بلوط)، _de appel_، _de Rijn_."
+        "de-trees-fruits-rivers": "بیشتر _de_: {{c1::درخت‌ها، میوه‌ها و رودها}}، مانند _de eik_ (بلوط)، _de appel_، _de Rijn_."
       }
     },
     "demonstratives": {
@@ -354,12 +339,10 @@
       }
     },
     "graag": {
-      "source": "58146d8ae16d7e1d",
+      "source": "26f0e0fa6aaa7c1d",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
-        "graag-like-doing": "{{c1::_graag_}}: دوست داشتنِ انجام کاری. _liever_: ترجیح دادن، ترجیحاً. _het liefst_: از همه بیشتر دوست داشتن.",
-        "liever-prefer": "_graag_: دوست داشتنِ انجام کاری. {{c1::_liever_}}: ترجیح دادن، ترجیحاً. _het liefst_: از همه بیشتر دوست داشتن.",
-        "het-liefst-like-most": "_graag_: دوست داشتنِ انجام کاری. _liever_: ترجیح دادن، ترجیحاً. {{c1::_het liefst_}}: از همه بیشتر دوست داشتن.",
+        "liever-and-het-liefst": "_graag_ را بعد از فعل بگذارید تا بگویید انجام کاری را دوست دارید. برای «ترجیح می‌دهم» و «از همه بیشتر دوست دارم» در همان جا از {{c1::_liever_ و _het liefst_}} استفاده کنید.",
         "graag-after-verb": "در جمله‌ی ساده، این واژه‌ها معمولاً {{c1::بلافاصله بعد از فعل}} می‌آیند: _Ik drink graag koffie._",
         "graag-in-question": "در جمله‌ی پرسشی، {{c1::بعد از فاعل}} (کسی که کار را انجام می‌دهد) می‌آیند: _Fiets je graag?_ بیشتر در (see: «جای قیدها» را ببینید).",
         "niet-graag": "برای «دوست ندارم»، {{c1::_niet_}} را قبل از _graag_ بگذارید: _Ik kook niet graag._"
@@ -376,10 +359,10 @@
       }
     },
     "het-word-patterns": {
-      "source": "7f91874a74710e77",
+      "source": "d04e062445ad5cc5",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
-        "infinitive-nouns-het": "در حالت مفرد، اسم‌های تصغیر و {{c1::فعل‌هایی که به‌جای اسم به کار می‌روند}} همیشه اسم het هستند. بعضی آغازها، پایانه‌ها و گروه‌های واژه احتمال _het_ را بسیار زیاد می‌کنند.",
+        "diminutives-and-infinitives-het": "در حالت مفرد، {{c1::اسم‌های تصغیر و فعل‌هایی که به‌جای اسم به کار می‌روند}} همیشه اسم het هستند. بعضی آغازها، پایانه‌ها و گروه‌های واژه احتمال _het_ را بسیار زیاد می‌کنند.",
         "diminutives-het": "{{c1::اسم‌های تصغیر}}، همیشه در مفرد: _het huisje_، _het kopje_، حتی از یک اسم de (_de tafel_، _het tafeltje_). در جمع مثل هر جمع دیگر _de_ می‌گیرند: _de huisjes_. نحوه‌ی ساختن آن‌ها را ببینید.",
         "diminutive-plural-de": "اسم‌های تصغیر، همیشه در مفرد: _het huisje_، _het kopje_، حتی از یک اسم de (_de tafel_، _het tafeltje_). در جمع مثل هر جمع دیگر {{c1::_de_}} می‌گیرند: _de huisjes_. نحوه‌ی ساختن آن‌ها را ببینید.",
         "prefixes-ge-be-ver-ont": "پیشوندهای {{c1::_ge-_، _be-_، _ver-_ و _ont-_}} (بخش‌های آغازین بدون تکیه)، اغلب، به‌ویژه در اسم‌های کوتاه: _het gesprek_، _het gevoel_، _het begin_، _het verhaal_، _het ontbijt_. استثناهای رایج: _de gemeente_، _de gedachte_، _de gewoonte_، _de verkoop_.",
@@ -456,16 +439,14 @@
       }
     },
     "irregular-participles": {
-      "source": "16a41de0ed0e960f",
+      "source": "6a8d87ea44cdcc50",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "participles-mostly-en": "فعل‌های بی‌قاعده از دستور _ge-_ + بن فعل (صورت _ik_) + _t_ یا _d_ پیروی نمی‌کنند. اسم مفعول بیشتر آن‌ها به {{c1::_-en_}} ختم می‌شود، گروه کوچکی به _-cht_ ختم می‌شوند و چند فعل یکتا هستند.",
         "ge-plus-infinitive": "بعضی فقط {{c1::_ge-_ به‌اضافه‌ی مصدر}} (شکل فرهنگ لغت) هستند: _lopen_ → _gelopen_، _komen_ → _gekomen_، _zien_ → _gezien_، _gaan_ → _gegaan_.",
         "vowel-change-en": "بعضی {{c1::مصوت را عوض می‌کنند}} و به _-en_ ختم می‌شوند: _schrijven_ → _geschreven_، _drinken_ → _gedronken_، _nemen_ → _genomen_.",
         "mixed-verbs-cht": "گروه کوچکی به {{c1::_-cht_}} ختم می‌شوند. به آن‌ها گاهی فعل‌های مختلط می‌گویند، زیرا تغییر در بن فعل را با پایانه‌ی _t_ ترکیب می‌کنند: _brengen_ → _gebracht_، _denken_ → _gedacht_، _kopen_ → _gekocht_، _zoeken_ → _gezocht_.",
-        "zijn-geweest": "سه فعل بسیار رایج یکتا هستند: _zijn_ → {{c1::_geweest_}}، _hebben_ → _gehad_، _doen_ → _gedaan_.",
-        "hebben-gehad": "سه فعل بسیار رایج یکتا هستند: _zijn_ → _geweest_، _hebben_ → {{c1::_gehad_}}، _doen_ → _gedaan_.",
-        "doen-gedaan": "سه فعل بسیار رایج یکتا هستند: _zijn_ → _geweest_، _hebben_ → _gehad_، _doen_ → {{c1::_gedaan_}}.",
+        "one-of-a-kind-participles": "سه فعل بسیار رایج یکتا هستند: {{c1::_zijn_ → _geweest_، _hebben_ → _gehad_، _doen_ → _gedaan_}}.",
         "kofschip-regular-only": "قاعده‌ی _'t kofschip_ فقط برای {{c1::فعل‌های باقاعده}} کار می‌کند. هیچ‌یک از این شکل‌ها را نمی‌تواند پیش‌بینی کند."
       }
     },
@@ -582,14 +563,11 @@
       }
     },
     "object-pronouns": {
-      "source": "3deeecf128d2b05f",
+      "source": "b001ff510396ab13",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
-        "ik-mij-me": "_ik_ می‌شود {{c1::_mij_ یا _me_}} و _jij_ می‌شود _jou_ یا _je_. شکل‌های کوتاه در گفتار روزمره رایج‌ترند.",
-        "jij-jou-je": "_ik_ می‌شود _mij_ یا _me_ و _jij_ می‌شود {{c1::_jou_ یا _je_}}. شکل‌های کوتاه در گفتار روزمره رایج‌ترند.",
-        "hij-hem": "_hij_ می‌شود {{c1::_hem_}}، _zij_ (او، مؤنث) می‌شود _haar_ و _wij_ می‌شود _ons_.",
-        "zij-she-haar": "_hij_ می‌شود _hem_، _zij_ (او، مؤنث) می‌شود {{c1::_haar_}} و _wij_ می‌شود _ons_.",
-        "wij-ons": "_hij_ می‌شود _hem_، _zij_ (او، مؤنث) می‌شود _haar_ و _wij_ می‌شود {{c1::_ons_}}.",
+        "object-forms": "اگر ضمیری کار را دریافت می‌کند، یا بعد از حرف اضافه به شخصی اشاره می‌کند، از شکل مفعولی استفاده کنید: {{c1::_mij_، _jou_، _hem_، _haar_، _ons_}}.",
+        "short-forms-me-je": "_ik_ می‌شود _mij_ یا {{c1::_me_}} و _jij_ می‌شود _jou_ یا {{c1::_je_}}. شکل‌های کوتاه در گفتار روزمره رایج‌ترند.",
         "u-jullie-unchanged": "_u_ و _jullie_ {{c1::تغییری نمی‌کنند}}.",
         "zij-they-ze": "_zij_ (آن‌ها) در بیشتر جمله‌ها می‌شود {{c1::_ze_}} و بعد از حرف اضافه می‌شود _hen_ (_met hen_). درباره‌ی تفاوت _hen_ و _hun_، «Hen، hun یا ze: آن‌ها» را ببینید.",
         "de-word-thing-hem": "چیزها در نقش مفعول مستقیم: معمولاً {{c1::_hem_}} برای اسم de، _het_ برای اسم het و _ze_ برای جمع.",
@@ -682,13 +660,10 @@
       }
     },
     "plurals-s": {
-      "source": "e44ae3f47eda0e19",
+      "source": "389a3aac9b3cc39b",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
-        "s-ending-el": "بیشتر اسم‌هایی که در پایان {{c1::_-el_}}، _-em_، _-en_ یا _-er_ بی‌تکیه دارند، همه‌ی اسم‌های تصغیر و بسیاری از وام‌واژه‌ها _-s_ می‌گیرند. بعد از یک a، i، o یا u پایانی تنها، یا y بعد از صامت، _-s_ به _'s_ تبدیل می‌شود.",
-        "s-ending-em": "بیشتر اسم‌هایی که در پایان _-el_، {{c1::_-em_}}، _-en_ یا _-er_ بی‌تکیه دارند، همه‌ی اسم‌های تصغیر و بسیاری از وام‌واژه‌ها _-s_ می‌گیرند. بعد از یک a، i، o یا u پایانی تنها، یا y بعد از صامت، _-s_ به _'s_ تبدیل می‌شود.",
-        "s-ending-en": "بیشتر اسم‌هایی که در پایان _-el_، _-em_، {{c1::_-en_}} یا _-er_ بی‌تکیه دارند، همه‌ی اسم‌های تصغیر و بسیاری از وام‌واژه‌ها _-s_ می‌گیرند. بعد از یک a، i، o یا u پایانی تنها، یا y بعد از صامت، _-s_ به _'s_ تبدیل می‌شود.",
-        "s-ending-er": "بیشتر اسم‌هایی که در پایان _-el_، _-em_، _-en_ یا {{c1::_-er_}} بی‌تکیه دارند، همه‌ی اسم‌های تصغیر و بسیاری از وام‌واژه‌ها _-s_ می‌گیرند. بعد از یک a، i، o یا u پایانی تنها، یا y بعد از صامت، _-s_ به _'s_ تبدیل می‌شود.",
+        "s-weak-endings": "بیشتر اسم‌هایی که در پایان {{c1::_-el_، _-em_، _-en_ یا _-er_}} بی‌تکیه دارند، همه‌ی اسم‌های تصغیر و بسیاری از وام‌واژه‌ها _-s_ می‌گیرند. بعد از یک a، i، o یا u پایانی تنها، یا y بعد از صامت، _-s_ به _'s_ تبدیل می‌شود.",
         "s-unstressed-ending": "بیشتر اسم‌هایی که در پایان _-el_، _-em_، _-en_ یا _-er_ {{c1::بی‌تکیه}} دارند، همه‌ی اسم‌های تصغیر و بسیاری از وام‌واژه‌ها _-s_ می‌گیرند. بعد از یک a، i، o یا u پایانی تنها، یا y بعد از صامت، _-s_ به _'s_ تبدیل می‌شود.",
         "s-diminutives": "بیشتر اسم‌هایی که در پایان _-el_، _-em_، _-en_ یا _-er_ بی‌تکیه دارند، {{c1::همه‌ی اسم‌های تصغیر}} و بسیاری از وام‌واژه‌ها _-s_ می‌گیرند. بعد از یک a، i، o یا u پایانی تنها، یا y بعد از صامت، _-s_ به _'s_ تبدیل می‌شود.",
         "s-loanwords": "بیشتر اسم‌هایی که در پایان _-el_، _-em_، _-en_ یا _-er_ بی‌تکیه دارند، همه‌ی اسم‌های تصغیر و {{c1::بسیاری از وام‌واژه‌ها}} _-s_ می‌گیرند. بعد از یک a، i، o یا u پایانی تنها، یا y بعد از صامت، _-s_ به _'s_ تبدیل می‌شود.",
@@ -741,22 +716,22 @@
       }
     },
     "quantities": {
-      "source": "3ecc9f6a9c970d7f",
+      "source": "b23e1b9f95b5dbee",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "een-paar-plural": "_Veel_ (زیاد) و _weinig_ (کم) با اسم‌های جمع و با اسم‌های شمارش‌ناپذیر می‌آیند؛ چیزهایی که اندازه می‌گیرید و نمی‌شمارید، مثل _water_ یا _tijd_. برای مقدارهای کم، {{c1::_een paar_}} (چند) را با اسم جمع و _een beetje_ (کمی) را با اسم شمارش‌ناپذیر به کار ببرید.",
         "een-beetje-uncountable": "_Veel_ (زیاد) و _weinig_ (کم) با اسم‌های جمع و با اسم‌های شمارش‌ناپذیر می‌آیند؛ چیزهایی که اندازه می‌گیرید و نمی‌شمارید، مثل _water_ یا _tijd_. برای مقدارهای کم، _een paar_ (چند) را با اسم جمع و {{c1::_een beetje_}} (کمی) را با اسم شمارش‌ناپذیر به کار ببرید.",
-        "veel-weinig-plural-uncountable": "_Veel_ (زیاد) و _weinig_ (کم) {{c1::با اسم‌های جمع و با اسم‌های شمارش‌ناپذیر}} می‌آیند؛ چیزهایی که اندازه می‌گیرید و نمی‌شمارید، مثل _water_ یا _tijd_. برای مقدارهای کم، _een paar_ (چند) را با اسم جمع و _een beetje_ (کمی) را با اسم شمارش‌ناپذیر به کار ببرید.",
+        "veel-weinig-plural-uncountable": "_Veel_ (زیاد) و _weinig_ (کم) با {{c1::اسم‌های جمع و با اسم‌های شمارش‌ناپذیر}} می‌آیند؛ چیزهایی که اندازه می‌گیرید و نمی‌شمارید، مثل _water_ یا _tijd_. برای مقدارهای کم، _een paar_ (چند) را با اسم جمع و _een beetje_ (کمی) را با اسم شمارش‌ناپذیر به کار ببرید.",
         "een-paar-pair": "با چیزهایی که جفت‌جفت هستند، _een paar_ معمولاً یعنی {{c1::یک جفت}}: _een paar schoenen_. بعد از عدد، _paar_ معمولاً مفرد می‌ماند: _twee paar sokken_.",
-        "genoeg-before-noun-default": "_genoeg_ قبل یا بعد از اسم: _genoeg stoelen_ یا _stoelen genoeg_. هر دو درست است؛ {{c1::قبل از اسم انتخاب مطمئن‌تر است}}."
+        "genoeg-before-noun-default": "_genoeg_ قبل یا بعد از اسم: _genoeg stoelen_ یا _stoelen genoeg_. هر دو درست است؛ {{c1::قبل از اسم}} انتخاب مطمئن‌تر است."
       }
     },
     "question-words": {
-      "source": "acb37367571b3cdb",
+      "source": "a0ef912fb801cd76",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "verb-comes-second": "واژه‌ی پرسشی، یا عبارتی که آن را دارد مثل _welke bus_، اول می‌آید و فعل {{c1::دوم}}. فاعل بعد از فعل می‌آید، مگر اینکه خود واژه‌ی پرسشی یا عبارت پرسشی فاعل باشد.",
-        "welk-singular-het-words": "_welke_ (کدام) با اسم‌های _de_ و همه‌ی جمع‌ها، {{c1::_welk_ با}} اسم‌های مفرد _het_: _welke trein_، _welk huis_ (بیشتر در «Welk یا welke»)",
+        "welk-singular-het-words": "_welke_ (کدام) با اسم‌های _de_ و همه‌ی جمع‌ها، {{c1::_welk_}} با اسم‌های مفرد _het_: _welke trein_، _welk huis_ (بیشتر در «Welk یا welke»)",
         "question-word-subject-no-subject": "وقتی واژه‌ی پرسشی یا عبارت پرسشی فاعل است، بعد از فعل {{c1::فاعل جداگانه‌ای نمی‌آید}}: _Wie heeft een pen?_، _Welke bus gaat naar het centrum?_",
         "je-after-verb-no-t": "وقتی _je_ یا _jij_ فاعل است و بعد از فعل زمان حال می‌آید، {{c1::پایانه‌ی -t را بیندازید}}: _Waar woon jij?_ وقتی _je_ به معنی «مال شما» است، -t می‌ماند: _Waar woont je broer?_ (see: «Werk jij؟ جایی که t ناپدید می‌شود» را ببینید).",
         "je-your-t-stays": "وقتی _je_ یا _jij_ فاعل است و بعد از فعل زمان حال می‌آید، پایانه‌ی -t را بیندازید: _Waar woon jij?_ وقتی _je_ به معنی «مال شما» است، {{c1::-t می‌ماند}}: _Waar woont je broer?_ (see: «Werk jij؟ جایی که t ناپدید می‌شود» را ببینید)."
@@ -857,15 +832,15 @@
       }
     },
     "softening-particles": {
-      "source": "6d1b21e7ba6a3ee6",
+      "source": "9a6b09faf931b999",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "particle-after-verb-pronouns": "_even_ و _maar_ یا _eens_ را زود در جمله بگذارید، معمولاً {{c1::بعد از فعل و ضمیرهای کوتاه}}. _Even_ یعنی «فقط یک لحظه»، _maar_ یعنی «بفرمایید» و _eens_ یعنی «این را امتحان کنید».",
-        "even-just-quickly": "_even_ و _maar_ یا _eens_ را زود در جمله بگذارید، معمولاً بعد از فعل و ضمیرهای کوتاه. {{c1::_Even_}} یعنی «فقط یک لحظه»، _maar_ یعنی «بفرمایید» و _eens_ یعنی «این را امتحان کنید».",
-        "maar-go-ahead": "_even_ و _maar_ یا _eens_ را زود در جمله بگذارید، معمولاً بعد از فعل و ضمیرهای کوتاه. _Even_ یعنی «فقط یک لحظه»، {{c1::_maar_}} یعنی «بفرمایید» و _eens_ یعنی «این را امتحان کنید».",
-        "eens-try-this": "_even_ و _maar_ یا _eens_ را زود در جمله بگذارید، معمولاً بعد از فعل و ضمیرهای کوتاه. _Even_ یعنی «فقط یک لحظه»، _maar_ یعنی «بفرمایید» و {{c1::_eens_}} یعنی «این را امتحان کنید».",
+        "even-just-quickly": "_even_: {{c1::یک لطف کوچک یا یک کار کوتاه}}. _Wacht even._ در پیامک‌ها مردم اغلب _ff_ می‌نویسند: _Ben ff weg._",
+        "maar-go-ahead": "_maar_: {{c1::اجازه یا تشویق}}. _Ga maar zitten._ _Zeg het maar._",
+        "eens-try-this": "_eens_: {{c1::دعوت به نگاه کردن، چشیدن یا امتحان کردن}}. _Proef eens._ در گفتار اغلب کوتاه می‌شود و به _'s_ تبدیل می‌شود: _Kijk 's._",
         "pronoun-before-particle": "ضمیر کوتاهی مثل _me_ و _je_ یا _het_ معمولاً {{c1::پیش از}} ادات می‌آید: _Kun je me even helpen?_",
-        "particle-before-infinitive": "ادات {{c1::پیش از مصدر}} (شکل کامل فعل، مثل _zitten_) و پیش از بخش دوم فعل جداشدنی می‌آید: _Ga maar zitten_، _Kom maar binnen_."
+        "particle-before-infinitive": "ادات {{c1::پیش از}} مصدر (شکل کامل فعل، مثل _zitten_) و پیش از بخش دوم فعل جداشدنی می‌آید: _Ga maar zitten_، _Kom maar binnen_."
       }
     },
     "someone-nothing-everyone": {
@@ -909,23 +884,23 @@
       }
     },
     "superlatives": {
-      "source": "295ad86c52358929",
+      "source": "36b3b0d54135485f",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
-        "superlative-keeps-spelling": "{{c1::املای صفت تغییر نمی‌کند}}، چون -st با صامت شروع می‌شود و هجا بسته می‌ماند: _groot_، _grootst_ (مقایسه کنید با _groter_)؛ _dik_، _dikst_ (مقایسه کنید با _dikker_)؛ _lief_، _liefst_. با -e هم همین‌طور است: _de grootste_، _de dikste_.",
+        "superlative-keeps-spelling": "املای صفت {{c1::تغییر نمی‌کند}}، چون -st با صامت شروع می‌شود و هجا بسته می‌ماند: _groot_، _grootst_ (مقایسه کنید با _groter_)؛ _dik_، _dikst_ (مقایسه کنید با _dikker_)؛ _lief_، _liefst_. با -e هم همین‌طور است: _de grootste_، _de dikste_.",
         "s-adds-only-t": "صفت‌هایی که به -s ختم می‌شوند {{c1::فقط -t}} می‌گیرند: _vies_، _viest_؛ _wijs_، _wijst_.",
-        "superlative-before-noun-e": "پیش از اسم، {{c1::صفت عالی -e می‌گیرد}}. معمولاً حرف تعریف اسم را می‌آورید: _de grootste stad_، _het mooiste huis_، _de duurste fietsen_. صفت ملکی جای حرف تعریف را می‌گیرد: _haar dikste trui_. اگر صفت ملکی نباشد، حرف تعریف را نگه دارید، حتی اگر زبان شما آن را حذف کند (عربی «بزرگ‌ترین شهر» را بدون آن می‌گوید).",
+        "superlative-before-noun-e": "پیش از اسم، صفت عالی {{c1::-e}} می‌گیرد. معمولاً حرف تعریف اسم را می‌آورید: _de grootste stad_، _het mooiste huis_، _de duurste fietsen_. صفت ملکی جای حرف تعریف را می‌گیرد: _haar dikste trui_. اگر صفت ملکی نباشد، حرف تعریف را نگه دارید، حتی اگر زبان شما آن را حذف کند (عربی «بزرگ‌ترین شهر» را بدون آن می‌گوید).",
         "possessive-replaces-article": "پیش از اسم، صفت عالی -e می‌گیرد. معمولاً حرف تعریف اسم را می‌آورید: _de grootste stad_، _het mooiste huis_، _de duurste fietsen_. {{c1::صفت ملکی}} جای حرف تعریف را می‌گیرد: _haar dikste trui_. اگر صفت ملکی نباشد، حرف تعریف را نگه دارید، حتی اگر زبان شما آن را حذف کند (عربی «بزرگ‌ترین شهر» را بدون آن می‌گوید).",
         "het-plus-bare-form": "پس از فعل، شکل معمول {{c1::_het_ به‌همراه شکل ساده}} است: _Deze is het grootst_، _Wie rent het snelst?_"
       }
     },
     "t-kofschip": {
-      "source": "a48d5edc4cd75055",
+      "source": "0748f50e0dda8094",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "kofschip-t-te": "اگر بن فعل به یکی از صامت‌های _'t kofschip_ ختم شود، در اسم مفعول از {{c1::_-t_}} و در ماضی ساده از {{c1::_-te_}} استفاده کنید؛ در غیر این صورت از _-d_ و _-de_. اگر بن به _f_ یا _s_ ختم شود، ابتدا مصدر را بررسی کنید: اگر آنجا _v_ یا _z_ باشد، _-d_ و _-de_ می‌گیرد.",
         "check-infinitive-f-s": "اگر بن فعل به یکی از صامت‌های _'t kofschip_ ختم شود، در اسم مفعول از _-t_ و در ماضی ساده از _-te_ استفاده کنید؛ در غیر این صورت از _-d_ و _-de_. اگر بن به _f_ یا _s_ ختم شود، {{c1::ابتدا مصدر را بررسی کنید}}: اگر آنجا _v_ یا _z_ باشد، _-d_ و _-de_ می‌گیرد.",
-        "v-z-means-d": "اگر بن فعل به یکی از صامت‌های _'t kofschip_ ختم شود، در اسم مفعول از _-t_ و در ماضی ساده از _-te_ استفاده کنید؛ در غیر این صورت از {{c1::_-d_ و _-de_}}. اگر بن به _f_ یا _s_ ختم شود، ابتدا مصدر را بررسی کنید: اگر آنجا _v_ یا _z_ باشد، _-d_ و _-de_ می‌گیرد.",
+        "v-z-means-d": "اگر بن فعل به یکی از صامت‌های _'t kofschip_ ختم شود، در اسم مفعول از _-t_ و در ماضی ساده از _-te_ استفاده کنید؛ در غیر این صورت از _-d_ و _-de_. اگر بن به _f_ یا _s_ ختم شود، ابتدا مصدر را بررسی کنید: اگر آنجا {{c1::_v_ یا _z_}} باشد، _-d_ و _-de_ می‌گیرد.",
         "stem-t-d-ending": "بنی که از قبل به _t_ یا _d_ ختم شده باشد، در اسم مفعول {{c1::حرف اضافه نمی‌گیرد}} (_gewacht_، _geantwoord_)، اما در ماضی ساده {{c1::پایانه‌ی کامل}} می‌گیرد (_wachtte_، _antwoordde_).",
         "loanwords-follow-sound": "فعل‌های مختلط مانند _bakken_ (_bakte_، _gebakken_) و فعل‌های بی‌قاعده اسم مفعول‌های خاص خود را دارند، و چند وام‌واژه‌ی انگلیسی {{c1::از تلفظ پیروی می‌کنند}}: _skypen_، _skypete_، _geskypet_."
       }
@@ -941,22 +916,23 @@
       }
     },
     "the-dutch-r": {
-      "source": "eeb0909c6c2a4733",
+      "source": "bac575a47db56ad9",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
-        "never-drop-the-r": "هولندی چند نوع r را می‌پذیرد و همه‌ی آن‌ها فهمیده می‌شوند. یکی را انتخاب کنید، آن را {{c1::یکدست}} به کار ببرید و {{c1::r را حذف نکنید}}.",
+        "r-used-consistently": "هولندی چند نوع r را می‌پذیرد و همه‌ی آن‌ها فهمیده می‌شوند. یکی را انتخاب کنید، آن را {{c1::یکدست}} به کار ببرید و r را حذف نکنید.",
+        "never-drop-the-r": "هولندی چند نوع r را می‌پذیرد و همه‌ی آن‌ها فهمیده می‌شوند. یکی را انتخاب کنید، آن را یکدست به کار ببرید و {{c1::r را حذف نکنید}}.",
         "soft-r-syllable-end": "**r نرم**: {{c1::در پایان هجا}} (یک ضربه‌ی کلمه: _ja-rig_ دو هجا دارد) بسیاری از مردم هلند از یک r نرم نزدیک به r آمریکایی در \"car\" استفاده می‌کنند: _maar_، _deur_، _water_. به آن _Gooise r_ می‌گویند و در فلاندر خیلی کمتر شنیده می‌شود.",
         "common-r-combination": "**ترکیب رایج**: r زبانی یا r گلویی {{c1::در آغاز هجا}} و r نرم {{c1::در پایان آن}}. این هم یکدست است.",
         "syllables-decide": "**هجا تعیین می‌کند**: _deur_ می‌تواند با r نرم تمام شود، اما در _deuren_ (_deu-ren_) حرف r {{c1::آغازگر هجاست}}، برای همین بیشتر گویندگان به r زبانی یا r گلویی خود برمی‌گردند."
       }
     },
     "time-manner-place": {
-      "source": "1781485d8ae2c93a",
+      "source": "bae6fe02894b8c73",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "time-manner-place-order": "پس از فعل اول، هلندی معمولاً {{c1::ابتدا زمان را می‌آورد، بعد شیوه، بعد مکان}}: کی، چطور، کجا.",
         "chain-between-verbs": "وقتی دو فعل داریم، کل این زنجیره {{c1::میان آن دو}}، درون قاب فعلی، قرار می‌گیرد: _Ik ben gisteren met de fiets naar huis gegaan._",
-        "time-first-inversion": "زمان می‌تواند اول جمله هم بیاید. فعل {{c1::در جای دوم}} می‌ماند و فاعل {{c1::پشت آن}} می‌رود که وارونگی نام دارد: _Morgen ga ik met de trein naar Utrecht._"
+        "time-first-inversion": "زمان می‌تواند اول جمله هم بیاید. فعل در جای دوم می‌ماند و فاعل {{c1::پشت آن}} می‌رود که وارونگی نام دارد: _Morgen ga ik met de trein naar Utrecht._"
       }
     },
     "time-prepositions": {
@@ -984,14 +960,14 @@
       }
     },
     "trema-and-hyphen": {
-      "source": "2a442fd55aa7e980",
+      "source": "cef76591f8258ca1",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
-        "trema-new-syllable": "وقتی مصوتی {{c1::هجای تازه‌ای را آغاز می‌کند}} و در غیر این صورت با مصوت پیش از خود در یک صدا ادغام می‌شود، روی آن ترما بگذارید. در جایی که دو واژه‌ی یک واژه‌ی مرکب به هم می‌رسند، به‌جای ترما از {{c1::خط پیوند}} استفاده کنید.",
+        "trema-new-syllable": "وقتی مصوتی {{c1::هجای تازه‌ای را آغاز می‌کند}} و در غیر این صورت با مصوت پیش از خود در یک صدا ادغام می‌شود، روی آن ترما بگذارید. در جایی که دو واژه‌ی یک واژه‌ی مرکب به هم می‌رسند، به‌جای ترما از خط پیوند استفاده کنید.",
         "dots-on-third-e": "دو نقطه روی مصوتی می‌آید که هجای تازه را آغاز می‌کند: _ruïne_، _patiënt_، _geïnteresseerd_. در _ideeën_ و _zeeën_، این همان _e_ {{c1::سوم}} است.",
-        "prefixes-take-trema": "پیشوندهایی مانند _ge-_ و _be-_ {{c1::خودشان واژه‌ی مستقل نیستند}}، پس واژه‌هایی که با آن‌ها شروع می‌شوند {{c1::ترما}} می‌گیرند: _geëmigreerd_، _beëindigen_.",
+        "prefixes-take-trema": "پیشوندهایی مانند _ge-_ و _be-_ خودشان واژه‌ی مستقل نیستند، پس واژه‌هایی که با آن‌ها شروع می‌شوند {{c1::ترما}} می‌گیرند: _geëmigreerd_، _beëindigen_.",
         "compound-hyphen": "در واژه‌ی مرکب، اگر مصوت‌های محل برخورد دو واژه را {{c1::بشود یک صدا خواند}}، از خط پیوند استفاده کنید: _zee-egel_، _auto-ongeluk_، _mee-eten_. در غیر این صورت، واژه‌ی مرکب را {{c1::یکجا}} بنویسید: _schoolboek_، _politieagent_.",
-        "no-melting-no-mark": "اگر {{c1::خطر ادغام نباشد}}، نشانه‌ای هم نیست: _piano_، _radio_، _ideaal_، _Italiaans_."
+        "no-melting-no-mark": "{{c1::اگر خطر ادغام نباشد}}، نشانه‌ای هم نیست: _piano_، _radio_، _ideaal_، _Italiaans_."
       }
     },
     "u-or-jij": {
@@ -1028,13 +1004,11 @@
       }
     },
     "verb-bracket": {
-      "source": "5453f90dfc329fbd",
+      "source": "1d28e452232611ed",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "other-verb-parts-at-end": "در جمله‌ی پایه، فعل صرف‌شده در جایگاه دوم می‌آید و بخش‌های دیگر فعل به {{c1::آخر جمله}} می‌روند. بیشتر واژه‌های دیگر میان آن‌ها قرار می‌گیرند.",
-        "infinitive-at-end": "**پایان جمله:** {{c1::مصدر}} (شکل فرهنگ لغت: _fietsen_)، اسم مفعول (شکل «انجام‌شده»: _gelezen_) یا پیشوند جداشدنی (بخشی که جدا می‌شود: _op_ از _opbellen_).",
-        "past-participle-at-end": "**پایان جمله:** مصدر (شکل فرهنگ لغت: _fietsen_)، {{c1::اسم مفعول}} (شکل «انجام‌شده»: _gelezen_) یا پیشوند جداشدنی (بخشی که جدا می‌شود: _op_ از _opbellen_).",
-        "separable-prefix-at-end": "**پایان جمله:** مصدر (شکل فرهنگ لغت: _fietsen_)، اسم مفعول (شکل «انجام‌شده»: _gelezen_) یا {{c1::پیشوند جداشدنی}} (بخشی که جدا می‌شود: _op_ از _opbellen_).",
+        "verb-parts-at-end": "**پایان جمله:** {{c1::مصدر (شکل فرهنگ لغت: _fietsen_)، اسم مفعول (شکل «انجام‌شده»: _gelezen_) یا پیشوند جداشدنی (بخشی که جدا می‌شود: _op_ از _opbellen_)}}.",
         "separable-verb-one-piece": "وقتی فعل دیگری در جایگاه دوم است، فعل جداشدنی {{c1::یکپارچه}} در آخر جمله می‌ماند: _Ik wil je opbellen_. بیشتر در «فعل‌های جداشدنی»."
       }
     },
@@ -1092,20 +1066,16 @@
       }
     },
     "word-stress": {
-      "source": "8625e036f65e495a",
+      "source": "1ff006800b6e73d8",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "stress-root-first-syllable": "تکیه را روی {{c1::نخستین هجای ریشه}} بگذارید و پیشوندهای بی‌تکیه‌ای مانند _be-_، _ge-_، _ont-_ و _ver-_ را رد کنید. پیشوندهای جداشدنی، بسیاری از وام‌واژه‌های فرانسوی و چند پایانه خودشان تکیه می‌گیرند.",
         "inseparable-prefix-unstressed": "پیشوندهای جدانشدنی _be-_، _ge-_، _ont-_ و _ver-_ {{c1::بی‌تکیه‌اند}}، پس تکیه به ریشه می‌رود: _beGINnen_، _verTAlen_، _ontBIJten_، _geWERKT_.",
         "her-usually-unstressed": "پیشوند _her-_ هم {{c1::معمولاً بی‌تکیه}} است: _herHAlen_، _herKENnen_. در برخی واژه‌ها که به‌روشنی معنای «دوباره» دارد، تکیه می‌گیرد: _HERindelen_ (از نو تقسیم کردن، مثلاً مرزهای یک _gemeente_)، _HERbenoemen_ (دوباره منصوب کردن).",
-        "her-stressed-meaning-again": "پیشوند _her-_ هم معمولاً بی‌تکیه است: _herHAlen_، _herKENnen_. در برخی واژه‌ها که به‌روشنی معنای «{{c1::دوباره}}» دارد، تکیه می‌گیرد: _HERindelen_ (از نو تقسیم کردن، مثلاً مرزهای یک _gemeente_)، _HERbenoemen_ (دوباره منصوب کردن).",
+        "her-stressed-meaning-again": "پیشوند _her-_ هم معمولاً بی‌تکیه است: _herHAlen_، _herKENnen_. در برخی واژه‌ها که به‌روشنی معنای {{c1::«دوباره»}} دارد، تکیه می‌گیرد: _HERindelen_ (از نو تقسیم کردن، مثلاً مرزهای یک _gemeente_)، _HERbenoemen_ (دوباره منصوب کردن).",
         "separable-prefix-stressed": "پیشوندهای جداشدنی، همان‌هایی که مانند _Ik bel je op_ از فعل جدا می‌شوند، {{c1::تکیه‌دارند}}: _OPbellen_، _MEEnemen_، _AFwassen_. این قاعده با _ge-_ در میانه هم برقرار می‌ماند: _OPgebeld_. («فعل‌های جداشدنی» را ببینید.)",
         "french-loanwords-last-syllable": "بسیاری از وام‌واژه‌های فرانسوی روی {{c1::هجای آخر}} تکیه دارند: _restauRANT_، _caDEAU_، _staTION_، _toiLET_.",
-        "stressed-ending-ij": "برخی پایانه‌ها تکیه می‌گیرند: {{c1::_-ij_}} (_bakkeRIJ_)، _-in_ (_vrienDIN_)، _-es_ (_leraRES_)، _-teit_ (_universiTEIT_) و پایانه‌ی فعلی _-eren_ (_stuDEren_).",
-        "stressed-ending-in": "برخی پایانه‌ها تکیه می‌گیرند: _-ij_ (_bakkeRIJ_)، {{c1::_-in_}} (_vrienDIN_)، _-es_ (_leraRES_)، _-teit_ (_universiTEIT_) و پایانه‌ی فعلی _-eren_ (_stuDEren_).",
-        "stressed-ending-es": "برخی پایانه‌ها تکیه می‌گیرند: _-ij_ (_bakkeRIJ_)، _-in_ (_vrienDIN_)، {{c1::_-es_}} (_leraRES_)، _-teit_ (_universiTEIT_) و پایانه‌ی فعلی _-eren_ (_stuDEren_).",
-        "stressed-ending-teit": "برخی پایانه‌ها تکیه می‌گیرند: _-ij_ (_bakkeRIJ_)، _-in_ (_vrienDIN_)، _-es_ (_leraRES_)، {{c1::_-teit_}} (_universiTEIT_) و پایانه‌ی فعلی _-eren_ (_stuDEren_).",
-        "stressed-ending-eren": "برخی پایانه‌ها تکیه می‌گیرند: _-ij_ (_bakkeRIJ_)، _-in_ (_vrienDIN_)، _-es_ (_leraRES_)، _-teit_ (_universiTEIT_) و پایانه‌ی فعلی {{c1::_-eren_}} (_stuDEren_)."
+        "stressed-endings": "برخی پایانه‌ها تکیه می‌گیرند: {{c1::_-ij_ (_bakkeRIJ_)، _-in_ (_vrienDIN_)، _-es_ (_leraRES_)، _-teit_ (_universiTEIT_) و پایانه‌ی فعلی _-eren_ (_stuDEren_)}}."
       }
     },
     "yes-no-questions": {
@@ -1120,16 +1090,12 @@
       }
     },
     "zijn-and-hebben": {
-      "source": "63d4c1aad6425d97",
+      "source": "332d9c415cfa4b0a",
       "instructions": "bf325ddc085be0cc",
       "clozes": {
         "drop-t-after-jij": "_Zijn_ و _hebben_ شکل‌های مخصوص خودشان را دارند که باید آن‌ها را از بر کنید. وقتی _jij_ یا _je_ بعد از فعل می‌آید، {{c1::_t_ را حذف کنید}}: _ben jij_، _heb je_.",
-        "zijn-ik-ben": "_zijn_: _ik {{c1::ben}}_، _jij bent_، _u bent_، _hij is_، _zij is_، _het is_، _wij zijn_، _jullie zijn_، _zij zijn_",
-        "zijn-jij-bent": "_zijn_: _ik ben_، _jij {{c1::bent}}_، _u bent_، _hij is_، _zij is_، _het is_، _wij zijn_، _jullie zijn_، _zij zijn_",
-        "zijn-hij-is": "_zijn_: _ik ben_، _jij bent_، _u bent_، _hij {{c1::is}}_، _zij is_، _het is_، _wij zijn_، _jullie zijn_، _zij zijn_",
-        "hebben-ik-heb": "_hebben_: _ik {{c1::heb}}_، _jij hebt_، _u hebt_ یا _u heeft_، _hij heeft_، _zij heeft_، _het heeft_، _wij hebben_، _jullie hebben_، _zij hebben_",
-        "hebben-jij-hebt": "_hebben_: _ik heb_، _jij {{c1::hebt}}_، _u hebt_ یا _u heeft_، _hij heeft_، _zij heeft_، _het heeft_، _wij hebben_، _jullie hebben_، _zij hebben_",
-        "hebben-hij-heeft": "_hebben_: _ik heb_، _jij hebt_، _u hebt_ یا _u heeft_، _hij {{c1::heeft}}_، _zij heeft_، _het heeft_، _wij hebben_، _jullie hebben_، _zij hebben_",
+        "zijn-forms": "_zijn_: {{c1::_ik ben_، _jij bent_، _u bent_، _hij is_، _zij is_، _het is_، _wij zijn_، _jullie zijn_، _zij zijn_}}",
+        "hebben-forms": "_hebben_: {{c1::_ik heb_، _jij hebt_، _u hebt_ یا _u heeft_، _hij heeft_، _zij heeft_، _het heeft_، _wij hebben_، _jullie hebben_، _zij hebben_}}",
         "u-nothing-drops": "با _u_ در جمله‌ی پرسشی {{c1::چیزی حذف نمی‌شود}}: _Bent u klaar?_، _Heeft u een vraag?_"
       }
     }
