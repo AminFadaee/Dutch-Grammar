@@ -1,0 +1,3871 @@
+{
+  "model": "claude-sonnet-5-5",
+  "rules": {
+    "adjective-after-verb": {
+      "source": "8b2da503e1bc3a94",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "no-e-after-linking-verb",
+          "item": 0,
+          "cloze": "After _zijn_, _worden_ and _blijven_, the adjective gets {{c1::no -e}}. The -e belongs before a noun."
+        },
+        {
+          "key": "gender-no-difference-after-verb",
+          "item": 2,
+          "cloze": "De-word, het-word or plural: after the verb it makes {{c1::no difference}}. _De soep is warm._ _De appels zijn duur._"
+        },
+        {
+          "key": "no-spelling-changes-after-verb",
+          "item": 4,
+          "cloze": "No -e also means {{c1::none of the spelling changes}}: _duur_ stays _duur_, _wit_ stays _wit_."
+        },
+        {
+          "key": "lijken-same-way",
+          "item": 5,
+          "cloze": "_{{c1::Lijken}}_ (to seem) works the same way: _Het lijkt duur._"
+        }
+      ],
+      "patterns": {
+        "after the verb": 0,
+        "before a noun": 3
+      }
+    },
+    "adjective-endings": {
+      "source": "bcff32c27f50b598",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "de-word-always-e",
+          "item": 1,
+          "cloze": "With a de-word, add -e {{c1::whatever comes before it}}: _de grote stad_, _een grote stad_, _geen grote stad_."
+        },
+        {
+          "key": "plural-add-e",
+          "item": 2,
+          "cloze": "In the plural, {{c1::add -e}}: _grote steden_, _de grote huizen_."
+        },
+        {
+          "key": "het-word-after-het-add-e",
+          "item": 3,
+          "cloze": "With a het-word after _het_, _dit_, _dat_ or a possessive, {{c1::add -e}}: _het grote huis_, _dit grote huis_, _ons grote huis_."
+        },
+        {
+          "key": "het-word-after-een-no-e",
+          "item": 4,
+          "cloze": "With a singular het-word after _een_, _geen_, _elk_, _ieder_, _veel_, _zo'n_ or _welk_, or with no article, {{c1::leave it off}}: _een groot huis_, _elk groot huis_, _groot nieuws_."
+        }
+      ],
+      "patterns": {
+        "de-word": 1,
+        "het-word after een or no article": 4,
+        "het-word after het, dit or mijn": 3,
+        "plural": 2
+      }
+    },
+    "adjective-spelling": {
+      "source": "e792be4870dfdfa6",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "open-syllable-one-vowel-letter",
+          "item": 0,
+          "cloze": "When you add _-e_, keep the vowel sound the same. Write _aa_, _ee_, _oo_ or _uu_ with {{c1::one letter}} if its syllable becomes open, and double a consonant only when it is the single consonant after a short stressed vowel."
+        },
+        {
+          "key": "double-single-consonant-short-vowel",
+          "item": 0,
+          "cloze": "When you add _-e_, keep the vowel sound the same. Write _aa_, _ee_, _oo_ or _uu_ with one letter if its syllable becomes open, and double a consonant only when it is the {{c1::single consonant after a short stressed vowel}}."
+        },
+        {
+          "key": "two-consonants-no-doubling",
+          "item": 3,
+          "cloze": "Two or more consonants at the end: {{c1::no doubling}}, and the vowel keeps its spelling: _zacht_, _zachte_; _sterk_, _sterke_; _paars_, _paarse_."
+        },
+        {
+          "key": "f-to-v-s-to-z",
+          "item": 4,
+          "cloze": "Directly after a long vowel, _ie_ or _ij_, _f_ usually becomes _{{c1::v}}_ and _s_ usually becomes _{{c1::z}}_: _lief_, _lieve_; _vies_, _vieze_; _boos_, _boze_; _actief_, _actieve_."
+        },
+        {
+          "key": "unstressed-en-no-change",
+          "item": 5,
+          "cloze": "Unstressed _-en_: {{c1::no _-e_ and no change}}: _open_, _eigen_, _gouden_, _houten_, _tevreden_."
+        }
+      ],
+      "patterns": {
+        "consonant doubled": 2,
+        "f to v, s to z": 4,
+        "long vowel loses a letter": 1,
+        "other": null,
+        "plain -e": 0
+      }
+    },
+    "adverbs-no-ly": {
+      "source": "90f0268b371e37f5",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "adverb-dictionary-form",
+          "item": 0,
+          "cloze": "To say how something happens, use the adjective in its {{c1::dictionary form}}. Dutch adds no -ly and no -e."
+        },
+        {
+          "key": "goed-means-well",
+          "item": 2,
+          "cloze": "_{{c1::goed}}_ means both good and well. Do not use _wel_ for well: it is a different word."
+        },
+        {
+          "key": "adverb-before-participle",
+          "item": 5,
+          "cloze": "In the perfect tense, the adverb comes {{c1::before the participle}} at the end: _Ik heb goed geslapen._ More on order in time, manner, place."
+        }
+      ],
+      "patterns": {
+        "-e on an adverb": null,
+        "adverb after the participle": 5
+      }
+    },
+    "ago-since-in": {
+      "source": "57e799690da3e750",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "geleden-after-amount",
+          "item": 0,
+          "cloze": "Put _{{c1::geleden}}_ after an amount of time for ago, _sinds_ before a starting point for since, and _over_ before an amount of time for in (the future). For a situation that started in the past and is still going on, Dutch normally uses the present tense with _al_ or _sinds_."
+        },
+        {
+          "key": "sinds-before-starting-point",
+          "item": 0,
+          "cloze": "Put _geleden_ after an amount of time for ago, _{{c1::sinds}}_ before a starting point for since, and _over_ before an amount of time for in (the future). For a situation that started in the past and is still going on, Dutch normally uses the present tense with _al_ or _sinds_."
+        },
+        {
+          "key": "over-for-future",
+          "item": 0,
+          "cloze": "Put _geleden_ after an amount of time for ago, _sinds_ before a starting point for since, and _{{c1::over}}_ before an amount of time for in (the future). For a situation that started in the past and is still going on, Dutch normally uses the present tense with _al_ or _sinds_."
+        },
+        {
+          "key": "present-tense-al-sinds",
+          "item": 0,
+          "cloze": "Put _geleden_ after an amount of time for ago, _sinds_ before a starting point for since, and _over_ before an amount of time for in (the future). For a situation that started in the past and is still going on, Dutch normally uses the {{c1::present tense}} with _al_ or _sinds_."
+        },
+        {
+          "key": "geleden-past-tense",
+          "item": 1,
+          "cloze": "_drie dagen geleden_: a finished moment in the past, so the verb is in {{c1::a past tense}}, usually the perfect (the past with _hebben_ or _zijn_): _Ik ben drie dagen geleden verhuisd._"
+        }
+      ],
+      "patterns": {
+        "geleden before the time": 0,
+        "no inversion after the time": null
+      }
+    },
+    "al-nog-pas": {
+      "source": "9cd5c9154a3173ca",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "nog-niet-negative-of-al",
+          "item": 3,
+          "cloze": "_nog niet_: not yet, the negative of _{{c1::al}}_."
+        },
+        {
+          "key": "niet-meer-negative-of-nog",
+          "item": 4,
+          "cloze": "_niet meer_: no longer, not anymore, the negative of _{{c1::nog}}_."
+        },
+        {
+          "key": "pas-not-until-only",
+          "item": 5,
+          "cloze": "{{c1::_pas_:}} not until with a time (_pas om tien uur_), only with an amount (_Joris is pas drie_), and only just or recently with the perfect tense (_pas verhuisd_)."
+        },
+        {
+          "key": "nog-geen-geen-meer",
+          "item": 6,
+          "cloze": "Where Dutch needs _geen_ instead of _niet_, you get _{{c1::nog geen}}_ and _{{c1::geen ... meer}}_: _Ik heb nog geen fiets. Er is geen melk meer._"
+        },
+        {
+          "key": "position-before-participle",
+          "item": 7,
+          "cloze": "These words usually sit in the middle of the sentence, {{c1::before a participle}} or words like _klaar_ and _thuis_: _Ik heb al gegeten._"
+        }
+      ],
+      "patterns": {
+        "al": 1,
+        "al after the participle": 7,
+        "alleen for pas": 5,
+        "nog": 2,
+        "nog after niet": 3,
+        "nog niet for nog geen": 6,
+        "pas": 5
+      }
+    },
+    "alphabet": {
+      "source": "a7520050761da021",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "vowel-names-long-sound",
+          "item": 0,
+          "cloze": "Dutch vowel letters are named after their {{c1::long sound}} (_aa_, _ee_, _ie_, _oo_, _uu_). Most consonant names combine the consonant sound with a vowel: _bee_, _dee_, _ef_, _em_."
+        },
+        {
+          "key": "letter-h-name",
+          "item": 2,
+          "cloze": "With _aa_: {{c1::_haa_}} (h) and _kaa_ (k)."
+        },
+        {
+          "key": "letter-k-name",
+          "item": 2,
+          "cloze": "With _aa_: _haa_ (h) and {{c1::_kaa_}} (k)."
+        },
+        {
+          "key": "letter-g-name",
+          "item": 3,
+          "cloze": "The surprises: {{c1::_gee_}} (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), _kuu_ (q), _vee_ (v), _wee_ (w), _iks_ (x) and _zet_ (z)."
+        },
+        {
+          "key": "letter-j-name",
+          "item": 3,
+          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), {{c1::_jee_}} (j, sounds like \"yay\"), _kuu_ (q), _vee_ (v), _wee_ (w), _iks_ (x) and _zet_ (z)."
+        },
+        {
+          "key": "letter-q-name",
+          "item": 3,
+          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), {{c1::_kuu_}} (q), _vee_ (v), _wee_ (w), _iks_ (x) and _zet_ (z)."
+        },
+        {
+          "key": "letter-v-name",
+          "item": 3,
+          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), _kuu_ (q), {{c1::_vee_}} (v), _wee_ (w), _iks_ (x) and _zet_ (z)."
+        },
+        {
+          "key": "letter-w-name",
+          "item": 3,
+          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), _kuu_ (q), _vee_ (v), {{c1::_wee_}} (w), _iks_ (x) and _zet_ (z)."
+        },
+        {
+          "key": "letter-x-name",
+          "item": 3,
+          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), _kuu_ (q), _vee_ (v), _wee_ (w), {{c1::_iks_}} (x) and _zet_ (z)."
+        },
+        {
+          "key": "letter-z-name",
+          "item": 3,
+          "cloze": "The surprises: _gee_ (g, with the rough Dutch g from the back of the throat), _jee_ (j, sounds like \"yay\"), _kuu_ (q), _vee_ (v), _wee_ (w), _iks_ (x) and {{c1::_zet_}} (z)."
+        },
+        {
+          "key": "letter-y-name",
+          "item": 4,
+          "cloze": "The y is called {{c1::_ij_}} in the alphabet. When spelling, people usually say _Griekse ij_ (\"Greek ij\") to avoid confusion. You may also hear _ypsilon_."
+        },
+        {
+          "key": "ij-capital-both-letters",
+          "item": 5,
+          "cloze": "_ij_ is officially two letters, but it often acts as one. When a word starting with _ij_ needs a capital, {{c1::both letters}} get one: _het IJsselmeer_, _IJsland_. Otherwise you write lowercase _ij_, as in _het ijs_ (ice)."
+        },
+        {
+          "key": "lange-ij",
+          "item": 6,
+          "cloze": "On the phone, {{c1::_lange ij_}} means i plus j and _korte ei_ means e plus i, because the two sound the same. For extra clarity, add a name: _p van Pieter_."
+        },
+        {
+          "key": "korte-ei",
+          "item": 6,
+          "cloze": "On the phone, _lange ij_ means i plus j and {{c1::_korte ei_}} means e plus i, because the two sound the same. For extra clarity, add a name: _p van Pieter_."
+        }
+      ],
+      "patterns": {}
+    },
+    "apostrophe": {
+      "source": "4131c55ffa5d78d7",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "apostrophe-single-vowel",
+          "item": 0,
+          "cloze": "Use an apostrophe before _-s_ when a word or name ends in {{c1::one vowel letter}} (_a_, _i_, _o_, _u_, or _y_ after a consonant), and before the plural ending of abbreviations you say letter by letter. After vowel combinations and after _é_, add a plain _-s_: _cadeaus_, _cafés_."
+        },
+        {
+          "key": "apostrophe-abbreviations",
+          "item": 0,
+          "cloze": "Use an apostrophe before _-s_ when a word or name ends in one vowel letter (_a_, _i_, _o_, _u_, or _y_ after a consonant), and before the plural ending of abbreviations you say {{c1::letter by letter}}. After vowel combinations and after _é_, add a plain _-s_: _cadeaus_, _cafés_."
+        },
+        {
+          "key": "no-apostrophe-vowel-combination",
+          "item": 0,
+          "cloze": "Use an apostrophe before _-s_ when a word or name ends in one vowel letter (_a_, _i_, _o_, _u_, or _y_ after a consonant), and before the plural ending of abbreviations you say letter by letter. After {{c1::vowel combinations}} and after _é_, add a plain _-s_: _cadeaus_, _cafés_."
+        },
+        {
+          "key": "no-apostrophe-after-e-acute",
+          "item": 0,
+          "cloze": "Use an apostrophe before _-s_ when a word or name ends in one vowel letter (_a_, _i_, _o_, _u_, or _y_ after a consonant), and before the plural ending of abbreviations you say letter by letter. After vowel combinations and after {{c1::_é_}}, add a plain _-s_: _cadeaus_, _cafés_."
+        },
+        {
+          "key": "names-plain-s",
+          "item": 5,
+          "cloze": "Most other names get only {{c1::_-s_}}: _Peters fiets_, _Daans jas_, _Sannes tas_"
+        },
+        {
+          "key": "names-s-sound-apostrophe-only",
+          "item": 6,
+          "cloze": "Names ending in {{c1::an s sound}} get only an apostrophe: _Joris' fiets_"
+        },
+        {
+          "key": "time-words-apostrophe-s",
+          "item": 7,
+          "cloze": "Fixed time words: _{{c1::'s}} morgens_, _'s middags_, _'s avonds_, _'s nachts_"
+        }
+      ],
+      "patterns": {
+        "'s with a time word": 7,
+        "apostrophe added": 2,
+        "apostrophe dropped": 0,
+        "name with -s": 0
+      }
+    },
+    "capital-letters": {
+      "source": "66e2cad36d888a83",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "days-months-small",
+          "item": 1,
+          "cloze": "{{c1::Small}}: days and months, such as _dinsdag_, _zaterdag_, _maart_, _oktober_."
+        },
+        {
+          "key": "languages-nationalities-capital",
+          "item": 2,
+          "cloze": "{{c1::Capital}}: languages, nationalities and adjectives made from countries and places: _Engels_, _Arabisch_, _een Nederlander_, _Spaanse wijn_."
+        },
+        {
+          "key": "ordinary-nouns-small",
+          "item": 4,
+          "cloze": "{{c1::Small}}: ordinary nouns, even important ones: _de gemeente_, _de huisarts_."
+        },
+        {
+          "key": "ij-both-letters-up",
+          "item": 5,
+          "cloze": "_IJ_: when _ij_ starts a name or a sentence, {{c1::both letters go up}}: _IJmuiden_."
+        },
+        {
+          "key": "polite-u-small",
+          "item": 6,
+          "cloze": "{{c1::Small}}: the polite _u_ (formal \"you\"), and _ik_ (I) inside a sentence."
+        }
+      ],
+      "patterns": {
+        "IJ as a pair": 5,
+        "name or language": 2,
+        "ordinary noun": 4
+      }
+    },
+    "comparatives": {
+      "source": "f0bfd27fd109b594",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "difference-takes-dan",
+          "item": 0,
+          "cloze": "The comparative (the form you use to compare) is the adjective plus _-er_, or plus _-der_ when the adjective ends in r. A difference takes _{{c1::dan}}_; sameness takes _net zo ... als_ or _even ... als_."
+        },
+        {
+          "key": "sameness-takes-als",
+          "item": 0,
+          "cloze": "The comparative (the form you use to compare) is the adjective plus _-er_, or plus _-der_ when the adjective ends in r. A difference takes _dan_; sameness takes _{{c1::net zo ... als}}_ or _even ... als_."
+        },
+        {
+          "key": "der-after-r",
+          "item": 2,
+          "cloze": "Adjectives ending in r add _{{c1::-der}}_: _duur, duurder_; _zwaar, zwaarder_; _ver, verder_; _lekker, lekkerder_."
+        },
+        {
+          "key": "unstressed-no-doubling",
+          "item": 3,
+          "cloze": "The usual spelling changes apply. A double aa, ee, oo or uu becomes single when it ends a syllable: _groot, groter_ (_gro-ter_). A single consonant after a short stressed vowel doubles: _dik, dikker_; _snel, sneller_. After an unstressed last syllable {{c1::it does not}}: _makkelijk, makkelijker_. And f and s often become v and z: _lief, liever_; _vies, viezer_."
+        },
+        {
+          "key": "plain-after-net-zo",
+          "item": 4,
+          "cloze": "After _net zo_ or _even_ the adjective {{c1::stays plain}}. For a negative, use _niet zo ... als_."
+        }
+      ],
+      "patterns": {
+        "-der after r": 2,
+        "-er": 1,
+        "meer instead of -er": 0,
+        "spelling change": 3
+      }
+    },
+    "comparing-dan-als": {
+      "source": "bf113c8fa827bfc9",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "dan-after-comparative",
+          "item": 0,
+          "cloze": "Use {{c1::_dan_}} for \"than\" after a comparative (the _-er_ form, like _groter_, bigger) and in _anders dan_ (different from). For \"as ... as\", use _zo ... als_ or _even ... als_."
+        },
+        {
+          "key": "as-as-zo-even-als",
+          "item": 0,
+          "cloze": "Use _dan_ for \"than\" after a comparative (the _-er_ form, like _groter_, bigger) and in _anders dan_ (different from). For \"as ... as\", use {{c1::_zo ... als_ or _even ... als_}}."
+        }
+      ],
+      "patterns": {
+        "anders dan": 0,
+        "dan after a comparative": 0,
+        "zo or even ... als": 0
+      }
+    },
+    "compound-gender": {
+      "source": "adf659e99c397598",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "article-from-last-part",
+          "item": 0,
+          "cloze": "In a compound noun (one noun made of two or more words glued together), the article almost always comes from the {{c1::last part}}. Check the head word, not the first word."
+        },
+        {
+          "key": "linking-s-changes-nothing",
+          "item": 5,
+          "cloze": "An extra _s_ in the middle (_het verjaardagsfeest_) {{c1::changes nothing}}. See Writing compound words."
+        }
+      ],
+      "patterns": {
+        "exception": null,
+        "the last part decides": 0
+      }
+    },
+    "coordinating-conjunctions": {
+      "source": "f4ba2c7b0cfd4463",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "dus-verb-forward",
+          "item": 0,
+          "cloze": "_En_, _maar_, _of_ and _want_ connect two main clauses (sentences that could stand on their own) without changing the word order of either one. _Dus_ can do the same, or it can {{c1::pull the verb forward}}."
+        },
+        {
+          "key": "verb-second-after-conjunction",
+          "item": 2,
+          "cloze": "The linking word does not take a position. What follows is a normal sentence with the verb in {{c1::second place}}: _maar ik heb_, _want het regent_."
+        },
+        {
+          "key": "other-first-verb-follows",
+          "item": 3,
+          "cloze": "If something other than the subject comes next, such as _dan_ or _morgen_, it takes first place and {{c1::the verb follows it}}: _en dan ga ik_."
+        },
+        {
+          "key": "drop-subject-en-maar-of",
+          "item": 4,
+          "cloze": "After {{c1::_en_, _maar_ and _of_}} you can drop a repeated subject (the person doing the action) when the second sentence would start with it: _Ik sta op en ga naar mijn werk._"
+        },
+        {
+          "key": "want-keeps-subject",
+          "item": 5,
+          "cloze": "After {{c1::_want_}} you cannot drop just the repeated subject, and in sentences like the ones in this lesson you keep it after _dus_ too: _want ik ben moe_, _dus ik ga naar huis_."
+        }
+      ],
+      "patterns": {
+        "inversion after want": 0,
+        "no inversion after en dan": 3,
+        "verb at the end after want": 0
+      }
+    },
+    "d-t-or-dt": {
+      "source": "910395ab6dc7f4fa",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "ik-no-ending",
+          "item": 0,
+          "cloze": "Take the stem and add the usual ending: {{c1::nothing}} for _ik_, a t for _jij_, _u_, _hij_, _zij_ (she) and _het_. A d at the end of the stem stays, so you write dt."
+        },
+        {
+          "key": "d-stays-write-dt",
+          "item": 0,
+          "cloze": "Take the stem and add the usual ending: nothing for _ik_, a t for _jij_, _u_, _hij_, _zij_ (she) and _het_. A d at the end of the stem stays, so you write {{c1::dt}}."
+        },
+        {
+          "key": "verb-before-jij-no-t",
+          "item": 3,
+          "cloze": "Verb before the subject _jij_ or _je_: {{c1::no t}}, as in _word jij?_ and _vind je het leuk?_ It is the same rule as _werk jij?_ (where the t disappears)."
+        },
+        {
+          "key": "verb-before-u-hij-keeps-t",
+          "item": 4,
+          "cloze": "Verb before _u_, _hij_ or _zij_: {{c1::the t stays}}, as in _wordt u?_ and _vindt hij?_"
+        },
+        {
+          "key": "stem-ends-in-t-no-second",
+          "item": 5,
+          "cloze": "Stem already ends in t: {{c1::no second t}}, as in _hij zit_ and _jij wacht_."
+        }
+      ],
+      "patterns": {
+        "ik": 0,
+        "jij after the verb": 3,
+        "participle with t": null,
+        "stem plus t": 0,
+        "u keeps the t": 4
+      }
+    },
+    "dat-clauses": {
+      "source": "b7f15034ae87caf3",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "verbs-to-end",
+          "item": 0,
+          "cloze": "Put _dat_ between the two parts when you report a thought, a message or a fact. In the part after _dat_, the verbs move to the {{c1::end}}, after the subject, the objects and the time words."
+        },
+        {
+          "key": "perfect-both-orders",
+          "item": 3,
+          "cloze": "Two verbs both go to the end: _dat ik morgen moet werken_. In the perfect tense, {{c1::both orders are correct}}: _dat ze heeft gebeld_ and _dat ze gebeld heeft_."
+        },
+        {
+          "key": "separable-one-word",
+          "item": 4,
+          "cloze": "A separable verb (a verb like _opbellen_ that splits in a normal sentence) becomes {{c1::one word}} again: _dat hij me opbelt_."
+        },
+        {
+          "key": "dat-before-de-word",
+          "item": 5,
+          "cloze": "_Dat_ stays _dat_, also before a {{c1::de-word}}: _Ik denk dat de trein vol is._"
+        },
+        {
+          "key": "preposition-phrase-either-side",
+          "item": 6,
+          "cloze": "A phrase with a preposition (a word like _met_ or _op_) may come {{c1::before or after}} the verb: _dat Mei blij met haar baan is_ and _dat Mei blij is met haar baan_ are both fine. More in What can come after the final verbs."
+        }
+      ],
+      "patterns": {
+        "dat dropped": 0,
+        "separable verb left split": 4,
+        "verb not at the end": 2
+      }
+    },
+    "days-months-dates": {
+      "source": "8d08f53134f159e9",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "days-months-lowercase",
+          "item": 0,
+          "cloze": "Inside a sentence, days and months are {{c1::lowercase}}. Use _op_ before a day or a date: _op vrijdag_, _op 3 april_."
+        },
+        {
+          "key": "op-day-date",
+          "item": 0,
+          "cloze": "Inside a sentence, days and months are lowercase. Use {{c1::_op_}} before a day or a date: _op vrijdag_, _op 3 april_."
+        },
+        {
+          "key": "in-month-year",
+          "item": 3,
+          "cloze": "A month or a year on its own takes {{c1::_in_}}: _in mei_, _in 2025_. More in Om, op, in: talking about time."
+        },
+        {
+          "key": "drop-op-coming-day",
+          "item": 4,
+          "cloze": "For the coming day, people often drop {{c1::_op_}}: _Ik bel je dinsdag._"
+        },
+        {
+          "key": "date-number-month",
+          "item": 5,
+          "cloze": "A date is {{c1::number plus month}}: _3 april_, said _drie april_. Formal speech sometimes uses an ordinal (a number that shows order, like third): _de derde april_."
+        }
+      ],
+      "patterns": {
+        "date": 0,
+        "day": 0,
+        "month": 0
+      }
+    },
+    "de-or-het": {
+      "source": "2a1f30458cc97f4a",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "plural-always-de",
+          "item": 0,
+          "cloze": "A singular noun (just one) takes _de_ or _het_, and you learn which one together with the noun. A plural noun always takes {{c1::_de_}}."
+        },
+        {
+          "key": "de-common-gender",
+          "item": 1,
+          "cloze": "_de_ is for {{c1::common-gender}} nouns (once masculine or feminine), the big group: _de man_, _de vrouw_, _de trein_, _de fiets_."
+        },
+        {
+          "key": "het-neuter",
+          "item": 2,
+          "cloze": "_het_ is for {{c1::neuter}} nouns (neither masculine nor feminine), a smaller group: _het huis_, _het boek_, _het water_, _het station_."
+        },
+        {
+          "key": "diminutive-het",
+          "item": 4,
+          "cloze": "Every singular diminutive (a \"small\" form of a noun, ending in _-je_) takes {{c1::_het_}}: _het meisje_, _het kopje_. In the plural they take _de_, like every plural: _de meisjes_, _de kopjes_."
+        }
+      ],
+      "patterns": {}
+    },
+    "de-word-patterns": {
+      "source": "28e7ec147a48382c",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "de-people",
+          "item": 0,
+          "cloze": "Most words for {{c1::people}}, all plurals and nouns built with _-ing_, _-heid_, _-teit_ or _-tie_ take _de_. If no clue helps, guess _de_."
+        },
+        {
+          "key": "de-plurals",
+          "item": 0,
+          "cloze": "Most words for people, {{c1::all plurals}} and nouns built with _-ing_, _-heid_, _-teit_ or _-tie_ take _de_. If no clue helps, guess _de_."
+        },
+        {
+          "key": "de-ending-ing",
+          "item": 0,
+          "cloze": "Most words for people, all plurals and nouns built with {{c1::_-ing_}}, _-heid_, _-teit_ or _-tie_ take _de_. If no clue helps, guess _de_."
+        },
+        {
+          "key": "de-ending-heid",
+          "item": 0,
+          "cloze": "Most words for people, all plurals and nouns built with _-ing_, {{c1::_-heid_}}, _-teit_ or _-tie_ take _de_. If no clue helps, guess _de_."
+        },
+        {
+          "key": "de-ending-teit",
+          "item": 0,
+          "cloze": "Most words for people, all plurals and nouns built with _-ing_, _-heid_, {{c1::_-teit_}} or _-tie_ take _de_. If no clue helps, guess _de_."
+        },
+        {
+          "key": "de-ending-tie",
+          "item": 0,
+          "cloze": "Most words for people, all plurals and nouns built with _-ing_, _-heid_, _-teit_ or {{c1::_-tie_}} take _de_. If no clue helps, guess _de_."
+        },
+        {
+          "key": "de-default-guess",
+          "item": 0,
+          "cloze": "Most words for people, all plurals and nouns built with _-ing_, _-heid_, _-teit_ or _-tie_ take _de_. If no clue helps, guess {{c1::_de_}}."
+        },
+        {
+          "key": "het-kind-exception",
+          "item": 1,
+          "cloze": "People, usually: _de man_, _de leraar_ (the teacher). Two everyday exceptions: {{c1::_het kind_}} (the child) and _het meisje_ (the girl)."
+        },
+        {
+          "key": "het-meisje-exception",
+          "item": 1,
+          "cloze": "People, usually: _de man_, _de leraar_ (the teacher). Two everyday exceptions: _het kind_ (the child) and {{c1::_het meisje_}} (the girl)."
+        },
+        {
+          "key": "real-suffix-only",
+          "item": 2,
+          "cloze": "The four endings: _de woning_ (the home), _de vrijheid_ (freedom), _de universiteit_, _de informatie_. The ending must be {{c1::a real suffix}} (a word-building ending): _het ding_ (the thing) only looks like one."
+        },
+        {
+          "key": "de-ending-ij",
+          "item": 3,
+          "cloze": "Usually _de_: nouns ending in {{c1::_-ij_}} (_de bakkerij_, the bakery, but _het schilderij_, the painting) or _-nis_ (_de kennis_, knowledge, but _het vonnis_, the verdict)."
+        },
+        {
+          "key": "de-ending-nis",
+          "item": 3,
+          "cloze": "Usually _de_: nouns ending in _-ij_ (_de bakkerij_, the bakery, but _het schilderij_, the painting) or {{c1::_-nis_}} (_de kennis_, knowledge, but _het vonnis_, the verdict)."
+        },
+        {
+          "key": "het-schilderij-exception",
+          "item": 3,
+          "cloze": "Usually _de_: nouns ending in _-ij_ (_de bakkerij_, the bakery, but {{c1::_het schilderij_}}, the painting) or _-nis_ (_de kennis_, knowledge, but _het vonnis_, the verdict)."
+        },
+        {
+          "key": "het-vonnis-exception",
+          "item": 3,
+          "cloze": "Usually _de_: nouns ending in _-ij_ (_de bakkerij_, the bakery, but _het schilderij_, the painting) or _-nis_ (_de kennis_, knowledge, but {{c1::_het vonnis_}}, the verdict)."
+        },
+        {
+          "key": "de-trees",
+          "item": 4,
+          "cloze": "Mostly _de_: {{c1::trees}}, fruits and rivers, such as _de eik_ (the oak), _de appel_, _de Rijn_."
+        },
+        {
+          "key": "de-fruits",
+          "item": 4,
+          "cloze": "Mostly _de_: trees, {{c1::fruits}} and rivers, such as _de eik_ (the oak), _de appel_, _de Rijn_."
+        },
+        {
+          "key": "de-rivers",
+          "item": 4,
+          "cloze": "Mostly _de_: trees, fruits and {{c1::rivers}}, such as _de eik_ (the oak), _de appel_, _de Rijn_."
+        }
+      ],
+      "patterns": {
+        "-ij or -nis": 3,
+        "-ing, -heid, -teit, -tie": 0,
+        "plural": 5
+      }
+    },
+    "demonstratives": {
+      "source": "fd92031f18276216",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "close-far",
+          "item": 0,
+          "cloze": "_Deze_ and _dit_ point to something {{c1::close}}, _die_ and _dat_ to something {{c1::further away}}. Choose the pair that matches the noun: _deze_ and _die_ for de-words and plurals, _dit_ and _dat_ for het-words."
+        },
+        {
+          "key": "deze-die-de-words-plurals",
+          "item": 0,
+          "cloze": "_Deze_ and _dit_ point to something close, _die_ and _dat_ to something further away. Choose the pair that matches the noun: {{c1::_deze_ and _die_}} for de-words and plurals, _dit_ and _dat_ for het-words."
+        },
+        {
+          "key": "dit-dat-het-words",
+          "item": 0,
+          "cloze": "_Deze_ and _dit_ point to something close, _die_ and _dat_ to something further away. Choose the pair that matches the noun: _deze_ and _die_ for de-words and plurals, {{c1::_dit_ and _dat_}} for het-words."
+        }
+      ],
+      "patterns": {
+        "de-word": 0,
+        "het-word": 0,
+        "plural": 0
+      }
+    },
+    "diminutives": {
+      "source": "a5913ed57c2e26a7",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "diminutive-het",
+          "item": 0,
+          "cloze": "Add _-je_ to most nouns, unless the last sound asks for _-tje_, _-pje_, _-etje_ or _-kje_. In the singular, the result always takes {{c1::_het_}}."
+        },
+        {
+          "key": "je-after-consonants",
+          "item": 1,
+          "cloze": "{{c1::_-je_}} after most consonants, such as k, s or t: _boek_, _boekje_; _huis_, _huisje_; _kat_, _katje_."
+        },
+        {
+          "key": "tje-after-vowel",
+          "item": 2,
+          "cloze": "{{c1::_-tje_}} after a vowel. A single final a, o or u is written double: _oma_, _omaatje_; _auto_, _autootje_; _paraplu_, _parapluutje_. A final i usually becomes _ie_ (_taxi_, _taxietje_). A final y after a consonant gets an apostrophe (_baby_, _baby'tje_), while after a vowel it simply takes _-tje_ (_spray_, _spraytje_). Two vowels stay as they are (_thee_, _theetje_)."
+        },
+        {
+          "key": "single-vowel-doubled",
+          "item": 2,
+          "cloze": "_-tje_ after a vowel. A single final a, o or u is written {{c1::double}}: _oma_, _omaatje_; _auto_, _autootje_; _paraplu_, _parapluutje_. A final i usually becomes _ie_ (_taxi_, _taxietje_). A final y after a consonant gets an apostrophe (_baby_, _baby'tje_), while after a vowel it simply takes _-tje_ (_spray_, _spraytje_). Two vowels stay as they are (_thee_, _theetje_)."
+        },
+        {
+          "key": "tje-after-l-n-r-w",
+          "item": 3,
+          "cloze": "{{c1::_-tje_}} after l, n, r or w when the vowel before is long, a diphthong (two vowels in one sound, like _ui_ or _ou_), or in an unstressed syllable (one said without extra force, like the _-el_ in _tafel_): _stoeltje_, _deurtje_, _vrouwtje_, _tafeltje_."
+        },
+        {
+          "key": "pje-after-m",
+          "item": 4,
+          "cloze": "{{c1::_-pje_}} after m in the same situations: _boompje_, _bezempje_."
+        },
+        {
+          "key": "etje-after-short-vowel",
+          "item": 5,
+          "cloze": "{{c1::_-etje_}} after a short stressed vowel plus l, m, n, ng or r. Double the l, m, n or r, but leave ng as it is: _balletje_, _kammetje_, _mannetje_, _ringetje_."
+        },
+        {
+          "key": "ng-not-doubled",
+          "item": 5,
+          "cloze": "_-etje_ after a short stressed vowel plus l, m, n, ng or r. Double the l, m, n or r, but leave {{c1::ng}} as it is: _balletje_, _kammetje_, _mannetje_, _ringetje_."
+        },
+        {
+          "key": "kje-after-ing",
+          "item": 6,
+          "cloze": "{{c1::_-kje_}} after unstressed _-ing_ when the syllable just before it is stressed: _koninkje_, _kettinkje_. Otherwise _-ing_ usually takes _-etje_: _wandeling_, _wandelingetje_."
+        },
+        {
+          "key": "diminutive-plural-s",
+          "item": 7,
+          "cloze": "The plural adds {{c1::_-s_}} and, like every plural, takes _de_: _de stoeltjes_, _de balletjes_."
+        }
+      ],
+      "patterns": {
+        "-etje": 5,
+        "-je": 1,
+        "-kje": 1,
+        "-pje": 4,
+        "-tje": 3
+      }
+    },
+    "dit-is-dat-is": {
+      "source": "33f8f046efe49bfa",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "dit-dat-is-any-gender",
+          "item": 0,
+          "cloze": "To introduce or identify someone or something, use _dit is_ or _dat is_, for {{c1::de-words and het-words alike}}. To describe the situation itself, use _het is_."
+        },
+        {
+          "key": "het-is-situation",
+          "item": 0,
+          "cloze": "To introduce or identify someone or something, use _dit is_ or _dat is_, for de-words and het-words alike. To describe the situation itself, use {{c1::_het is_}}."
+        },
+        {
+          "key": "dit-zijn-plural",
+          "item": 2,
+          "cloze": "{{c1::_dit zijn_ or _dat zijn_}} + more than one: _Dit zijn mijn kinderen._"
+        }
+      ],
+      "patterns": {
+        "deze for dit": 0,
+        "die for dat": 0,
+        "is for zijn": 2
+      }
+    },
+    "double-consonants": {
+      "source": "362f7238b11a6909",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "double-before-vowel-ending",
+          "item": 0,
+          "cloze": "When a stressed short vowel stays short, {{c1::double}} the single consonant after it before an ending that {{c1::starts with a vowel}}. Otherwise, write one."
+        },
+        {
+          "key": "single-before-t",
+          "item": 4,
+          "cloze": "Before _-t_ it {{c1::stays single}}: _hij stopt_"
+        },
+        {
+          "key": "two-consonants-no-change",
+          "item": 5,
+          "cloze": "Two different consonants already: {{c1::no change}}, _de hond, de honden_"
+        },
+        {
+          "key": "ch-ng-x-never-double",
+          "item": 6,
+          "cloze": "_ch_, _ng_ and _x_ {{c1::never double}}: _lachen_, _zingen_, _boxen_"
+        },
+        {
+          "key": "some-words-long-vowel",
+          "item": 7,
+          "cloze": "A few words get a {{c1::long vowel}} instead and keep one consonant: _de dag, de dagen_, _de weg, de wegen_"
+        }
+      ],
+      "patterns": {
+        "consonant doubled at the end": 0,
+        "consonant doubled before -t": 4,
+        "consonant not doubled": 0
+      }
+    },
+    "dummy-het": {
+      "source": "815f4e70251658a0",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "het-weather-and-time",
+          "item": 0,
+          "cloze": "Dutch uses _het_ as an empty subject for {{c1::weather and time}}, in some fixed phrases, and in statements like _het is belangrijk dat..._ The verb takes the same form as with _hij_."
+        },
+        {
+          "key": "verb-form-like-hij",
+          "item": 0,
+          "cloze": "Dutch uses _het_ as an empty subject for weather and time, in some fixed phrases, and in statements like _het is belangrijk dat..._ The verb takes the same form as with {{c1::_hij_}}."
+        },
+        {
+          "key": "het-moves-behind-verb",
+          "item": 5,
+          "cloze": "If the sentence starts with another word, _het_ {{c1::moves behind the verb}}: _Vandaag regent het._"
+        }
+      ],
+      "patterns": {
+        "fixed phrase": 0,
+        "het geeft for er is": null,
+        "weather": 0
+      }
+    },
+    "een": {
+      "source": "56d4e38961a14054",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "een-same-de-and-het",
+          "item": 0,
+          "cloze": "Use _een_ for \"a\" or \"an\" before any singular countable noun. It {{c1::stays the same}} for nouns with _de_ and nouns with _het_."
+        },
+        {
+          "key": "een-accents-for-number",
+          "item": 4,
+          "cloze": "The number one has a long vowel, like \"ane\" in \"lane\". It is often spelled _een_ too, but you write {{c1::_één_}}, with accents, when a reader might otherwise read \"a\"."
+        },
+        {
+          "key": "no-een-in-plural",
+          "item": 5,
+          "cloze": "More than one? {{c1::Drop _een_}}: _een boek_ (a book), _boeken_ (books). See Plurals with -en."
+        }
+      ],
+      "patterns": {}
+    },
+    "er-is-er-zijn": {
+      "source": "25b533efb677ef1b",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "er-is-one-or-uncountable",
+          "item": 0,
+          "cloze": "_Er_ plus a verb introduces something new: _er is_ for {{c1::one thing or an uncountable amount}}, _er zijn_ for more. The verb agrees with the thing named after it, not with _er_."
+        },
+        {
+          "key": "er-zijn-more",
+          "item": 0,
+          "cloze": "_Er_ plus a verb introduces something new: _er is_ for one thing or an uncountable amount, _er zijn_ for {{c1::more}}. The verb agrees with the thing named after it, not with _er_."
+        },
+        {
+          "key": "verb-agrees-with-thing",
+          "item": 0,
+          "cloze": "_Er_ plus a verb introduces something new: _er is_ for one thing or an uncountable amount, _er zijn_ for more. The verb agrees with {{c1::the thing named after it}}, not with _er_."
+        },
+        {
+          "key": "known-thing-starts-sentence",
+          "item": 4,
+          "cloze": "If the listener already knows the thing (_de_, _het_, _mijn_, a name), you normally {{c1::start with it instead}}: _De melk staat in de koelkast._"
+        },
+        {
+          "key": "staan-standing-upright",
+          "item": 6,
+          "cloze": "{{c1::_staan_}}: standing upright, like a bottle, a bike or a plant"
+        },
+        {
+          "key": "liggen-lying-flat",
+          "item": 7,
+          "cloze": "{{c1::_liggen_}}: lying flat, like a letter, keys or a phone"
+        },
+        {
+          "key": "zitten-inside-something",
+          "item": 8,
+          "cloze": "{{c1::_zitten_}}: inside something, like money in a wallet or apples in a bag"
+        },
+        {
+          "key": "hangen-hanging",
+          "item": 9,
+          "cloze": "{{c1::_hangen_}}: hanging, like a coat, a lamp or a picture"
+        }
+      ],
+      "patterns": {
+        "er before the verb": null,
+        "number": 0,
+        "plural": 0,
+        "singular": 0
+      }
+    },
+    "false-friends": {
+      "source": "aeec8e5644b2d98d",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "slim-english-slank",
+          "item": 1,
+          "cloze": "_slim_ = clever (English slim is {{c1::_slank_}})"
+        },
+        {
+          "key": "eventually-uiteindelijk",
+          "item": 2,
+          "cloze": "_eventueel_ = possibly, if needed (eventually is {{c1::_uiteindelijk_}})"
+        },
+        {
+          "key": "actually-eigenlijk",
+          "item": 3,
+          "cloze": "_actueel_ = current, up to date (actually is usually {{c1::_eigenlijk_}})"
+        },
+        {
+          "key": "brutal-wreed-bruut",
+          "item": 4,
+          "cloze": "_brutaal_ = cheeky, bold in a rude way (brutal is {{c1::_wreed_ or _bruut_}})"
+        },
+        {
+          "key": "kind-aardig",
+          "item": 5,
+          "cloze": "_het kind_ = child (kind is {{c1::_aardig_}})"
+        },
+        {
+          "key": "door-deur",
+          "item": 7,
+          "cloze": "_door_ = through, or by (a door is {{c1::_de deur_}})"
+        },
+        {
+          "key": "call-name-noemen",
+          "item": 8,
+          "cloze": "_bellen_ = to phone, to ring a bell (for call meaning give a name, use {{c1::_noemen_}})"
+        }
+      ],
+      "patterns": {
+        "actueel/eigenlijk": 3,
+        "bellen/noemen": 8,
+        "brutaal/bruut": 4,
+        "brutaal/wreed": 4,
+        "door/deur": 7,
+        "eventueel/uiteindelijk": 2,
+        "kind/aardig": 5,
+        "slim/slank": 1
+      }
+    },
+    "final-devoicing": {
+      "source": "d7d0f88681a14d33",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "d-t-b-p-at-end",
+          "item": 0,
+          "cloze": "At the end of a word, say d as {{c1::t}} and b as {{c1::p}}. The spelling stays the same."
+        },
+        {
+          "key": "spelling-stays-same",
+          "item": 0,
+          "cloze": "At the end of a word, say d as t and b as p. The spelling {{c1::stays the same}}."
+        },
+        {
+          "key": "vowel-ending-brings-back",
+          "item": 2,
+          "cloze": "Add {{c1::_-en_ or _-e_}} and the d or b is heard again: _honden_, _bedden_, _webben_, _rode_ (red)."
+        },
+        {
+          "key": "consonant-ending-no-change",
+          "item": 3,
+          "cloze": "An ending that starts with {{c1::a consonant}} does not bring it back: _hondje_ (little dog) sounds like \"hontje\"."
+        }
+      ],
+      "patterns": {
+        "p for b": 0,
+        "t for d": 0
+      }
+    },
+    "frequency-adverbs": {
+      "source": "7ff6da2c593b04de",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "after-conjugated-verb",
+          "item": 0,
+          "cloze": "In a sentence that starts with the subject, put the frequency word {{c1::after the conjugated verb}} (the verb form that changes with the person, like _fiets_ or _fietst_). A short object pronoun such as _het_, _hem_ or _me_ normally comes between them."
+        },
+        {
+          "key": "short-pronoun-in-between",
+          "item": 0,
+          "cloze": "In a sentence that starts with the subject, put the frequency word after the conjugated verb (the verb form that changes with the person, like _fiets_ or _fietst_). A short object pronoun such as _het_, _hem_ or _me_ normally comes {{c1::between them}}."
+        },
+        {
+          "key": "second-verb-at-end",
+          "item": 4,
+          "cloze": "A second verb usually {{c1::waits at the end}}: _Ik moet vaak wachten._"
+        },
+        {
+          "key": "opener-verb-still-second",
+          "item": 5,
+          "cloze": "A frequency word can also open the sentence. Then {{c1::the verb still comes second}} and the subject follows it: _Soms werk ik thuis._ The same happens after other openers: _Op maandag werk ik altijd thuis._ (See inversion.)"
+        },
+        {
+          "key": "nooit-no-niet",
+          "item": 6,
+          "cloze": "_nooit_ already contains \"not\", so {{c1::you don't add _niet_}}."
+        }
+      ],
+      "patterns": {
+        "with a pronoun": 0,
+        "without a pronoun": 0
+      }
+    },
+    "future-gaan": {
+      "source": "1906b31ddd45ed81",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "gaan-plus-infinitive",
+          "item": 0,
+          "cloze": "For plans and predictions, use a form of {{c1::_gaan_ plus an infinitive at the end}}. When a time word already makes the future clear, the present tense is usually enough."
+        },
+        {
+          "key": "time-word-present-tense",
+          "item": 0,
+          "cloze": "For plans and predictions, use a form of _gaan_ plus an infinitive at the end. When a time word already makes the future clear, {{c1::the present tense}} is usually enough."
+        },
+        {
+          "key": "no-te-after-gaan",
+          "item": 3,
+          "cloze": "There is {{c1::no _te_}} in between: _Het gaat regenen_."
+        },
+        {
+          "key": "ga-je-t-drops",
+          "item": 6,
+          "cloze": "When _jij_ or _je_ comes after _gaan_, {{c1::the t drops}}: _Ga je morgen sporten?_ (why)."
+        }
+      ],
+      "patterns": {}
+    },
+    "g-and-ch": {
+      "source": "9e13a39868c0357b",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "g-ch-one-sound",
+          "item": 0,
+          "cloze": "North of the big rivers, _g_ and _ch_ are {{c1::one sound with two spellings}}: a rasp at the back of your mouth."
+        },
+        {
+          "key": "sch-s-plus-sound",
+          "item": 3,
+          "cloze": "_sch_ is {{c1::s plus that sound}}: _school_, _schoon_, _schrijven_."
+        },
+        {
+          "key": "isch-sounds-like-ies",
+          "item": 4,
+          "cloze": "The ending _-isch_ sounds like {{c1::_ies_}}: _praktisch_, _logisch_. With an extra _e_, it sounds like {{c1::_iese_}}: _praktische_."
+        },
+        {
+          "key": "loanwords-keep-foreign-sound",
+          "item": 6,
+          "cloze": "Some loanwords (words borrowed from other languages) keep their foreign sound: the second _g_ in _garage_ sounds like the s in English pleasure, and the _ch_ in _chef_ and _chocola_ sounds like {{c1::English sh}}."
+        }
+      ],
+      "patterns": {
+        "ch for g": null,
+        "ies for isch": 4,
+        "sk for sch": 3
+      }
+    },
+    "geen-or-niet": {
+      "source": "b594b43d7adae275",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "geen-plural-uncountable",
+          "item": 0,
+          "cloze": "_Geen_ takes the place of _een_, and it also goes before {{c1::plurals and uncountable nouns that have no article}} (no _de_, _het_ or _een_). _Niet_ says \"not\" to everything else."
+        },
+        {
+          "key": "geen-replaces-een",
+          "item": 0,
+          "cloze": "_Geen_ takes the place of {{c1::_een_}}, and it also goes before plurals and uncountable nouns that have no article (no _de_, _het_ or _een_). _Niet_ says \"not\" to everything else."
+        },
+        {
+          "key": "geen-position",
+          "item": 2,
+          "cloze": "_Geen_ stands {{c1::right before the noun}}, or before an adjective plus noun: _geen grote tas_."
+        },
+        {
+          "key": "niet-definite-nouns",
+          "item": 3,
+          "cloze": "_Niet_ goes with verbs (_Ik werk niet_), adjectives (_niet koud_), names (_Ik ken Ahmed niet_), words like _veel_ (_niet veel tijd_), and nouns with {{c1::_de_, _het_, _deze_, _dit_ or a possessive}} (a word that says whose, like _mijn_ or _haar_)."
+        },
+        {
+          "key": "niet-before-preposition-phrase",
+          "item": 4,
+          "cloze": "With a preposition (a small linking word such as _naar_ or _met_), think about what you say \"not\" to. To say \"not\" about the whole phrase, put {{c1::_niet_}} in front of it: _Ik ga vandaag niet naar school_. This is the most common pattern. _Geen_ after a preposition is also correct when you say \"no\" about the noun itself: _Ik praat met geen enkele buurman_ (I don't talk to a single neighbour). For the exact place of _niet_, see Where does niet go?"
+        }
+      ],
+      "patterns": {
+        "geen before a plural or uncountable noun": 0,
+        "geen for een": 0,
+        "niet before de, het or mijn": 3,
+        "niet with a verb": 3,
+        "niet with an adjective": 3
+      }
+    },
+    "graag": {
+      "source": "3681a900fcd64841",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "graag-like-doing",
+          "item": 1,
+          "cloze": "{{c1::_graag_}}: like doing. _liever_: prefer, would rather. _het liefst_: like most of all."
+        },
+        {
+          "key": "liever-prefer",
+          "item": 1,
+          "cloze": "_graag_: like doing. {{c1::_liever_}}: prefer, would rather. _het liefst_: like most of all."
+        },
+        {
+          "key": "het-liefst-like-most",
+          "item": 1,
+          "cloze": "_graag_: like doing. _liever_: prefer, would rather. {{c1::_het liefst_}}: like most of all."
+        },
+        {
+          "key": "graag-after-verb",
+          "item": 2,
+          "cloze": "In a simple sentence, these words usually come {{c1::right after the verb}}: _Ik drink graag koffie._"
+        },
+        {
+          "key": "graag-in-question",
+          "item": 3,
+          "cloze": "In a question, they come {{c1::after the subject}} (the person doing it): _Fiets je graag?_ More in where adverbs go."
+        },
+        {
+          "key": "niet-graag",
+          "item": 4,
+          "cloze": "For don't like, put {{c1::_niet_}} before _graag_: _Ik kook niet graag._"
+        }
+      ],
+      "patterns": {
+        "graag": 2,
+        "liever": 2,
+        "question": 3
+      }
+    },
+    "hebben-or-zijn": {
+      "source": "fac0f7f6cb3edb36",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "most-verbs-hebben",
+          "item": 0,
+          "cloze": "Most verbs take {{c1::_hebben_}} in the perfect tense. Use _zijn_ for verbs that describe a change of place or state, and for _zijn_ and _blijven_."
+        },
+        {
+          "key": "zijn-change-place-state",
+          "item": 0,
+          "cloze": "Most verbs take _hebben_ in the perfect tense. Use _zijn_ for verbs that describe {{c1::a change of place or state}}, and for _zijn_ and _blijven_."
+        },
+        {
+          "key": "zijn-blijven-take-zijn",
+          "item": 4,
+          "cloze": "{{c1::_zijn_}} for the verbs _zijn_ and _blijven_: _ik ben ziek geweest_, _ik ben gebleven_"
+        },
+        {
+          "key": "movement-destination-zijn",
+          "item": 5,
+          "cloze": "movement verbs (_fietsen_, _lopen_, _rijden_, _zwemmen_): {{c1::_zijn_}} with a destination, {{c1::_hebben_}} for the activity"
+        }
+      ],
+      "patterns": {
+        "with hebben": 0,
+        "with zijn": 0,
+        "zijn and blijven": 4
+      }
+    },
+    "het-word-patterns": {
+      "source": "4b008cde64fc60aa",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "infinitive-nouns-het",
+          "item": 0,
+          "cloze": "In the singular, diminutives and {{c1::verbs used as nouns}} are always het-words. Some beginnings, endings and word groups make _het_ very likely."
+        },
+        {
+          "key": "diminutives-het",
+          "item": 1,
+          "cloze": "{{c1::Diminutives}}, always in the singular: _het huisje_, _het kopje_, even from a de-word (_de tafel_, _het tafeltje_). In the plural they take _de_, like every plural: _de huisjes_. See how to make them."
+        },
+        {
+          "key": "diminutive-plural-de",
+          "item": 1,
+          "cloze": "Diminutives, always in the singular: _het huisje_, _het kopje_, even from a de-word (_de tafel_, _het tafeltje_). In the plural they take {{c1::_de_}}, like every plural: _de huisjes_. See how to make them."
+        },
+        {
+          "key": "prefixes-ge-be-ver-ont",
+          "item": 3,
+          "cloze": "The prefixes (unstressed word starts) {{c1::_ge-_, _be-_, _ver-_ and _ont-_}}, often, especially in short nouns: _het gesprek_, _het gevoel_, _het begin_, _het verhaal_, _het ontbijt_. Common exceptions: _de gemeente_, _de gedachte_, _de gewoonte_, _de verkoop_."
+        },
+        {
+          "key": "endings-isme-ment",
+          "item": 4,
+          "cloze": "The endings {{c1::_-isme_ and _-ment_}}, nearly always: _het toerisme_, _het moment_, _het appartement_."
+        },
+        {
+          "key": "ending-um",
+          "item": 5,
+          "cloze": "The ending {{c1::_-um_}}, mostly: _het museum_, _het centrum_, _het visum_. The big exception is _de datum_."
+        },
+        {
+          "key": "datum-exception",
+          "item": 5,
+          "cloze": "The ending _-um_, mostly: _het museum_, _het centrum_, _het visum_. The big exception is {{c1::_de datum_}}."
+        },
+        {
+          "key": "languages-metals-het",
+          "item": 6,
+          "cloze": "Names of {{c1::languages and metals}}: _het Nederlands_, _het Engels_, _het goud_, _het ijzer_."
+        }
+      ],
+      "patterns": {
+        "-isme or -ment": 4,
+        "-um": 5,
+        "diminutive": 1,
+        "exception": null,
+        "ge-, be-, ver-, ont-": 3
+      }
+    },
+    "hoeven": {
+      "source": "2790a8383de1cf46",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "hoeven-with-niet",
+          "item": 0,
+          "cloze": "No need? Use _hoeven_ with {{c1::_niet_}} (or another negative word) and put _te_ plus the infinitive at the end: _Ik hoef morgen niet te werken._"
+        },
+        {
+          "key": "hoeven-te-infinitive",
+          "item": 0,
+          "cloze": "No need? Use _hoeven_ with _niet_ (or another negative word) and put {{c1::_te_}} plus the infinitive at the end: _Ik hoef morgen niet te werken._"
+        },
+        {
+          "key": "jij-after-verb-no-t",
+          "item": 1,
+          "cloze": "The forms: _ik hoef_, _jij hoeft_, _hij hoeft_, _wij hoeven_. When _jij_ comes after the verb, the {{c1::_t_}} drops, as with other verbs: _Hoef jij niet te werken?_"
+        },
+        {
+          "key": "moeten-no-te",
+          "item": 3,
+          "cloze": "_Moeten_ is a modal verb (a helper verb) that takes the infinitive {{c1::without _te_}}: _Ik moet werken._"
+        },
+        {
+          "key": "separable-te-between",
+          "item": 4,
+          "cloze": "With separable verbs (verbs that split, like _meenemen_), _te_ goes {{c1::between the two parts}}: _Je hoeft niets mee te nemen._"
+        }
+      ],
+      "patterns": {
+        "moeten with te": 3,
+        "no t before jij": 1,
+        "te inside a separable verb": 4
+      }
+    },
+    "imperative": {
+      "source": "38326a03d758e77b",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "imperative-stem",
+          "item": 0,
+          "cloze": "For _jij_ and _jullie_, put the bare {{c1::verb stem}} first and usually leave out the pronoun: _Kom!_, _Wacht!_, _Luister!_"
+        },
+        {
+          "key": "polite-u-form",
+          "item": 3,
+          "cloze": "Polite: use the {{c1::_u_ form}} of the verb, then _u_: _Komt u binnen._ _Gaat u zitten._ (more in U or jij)"
+        },
+        {
+          "key": "separable-part-end",
+          "item": 5,
+          "cloze": "Separable verbs usually send their small part {{c1::to the end}}: _Kom binnen._ _Doe het raam dicht._"
+        },
+        {
+          "key": "signs-infinitive",
+          "item": 6,
+          "cloze": "Signs and many general instructions use the {{c1::infinitive}}: _Niet roken._ _Duwen._"
+        },
+        {
+          "key": "zijn-wees",
+          "item": 7,
+          "cloze": "_zijn_ is the odd one out: _{{c1::Wees}} stil!_, and politely _Weest u voorzichtig._"
+        }
+      ],
+      "patterns": {
+        "bare stem": 0,
+        "polite": 3,
+        "wees": 7
+      }
+    },
+    "inseparable-verbs": {
+      "source": "01b82d3475f09a89",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "inseparable-prefixes",
+          "item": 0,
+          "cloze": "A verb with the unstressed prefix {{c1::_be-_, _ver-_, _ont-_, _ge-_ or _er-_}} never splits, and its past participle gets no extra _ge-_. Everyday _her-_ verbs such as _herhalen_ and _herkennen_ work the same way."
+        },
+        {
+          "key": "inseparable-never-split",
+          "item": 0,
+          "cloze": "A verb with the unstressed prefix _be-_, _ver-_, _ont-_, _ge-_ or _er-_ {{c1::never splits}}, and its past participle gets no extra _ge-_. Everyday _her-_ verbs such as _herhalen_ and _herkennen_ work the same way."
+        },
+        {
+          "key": "no-ge-participle",
+          "item": 0,
+          "cloze": "A verb with the unstressed prefix _be-_, _ver-_, _ont-_, _ge-_ or _er-_ never splits, and its past participle gets {{c1::no extra _ge-_}}. Everyday _her-_ verbs such as _herhalen_ and _herkennen_ work the same way."
+        },
+        {
+          "key": "stress-verb-part",
+          "item": 2,
+          "cloze": "You stress the {{c1::verb part}}, not the prefix: _ta_ in _betalen_, _tel_ in _vertellen_, _moe_ in _ontmoeten_."
+        },
+        {
+          "key": "irregular-keep-vowel",
+          "item": 3,
+          "cloze": "Make the participle as usual, just without _ge-_: _herhalen_ gives _herhaald_, _ontmoeten_ gives _ontmoet_. Irregular verbs {{c1::keep their vowel change}}: _verkopen_ gives _verkocht_, _begrijpen_ gives _begrepen_."
+        }
+      ],
+      "patterns": {
+        "ge- added": 0,
+        "participle for the present": null,
+        "split like a separable verb": 1
+      }
+    },
+    "intensifiers": {
+      "source": "56cee30f9feb1ccf",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "intensifier-before-adjective",
+          "item": 0,
+          "cloze": "Put _heel_, _erg_, _echt_, _best_, _nogal_ or _vrij_ directly {{c1::before an adjective}} to show how strong it is. In careful writing, they keep this basic form, even before a noun."
+        },
+        {
+          "key": "basic-form-before-noun",
+          "item": 0,
+          "cloze": "Put _heel_, _erg_, _echt_, _best_, _nogal_ or _vrij_ directly before an adjective to show how strong it is. In careful writing, they keep this {{c1::basic form}}, even before a noun."
+        },
+        {
+          "key": "verb-erg-not-heel",
+          "item": 1,
+          "cloze": "_heel_ and _erg_: very. _heel warm_, _erg druk_. With a verb, use {{c1::_erg_}} or _heel erg_: _Ik mis je erg._"
+        }
+      ],
+      "patterns": {
+        "heel for hele": null,
+        "heel with a verb": 1,
+        "veel for erg or heel": 0
+      }
+    },
+    "inversion": {
+      "source": "3962f0bf5d883410",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "verb-second",
+          "item": 0,
+          "cloze": "The verb is the {{c1::second}} part of a Dutch statement. If something other than the subject comes first, the subject goes right after the verb."
+        },
+        {
+          "key": "subject-after-verb",
+          "item": 0,
+          "cloze": "The verb is the second part of a Dutch statement. If something other than the subject comes first, the subject goes {{c1::right after the verb}}."
+        },
+        {
+          "key": "group-first-part",
+          "item": 3,
+          "cloze": "The first part can be a group of words, like _op zaterdag_ or _na het werk_. The verb follows {{c1::the whole group}}."
+        },
+        {
+          "key": "jij-after-verb-no-t",
+          "item": 4,
+          "cloze": "When _jij_ or _je_ follows the verb, the ending {{c1::_-t_}} drops: _Vanavond kook jij._ See Werk jij? Where the t disappears."
+        },
+        {
+          "key": "conjunctions-not-first",
+          "item": 5,
+          "cloze": "{{c1::_En_, _maar_, _want_, _ja_ and _nee_}} do not count as a first part: _Ja, ik kom._"
+        }
+      ],
+      "patterns": {
+        "name": 0,
+        "pronoun": 0
+      }
+    },
+    "irregular-comparison": {
+      "source": "5e395048e670a9c1",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "goed-beter-best",
+          "item": 1,
+          "cloze": "_goed, {{c1::beter, best}}_: good or well, better, best"
+        },
+        {
+          "key": "veel-meer-meest",
+          "item": 2,
+          "cloze": "_veel, {{c1::meer, meest}}_: much or many, more, most"
+        },
+        {
+          "key": "weinig-minder-minst",
+          "item": 3,
+          "cloze": "_weinig, {{c1::minder, minst}}_: little or few, less or fewer, least or fewest"
+        },
+        {
+          "key": "graag-liever-liefst",
+          "item": 4,
+          "cloze": "_graag, {{c1::liever, liefst}}_: like to, prefer to, like most of all"
+        },
+        {
+          "key": "superlative-e-before-noun",
+          "item": 5,
+          "cloze": "Before a noun, the superlative gets {{c1::-e}}, usually with _de_ or _het_: _de beste fiets_, _het meeste werk_, _de minste moeite_. This works as in the lesson on superlatives."
+        },
+        {
+          "key": "het-best-adverb",
+          "item": 6,
+          "cloze": "When you say how someone does something, use {{c1::_het_}}: _Daan kookt het best._ _Het beste_ is also correct here."
+        },
+        {
+          "key": "meer-minder-no-e",
+          "item": 7,
+          "cloze": "When they mean more and less, _meer_ and _minder_ get {{c1::no -e}} before a noun: _meer brood_, _minder mensen_."
+        }
+      ],
+      "patterns": {
+        "-e dropped before the noun": 5,
+        "goed: comparative": 1,
+        "goed: superlative": 1,
+        "graag: comparative": 4,
+        "graag: superlative": 4,
+        "regular -er": 0,
+        "veel: comparative": 2,
+        "weinig: comparative": 3,
+        "weinig: superlative": 3
+      }
+    },
+    "irregular-participles": {
+      "source": "d5e5e8b81bce5d0d",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "participles-mostly-en",
+          "item": 0,
+          "cloze": "Irregular verbs do not follow the recipe _ge-_ + stem (the _ik_ form) + _t_ or _d_. Most of their participles end in {{c1::_-en_}}, a small group ends in _-cht_, and a few are one of a kind."
+        },
+        {
+          "key": "ge-plus-infinitive",
+          "item": 1,
+          "cloze": "Some are simply {{c1::_ge-_ plus the infinitive}} (the dictionary form): _lopen_ → _gelopen_, _komen_ → _gekomen_, _zien_ → _gezien_, _gaan_ → _gegaan_."
+        },
+        {
+          "key": "vowel-change-en",
+          "item": 2,
+          "cloze": "Some {{c1::change the vowel}} and end in _-en_: _schrijven_ → _geschreven_, _drinken_ → _gedronken_, _nemen_ → _genomen_."
+        },
+        {
+          "key": "mixed-verbs-cht",
+          "item": 3,
+          "cloze": "A small group ends in {{c1::_-cht_}}. These are sometimes called mixed verbs, because they combine a change in the stem with a _t_ ending: _brengen_ → _gebracht_, _denken_ → _gedacht_, _kopen_ → _gekocht_, _zoeken_ → _gezocht_."
+        },
+        {
+          "key": "zijn-geweest",
+          "item": 4,
+          "cloze": "Three very common verbs are one of a kind: _zijn_ → {{c1::_geweest_}}, _hebben_ → _gehad_, _doen_ → _gedaan_."
+        },
+        {
+          "key": "hebben-gehad",
+          "item": 4,
+          "cloze": "Three very common verbs are one of a kind: _zijn_ → _geweest_, _hebben_ → {{c1::_gehad_}}, _doen_ → _gedaan_."
+        },
+        {
+          "key": "doen-gedaan",
+          "item": 4,
+          "cloze": "Three very common verbs are one of a kind: _zijn_ → _geweest_, _hebben_ → _gehad_, _doen_ → {{c1::_gedaan_}}."
+        },
+        {
+          "key": "kofschip-regular-only",
+          "item": 5,
+          "cloze": "The _'t kofschip_ rule only works for {{c1::regular verbs}}. It cannot predict any of these forms."
+        }
+      ],
+      "patterns": {
+        "-cht": 3,
+        "-en with a vowel change": 2,
+        "ge- + infinitive": 1,
+        "one of a kind": null
+      }
+    },
+    "irregular-plurals": {
+      "source": "81f1d9ea9f284b43",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "short-vowel-long-e",
+          "item": 1,
+          "cloze": "Vowel change: _stad, steden_ (city); _schip, schepen_ (ship); _lid, leden_ (member). The short a or i becomes {{c1::a long e}}."
+        },
+        {
+          "key": "extra-eren",
+          "item": 2,
+          "cloze": "Extra {{c1::_-eren_}}: _kind, kinderen_ (child); _ei, eieren_ (egg); _lied, liederen_ (song)."
+        },
+        {
+          "key": "koe-koeien",
+          "item": 3,
+          "cloze": "A one-off: _koe, {{c1::koeien}}_ (cow)."
+        },
+        {
+          "key": "heid-heden",
+          "item": 4,
+          "cloze": "Words ending in _-heid_ get {{c1::_-heden_}}: _mogelijkheid, mogelijkheden_ (possibility)."
+        },
+        {
+          "key": "latin-two-plurals",
+          "item": 5,
+          "cloze": "Some Latin loanwords (words borrowed from Latin) have {{c1::two plurals}}: _museum_ gives _musea_ or _museums_, _centrum_ gives _centra_ or _centrums_."
+        },
+        {
+          "key": "plural-article-de",
+          "item": 6,
+          "cloze": "As with every plural, the article is {{c1::_de_}}: _het kind_, _de kinderen_."
+        }
+      ],
+      "patterns": {
+        "-eren": 2,
+        "-heid becomes -heden": 4,
+        "Latin": null,
+        "vowel change": null
+      }
+    },
+    "irregular-present": {
+      "source": "dc4088d581d3726c",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "plural-uses-infinitive",
+          "item": 0,
+          "cloze": "Learn the _ik_ form of each verb by heart: _ga_, _doe_, _sta_, _sla_, _kom_, _wil_, _kan_, _zal_, _mag_. With _wij_, _jullie_ and _zij_ (they), every one of these verbs uses {{c1::the infinitive}}, the dictionary form."
+        },
+        {
+          "key": "write-aa-gaat",
+          "item": 1,
+          "cloze": "_gaan_, _doen_, _staan_, _slaan_: _ik ga_, _jij gaat_, _hij gaat_, _wij gaan_; _ik doe_, _jij doet_, _wij doen_. Add t for _jij_ and _hij_, as in the usual pattern, and write {{c1::_aa_}} in _gaat_, _staat_ and _slaat_."
+        },
+        {
+          "key": "kunnen-ik-kan",
+          "item": 4,
+          "cloze": "_kunnen_: {{c1::_ik kan_}}, _jij kunt_ or _jij kan_, _hij kan_, _wij kunnen_."
+        },
+        {
+          "key": "zullen-ik-zal",
+          "item": 5,
+          "cloze": "_zullen_: {{c1::_ik zal_}}, _jij zult_ or _jij zal_, _hij zal_, _wij zullen_."
+        },
+        {
+          "key": "mogen-no-t",
+          "item": 6,
+          "cloze": "_mogen_: _ik mag_, _jij mag_, _hij mag_, _wij mogen_. {{c1::No t anywhere}}."
+        },
+        {
+          "key": "jij-after-verb-drops-t",
+          "item": 7,
+          "cloze": "Both _jij_ forms are correct. When _jij_ comes after the verb, {{c1::the t drops}} as usual: _Ga jij ook?_ _Wil jij koffie?_"
+        }
+      ],
+      "patterns": {
+        "1sg": 0,
+        "2sg": null,
+        "2sg-inverted": null,
+        "3sg": null,
+        "formal": null,
+        "pl": null
+      }
+    },
+    "jij-inversion": {
+      "source": "912209a6bc853bb0",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "jij-after-verb-drop-t",
+          "item": 0,
+          "cloze": "If _jij_ or _je_ is the subject and {{c1::follows the verb directly}}, drop the _-t_ ending. For most verbs this gives the same form as after _ik_: _ik werk_, so _Werk jij?_"
+        },
+        {
+          "key": "jij-before-verb-t-back",
+          "item": 4,
+          "cloze": "When _jij_ or _je_ comes {{c1::before}} the verb, the _-t_ is back: _Jij werkt morgen._"
+        },
+        {
+          "key": "hij-u-names-keep-t",
+          "item": 5,
+          "cloze": "With _hij_, _zij_ (she), _u_, names and words like _je zus_ (your sister), the _-t_ {{c1::stays}}: _Werkt hij?_ _Werkt u?_ _Werkt Sanne?_"
+        },
+        {
+          "key": "stem-ending-t-stays",
+          "item": 6,
+          "cloze": "If the stem itself ends in t, {{c1::that t stays}}: _eten_, _ik eet_, _Eet jij vis?_"
+        }
+      ],
+      "patterns": {
+        "je meaning your": 5,
+        "jij after the verb": 0,
+        "other subject": 5
+      }
+    },
+    "kunnen-mogen-durven": {
+      "source": "5035588e46b94def",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "kunnen-ability",
+          "item": 0,
+          "cloze": "_Kunnen_ is about {{c1::ability or possibility}}, _mogen_ is about permission, and _durven_ is about courage. The second verb is an infinitive (the basic form of a verb, like _zwemmen_) and usually goes to the end of the sentence."
+        },
+        {
+          "key": "mogen-permission",
+          "item": 0,
+          "cloze": "_Kunnen_ is about ability or possibility, _mogen_ is about {{c1::permission}}, and _durven_ is about courage. The second verb is an infinitive (the basic form of a verb, like _zwemmen_) and usually goes to the end of the sentence."
+        },
+        {
+          "key": "durven-courage",
+          "item": 0,
+          "cloze": "_Kunnen_ is about ability or possibility, _mogen_ is about permission, and _durven_ is about {{c1::courage}}. The second verb is an infinitive (the basic form of a verb, like _zwemmen_) and usually goes to the end of the sentence."
+        },
+        {
+          "key": "mogen-no-t",
+          "item": 2,
+          "cloze": "_mogen_: _ik mag, jij mag, hij mag, wij mogen_. {{c1::No _-t_}} in the present tense, not even after _jij_ or _hij_."
+        },
+        {
+          "key": "durven-normal-endings",
+          "item": 3,
+          "cloze": "_durven_: _ik durf, jij durft, hij durft, wij durven_, with {{c1::the normal endings}}, like _werken_."
+        },
+        {
+          "key": "kunnen-mogen-no-te",
+          "item": 4,
+          "cloze": "After _kunnen_ and _mogen_, the infinitive comes {{c1::without _te_}}. After _durven_, _te_ is optional."
+        },
+        {
+          "key": "durven-te-optional",
+          "item": 4,
+          "cloze": "After _kunnen_ and _mogen_, the infinitive comes without _te_. After _durven_, _te_ is {{c1::optional}}."
+        },
+        {
+          "key": "mogen-person-like",
+          "item": 5,
+          "cloze": "_Mogen_ plus a person, usually with _wel_, _graag_ or _niet_, means {{c1::to like that person}}."
+        }
+      ],
+      "patterns": {
+        "-t on mag": 2,
+        "ability": 0,
+        "durven takes -t": 3,
+        "permission": 0,
+        "te after kunnen or mogen": 4
+      }
+    },
+    "modal-verbs": {
+      "source": "90a988c410ece12a",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "modal-position-two",
+          "item": 0,
+          "cloze": "In a statement, the modal is conjugated (it changes to match the subject) and stands in {{c1::position two}}. The other verb goes to the end as an infinitive (the dictionary form), without _te_."
+        },
+        {
+          "key": "infinitive-to-end",
+          "item": 0,
+          "cloze": "In a statement, the modal is conjugated (it changes to match the subject) and stands in position two. The other verb goes to {{c1::the end}} as an infinitive (the dictionary form), without _te_."
+        },
+        {
+          "key": "infinitive-without-te",
+          "item": 0,
+          "cloze": "In a statement, the modal is conjugated (it changes to match the subject) and stands in position two. The other verb goes to the end as an infinitive (the dictionary form), without {{c1::_te_}}."
+        },
+        {
+          "key": "kan-wil-mag-zal-no-t",
+          "item": 6,
+          "cloze": "With _jij_ you also hear _kan_, _wil_ and _zal_, and these are correct too. With _hij_ and _zij_ (she), _kan_, _wil_, _mag_ and _zal_ get {{c1::no extra _-t_}}. More forms are in irregular verbs in the present."
+        },
+        {
+          "key": "question-modal-first",
+          "item": 7,
+          "cloze": "In a yes/no question the modal comes {{c1::first}}, and the infinitive still goes to the end: _Mag ik hier zitten?_"
+        }
+      ],
+      "patterns": {}
+    },
+    "movement-prepositions": {
+      "source": "132c1c89b3d8f9fa",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "naar-to",
+          "item": 1,
+          "cloze": "{{c1::_naar_}}: to a place or a person: _naar huis_, _naar de supermarkt_, _naar oma_"
+        },
+        {
+          "key": "uit-out-of-from",
+          "item": 2,
+          "cloze": "{{c1::_uit_}}: out of something: _uit de trein_; and where you are from: _Ik kom uit Brazilië._"
+        },
+        {
+          "key": "door-through",
+          "item": 3,
+          "cloze": "{{c1::_door_}}: through, in one side and out the other: _door het park_"
+        },
+        {
+          "key": "langs-along-past",
+          "item": 4,
+          "cloze": "{{c1::_langs_}}: along or past, with the thing staying beside you: _langs de rivier_"
+        },
+        {
+          "key": "over-across-about",
+          "item": 5,
+          "cloze": "{{c1::_over_}}: across or over the top: _over de brug_; and about a topic: _een boek over Amsterdam_"
+        }
+      ],
+      "patterns": {
+        "door": 3,
+        "naar": 1,
+        "over": 5,
+        "thuis for naar huis": 1,
+        "uit": 2,
+        "van for over": 5,
+        "van for uit": 2
+      }
+    },
+    "niet-position": {
+      "source": "a7fb4d5a2d2fcc5a",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "after-known-object",
+          "item": 1,
+          "cloze": "{{c1::After}} a pronoun or a definite object (a specific person or thing: a name, or a noun with _de_, _het_, _deze_, _mijn_ and so on): _Ik ken Bas niet._"
+        },
+        {
+          "key": "after-time-words",
+          "item": 2,
+          "cloze": "{{c1::After}} ordinary time expressions such as _vandaag_, _morgen_ and _gisteren_: _Ik zie hem vandaag niet._"
+        },
+        {
+          "key": "frequency-changes-meaning",
+          "item": 3,
+          "cloze": "With frequency words such as _altijd_ and _vaak_, the position {{c1::changes the meaning}}: _Ik werk niet altijd_ means \"I don't always work\"."
+        },
+        {
+          "key": "before-final-verbs",
+          "item": 4,
+          "cloze": "{{c1::Before}} the verbs at the end, including the second part of a separable verb (a verb that splits in two, like _terugbellen_): _Ik heb hem niet gezien._ _Ik bel je niet terug._"
+        },
+        {
+          "key": "before-adjective",
+          "item": 5,
+          "cloze": "{{c1::Before}} an adjective after _zijn_: _Het is niet duur._"
+        },
+        {
+          "key": "before-preposition-phrase",
+          "item": 6,
+          "cloze": "{{c1::Before}} most place phrases and other phrases with a preposition (a small word like _naar_, _in_ or _op_ plus a noun): _Ik ga niet naar huis._"
+        },
+        {
+          "key": "hier-daar-before-niet",
+          "item": 7,
+          "cloze": "Short place words such as _hier_ and _daar_ usually come {{c1::before}} _niet_, unless you stress them for contrast: _Ik woon hier niet._"
+        },
+        {
+          "key": "deny-one-word-maar",
+          "item": 8,
+          "cloze": "Directly before one word you want to deny, usually followed by {{c1::_maar_}} and the right word: _Niet Anna, maar Tom._"
+        }
+      ],
+      "patterns": {
+        "after the adjective": 5,
+        "after the place phrase": null,
+        "after the separable part": 4,
+        "before the known object": 1,
+        "before the verb": 0
+      }
+    },
+    "no-article": {
+      "source": "4e94d76e1e8068cd",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "job-nationality-no-article",
+          "item": 0,
+          "cloze": "Dutch usually uses no article before a plain {{c1::job or nationality}} after _zijn_, _worden_ or _werken als_, before plural or uncountable nouns used in general, and in a set of fixed phrases."
+        },
+        {
+          "key": "general-plural-uncountable",
+          "item": 0,
+          "cloze": "Dutch usually uses no article before a plain job or nationality after _zijn_, _worden_ or _werken als_, before {{c1::plural or uncountable}} nouns used in general, and in a set of fixed phrases."
+        },
+        {
+          "key": "adjective-brings-een",
+          "item": 2,
+          "cloze": "Add a describing adjective such as _goed_ or _aardig_ and {{c1::een}} comes back: _Zij is een goede kok._"
+        },
+        {
+          "key": "countable-needs-article",
+          "item": 6,
+          "cloze": "Outside these patterns, one countable thing (one dog, one bike) usually {{c1::still needs an article}}, even when you mean no particular one: _Ik wil een fiets kopen._"
+        },
+        {
+          "key": "geen-before-bare-noun",
+          "item": 7,
+          "cloze": "In the negative, use {{c1::_geen_}} before a job or a noun without an article (_Ik ben geen kok._ _Ik drink geen koffie._) and _niet_ with the fixed phrases (_Ik ga niet naar huis._). More in Geen or niet?"
+        },
+        {
+          "key": "niet-with-fixed-phrases",
+          "item": 7,
+          "cloze": "In the negative, use _geen_ before a job or a noun without an article (_Ik ben geen kok._ _Ik drink geen koffie._) and {{c1::_niet_}} with the fixed phrases (_Ik ga niet naar huis._). More in Geen or niet?"
+        }
+      ],
+      "patterns": {
+        "een before an adjective": 2,
+        "op werk": 6
+      }
+    },
+    "numbers": {
+      "source": "0cbf29a797ba13b6",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "unit-en-ten",
+          "item": 0,
+          "cloze": "From 21 to 99, a number that is not a round ten is {{c1::unit + _en_ + ten}}, written as one word: _vierentwintig_ (24), _achtenvijftig_ (58)."
+        },
+        {
+          "key": "dertig-veertig-tachtig",
+          "item": 1,
+          "cloze": "The tens are _twintig_, _dertig_, _veertig_, _vijftig_, _zestig_, _zeventig_, _tachtig_, _negentig_. Check 30, 40 and 80: {{c1::_dertig_, _veertig_, _tachtig_}}."
+        },
+        {
+          "key": "en-trema",
+          "item": 2,
+          "cloze": "After _twee_ and _drie_, _en_ gets {{c1::a trema}}: _tweeëntwintig_, _drieëntwintig_, _tweeënveertig_."
+        },
+        {
+          "key": "honderd-duizend-no-een",
+          "item": 3,
+          "cloze": "Say _honderd_ and _duizend_ {{c1::without _een_}}: _honderd euro_. In contrast, _miljoen_ does take it: _een miljoen_."
+        },
+        {
+          "key": "miljoen-takes-een",
+          "item": 3,
+          "cloze": "Say _honderd_ and _duizend_ without _een_: _honderd euro_. In contrast, _miljoen_ {{c1::does}} take it: _een miljoen_."
+        },
+        {
+          "key": "one-word-up-to-duizend",
+          "item": 5,
+          "cloze": "Write numbers as one word up to and including {{c1::_duizend_}}: _tweehonderdvijftig_, _drieduizend_. After _duizend_ comes a space: _tweeduizend zesentwintig_ (2026)."
+        },
+        {
+          "key": "ordinal-de-4-to-19",
+          "item": 6,
+          "cloze": "Ordinals: _eerste_ and _derde_ are irregular, _tweede_ simply adds _-de_. From 4 to 19, add {{c1::_-de_}}: _vierde_, _tiende_, _achttiende_. The one exception is _achtste_ (8th)."
+        },
+        {
+          "key": "achtste-exception",
+          "item": 6,
+          "cloze": "Ordinals: _eerste_ and _derde_ are irregular, _tweede_ simply adds _-de_. From 4 to 19, add _-de_: _vierde_, _tiende_, _achttiende_. The one exception is {{c1::_achtste_}} (8th)."
+        },
+        {
+          "key": "ordinal-ste-from-20",
+          "item": 7,
+          "cloze": "From _twintig_ to _negenennegentig_, and for _honderd_ and _duizend_, add {{c1::_-ste_}}: _twintigste_, _eenentwintigste_, _honderdste_. Above _honderd_, the last part decides: _honderdtweede_ (102nd)."
+        },
+        {
+          "key": "above-honderd-last-part",
+          "item": 7,
+          "cloze": "From _twintig_ to _negenennegentig_, and for _honderd_ and _duizend_, add _-ste_: _twintigste_, _eenentwintigste_, _honderdste_. Above _honderd_, {{c1::the last part decides}}: _honderdtweede_ (102nd)."
+        }
+      ],
+      "patterns": {
+        "compound": 0,
+        "ordinal": 7,
+        "teen": null,
+        "tens": 1
+      }
+    },
+    "object-pronouns": {
+      "source": "447f1b3f090740b4",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "ik-mij-me",
+          "item": 1,
+          "cloze": "_ik_ gives {{c1::_mij_ or _me_}}, and _jij_ gives _jou_ or _je_. The short forms are the everyday ones."
+        },
+        {
+          "key": "jij-jou-je",
+          "item": 1,
+          "cloze": "_ik_ gives _mij_ or _me_, and _jij_ gives {{c1::_jou_ or _je_}}. The short forms are the everyday ones."
+        },
+        {
+          "key": "hij-hem",
+          "item": 2,
+          "cloze": "_hij_ gives {{c1::_hem_}}, _zij_ (she) gives _haar_, and _wij_ gives _ons_."
+        },
+        {
+          "key": "zij-she-haar",
+          "item": 2,
+          "cloze": "_hij_ gives _hem_, _zij_ (she) gives {{c1::_haar_}}, and _wij_ gives _ons_."
+        },
+        {
+          "key": "wij-ons",
+          "item": 2,
+          "cloze": "_hij_ gives _hem_, _zij_ (she) gives _haar_, and _wij_ gives {{c1::_ons_}}."
+        },
+        {
+          "key": "u-jullie-unchanged",
+          "item": 3,
+          "cloze": "_u_ and _jullie_ {{c1::stay the same}}."
+        },
+        {
+          "key": "zij-they-ze",
+          "item": 4,
+          "cloze": "_zij_ (they) gives {{c1::_ze_}} in most sentences, and _hen_ after a preposition (_met hen_). For _hen_ versus _hun_, see Hen, hun or ze: them."
+        },
+        {
+          "key": "de-word-thing-hem",
+          "item": 5,
+          "cloze": "Things as a direct object: usually {{c1::_hem_}} for a de-word, _het_ for a het-word, _ze_ for plurals."
+        },
+        {
+          "key": "thing-after-preposition-er",
+          "item": 6,
+          "cloze": "Things after a preposition: Dutch usually uses {{c1::_er_ plus the preposition}}, such as _ermee_ (with it) and _ervoor_ (for it), never _met het_. More in Erop, ervan, daarmee."
+        }
+      ],
+      "patterns": {
+        "after a preposition": 0,
+        "after the verb": 0
+      }
+    },
+    "omdat-or-want": {
+      "source": "b255c240064b645a",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "want-normal-order",
+          "item": 0,
+          "cloze": "After _want_, use {{c1::normal word order}}, as in an ordinary sentence. After _omdat_, the conjugated verb (the form that changes with the subject, like _heb_ or _is_) goes to the end of the _omdat_ part."
+        },
+        {
+          "key": "omdat-verb-at-end",
+          "item": 0,
+          "cloze": "After _want_, use normal word order, as in an ordinary sentence. After _omdat_, the conjugated verb (the form that changes with the subject, like _heb_ or _is_) {{c1::goes to the end}} of the _omdat_ part."
+        },
+        {
+          "key": "omdat-two-verbs-end",
+          "item": 2,
+          "cloze": "_omdat_ + verb at the end: _omdat ik honger **heb**_. With two verbs, {{c1::both go to the end}}: _omdat ik de trein **heb gemist**_."
+        },
+        {
+          "key": "want-clause-never-first",
+          "item": 3,
+          "cloze": "An _omdat_ clause (the part that starts with _omdat_) can come first: _Omdat ik honger heb, eet ik een appel._ The rest then starts with its verb (more in When the subordinate clause comes first). A _want_ clause {{c1::never comes before}} the part it explains."
+        }
+      ],
+      "patterns": {
+        "omdat: verb at the end": 0,
+        "want: verb second": 0
+      }
+    },
+    "ons-or-onze": {
+      "source": "0519c642ef5f9329",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "ons-het-onze-de",
+          "item": 0,
+          "cloze": "_Ons_ goes where {{c1::_het_}} goes, and _onze_ goes where {{c1::_de_}} goes. Every plural takes _de_, so every plural takes _onze_."
+        },
+        {
+          "key": "plural-takes-onze",
+          "item": 0,
+          "cloze": "_Ons_ goes where _het_ goes, and _onze_ goes where _de_ goes. Every plural takes _de_, so every plural takes {{c1::_onze_}}."
+        },
+        {
+          "key": "diminutives-are-het-words",
+          "item": 4,
+          "cloze": "Singular diminutives (the small form of a noun, such as _hondje_ or _meisje_) are {{c1::het-words}}: _ons hondje_, _ons meisje_. Their plurals take _onze_: _onze hondjes_."
+        },
+        {
+          "key": "us-always-ons",
+          "item": 5,
+          "cloze": "When it means \"us\" on its own, it is always {{c1::_ons_}}: _Ze bellen ons morgen._"
+        }
+      ],
+      "patterns": {
+        "de-word": 0,
+        "het-word": 0,
+        "plural": 0,
+        "us": 5
+      }
+    },
+    "open-closed-syllables": {
+      "source": "5de9caa5d30c249e",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "long-vowel-one-or-two-letters",
+          "item": 0,
+          "cloze": "A long vowel that ends a syllable is written with {{c1::one letter}}: _ma-nen_. A long vowel in a syllable that ends in a consonant is written with {{c1::two}}: _maan_."
+        },
+        {
+          "key": "open-syllable-ends-vowel",
+          "item": 1,
+          "cloze": "Open syllable: it {{c1::ends in a vowel}}, like _ma_ in _ma-nen_."
+        },
+        {
+          "key": "closed-syllable-ends-consonant",
+          "item": 2,
+          "cloze": "Closed syllable: it {{c1::ends in a consonant}}, like _maan_ or _boom_."
+        },
+        {
+          "key": "single-consonant-starts-next",
+          "item": 3,
+          "cloze": "In most words, one consonant between two vowels {{c1::starts the next syllable}}: _ma-nen_, _bo-men_."
+        },
+        {
+          "key": "oe-eu-ui-ij-unchanged",
+          "item": 5,
+          "cloze": "This pattern is for long _a_, _e_, _o_ and _u_. The spellings _oe_, _eu_, _ui_ and _ij_ {{c1::stay the same}} (_boek, boeken_; _tuin, tuinen_), and _ie_ has a few rules of its own (see vowel combinations)."
+        }
+      ],
+      "patterns": {
+        "one letter in a closed syllable": 0,
+        "two letters in an open syllable": 0
+      }
+    },
+    "participles-without-ge": {
+      "source": "f15cdc2d96e57203",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "unstressed-prefix-no-ge",
+          "item": 0,
+          "cloze": "If a verb starts with an unstressed prefix such as _be-_, _ver-_ or _ont-_, its past participle gets {{c1::no _ge-_}}. In a separable verb, the front part stays put and the rest builds its participle as normal, so _ge-_ usually lands in the middle: _opgebeld_."
+        },
+        {
+          "key": "separable-ge-in-middle",
+          "item": 0,
+          "cloze": "If a verb starts with an unstressed prefix such as _be-_, _ver-_ or _ont-_, its past participle gets no _ge-_. In a separable verb, the front part stays put and the rest builds its participle as normal, so _ge-_ usually lands {{c1::in the middle}}: _opgebeld_."
+        },
+        {
+          "key": "unstressed-prefixes-list",
+          "item": 1,
+          "cloze": "The usual unstressed prefixes are {{c1::_be-_, _ge-_, _her-_, _ver-_, _ont-_ and _er-_}}. Verbs with them are called inseparable verbs."
+        },
+        {
+          "key": "prefix-must-be-unstressed",
+          "item": 5,
+          "cloze": "The prefix must be {{c1::unstressed}}. In _geven_ and _verven_ (to paint), the first syllable is stressed and belongs to the verb itself, so you get _gegeven_ and _geverfd_."
+        },
+        {
+          "key": "loan-verbs-keep-ge",
+          "item": 6,
+          "cloze": "Loan verbs like _studeren_, _proberen_ and _reserveren_ also start with an unstressed syllable, but it is not one of these prefixes, so they take {{c1::_ge-_ as normal}}: _gestudeerd_, _geprobeerd_, _gereserveerd_."
+        }
+      ],
+      "patterns": {
+        "-eren loan verb keeps ge-": 6,
+        "separable: ge- in the middle": 0,
+        "unstressed prefix, no ge-": 0
+      }
+    },
+    "perfect-tense": {
+      "source": "59a5be90c69582ce",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "auxiliary-position-two",
+          "item": 0,
+          "cloze": "In a statement, a form of _hebben_ (or sometimes _zijn_) goes in {{c1::position two}} and the past participle goes to the end. Everything else sits in between."
+        },
+        {
+          "key": "participle-at-end",
+          "item": 0,
+          "cloze": "In a statement, a form of _hebben_ (or sometimes _zijn_) goes in position two and the past participle goes to {{c1::the end}}. Everything else sits in between."
+        },
+        {
+          "key": "participle-stays-same",
+          "item": 2,
+          "cloze": "The form of _hebben_ changes with the subject: _ik heb_, _jij hebt_, _hij heeft_, _wij hebben_. The participle {{c1::stays the same}}."
+        },
+        {
+          "key": "most-verbs-use-hebben",
+          "item": 4,
+          "cloze": "Most verbs use {{c1::_hebben_}}. A smaller group uses _zijn_, including _gaan_ and _komen_: _Ik ben naar huis gegaan._ More in hebben or zijn."
+        },
+        {
+          "key": "question-auxiliary-first",
+          "item": 5,
+          "cloze": "In a yes or no question, the form of _hebben_ comes {{c1::first}}: _Heb je Joris gebeld?_"
+        }
+      ],
+      "patterns": {}
+    },
+    "perfectum-imperfectum": {
+      "source": "81923cdbaf8f4371",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "imperfectum-stem-te-de",
+          "item": 0,
+          "cloze": "Perfectum: _hebben_ or _zijn_ plus a participle. Imperfectum: the stem plus {{c1::_-te_ or _-de_}}, or a new vowel for irregular verbs."
+        },
+        {
+          "key": "imperfectum-plural-ten-den",
+          "item": 2,
+          "cloze": "Imperfectum of a regular verb: stem plus _te_ or _de_ in the singular, {{c1::_ten_ or _den_}} in the plural: _ik werkte, wij werkten_; _ik woonde, wij woonden_ (see the simple past of regular verbs)."
+        },
+        {
+          "key": "t-or-d-letter-before-en",
+          "item": 3,
+          "cloze": "t or d: look at {{c1::the letter before _-en_ in the infinitive}}. Is it in 't kofschip (t, k, f, s, ch, p)? Then t: _gewerkt, werkte_. If not, d: _gewoond, woonde_. That is why _verhuizen_ and _leven_ take d: _verhuisd, verhuisde_; _geleefd, leefde_ (more in the 't kofschip lesson)."
+        },
+        {
+          "key": "irregular-change-vowel",
+          "item": 4,
+          "cloze": "Irregular verbs {{c1::change the vowel}} in the imperfectum and often end in _-en_ in the perfectum: _lopen, liep, gelopen_; _schrijven, schreef, geschreven_ (see irregular past participles and the simple past of irregular verbs)."
+        },
+        {
+          "key": "change-place-state-zijn",
+          "item": 5,
+          "cloze": "Most verbs take _hebben_ in the perfectum; a change of place or state takes {{c1::_zijn_}}: _ik ben verhuisd_ (see hebben or zijn)."
+        }
+      ],
+      "patterns": {
+        "dd or tt": 2,
+        "on its own": 0,
+        "plural -n dropped": null,
+        "with hebben or zijn": 0
+      }
+    },
+    "place-prepositions": {
+      "source": "71fc17b6355cb172",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "in-inside",
+          "item": 0,
+          "cloze": "Use _in_ for {{c1::inside}}, _op_ for on a surface, _aan_ for hanging on something and _bij_ for near or at someone's place. Many places also take a fixed preposition (a small word that shows position), so learn those by heart."
+        },
+        {
+          "key": "op-surface",
+          "item": 0,
+          "cloze": "Use _in_ for inside, _op_ for {{c1::on a surface}}, _aan_ for hanging on something and _bij_ for near or at someone's place. Many places also take a fixed preposition (a small word that shows position), so learn those by heart."
+        },
+        {
+          "key": "aan-hanging",
+          "item": 0,
+          "cloze": "Use _in_ for inside, _op_ for on a surface, _aan_ for {{c1::hanging on something}} and _bij_ for near or at someone's place. Many places also take a fixed preposition (a small word that shows position), so learn those by heart."
+        },
+        {
+          "key": "bij-near-someones-place",
+          "item": 0,
+          "cloze": "Use _in_ for inside, _op_ for on a surface, _aan_ for hanging on something and _bij_ for {{c1::near or at someone's place}}. Many places also take a fixed preposition (a small word that shows position), so learn those by heart."
+        }
+      ],
+      "patterns": {
+        "aan": null,
+        "bij": null,
+        "in": 1,
+        "op": null
+      }
+    },
+    "plurals-en": {
+      "source": "584af5b91604cb58",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "double-vowel-loses-letter",
+          "item": 1,
+          "cloze": "A double _aa_, _ee_, _oo_ or _uu_ before one final consonant {{c1::loses a letter}}: _de boom_, _bomen_. Before two consonants it stays: _het feest_, _feesten_."
+        },
+        {
+          "key": "two-consonants-vowel-stays",
+          "item": 1,
+          "cloze": "A double _aa_, _ee_, _oo_ or _uu_ before one final consonant loses a letter: _de boom_, _bomen_. Before two consonants {{c1::it stays}}: _het feest_, _feesten_."
+        },
+        {
+          "key": "short-vowel-consonant-doubled",
+          "item": 2,
+          "cloze": "After a short vowel in a stressed last syllable, a single final consonant letter is normally {{c1::doubled}}: _de kat_, _katten_."
+        },
+        {
+          "key": "s-f-become-z-v",
+          "item": 3,
+          "cloze": "A final _s_ or _f_ often becomes {{c1::_z_ or _v_}}: _het huis_, _huizen_; _de brief_, _brieven_."
+        },
+        {
+          "key": "el-er-je-take-s",
+          "item": 5,
+          "cloze": "Many nouns ending in unstressed _-el_, _-er_ or _-je_ take {{c1::_-s_}} instead."
+        }
+      ],
+      "patterns": {
+        "doubled consonant": 2,
+        "long vowel": 1,
+        "plain": 0,
+        "s to z, f to v": 3
+      }
+    },
+    "plurals-s": {
+      "source": "3cccd78c5c6ea8d2",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "s-ending-el",
+          "item": 0,
+          "cloze": "Most nouns with an unstressed {{c1::_-el_}}, _-em_, _-en_ or _-er_ at the end, all diminutives and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
+        },
+        {
+          "key": "s-ending-em",
+          "item": 0,
+          "cloze": "Most nouns with an unstressed _-el_, {{c1::_-em_}}, _-en_ or _-er_ at the end, all diminutives and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
+        },
+        {
+          "key": "s-ending-en",
+          "item": 0,
+          "cloze": "Most nouns with an unstressed _-el_, _-em_, {{c1::_-en_}} or _-er_ at the end, all diminutives and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
+        },
+        {
+          "key": "s-ending-er",
+          "item": 0,
+          "cloze": "Most nouns with an unstressed _-el_, _-em_, _-en_ or {{c1::_-er_}} at the end, all diminutives and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
+        },
+        {
+          "key": "s-unstressed-ending",
+          "item": 0,
+          "cloze": "Most nouns with an {{c1::unstressed}} _-el_, _-em_, _-en_ or _-er_ at the end, all diminutives and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
+        },
+        {
+          "key": "s-diminutives",
+          "item": 0,
+          "cloze": "Most nouns with an unstressed _-el_, _-em_, _-en_ or _-er_ at the end, {{c1::all diminutives}} and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
+        },
+        {
+          "key": "s-loanwords",
+          "item": 0,
+          "cloze": "Most nouns with an unstressed _-el_, _-em_, _-en_ or _-er_ at the end, all diminutives and {{c1::many loanwords}} take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes _'s_."
+        },
+        {
+          "key": "apostrophe-s-single-vowel",
+          "item": 0,
+          "cloze": "Most nouns with an unstressed _-el_, _-em_, _-en_ or _-er_ at the end, all diminutives and many loanwords take _-s_. After a single final a, i, o or u, or a y after a consonant, the _-s_ becomes {{c1::_'s_}}."
+        },
+        {
+          "key": "no-apostrophe-vowel-combination",
+          "item": 5,
+          "cloze": "No apostrophe after a {{c1::vowel combination}}: _het cadeau_, _cadeaus_ (presents); _het essay_, _essays_."
+        }
+      ],
+      "patterns": {
+        "-s": null,
+        "apostrophe": 0
+      }
+    },
+    "possession": {
+      "source": "0865400dd392329d",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "van-owner-after-thing",
+          "item": 0,
+          "cloze": "Put _van_ + the owner {{c1::after the thing}}: that works with every owner. With names, you can also put the owner first and add the possessive _-s_ (an ending that shows who owns something)."
+        },
+        {
+          "key": "name-consonant-add-s",
+          "item": 2,
+          "cloze": "Name ending in a consonant that is not an s-sound: add {{c1::_-s_}}: _Peters fiets_, _Daans jas_."
+        },
+        {
+          "key": "name-s-sound-apostrophe",
+          "item": 3,
+          "cloze": "Name ending in an s-sound (such as s, x or z): add {{c1::only an apostrophe}}: _Thomas' fiets_, _Max' auto_."
+        },
+        {
+          "key": "name-single-vowel-apostrophe-s",
+          "item": 4,
+          "cloze": "Name ending in a vowel written with one letter (a, i, o, u or y): add {{c1::_'s_}}: _Anna's fiets_, _Otto's hond_."
+        },
+        {
+          "key": "name-e-double-vowel-add-s",
+          "item": 5,
+          "cloze": "Name ending in an unstressed _e_ (the \"uh\" sound), in a vowel written with two letters, or in _é_: {{c1::just add _-s_}}: _Lottes fiets_, _Maries tas_, _Renés boek_."
+        }
+      ],
+      "patterns": {
+        "name ending in a consonant": 2,
+        "name ending in a vowel": 4
+      }
+    },
+    "possessive-pronouns": {
+      "source": "a58e45fb1767eca8",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "choose-by-owner",
+          "item": 0,
+          "cloze": "Put the possessive pronoun before the noun and choose it by {{c1::the owner}}, not by the thing. In everyday Dutch it keeps the same form, except _ons_, which becomes _onze_ before de-words and plurals."
+        },
+        {
+          "key": "ons-onze-de-words",
+          "item": 0,
+          "cloze": "Put the possessive pronoun before the noun and choose it by the owner, not by the thing. In everyday Dutch it keeps the same form, except _ons_, which becomes {{c1::_onze_}} before de-words and plurals."
+        },
+        {
+          "key": "jij-jouw",
+          "item": 2,
+          "cloze": "_jij_: {{c1::_jouw_}}, or unstressed _je_ (your, one person, informal)"
+        },
+        {
+          "key": "u-uw",
+          "item": 3,
+          "cloze": "_u_: {{c1::_uw_}} (your, polite)"
+        },
+        {
+          "key": "zij-they-hun",
+          "item": 8,
+          "cloze": "_zij_ (they): {{c1::_hun_}} (their)"
+        }
+      ],
+      "patterns": {
+        "jouw": 2,
+        "mijn": 1,
+        "uw": 3
+      }
+    },
+    "present-tense": {
+      "source": "a8c95860f07d71a7",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "ik-bare-stem",
+          "item": 0,
+          "cloze": "The subject (who does it) decides the form: {{c1::the bare stem}} for _ik_, the stem plus _t_ for other singular subjects (just one), and the infinitive for plural subjects (more than one)."
+        },
+        {
+          "key": "singular-stem-plus-t",
+          "item": 0,
+          "cloze": "The subject (who does it) decides the form: the bare stem for _ik_, {{c1::the stem plus _t_}} for other singular subjects (just one), and the infinitive for plural subjects (more than one)."
+        },
+        {
+          "key": "plural-infinitive",
+          "item": 0,
+          "cloze": "The subject (who does it) decides the form: the bare stem for _ik_, the stem plus _t_ for other singular subjects (just one), and {{c1::the infinitive}} for plural subjects (more than one)."
+        },
+        {
+          "key": "stem-ends-t-add-nothing",
+          "item": 4,
+          "cloze": "Stem already ends in _t_? {{c1::Add nothing}}: _jij zit_, _hij zit_, _Sanne praat_"
+        },
+        {
+          "key": "jij-after-verb-t-drops",
+          "item": 6,
+          "cloze": "This covers most verbs. A few very common ones, like _zijn_ and _hebben_, have their own forms (Zijn and hebben in the present). And when _jij_ or _je_ comes after the verb, the added _t_ {{c1::drops}} (Werk jij? Where the t disappears)."
+        }
+      ],
+      "patterns": {
+        "ik": 0,
+        "plural": 0,
+        "stem ends in d": 0,
+        "stem ends in t": 4,
+        "stem plus t": 0
+      }
+    },
+    "progressive": {
+      "source": "d80c520bde246fa9",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "zijn-aan-het-infinitive",
+          "item": 0,
+          "cloze": "Stress an action in progress with _zijn_ + {{c1::_aan het_}} + infinitive. Add the body position with _zitten_, _staan_, _liggen_ or _lopen_ + _te_ + infinitive."
+        },
+        {
+          "key": "posture-verb-te",
+          "item": 0,
+          "cloze": "Stress an action in progress with _zijn_ + _aan het_ + infinitive. Add the body position with _zitten_, _staan_, _liggen_ or _lopen_ + {{c1::_te_}} + infinitive."
+        },
+        {
+          "key": "object-before-aan-het",
+          "item": 2,
+          "cloze": "An object such as _een boek_ or _de soep_ goes {{c1::before _aan het_}}: _Ik ben een boek aan het lezen._"
+        },
+        {
+          "key": "separable-one-piece-aan-het",
+          "item": 4,
+          "cloze": "Separable verbs {{c1::stay in one piece}} after _aan het_ (_aan het opruimen_), but _te_ splits them (_af te wassen_). See separable verbs."
+        },
+        {
+          "key": "state-verbs-plain-present",
+          "item": 5,
+          "cloze": "Verbs for states rather than activities, such as _weten_, _kennen_ and _houden van_, normally {{c1::stay in the plain present}}."
+        }
+      ],
+      "patterns": {
+        "het dropped": 0,
+        "object after the verb": 1,
+        "posture verb + te": 0,
+        "te after aan het": 0,
+        "te dropped": 0,
+        "zijn + aan het": 0
+      }
+    },
+    "quantities": {
+      "source": "8031e04ab631fac0",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "een-paar-plural",
+          "item": 0,
+          "cloze": "_Veel_ (a lot of) and _weinig_ (not much, few) go with plural nouns and with uncountable nouns, the things you measure instead of count, like _water_ or _tijd_. For small amounts, use {{c1::_een paar_}} (a few) with plural nouns and _een beetje_ (a little) with uncountable nouns."
+        },
+        {
+          "key": "een-beetje-uncountable",
+          "item": 0,
+          "cloze": "_Veel_ (a lot of) and _weinig_ (not much, few) go with plural nouns and with uncountable nouns, the things you measure instead of count, like _water_ or _tijd_. For small amounts, use _een paar_ (a few) with plural nouns and {{c1::_een beetje_}} (a little) with uncountable nouns."
+        },
+        {
+          "key": "veel-weinig-plural-uncountable",
+          "item": 0,
+          "cloze": "_Veel_ (a lot of) and _weinig_ (not much, few) go with {{c1::plural nouns and with uncountable nouns}}, the things you measure instead of count, like _water_ or _tijd_. For small amounts, use _een paar_ (a few) with plural nouns and _een beetje_ (a little) with uncountable nouns."
+        },
+        {
+          "key": "een-paar-pair",
+          "item": 3,
+          "cloze": "With things that come in twos, _een paar_ usually means {{c1::a pair}}: _een paar schoenen_. After a number, _paar_ usually stays singular: _twee paar sokken_."
+        },
+        {
+          "key": "genoeg-before-noun-default",
+          "item": 5,
+          "cloze": "_genoeg_ before or after the noun: _genoeg stoelen_ or _stoelen genoeg_. Both are correct; {{c1::before the noun is the safe default}}."
+        }
+      ],
+      "patterns": {
+        "een beetje": 0,
+        "een paar": 0,
+        "teveel as one word": null,
+        "van after veel": 0
+      }
+    },
+    "question-words": {
+      "source": "d1b2856b45148aa3",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "verb-comes-second",
+          "item": 0,
+          "cloze": "The question word, or a phrase with it like _welke bus_, comes first, and the verb comes {{c1::second}}. The subject follows the verb, unless the question word or phrase is itself the subject."
+        },
+        {
+          "key": "welk-singular-het-words",
+          "item": 8,
+          "cloze": "_welke_ (which) with _de_ words and all plurals, {{c1::_welk_ with}} singular _het_ words: _welke trein_, _welk huis_ (more in Welk or welke)"
+        },
+        {
+          "key": "question-word-subject-no-subject",
+          "item": 9,
+          "cloze": "When the question word or phrase is the subject, there is {{c1::no separate subject}} after the verb: _Wie heeft een pen?_, _Welke bus gaat naar het centrum?_"
+        },
+        {
+          "key": "je-after-verb-no-t",
+          "item": 10,
+          "cloze": "When _je_ or _jij_ is the subject and comes after a present-tense verb, {{c1::leave off the -t ending}}: _Waar woon jij?_ When _je_ means your, the -t stays: _Waar woont je broer?_ See Werk jij? Where the t disappears."
+        },
+        {
+          "key": "je-your-t-stays",
+          "item": 10,
+          "cloze": "When _je_ or _jij_ is the subject and comes after a present-tense verb, leave off the -t ending: _Waar woon jij?_ When _je_ means your, {{c1::the -t stays}}: _Waar woont je broer?_ See Werk jij? Where the t disappears."
+        }
+      ],
+      "patterns": {
+        "hoe heet": null,
+        "hoe laat": null,
+        "welk": 8
+      }
+    },
+    "reflexive-pronouns": {
+      "source": "cf31a899151420dc",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "jullie-takes-je",
+          "item": 0,
+          "cloze": "When the action goes back to the subject, use a reflexive pronoun: _me_, _je_ and _ons_ look like the object pronouns, {{c1::_jullie_ takes _je_}}, and _hij_, _zij_, _het_ and plural _zij_ take _zich_."
+        },
+        {
+          "key": "third-person-zich",
+          "item": 0,
+          "cloze": "When the action goes back to the subject, use a reflexive pronoun: _me_, _je_ and _ons_ look like the object pronouns, _jullie_ takes _je_, and _hij_, _zij_, _het_ and plural _zij_ {{c1::take _zich_}}."
+        },
+        {
+          "key": "u-u-or-zich",
+          "item": 3,
+          "cloze": "_u_: {{c1::_u_ or _zich_}} (both are correct)"
+        },
+        {
+          "key": "wij-ons",
+          "item": 5,
+          "cloze": "_wij_ / _we_: {{c1::_ons_}}"
+        }
+      ],
+      "patterns": {
+        "je or jou": 2,
+        "je or jullie": 6,
+        "me or mezelf": 1,
+        "ons or onszelf": 5,
+        "zich or haar": 4,
+        "zich or hem": 4,
+        "zich or hen": 7
+      }
+    },
+    "reflexive-verbs": {
+      "source": "eede1eb6f5e33ea5",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "pronoun-after-conjugated-verb",
+          "item": 0,
+          "cloze": "A reflexive verb uses a reflexive pronoun (such as _me_, _je_, _zich_ or _ons_) to point back to the subject. In a simple main clause, this pronoun usually comes {{c1::right after the conjugated verb}} (the form that matches the subject), or right after the subject when the subject comes after the verb."
+        },
+        {
+          "key": "pronoun-after-inverted-subject",
+          "item": 0,
+          "cloze": "A reflexive verb uses a reflexive pronoun (such as _me_, _je_, _zich_ or _ons_) to point back to the subject. In a simple main clause, this pronoun usually comes right after the conjugated verb (the form that matches the subject), or {{c1::right after the subject}} when the subject comes after the verb."
+        },
+        {
+          "key": "subclause-pronoun-after-subject",
+          "item": 5,
+          "cloze": "Subordinate clause (a side clause that starts with a word like _omdat_ or _dat_): the verb goes to the end, and the pronoun normally comes {{c1::right after the subject}}: _omdat ik me vergis_. See subordinate clauses."
+        },
+        {
+          "key": "perfect-uses-hebben",
+          "item": 6,
+          "cloze": "The perfect tense uses {{c1::_hebben_}}: _Ik heb me verslapen_ (see Hebben or zijn)."
+        }
+      ],
+      "patterns": {
+        "pronoun after the participle": 0,
+        "pronoun before the verb": 0,
+        "pronoun dropped": 1
+      }
+    },
+    "regular-participles": {
+      "source": "d90c5420e78c3e0e",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "ge-stem-t-or-d",
+          "item": 0,
+          "cloze": "For most regular verbs, the past participle is {{c1::_ge-_}} plus the stem plus _-t_ or _-d_, and it goes at the end of the sentence."
+        },
+        {
+          "key": "kofschip-t-endings",
+          "item": 3,
+          "cloze": "Use _'t kofschip_ to choose: in most cases, a stem ending in {{c1::t, k, f, s, ch or p}} gives _-t_, and any other ending gives _-d_: _gewoond_, _gebeld_, _geleerd_."
+        },
+        {
+          "key": "no-double-t-or-d",
+          "item": 4,
+          "cloze": "If the stem already ends in t or d, {{c1::you do not write a second one}}: _gewacht_, _geantwoord_."
+        },
+        {
+          "key": "v-z-before-en-take-d",
+          "item": 5,
+          "cloze": "Regular verbs whose infinitive (the dictionary form) has v or z right before _-en_ take {{c1::_-d_}}, even though the stem is written with f or s: _leven_ gives _geleefd_, _reizen_ gives _gereisd_. A v or z elsewhere in the verb does not count: _vissen_ gives _gevist_. The next lesson covers this in detail."
+        },
+        {
+          "key": "be-ver-no-ge",
+          "item": 6,
+          "cloze": "Verbs with the prefix _be-_ or _ver-_ (and a few others) get {{c1::no _ge-_}}: _betalen_ gives _betaald_ (participles without ge-). Irregular verbs such as _eten_ (_gegeten_) have their own forms."
+        }
+      ],
+      "patterns": {
+        "-d": 3,
+        "-t": 3,
+        "stem ends in t or d": 4,
+        "v or z": 5
+      }
+    },
+    "schwa-and-endings": {
+      "source": "a4adf4a67da1ab6a",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "unstressed-e-uh",
+          "item": 0,
+          "cloze": "An _e_ in a syllable without stress is usually {{c1::a quick \"uh\"}}. The unstressed endings _-ig_ and _-lijk_ use the same \"uh\", even though they are spelled with _i_ and _ij_."
+        },
+        {
+          "key": "en-n-stays-in-writing",
+          "item": 3,
+          "cloze": "_-en_: many speakers drop the n, so _lopen_ sounds like \"LO-puh\". In writing, the n {{c1::always stays}}."
+        },
+        {
+          "key": "ig-sounds-uch",
+          "item": 4,
+          "cloze": "_-ig_ sounds like {{c1::\"uch\"}}, with the rough Dutch _ch_ (The Dutch g and ch): _aardig_, _gezellig_, _twintig_."
+        },
+        {
+          "key": "lijk-sounds-luk",
+          "item": 5,
+          "cloze": "_-lijk_ sounds like {{c1::\"luk\"}}: _eigenlijk_, _natuurlijk_, _moeilijk_."
+        }
+      ],
+      "patterns": {
+        "-luk for -lijk": 0,
+        "-ug for -ig": 0,
+        "n of -en dropped": 3,
+        "n of -enlijk dropped": 3
+      }
+    },
+    "separable-in-subclauses": {
+      "source": "620e2b677afb21f9",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "subclause-verb-joins-prefix",
+          "item": 0,
+          "cloze": "In a subordinate clause, the conjugated verb (the one that matches the subject) {{c1::goes to the end, right next to its prefix}} (the front part, like _op_), so the two become one word. With an extra verb, the separable verb usually stays whole at the end."
+        },
+        {
+          "key": "extra-verb-stays-whole",
+          "item": 0,
+          "cloze": "In a subordinate clause, the conjugated verb (the one that matches the subject) goes to the end, right next to its prefix (the front part, like _op_), so the two become one word. With an extra verb, the separable verb usually {{c1::stays whole at the end}}."
+        },
+        {
+          "key": "participle-ge-in-middle",
+          "item": 4,
+          "cloze": "Perfect: the participle is one word, usually with {{c1::_ge-_ in the middle}}. Both _dat hij heeft opgebeld_ and _dat hij opgebeld heeft_ are correct (see The order of verbs at the end)."
+        },
+        {
+          "key": "te-squeezes-in-between",
+          "item": 5,
+          "cloze": "With _te_, the _te_ {{c1::squeezes in between}}: _dat je niet hoeft af te wassen_."
+        }
+      ],
+      "patterns": {
+        "particle after the infinitive": 3,
+        "particle after the participle": 4,
+        "split at the end": 2,
+        "written as two words": 2
+      }
+    },
+    "separable-verbs": {
+      "source": "5a56f877dcb13a42",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "main-clause-prefix-to-end",
+          "item": 0,
+          "cloze": "In a main clause (a normal statement or question), the conjugated verb (the form that changes for _ik_, _jij_ or _hij_) takes its usual place and {{c1::the prefix moves to the end}}, after the object and time words. In the infinitive (the dictionary form), for example after _wil_ or _kan_, the prefix stays attached."
+        },
+        {
+          "key": "infinitive-prefix-attached",
+          "item": 0,
+          "cloze": "In a main clause (a normal statement or question), the conjugated verb (the form that changes for _ik_, _jij_ or _hij_) takes its usual place and the prefix moves to the end, after the object and time words. In the infinitive (the dictionary form), for example after _wil_ or _kan_, {{c1::the prefix stays attached}}."
+        },
+        {
+          "key": "te-splits-infinitive",
+          "item": 2,
+          "cloze": "With _te_, the infinitive {{c1::splits}} after all: _Ik probeer je op te bellen._"
+        },
+        {
+          "key": "prefix-carries-stress",
+          "item": 4,
+          "cloze": "The {{c1::prefix}} carries the stress: _OPbellen_, _MEEnemen_, _AFwassen_."
+        }
+      ],
+      "patterns": {
+        "after a modal": 0
+      }
+    },
+    "short-long-vowels": {
+      "source": "436de28deeafe551",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "single-letter-short-double-long",
+          "item": 0,
+          "cloze": "In a stressed syllable (the loud beat of a word) that ends in a consonant, a single vowel letter usually means a {{c1::short}}, sharp vowel, as in _man_. A doubled letter, or _ie_, mostly means its {{c1::long partner}}, as in _maan_: a different sound that is usually also longer."
+        },
+        {
+          "key": "short-vowel-closed-stressed",
+          "item": 0,
+          "cloze": "In a stressed syllable (the loud beat of a word) that {{c1::ends in a consonant}}, a single vowel letter usually means a short, sharp vowel, as in _man_. A doubled letter, or _ie_, mostly means its long partner, as in _maan_: a different sound that is usually also longer."
+        },
+        {
+          "key": "long-i-written-ie",
+          "item": 3,
+          "cloze": "_i_ and _ie_: _zit_ (sits) and _ziet_ (sees); Dutch writes the long one _{{c1::ie}}_, not _ii_"
+        },
+        {
+          "key": "long-vowel-one-letter-longer-words",
+          "item": 6,
+          "cloze": "In longer words a long vowel can have {{c1::just one letter}}, as in _manen_ (moons): see open and closed syllables."
+        }
+      ],
+      "patterns": {
+        "English ee for ie": 3,
+        "English oo for oe": null,
+        "a/aa": 0,
+        "e/ee": 0,
+        "i/ie": 0,
+        "long vowel made short": 0,
+        "o/oo": 0,
+        "short vowel made long": 0
+      }
+    },
+    "simple-past-irregular": {
+      "source": "6c4c852eb9b3804c",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "irregular-past-new-vowel",
+          "item": 0,
+          "cloze": "Most irregular verbs show the past with {{c1::a new vowel}} instead of _-te_ or _-de_. In the singular nothing is added; the plural ends in _-en_."
+        },
+        {
+          "key": "irregular-past-singular-nothing",
+          "item": 0,
+          "cloze": "Most irregular verbs show the past with a new vowel instead of _-te_ or _-de_. In the singular {{c1::nothing is added}}; the plural ends in _-en_."
+        },
+        {
+          "key": "irregular-past-plural-en",
+          "item": 0,
+          "cloze": "Most irregular verbs show the past with a new vowel instead of _-te_ or _-de_. In the singular nothing is added; the plural ends in {{c1::_-en_}}."
+        },
+        {
+          "key": "plural-v-comes-back",
+          "item": 5,
+          "cloze": "Plural spelling: _schreef_ becomes _schreven_ ({{c1::the _v_ of _schrijven_ comes back}}) and _had_ becomes _hadden_ (short _a_, so double _d_). In _kwamen_ and _namen_ the _a_ is long, so the _m_ stays single (see open and closed syllables)."
+        },
+        {
+          "key": "short-vowel-double-consonant",
+          "item": 5,
+          "cloze": "Plural spelling: _schreef_ becomes _schreven_ (the _v_ of _schrijven_ comes back) and _had_ becomes _hadden_ (short _a_, so {{c1::double _d_}}). In _kwamen_ and _namen_ the _a_ is long, so the _m_ stays single (see open and closed syllables)."
+        },
+        {
+          "key": "plural-den",
+          "item": 6,
+          "cloze": "A few common verbs add {{c1::_-den_}} in the plural: _kon_, _konden_ (could); _zei_, _zeiden_ (said)."
+        }
+      ],
+      "patterns": {
+        "-t after jij": 1,
+        "a → i": null,
+        "a → ie": null,
+        "a → oe": null,
+        "aa → aa": null,
+        "aa → i": 4,
+        "aa → o": null,
+        "aa → oe": null,
+        "doubled consonant": 5,
+        "e → a": null,
+        "e → e": null,
+        "e → ei": 6,
+        "e → i": null,
+        "e → ie": null,
+        "e → o": null,
+        "e → oe": null,
+        "e → oo": null,
+        "ee → ee": null,
+        "i → a": null,
+        "i → i": null,
+        "i → o": null,
+        "ie → a": 3,
+        "ie → oo": null,
+        "ij → a": 4,
+        "ij → ee": null,
+        "o → a": 3,
+        "o → e": null,
+        "o → ie": 3,
+        "o → o": null,
+        "oe → ee": null,
+        "oe → ie": null,
+        "oe → o": null,
+        "oe → oe": null,
+        "oo → oo": null,
+        "ou → ie": null,
+        "plural built from the singular": 5,
+        "regular ending": 0,
+        "singular for a plural": 2,
+        "u → o": 6,
+        "ui → oo": null
+      }
+    },
+    "simple-past-regular": {
+      "source": "82fd3a2fb12997ef",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "kofschip-te-otherwise-de",
+          "item": 0,
+          "cloze": "Look at the consonant just before _-en_ in the infinitive. If it belongs to the _'t kofschip_ group, add {{c1::_-te_}} to the stem (plural _-ten_); if not, add {{c1::_-de_}} (plural _-den_)."
+        },
+        {
+          "key": "kofschip-letters",
+          "item": 1,
+          "cloze": "The _'t kofschip_ group is {{c1::_t, k, f, s, ch_ and _p_}}, plus _x_ and _c_ in a few loanwords, such as _faxen_: _faxte_."
+        },
+        {
+          "key": "singular-one-form-no-t",
+          "item": 3,
+          "cloze": "_ik, jij, u, hij, zij_ (she) and _het_ {{c1::share one form}}: _jij werkte_. There is no extra _-t_ for _jij_ or _hij_."
+        },
+        {
+          "key": "check-infinitive-not-stem",
+          "item": 5,
+          "cloze": "Check {{c1::the infinitive}}, not the stem: _leven_ has a _v_ and _reizen_ a _z_, so you write _leefde_ and _reisde_."
+        },
+        {
+          "key": "stem-t-d-kept",
+          "item": 6,
+          "cloze": "A stem that already ends in _t_ or _d_ {{c1::keeps it}}: _wacht_ plus _-te_ gives _wachtte_, _antwoord_ plus _-de_ gives _antwoordde_."
+        }
+      ],
+      "patterns": {
+        "-d": 0,
+        "-t": 0,
+        "double consonant dropped": 2,
+        "long vowel keeps two letters": 0,
+        "stem ends in t or d": 6,
+        "te or de": 0,
+        "tt or dd": 6,
+        "v or z": 5
+      }
+    },
+    "softening-particles": {
+      "source": "b2bd43153981e2f3",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "particle-after-verb-pronouns",
+          "item": 0,
+          "cloze": "Put _even_, _maar_ or _eens_ early in the sentence, usually {{c1::after the verb and any short pronouns}}. _Even_ says \"just quickly\", _maar_ says \"go ahead\" and _eens_ says \"try this\"."
+        },
+        {
+          "key": "even-just-quickly",
+          "item": 0,
+          "cloze": "Put _even_, _maar_ or _eens_ early in the sentence, usually after the verb and any short pronouns. {{c1::_Even_}} says \"just quickly\", _maar_ says \"go ahead\" and _eens_ says \"try this\"."
+        },
+        {
+          "key": "maar-go-ahead",
+          "item": 0,
+          "cloze": "Put _even_, _maar_ or _eens_ early in the sentence, usually after the verb and any short pronouns. _Even_ says \"just quickly\", {{c1::_maar_}} says \"go ahead\" and _eens_ says \"try this\"."
+        },
+        {
+          "key": "eens-try-this",
+          "item": 0,
+          "cloze": "Put _even_, _maar_ or _eens_ early in the sentence, usually after the verb and any short pronouns. _Even_ says \"just quickly\", _maar_ says \"go ahead\" and {{c1::_eens_}} says \"try this\"."
+        },
+        {
+          "key": "pronoun-before-particle",
+          "item": 4,
+          "cloze": "A short pronoun such as _me_, _je_ or _het_ usually comes {{c1::before}} the particle: _Kun je me even helpen?_"
+        },
+        {
+          "key": "particle-before-infinitive",
+          "item": 5,
+          "cloze": "The particle comes {{c1::before}} an infinitive (the full verb form, like _zitten_) and before the second part of a separable verb: _Ga maar zitten_, _Kom maar binnen_."
+        }
+      ],
+      "patterns": {
+        "even for zelfs": null,
+        "particle at the end": 0,
+        "particle before the pronoun": 4
+      }
+    },
+    "someone-nothing-everyone": {
+      "source": "b4402907a9731e79",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "indefinite-singular-verb",
+          "item": 0,
+          "cloze": "_Iemand_, _niemand_ and _iedereen_ are about people; _iets_, _niets_ and _alles_ are about things. As a subject, all six take a {{c1::singular}} verb, and an adjective after _iets_ or _niets_ usually gets an extra _-s_."
+        },
+        {
+          "key": "iets-adjective-extra-s",
+          "item": 0,
+          "cloze": "_Iemand_, _niemand_ and _iedereen_ are about people; _iets_, _niets_ and _alles_ are about things. As a subject, all six take a singular verb, and an adjective after _iets_ or _niets_ usually gets an extra {{c1::_-s_}}."
+        },
+        {
+          "key": "no-extra-niet",
+          "item": 6,
+          "cloze": "English \"not ... anything\" and \"not ... anyone\" usually become one Dutch word, with {{c1::no extra _niet_}}: _Ik heb niets gegeten_ (I haven't eaten anything), _Ik zie niemand_ (I don't see anyone). Spanish speakers, take care: _Ik zie niet niemand_ means something else, namely \"it is not true that I see no one\"."
+        },
+        {
+          "key": "adjective-ending-s-unchanged",
+          "item": 7,
+          "cloze": "_Iets_ or _niets_ plus adjective plus _-s_: _iets leuks_, _niets nieuws_. An adjective that already ends in _-s_ {{c1::stays as it is}}: _iets fris_ (something fresh or refreshing). Informal _wat_ (something) works the same way: _wat lekkers_. More in Iets leuks, niets nieuws."
+        }
+      ],
+      "patterns": {
+        "-s dropped": 7,
+        "alle for alles": 3,
+        "plural verb": 5
+      }
+    },
+    "stressed-unstressed": {
+      "source": "1334c825fa0f1eec",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "short-form-default",
+          "item": 0,
+          "cloze": "Use the {{c1::short, unstressed}} form by default. Use the long, stressed form especially when you want to contrast or highlight that person."
+        },
+        {
+          "key": "long-form-contrast",
+          "item": 0,
+          "cloze": "Use the short, unstressed form by default. Use the long, stressed form especially when you want to {{c1::contrast or highlight}} that person."
+        },
+        {
+          "key": "jou-object-form",
+          "item": 2,
+          "cloze": "{{c1::_jou_}} / _je_: you as the object (the one something happens to)"
+        },
+        {
+          "key": "no-short-form-ik-hij-u",
+          "item": 6,
+          "cloze": "{{c1::_ik_, _hij_, _jullie_ and the polite _u_}} have no separate short form in standard writing (more on _u_ in U or jij)."
+        }
+      ],
+      "patterns": {
+        "je at the end": null,
+        "jij as an object": 2,
+        "me for mijn": null
+      }
+    },
+    "subject-pronouns": {
+      "source": "940ec9df2acf4683",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "zij-singular-she-plural-they",
+          "item": 0,
+          "cloze": "Every person has its own pronoun, and three have a short form. _Zij_ means she with a {{c1::singular}} verb (for one person) and they with a {{c1::plural}} verb (for more than one)."
+        },
+        {
+          "key": "u-polite-one-or-more",
+          "item": 3,
+          "cloze": "_u_: you (polite, {{c1::one person or more}})"
+        },
+        {
+          "key": "jullie-you-plural",
+          "item": 8,
+          "cloze": "{{c1::_jullie_}}: you (two or more people)"
+        },
+        {
+          "key": "hij-for-things",
+          "item": 10,
+          "cloze": "The long forms _jij_, _zij_ and _wij_ add emphasis. In everyday speech you mostly hear _je_, _ze_ and _we_ (more in Jij or je?). _U_ is the polite you for strangers and official situations, like at the GP (U or jij). For things, Dutch often uses {{c1::_hij_}} instead of _het_: see Hij, het or zij for things."
+        }
+      ],
+      "patterns": {
+        "capital Ik": null,
+        "subject dropped": null
+      }
+    },
+    "subordinate-clauses": {
+      "source": "3524126f4dd2d863",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "subclause-verbs-to-back",
+          "item": 0,
+          "cloze": "In a subordinate clause, {{c1::the verbs move to the back}}, after the subject, the objects and words like _morgen_ or _niet_. The subject usually comes right after the conjunction."
+        },
+        {
+          "key": "subject-after-conjunction",
+          "item": 0,
+          "cloze": "In a subordinate clause, the verbs move to the back, after the subject, the objects and words like _morgen_ or _niet_. The subject usually comes {{c1::right after the conjunction}}."
+        },
+        {
+          "key": "two-verbs-both-back",
+          "item": 3,
+          "cloze": "Two verbs? {{c1::Both go to the back}}: _dat ze heeft gebeld_ and _dat ze gebeld heeft_ are both correct (more in The order of verbs at the end)."
+        },
+        {
+          "key": "want-of-normal-order",
+          "item": 5,
+          "cloze": "{{c1::_Want_ and _of_}} meaning \"or\" keep normal order (En, maar, of, want, dus)."
+        }
+      ],
+      "patterns": {}
+    },
+    "superlatives": {
+      "source": "de0ea7d217297e30",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "superlative-keeps-spelling",
+          "item": 2,
+          "cloze": "The adjective {{c1::keeps its spelling}}, because -st starts with a consonant and the syllable stays closed: _groot_, _grootst_ (compare _groter_); _dik_, _dikst_ (compare _dikker_); _lief_, _liefst_. The same goes with -e: _de grootste_, _de dikste_."
+        },
+        {
+          "key": "s-adds-only-t",
+          "item": 3,
+          "cloze": "Adjectives that end in -s add {{c1::only -t}}: _vies_, _viest_; _wijs_, _wijst_."
+        },
+        {
+          "key": "superlative-before-noun-e",
+          "item": 4,
+          "cloze": "Before a noun, {{c1::the superlative gets -e}}. Usually you use the noun's article: _de grootste stad_, _het mooiste huis_, _de duurste fietsen_. A possessive replaces the article: _haar dikste trui_. Without a possessive, keep the article, even if your language drops it (Arabic says \"biggest city\" with none)."
+        },
+        {
+          "key": "possessive-replaces-article",
+          "item": 4,
+          "cloze": "Before a noun, the superlative gets -e. Usually you use the noun's article: _de grootste stad_, _het mooiste huis_, _de duurste fietsen_. {{c1::A possessive}} replaces the article: _haar dikste trui_. Without a possessive, keep the article, even if your language drops it (Arabic says \"biggest city\" with none)."
+        },
+        {
+          "key": "het-plus-bare-form",
+          "item": 5,
+          "cloze": "After a verb, the usual form is {{c1::_het_ plus the bare form}}: _Deze is het grootst_, _Wie rent het snelst?_"
+        }
+      ],
+      "patterns": {
+        "-e dropped before the noun": 4,
+        "after a verb: het -st": 5,
+        "before a noun: -ste": 4,
+        "het dropped": 5,
+        "spelling kept": 2
+      }
+    },
+    "t-kofschip": {
+      "source": "5cb84bad269639cc",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "kofschip-t-te",
+          "item": 0,
+          "cloze": "If the stem ends in a consonant from _'t kofschip_, use {{c1::_-t_}} in the past participle and {{c1::_-te_}} in the simple past; otherwise use _-d_ and _-de_. If the stem ends in _f_ or _s_, check the infinitive first: a _v_ or _z_ there means _-d_ and _-de_."
+        },
+        {
+          "key": "check-infinitive-f-s",
+          "item": 0,
+          "cloze": "If the stem ends in a consonant from _'t kofschip_, use _-t_ in the past participle and _-te_ in the simple past; otherwise use _-d_ and _-de_. If the stem ends in _f_ or _s_, {{c1::check the infinitive first}}: a _v_ or _z_ there means _-d_ and _-de_."
+        },
+        {
+          "key": "v-z-means-d",
+          "item": 0,
+          "cloze": "If the stem ends in a consonant from _'t kofschip_, use _-t_ in the past participle and _-te_ in the simple past; otherwise use {{c1::_-d_ and _-de_}}. If the stem ends in _f_ or _s_, check the infinitive first: a _v_ or _z_ there means _-d_ and _-de_."
+        },
+        {
+          "key": "stem-t-d-ending",
+          "item": 4,
+          "cloze": "A stem that already ends in _t_ or _d_ gets {{c1::no extra letter}} in the participle (_gewacht_, _geantwoord_), but {{c1::the full ending}} in the simple past (_wachtte_, _antwoordde_)."
+        },
+        {
+          "key": "loanwords-follow-sound",
+          "item": 5,
+          "cloze": "Mixed verbs like _bakken_ (_bakte_, _gebakken_) and irregular verbs have their own participles, and a few English loanwords {{c1::follow the sound}}: _skypen_, _skypete_, _geskypet_."
+        }
+      ],
+      "patterns": {
+        "participle, -d": 0,
+        "participle, -t": 0,
+        "participle, v or z": 0,
+        "simple past, -d": 0,
+        "simple past, -t": 0,
+        "simple past, stem ends in t or d": 4,
+        "simple past, v or z": 0
+      }
+    },
+    "telling-time": {
+      "source": "e67d7551930d8ac5",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "half-names-coming-hour",
+          "item": 0,
+          "cloze": "On the everyday clock, _half_ names {{c1::the hour that is coming}}: _half drie_ is halfway to three. Minutes near the hour count from the hour, and minutes near the half usually count from the half."
+        },
+        {
+          "key": "near-half-count-from-half",
+          "item": 0,
+          "cloze": "On the everyday clock, _half_ names the hour that is coming: _half drie_ is halfway to three. Minutes near the hour count from the hour, and minutes near the half usually {{c1::count from the half}}."
+        },
+        {
+          "key": "uur-only-whole-hour",
+          "item": 2,
+          "cloze": "Whole hour: _Het is drie uur_ (3:00). For the other everyday times, you normally {{c1::leave out _uur_}}."
+        },
+        {
+          "key": "timetables-24-hour",
+          "item": 6,
+          "cloze": "Timetables and official texts: {{c1::the 24-hour clock}}, written _14.30 uur_ and read as _veertien uur dertig_."
+        }
+      ],
+      "patterns": {
+        ":00": 2,
+        ":09": 0,
+        ":15": 3,
+        ":20": null,
+        ":30": 0,
+        ":40": null,
+        ":45": 3,
+        ":50": 0,
+        ":55": 0
+      }
+    },
+    "the-dutch-r": {
+      "source": "2655fee301e8344d",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "never-drop-the-r",
+          "item": 0,
+          "cloze": "Dutch accepts several kinds of r, and all of them are understood. Pick one, use it {{c1::consistently}}, and {{c1::don't leave the r out}}."
+        },
+        {
+          "key": "soft-r-syllable-end",
+          "item": 3,
+          "cloze": "**Soft r**: {{c1::at the end of a syllable}} (one beat of a word: _ja-rig_ has two), many people in the Netherlands use a soft r close to the American r in \"car\": _maar_, _deur_, _water_. It is called the _Gooise r_, and you hear it much less in Flanders."
+        },
+        {
+          "key": "common-r-combination",
+          "item": 4,
+          "cloze": "**A common combination**: tongue r or throaty r {{c1::at the start of a syllable}}, soft r {{c1::at the end}}. That is consistent too."
+        },
+        {
+          "key": "syllables-decide",
+          "item": 5,
+          "cloze": "**Syllables decide**: _deur_ can end in a soft r, but in _deuren_ (_deu-ren_) the r {{c1::starts a syllable}}, so most speakers switch to their tongue r or throaty r."
+        }
+      ],
+      "patterns": {
+        "r after a consonant": null,
+        "r after a vowel": null,
+        "r at the start": null
+      }
+    },
+    "time-manner-place": {
+      "source": "6a8f5f200739b0d5",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "time-manner-place-order",
+          "item": 0,
+          "cloze": "After the first verb, Dutch usually gives {{c1::the time first, then the manner, then the place}}: when, how, where."
+        },
+        {
+          "key": "chain-between-verbs",
+          "item": 4,
+          "cloze": "With two verbs, the whole chain sits {{c1::between them}}, inside the verb bracket: _Ik ben gisteren met de fiets naar huis gegaan._"
+        },
+        {
+          "key": "time-first-inversion",
+          "item": 5,
+          "cloze": "The time can also go first. The verb stays {{c1::in second place}} and the subject moves {{c1::behind it}}, which is called inversion: _Morgen ga ik met de trein naar Utrecht._"
+        }
+      ],
+      "patterns": {
+        "manner and place": 0,
+        "time and manner": 0,
+        "time and place": 0,
+        "time, manner and place": 0
+      }
+    },
+    "time-prepositions": {
+      "source": "79396022e0552ba7",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "om-clock-time",
+          "item": 0,
+          "cloze": "Use {{c1::_om_}} for a time on the clock, _op_ for a day or a date, and _in_ for a month, a season or a year."
+        },
+        {
+          "key": "op-day-or-date",
+          "item": 0,
+          "cloze": "Use _om_ for a time on the clock, {{c1::_op_}} for a day or a date, and _in_ for a month, a season or a year."
+        },
+        {
+          "key": "in-month-season-year",
+          "item": 0,
+          "cloze": "Use _om_ for a time on the clock, _op_ for a day or a date, and {{c1::_in_}} for a month, a season or a year."
+        },
+        {
+          "key": "uur-stays-singular",
+          "item": 1,
+          "cloze": "_om_ + clock time: _om acht uur_, _om twaalf uur_. The word _uur_ stays {{c1::singular}}. More in telling the time."
+        },
+        {
+          "key": "day-often-drops-op",
+          "item": 2,
+          "cloze": "_op_ + day or date: _op zaterdag_, _op 5 mei_, _op mijn verjaardag_. With a day of the week, Dutch often {{c1::drops _op_}}: _Ik werk zaterdag_ usually means this Saturday."
+        },
+        {
+          "key": "seasons-keep-article",
+          "item": 3,
+          "cloze": "_in_ + month, season or year: _in juni_, _in de winter_, _in 2024_. Seasons {{c1::keep their article}} (the word for \"the\")."
+        },
+        {
+          "key": "parts-of-day-no-preposition",
+          "item": 4,
+          "cloze": "Parts of the day, with {{c1::no preposition}} in front: _'s ochtends_ (in the morning), _'s middags_ (in the afternoon), _'s avonds_ (in the evening), _'s nachts_ (at night). _'s morgens_ means the same as _'s ochtends_. You will also hear _in de ochtend_, but the _'s_ forms are the everyday choice."
+        },
+        {
+          "key": "tot-en-met",
+          "item": 5,
+          "cloze": "_van ... tot_ means from ... until: _van negen tot vijf_. To include the last day, say {{c1::_tot en met_}} (up to and including): _van maandag tot en met vrijdag_."
+        }
+      ],
+      "patterns": {
+        "in, month, season or year": 0,
+        "om, clock time": 0,
+        "op, day or date": 0
+      }
+    },
+    "transport-prepositions": {
+      "source": "b1a62a7d36d02e07",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "met-article-vehicle",
+          "item": 0,
+          "cloze": "Use {{c1::_met_}} + article + vehicle to say how you travel. On a bike you can also say _op de fiets_, and on foot is _te voet_ or _lopend_."
+        },
+        {
+          "key": "on-foot-te-voet",
+          "item": 0,
+          "cloze": "Use _met_ + article + vehicle to say how you travel. On a bike you can also say _op de fiets_, and on foot is {{c1::_te voet_}} or _lopend_."
+        },
+        {
+          "key": "article-stays",
+          "item": 1,
+          "cloze": "_met de trein, met de bus, met de auto, met de tram, met het vliegtuig_: the article {{c1::stays}}, and it is the normal _de_ or _het_ of that noun (De or het)."
+        },
+        {
+          "key": "sitting-on-bike-op",
+          "item": 3,
+          "cloze": "_met de fiets_: the bike as your means of transport, just like a train. For a trip, both are correct. To say you are sitting on it right now, {{c1::use _op_}}: _Ik zit op de fiets._"
+        }
+      ],
+      "patterns": {
+        "article dropped": 1,
+        "bij for met": 0,
+        "op voet": 0,
+        "wrong article": 1
+      }
+    },
+    "trema-and-hyphen": {
+      "source": "c052691b3572ee82",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "trema-new-syllable",
+          "item": 0,
+          "cloze": "Put a trema on a vowel when it {{c1::starts a new syllable}} and would otherwise melt with the vowel before it into one sound. Where two words of a compound meet, use a {{c1::hyphen}} instead."
+        },
+        {
+          "key": "dots-on-third-e",
+          "item": 1,
+          "cloze": "The dots go on the vowel that starts the new syllable: _ruïne_, _patiënt_, _geïnteresseerd_. In _ideeën_ and _zeeën_, that is the {{c1::third}} _e_."
+        },
+        {
+          "key": "prefixes-take-trema",
+          "item": 3,
+          "cloze": "Prefixes such as _ge-_ and _be-_ are {{c1::not words on their own}}, so words that start with them use a {{c1::trema}}: _geëmigreerd_, _beëindigen_."
+        },
+        {
+          "key": "compound-hyphen",
+          "item": 4,
+          "cloze": "In a compound, use a hyphen if the vowels where the two words meet {{c1::could be read as one sound}}: _zee-egel_, _auto-ongeluk_, _mee-eten_. Otherwise, write the compound as {{c1::one word}}: _schoolboek_, _politieagent_."
+        },
+        {
+          "key": "no-melting-no-mark",
+          "item": 5,
+          "cloze": "{{c1::No risk of melting}}, no mark: _piano_, _radio_, _ideaal_, _Italiaans_."
+        }
+      ],
+      "patterns": {
+        "dots dropped": 0,
+        "dots for a hyphen": 4,
+        "hyphen dropped": 4
+      }
+    },
+    "u-or-jij": {
+      "source": "3501e368935c0b3b",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "u-verb-like-jij",
+          "item": 0,
+          "cloze": "Use _u_ to be polite and _jij_ or _je_ to be friendly. _U_ takes the verb form that {{c1::_jij_ takes}} in a statement, and it can mean one person or a whole group."
+        },
+        {
+          "key": "u-hebt-and-u-heeft",
+          "item": 3,
+          "cloze": "Same verb as _jij_: _jij werkt_, _u werkt_; _jij bent_, _u bent_. With _hebben_, {{c1::both _u hebt_ and _u heeft_}} are correct."
+        },
+        {
+          "key": "u-keeps-t-in-questions",
+          "item": 4,
+          "cloze": "In questions, _u_ {{c1::keeps the _t_}}: _Werkt u?_ When the subject _jij_ or _je_ comes right after the verb, the _t_ drops: _Werk jij?_ (more in Werk jij? Where the t disappears)."
+        },
+        {
+          "key": "informal-plural-jullie",
+          "item": 5,
+          "cloze": "_U_ is singular and plural. The informal plural is {{c1::_jullie_}}."
+        },
+        {
+          "key": "uw-with-u",
+          "item": 6,
+          "cloze": "The word for \"your\" follows the same split: {{c1::_uw_}} goes with _u_, _jouw_ or _je_ with _jij_."
+        }
+      ],
+      "patterns": {
+        "capital U": null,
+        "u for uw": 6,
+        "verb with u": 4
+      }
+    },
+    "uncountable-nouns": {
+      "source": "e47c1503e49a4b26",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "uncountable-no-een-no-plural",
+          "item": 0,
+          "cloze": "Uncountable nouns take {{c1::no _een_ and no plural}}. To give an amount, put a measure word (a word for an amount, a container or a piece) directly before the noun, with no _van_ in between."
+        },
+        {
+          "key": "measure-word-no-van",
+          "item": 0,
+          "cloze": "Uncountable nouns take no _een_ and no plural. To give an amount, put a measure word (a word for an amount, a container or a piece) directly before the noun, with {{c1::no _van_}} in between."
+        },
+        {
+          "key": "uncountable-negative-geen",
+          "item": 2,
+          "cloze": "In the negative, use {{c1::_geen_}}, just like with countable nouns: _Ik heb geen tijd._ See Geen or niet?"
+        },
+        {
+          "key": "units-stay-singular",
+          "item": 4,
+          "cloze": "Units such as _kilo, liter, gram_ and _euro_ normally stay {{c1::singular}} after a number: _twee kilo appels_. Containers and pieces do get a plural: _twee glazen water, drie stukken kaas_."
+        },
+        {
+          "key": "containers-get-plural",
+          "item": 4,
+          "cloze": "Units such as _kilo, liter, gram_ and _euro_ normally stay singular after a number: _twee kilo appels_. Containers and pieces {{c1::do get a plural}}: _twee glazen water, drie stukken kaas_."
+        },
+        {
+          "key": "van-part-of-whole",
+          "item": 6,
+          "cloze": "Use _van_ when you mean {{c1::part of a whole thing}}, such as _een stuk van de taart_ (a piece of the cake), or when you give a size: _een fles van een liter_ (a one-litre bottle)."
+        }
+      ],
+      "patterns": {
+        "een before an uncountable noun": 0,
+        "plural of an uncountable noun": 0,
+        "van after a measure word": 0
+      }
+    },
+    "v-f-z-s": {
+      "source": "a2ded25c09830432",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "vowel-ending-v-z",
+          "item": 0,
+          "cloze": "At the end of a word, Dutch usually writes f or s, not v or z. When an ending that starts with {{c1::a vowel}} follows, many words switch to {{c1::v or z}}."
+        },
+        {
+          "key": "consonant-ending-keeps-f-s",
+          "item": 4,
+          "cloze": "Endings that start with {{c1::a consonant}} keep f and s: _hij leest_, _het huisje_, _het briefje_."
+        },
+        {
+          "key": "short-vowel-double",
+          "item": 5,
+          "cloze": "After a short vowel, you usually {{c1::double the letter}} instead: _de bus_, _de bussen_; _de les_, _de lessen_."
+        },
+        {
+          "key": "some-never-switch",
+          "item": 6,
+          "cloze": "Some words {{c1::never switch}}: _de mens_, _de mensen_; _de fotograaf_, _de fotografen_."
+        }
+      ],
+      "patterns": {
+        "adjective": 0,
+        "never switches": 6,
+        "plural": 0,
+        "verb stem": 0
+      }
+    },
+    "verb-bracket": {
+      "source": "c3584a501072d1b2",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "other-verb-parts-at-end",
+          "item": 0,
+          "cloze": "In a main clause, the conjugated verb sits in position two and the other verb parts go to {{c1::the end}}. Most other words go in between."
+        },
+        {
+          "key": "infinitive-at-end",
+          "item": 1,
+          "cloze": "**The end:** {{c1::an infinitive}} (dictionary form: _fietsen_), a past participle (\"done\" form: _gelezen_) or a separable prefix (the part that breaks off: _op_ from _opbellen_)."
+        },
+        {
+          "key": "past-participle-at-end",
+          "item": 1,
+          "cloze": "**The end:** an infinitive (dictionary form: _fietsen_), {{c1::a past participle}} (\"done\" form: _gelezen_) or a separable prefix (the part that breaks off: _op_ from _opbellen_)."
+        },
+        {
+          "key": "separable-prefix-at-end",
+          "item": 1,
+          "cloze": "**The end:** an infinitive (dictionary form: _fietsen_), a past participle (\"done\" form: _gelezen_) or {{c1::a separable prefix}} (the part that breaks off: _op_ from _opbellen_)."
+        },
+        {
+          "key": "separable-verb-one-piece",
+          "item": 2,
+          "cloze": "With another verb in position two, a separable verb {{c1::stays in one piece}} at the end: _Ik wil je opbellen_. More in Separable verbs."
+        }
+      ],
+      "patterns": {
+        "infinitive": 1,
+        "participle": 1,
+        "particle": 1
+      }
+    },
+    "verb-second": {
+      "source": "9925b6035425cf9d",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "conjugated-verb-second",
+          "item": 0,
+          "cloze": "One element first, then {{c1::the conjugated verb}}. An element is a word or a group of words that belongs together, like _ik_, _om acht uur_ or _mijn oude buurman uit Delft_."
+        },
+        {
+          "key": "subject-right-after-verb",
+          "item": 2,
+          "cloze": "When the subject is not in position one, it goes {{c1::right after the verb}}. More in Inversion: Morgen ga ik."
+        },
+        {
+          "key": "conjunctions-not-position-one",
+          "item": 4,
+          "cloze": "_En_, _maar_, _want_, _ja_ and _nee_ at the start of a clause {{c1::do not count}} as position one."
+        },
+        {
+          "key": "yes-no-commands-verb-first",
+          "item": 5,
+          "cloze": "Questions with a question word follow the rule too (_Waar woon jij?_), while yes or no questions and commands {{c1::start with the verb}} (_Woon jij hier?_, _Kom binnen!_)."
+        }
+      ],
+      "patterns": {
+        "adverb": 0,
+        "after want": 4
+      }
+    },
+    "verb-stem": {
+      "source": "e4596755e8e5de6f",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "infinitive-minus-en",
+          "item": 0,
+          "cloze": "The stem is the infinitive minus {{c1::_-en_}}. Sometimes the end of the stem needs a spelling repair."
+        },
+        {
+          "key": "long-vowel-written-twice",
+          "item": 2,
+          "cloze": "A stressed (strongly pronounced) _a_, _e_, _o_ or _u_ followed by one consonant letter and _-en_ is long, so the stem {{c1::writes it twice}}: _lopen_, _loop_; _maken_, _maak_; _parkeren_, _parkeer_."
+        },
+        {
+          "key": "double-consonant-single",
+          "item": 3,
+          "cloze": "A double consonant {{c1::becomes single}}: _zitten_, _zit_; _bellen_, _bel_; _hebben_, _heb_."
+        },
+        {
+          "key": "v-z-become-f-s",
+          "item": 4,
+          "cloze": "A _v_ or _z_ at the end becomes {{c1::_f_ or _s_}}: _leven_, _leef_; _reizen_, _reis_; _lezen_, _lees_."
+        },
+        {
+          "key": "d-stays-d",
+          "item": 5,
+          "cloze": "Other letters stay as they are. A _d_ stays {{c1::_d_}}, even though it sounds like _t_: _worden_, _ik word_."
+        }
+      ],
+      "patterns": {
+        "double consonant": 3,
+        "long vowel": 2,
+        "no repair": 0,
+        "v or z": 4
+      }
+    },
+    "vowel-combinations": {
+      "source": "4919d19393831800",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "pairs-sharing-a-sound",
+          "item": 0,
+          "cloze": "Read each pair as one single sound. Two pairs share a sound ({{c1::_ij_ and _ei_, _ou_ and _au_}}); the other four each have their own."
+        },
+        {
+          "key": "ie-oe-eu-stretch-before-r",
+          "item": 7,
+          "cloze": "Before _{{c1::r}}_, the sounds of _ie_, _oe_ and _eu_ stretch: _bier_ (beer), _boer_ (farmer), _deur_ (door)."
+        }
+      ],
+      "patterns": {
+        "au for ou": null,
+        "ei for ij": null,
+        "ei/ee": 1,
+        "eu/ee": 5,
+        "eu/oo": 5,
+        "eu/u": 5,
+        "ie/ee": 4,
+        "ij for ei": null,
+        "ij/ee": 1,
+        "oe/o": 3,
+        "oe/oo": 3,
+        "ou for au": null,
+        "ou/oe": 2,
+        "u for oe": null,
+        "ui/oe": 6,
+        "ui/ou": 6
+      }
+    },
+    "welk-or-welke": {
+      "source": "38912ac133e38351",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "wat-voor-what-kind",
+          "item": 0,
+          "cloze": "_Welk_ goes before one het-word, and _welke_ goes before all other nouns. _Wat voor (een)_ asks {{c1::what kind}}, not which one."
+        },
+        {
+          "key": "welk-singular-het-word",
+          "item": 1,
+          "cloze": "_welk_ + {{c1::singular het-word}}: _welk huis_, _welk formulier_, _welk broodje_"
+        },
+        {
+          "key": "welke-singular-de-word",
+          "item": 2,
+          "cloze": "_welke_ + {{c1::singular de-word}}: _welke trein_, _welke huisarts_"
+        },
+        {
+          "key": "welke-any-plural",
+          "item": 3,
+          "cloze": "_welke_ + {{c1::any plural}}, from de-words and het-words alike: _welke treinen_, _welke huizen_"
+        },
+        {
+          "key": "wat-voor-no-de-het-change",
+          "item": 6,
+          "cloze": "_wat voor_ {{c1::does not change}} for de or het: _wat voor huis_, _wat voor trein_"
+        }
+      ],
+      "patterns": {
+        "de-word": 2,
+        "het-word": 1,
+        "plural": 3,
+        "wat for welke": 2
+      }
+    },
+    "wh-questions": {
+      "source": "32d32ec8fb80229c",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "verb-second-after-question-word",
+          "item": 0,
+          "cloze": "The question word takes first place and the conjugated verb (the verb form that matches the subject, like _woon_ or _begint_) takes {{c1::second place}}. The subject (who or what does the action) usually follows right after the verb."
+        },
+        {
+          "key": "phrase-one-block",
+          "item": 2,
+          "cloze": "A phrase like _hoe laat_ (what time) or _welke bus_ (which bus) counts as {{c1::one block}} in first place."
+        },
+        {
+          "key": "je-jij-drops-t",
+          "item": 3,
+          "cloze": "When _je_ or _jij_ follows the verb, the verb {{c1::drops its -t ending}}: _jij woont_, but _Waar woon je?_ With _u_ the -t stays: _Waar woont u?_ More in Werk jij? Where the t disappears."
+        },
+        {
+          "key": "u-keeps-t",
+          "item": 3,
+          "cloze": "When _je_ or _jij_ follows the verb, the verb drops its -t ending: _jij woont_, but _Waar woon je?_ With _u_ the -t {{c1::stays}}: _Waar woont u?_ More in Werk jij? Where the t disappears."
+        },
+        {
+          "key": "question-word-as-subject",
+          "item": 4,
+          "cloze": "If the question word is the subject itself, {{c1::no other subject}} is needed: _Wie heeft een pen?_"
+        },
+        {
+          "key": "thing-waar-preposition-end",
+          "item": 5,
+          "cloze": "To ask about a thing with a preposition, most speakers start with {{c1::_waar_}} and put the preposition {{c1::at the end}}: _Waar wacht je op?_ For a person, the preposition goes before _wie_: _Op wie wacht je?_"
+        },
+        {
+          "key": "person-preposition-before-wie",
+          "item": 5,
+          "cloze": "To ask about a thing with a preposition, most speakers start with _waar_ and put the preposition at the end: _Waar wacht je op?_ For a person, the preposition goes {{c1::before _wie_}}: _Op wie wacht je?_"
+        }
+      ],
+      "patterns": {
+        "hoe": 0,
+        "hoelang": 0,
+        "hoeveel": 2,
+        "preposition before wie": 5,
+        "preposition with wie": 5,
+        "verb at the end": 0,
+        "waar": 0,
+        "waarom": 0,
+        "wanneer": 0,
+        "wat": 0,
+        "welk": 2,
+        "welke": 2,
+        "wie": 0
+      }
+    },
+    "word-stress": {
+      "source": "3c3e4a703d92ba77",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "stress-root-first-syllable",
+          "item": 0,
+          "cloze": "Stress the {{c1::first syllable of the root}}, skipping unstressed prefixes like _be-_, _ge-_, _ont-_ and _ver-_. Separable prefixes, many French loanwords and a few endings take the stress themselves."
+        },
+        {
+          "key": "inseparable-prefix-unstressed",
+          "item": 2,
+          "cloze": "The inseparable prefixes _be-_, _ge-_, _ont-_ and _ver-_ are {{c1::unstressed}}, so the stress moves to the root: _beGINnen_, _verTAlen_, _ontBIJten_, _geWERKT_."
+        },
+        {
+          "key": "her-usually-unstressed",
+          "item": 3,
+          "cloze": "The prefix _her-_ is {{c1::usually unstressed}} too: _herHAlen_, _herKENnen_. In some words where it clearly means 'again', it takes the stress: _HERindelen_ (to redraw, for example the borders of a _gemeente_), _HERbenoemen_ (to reappoint)."
+        },
+        {
+          "key": "her-stressed-meaning-again",
+          "item": 3,
+          "cloze": "The prefix _her-_ is usually unstressed too: _herHAlen_, _herKENnen_. In some words where it clearly means {{c1::'again'}}, it takes the stress: _HERindelen_ (to redraw, for example the borders of a _gemeente_), _HERbenoemen_ (to reappoint)."
+        },
+        {
+          "key": "separable-prefix-stressed",
+          "item": 4,
+          "cloze": "Separable prefixes, the ones that split off as in _Ik bel je op_, are {{c1::stressed}}: _OPbellen_, _MEEnemen_, _AFwassen_. This stays true with _ge-_ inside: _OPgebeld_. See separable verbs."
+        },
+        {
+          "key": "french-loanwords-last-syllable",
+          "item": 5,
+          "cloze": "Many French loanwords stress the {{c1::last syllable}}: _restauRANT_, _caDEAU_, _staTION_, _toiLET_."
+        },
+        {
+          "key": "stressed-ending-ij",
+          "item": 6,
+          "cloze": "Some endings take the stress: {{c1::_-ij_}} (_bakkeRIJ_), _-in_ (_vrienDIN_), _-es_ (_leraRES_), _-teit_ (_universiTEIT_) and the verb ending _-eren_ (_stuDEren_)."
+        },
+        {
+          "key": "stressed-ending-in",
+          "item": 6,
+          "cloze": "Some endings take the stress: _-ij_ (_bakkeRIJ_), {{c1::_-in_}} (_vrienDIN_), _-es_ (_leraRES_), _-teit_ (_universiTEIT_) and the verb ending _-eren_ (_stuDEren_)."
+        },
+        {
+          "key": "stressed-ending-es",
+          "item": 6,
+          "cloze": "Some endings take the stress: _-ij_ (_bakkeRIJ_), _-in_ (_vrienDIN_), {{c1::_-es_}} (_leraRES_), _-teit_ (_universiTEIT_) and the verb ending _-eren_ (_stuDEren_)."
+        },
+        {
+          "key": "stressed-ending-teit",
+          "item": 6,
+          "cloze": "Some endings take the stress: _-ij_ (_bakkeRIJ_), _-in_ (_vrienDIN_), _-es_ (_leraRES_), {{c1::_-teit_}} (_universiTEIT_) and the verb ending _-eren_ (_stuDEren_)."
+        },
+        {
+          "key": "stressed-ending-eren",
+          "item": 6,
+          "cloze": "Some endings take the stress: _-ij_ (_bakkeRIJ_), _-in_ (_vrienDIN_), _-es_ (_leraRES_), _-teit_ (_universiTEIT_) and the verb ending {{c1::_-eren_}} (_stuDEren_)."
+        }
+      ],
+      "patterns": {
+        "French loanword": 5,
+        "first syllable": 0,
+        "separable prefix": 4,
+        "stressed ending": 6,
+        "unstressed prefix": 2
+      }
+    },
+    "yes-no-questions": {
+      "source": "a9e0cbec512942bc",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "verb-first",
+          "item": 0,
+          "cloze": "In a yes or no question, the conjugated verb comes {{c1::first}} and the subject follows. The rest keeps its usual order."
+        },
+        {
+          "key": "jij-je-drops-t",
+          "item": 2,
+          "cloze": "When the subject _jij_ or _je_ follows the verb, {{c1::the -t ending}} drops: _Werk jij?_ _Ben je moe?_"
+        },
+        {
+          "key": "ik-form-t-stays",
+          "item": 3,
+          "cloze": "A t that is already in the _ik_ form {{c1::stays}}: _ik zit_, _Zit jij hier?_"
+        },
+        {
+          "key": "other-subjects-no-change",
+          "item": 4,
+          "cloze": "With other subjects, the form {{c1::does not change}}: _Werkt u?_"
+        },
+        {
+          "key": "second-verb-at-end",
+          "item": 5,
+          "cloze": "A second verb stays {{c1::at the end}}: _Kun je zwemmen?_"
+        }
+      ],
+      "patterns": {
+        "jij": 0,
+        "other subject": 0
+      }
+    },
+    "zijn-and-hebben": {
+      "source": "1affb4aa9b6112b7",
+      "instructions": "132c17f0437bddc9",
+      "points": [
+        {
+          "key": "drop-t-after-jij",
+          "item": 0,
+          "cloze": "_Zijn_ and _hebben_ have their own forms, which you learn by heart. When _jij_ or _je_ comes after the verb, {{c1::drop the _t_}}: _ben jij_, _heb je_."
+        },
+        {
+          "key": "zijn-ik-ben",
+          "item": 1,
+          "cloze": "_zijn_: _ik {{c1::ben}}_, _jij bent_, _u bent_, _hij is_, _zij is_, _het is_, _wij zijn_, _jullie zijn_, _zij zijn_"
+        },
+        {
+          "key": "zijn-jij-bent",
+          "item": 1,
+          "cloze": "_zijn_: _ik ben_, _jij {{c1::bent}}_, _u bent_, _hij is_, _zij is_, _het is_, _wij zijn_, _jullie zijn_, _zij zijn_"
+        },
+        {
+          "key": "zijn-hij-is",
+          "item": 1,
+          "cloze": "_zijn_: _ik ben_, _jij bent_, _u bent_, _hij {{c1::is}}_, _zij is_, _het is_, _wij zijn_, _jullie zijn_, _zij zijn_"
+        },
+        {
+          "key": "hebben-ik-heb",
+          "item": 2,
+          "cloze": "_hebben_: _ik {{c1::heb}}_, _jij hebt_, _u hebt_ or _u heeft_, _hij heeft_, _zij heeft_, _het heeft_, _wij hebben_, _jullie hebben_, _zij hebben_"
+        },
+        {
+          "key": "hebben-jij-hebt",
+          "item": 2,
+          "cloze": "_hebben_: _ik heb_, _jij {{c1::hebt}}_, _u hebt_ or _u heeft_, _hij heeft_, _zij heeft_, _het heeft_, _wij hebben_, _jullie hebben_, _zij hebben_"
+        },
+        {
+          "key": "hebben-hij-heeft",
+          "item": 2,
+          "cloze": "_hebben_: _ik heb_, _jij hebt_, _u hebt_ or _u heeft_, _hij {{c1::heeft}}_, _zij heeft_, _het heeft_, _wij hebben_, _jullie hebben_, _zij hebben_"
+        },
+        {
+          "key": "u-nothing-drops",
+          "item": 3,
+          "cloze": "With _u_, {{c1::nothing drops}} in a question: _Bent u klaar?_, _Heeft u een vraag?_"
+        }
+      ],
+      "patterns": {
+        "1sg": null,
+        "2sg": null,
+        "2sg-inverted": 0,
+        "3sg": null,
+        "formal": 1,
+        "pl": 2
+      }
+    }
+  }
+}

@@ -35,7 +35,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined plural right?"
+        "instruction": "Is the underlined plural right?",
+        "given": "singular"
       }
     ]
   },
@@ -51,7 +52,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined plural right?"
+        "instruction": "Is the underlined plural right?",
+        "given": "singular"
       }
     ]
   },
@@ -67,7 +69,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined verb right?"
+        "instruction": "Is the underlined verb right?",
+        "given": "infinitive"
       }
     ]
   },
@@ -83,7 +86,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined verb right?"
+        "instruction": "Is the underlined verb right?",
+        "given": "infinitive"
       }
     ],
     "drills": [
@@ -213,7 +217,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined participle right?"
+        "instruction": "Is the underlined participle right?",
+        "given": "infinitive"
       }
     ]
   },
@@ -225,7 +230,8 @@
     "questions": [
       {
         "type": "choose",
-        "instruction": "Which spelling?"
+        "instruction": "Which spelling?",
+        "given": "infinitive"
       }
     ]
   },
@@ -337,11 +343,13 @@
     "questions": [
       {
         "type": "choose",
-        "instruction": "Which form?"
+        "instruction": "Which form?",
+        "given": "article"
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined adjective right?"
+        "instruction": "Is the underlined adjective right?",
+        "given": "article"
       }
     ]
   },
@@ -533,11 +541,13 @@
     "questions": [
       {
         "type": "choose",
-        "instruction": "Which word?"
+        "instruction": "Which word?",
+        "given": "article"
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined part right?"
+        "instruction": "Is the underlined part right?",
+        "given": "article"
       }
     ],
     "drills": [
@@ -582,7 +592,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined word spelled right?"
+        "instruction": "Is the underlined word spelled right?",
+        "heard": true
       }
     ],
     "audio": "careful"
@@ -595,7 +606,8 @@
     "questions": [
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined word spelled right?"
+        "instruction": "Is the underlined word spelled right?",
+        "heard": true
       }
     ],
     "audio": "careful"
@@ -608,7 +620,8 @@
     "questions": [
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined word spelled right?"
+        "instruction": "Is the underlined word spelled right?",
+        "heard": true
       }
     ],
     "audio": "careful"
@@ -625,7 +638,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined word spelled right?"
+        "instruction": "Is the underlined word spelled right?",
+        "heard": true
       }
     ],
     "audio": "careful"
@@ -638,7 +652,8 @@
     "questions": [
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined word spelled right?"
+        "instruction": "Is the underlined word spelled right?",
+        "heard": true
       }
     ],
     "audio": "careful"
@@ -651,7 +666,8 @@
     "questions": [
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined word spelled right?"
+        "instruction": "Is the underlined word spelled right?",
+        "heard": true
       }
     ],
     "audio": "careful"
@@ -664,7 +680,8 @@
     "questions": [
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined word spelled right?"
+        "instruction": "Is the underlined word spelled right?",
+        "heard": true
       }
     ],
     "audio": "careful"
@@ -694,7 +711,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined verb right?"
+        "instruction": "Is the underlined verb right?",
+        "given": "infinitive"
       }
     ]
   },
@@ -710,7 +728,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined verb right?"
+        "instruction": "Is the underlined verb right?",
+        "given": "infinitive"
       }
     ],
     "drills": [
@@ -753,7 +772,8 @@
     "questions": [
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined word spelled right?"
+        "instruction": "Is the underlined word spelled right?",
+        "heard": true
       }
     ],
     "audio": "careful"
@@ -793,7 +813,8 @@
     "questions": [
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined word spelled right?"
+        "instruction": "Is the underlined word spelled right?",
+        "heard": true
       }
     ],
     "audio": "careful"
@@ -835,7 +856,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined plural right?"
+        "instruction": "Is the underlined plural right?",
+        "given": "singular"
       }
     ],
     "drills": [
@@ -854,7 +876,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined diminutive right?"
+        "instruction": "Is the underlined diminutive right?",
+        "given": "noun"
       }
     ]
   },
@@ -927,11 +950,13 @@
     "questions": [
       {
         "type": "choose",
-        "instruction": "Ons or onze?"
+        "instruction": "Ons or onze?",
+        "given": "article"
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined part right?"
+        "instruction": "Is the underlined part right?",
+        "given": "article"
       }
     ]
   },
@@ -1006,7 +1031,8 @@
     "questions": [
       {
         "type": "choose",
-        "instruction": "Welk or welke?"
+        "instruction": "Welk or welke?",
+        "given": "article"
       },
       {
         "type": "find-mistake",
@@ -1026,7 +1052,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined verb right?"
+        "instruction": "Is the underlined verb right?",
+        "given": "infinitive"
       }
     ],
     "drills": [
@@ -1109,7 +1136,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined participle right?"
+        "instruction": "Is the underlined participle right?",
+        "given": "infinitive"
       }
     ]
   },
@@ -1141,7 +1169,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined participle right?"
+        "instruction": "Is the underlined participle right?",
+        "given": "infinitive"
       }
     ]
   },
@@ -1153,11 +1182,13 @@
     "questions": [
       {
         "type": "choose",
-        "instruction": "Participle or simple past?"
+        "instruction": "Participle or simple past?",
+        "given": "infinitive"
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined verb right?"
+        "instruction": "Is the underlined verb right?",
+        "given": "infinitive"
       }
     ]
   },
@@ -1271,7 +1302,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined adjective spelled right?"
+        "instruction": "Is the underlined adjective spelled right?",
+        "given": "adjective"
       }
     ],
     "drills": [
@@ -1290,7 +1322,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined part right?"
+        "instruction": "Is the underlined part right?",
+        "given": "adjective"
       }
     ]
   },
@@ -1306,7 +1339,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined part right?"
+        "instruction": "Is the underlined part right?",
+        "given": "adjective"
       }
     ]
   },
@@ -1322,7 +1356,8 @@
       },
       {
         "type": "find-mistake",
-        "instruction": "Is the underlined part right?"
+        "instruction": "Is the underlined part right?",
+        "given": "adjective"
       }
     ],
     "drills": [
