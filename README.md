@@ -15,8 +15,8 @@ verbs and adjective forms.
 ## The deck
 
 Most cards give you a real sentence to change, complete or put in order, and show the rule on the back. Each rule
-also has a few short rule cards for the parts worth knowing by heart: a sentence of the rule with its key hidden, such
-as *No apostrophe after a […]: cadeaus*.
+also has a few questions about the rule itself, for the parts worth knowing by heart, such as *At the end of a word,
+how do you pronounce d and b?*
 
 There is one note per grammar rule, with one card for each kind of question the rule is practised with, so a rule is
 checked from several angles. Each card holds up to 100 questions, drawn from different sentences than the rule's other
@@ -31,7 +31,7 @@ card twice on the same day shows the same question.
 | Choose | a sentence with a gap and buttons for the options (*de*/*het*, *werk*/*werkt*) | the same |
 | Find the mistake | a sentence with one word underlined; answer Right or Wrong, and type the correct form if wrong | the real sentence and, if the word was wrong, the correction |
 | Listen | a play button and two words that differ in one sound (*man*/*maan*); press play and choose | your choice marked, and the word with its meaning |
-| Complete the rule | a sentence of the rule with one part hidden | the hidden part, and the rule's explanation with that sentence in bold |
+| Answer from the rule | a question about the rule | the sentence of the rule that answers it, and the rule's explanation with that sentence in bold |
 
 <p>
   <img src="docs/samples/choose.webp" width="49%" alt="Choose card: de or het in Pas op de hond!">
@@ -138,10 +138,10 @@ Suspend cards rather than deleting them: deleted cards come back when you import
 
 `uv run dutch-grammar deck --language fa` builds `build/dutch_grammar_fa.apkg` locally (it isn't released): the same
 deck with the rule explanations in Persian (Farsi), translated from Dutch Fluency's English by Claude, with every Dutch
-example kept as written, and rule cards made from those translations. The questions and the sentences' English translations
-stay as they are. Both packages share their notes, so pick one per Anki profile; importing the other later swaps the
+example kept as written, and the rule questions in Persian. The practice sentences and their English
+translations stay as they are. Both packages share their notes, so pick one per Anki profile; importing the other later swaps the
 explanations and keeps your progress. A rule whose translation is missing or out of date shows the English, and so
-does a rule card whose translation is.
+does a rule question whose translation is.
 
 ## Pipeline
 

@@ -42,23 +42,30 @@ spelling or vocabulary card, not a grammar card. So:
   when such a mistake exists.
 - The back marks the bullet of the pattern that the question applies, in bold, and repeats it above More.
 
-## Rule cards
+## Rule questions
 
 The deck was first built without asking anyone to recite a rule. But the patterns hold conditions worth knowing by
-heart (no apostrophe after a vowel combination: *cadeaus*), so each rule now has a few cloze cards, in the main deck
-next to their rule and tagged like it, not in a subdeck. Each card is one bullet of the rule's pattern, copied exactly,
-with one thing hidden: the condition, the ending, the letter that changes. Two parts are hidden together only when they
-make a pair (*d* as *t* and *b* as *p*). A list of the same kind (*-el, -em, -en, -er*) is hidden whole, since the
-members left showing would give each other away; a bullet with separate rules gives a card for each. The back shows the
-whole explanation with that bullet in bold.
+heart (no apostrophe after a vowel combination: *cadeaus*), so each rule now has a few question cards, in the main deck
+next to their rule and tagged like it, not in a subdeck. The front asks a question that stands on its own (*At the end
+of a word, how do you pronounce d and b?*), without the rule's title, which would often give the answer away; the back answers with one bullet of the rule's pattern, copied exactly, its
+answering part highlighted, and the whole explanation with that bullet in bold. A question asks what a learner needs to
+use Dutch, not what a grammar term means, and doesn't give its answer away; a list of the same kind (*-el, -em, -en,
+-er*) is asked whole, and separate rules in one bullet get separate questions. No question can be answered by guessing
+(yes or no, "nothing changes"), two sides of one contrast are one question, and a point another rule covers is left to
+that rule: the writer gets the other rules' titles. The brief was settled over two pilots, each reviewed by a fresh
+Claude session against the learner's complaints about the cloze cards.
 
-The cards are chosen by Claude (`points`), which also links each question case to the bullet it applies. The step
-checks that every card copies its bullet character for character and that every case is linked; a case no bullet
-decides is left unlinked. The cards were made in Claude Code sessions with batched subagents (`points --export`, then
-`--import`), since the API key had no credit; `points` calls the API the same way as `translate`. A card's identity is
-`rule/point/<key>`, and a new run reuses the keys of the previous one for the same idea. The Persian deck's rule cards
-hide the same part of the same bullet of the Persian translation; a rule card whose translation is missing or out of
-date shows the English.
+These replace the first version's cloze cards (a bullet with a part hidden), which were often vague or obvious, since
+hiding words in a sentence doesn't make a question. The cloze note type (`Dutch Grammar rule`, ID 1764327617) is no
+longer built; delete its notes in Anki with `"note:Dutch Grammar rule"`.
+
+The questions are written by Claude (`points`), which also links each question case to the bullet it applies. The
+step checks that every answer copies its bullet character for character and that every case is linked; a case no
+bullet decides is left unlinked. The cards were made in Claude Code sessions with batched subagents (`points
+--export`, then `--import`), since the API key had no credit; `points` calls the API the same way as `translate`. A
+card's identity is `rule/question/<key>`, and a new run reuses the keys of the previous one for the same idea. The
+Persian deck asks the question in Persian, keeping its Dutch words, and answers with the same bullet of the Persian
+translation; a card whose translation is missing or out of date shows the English.
 
 ## Lessons
 

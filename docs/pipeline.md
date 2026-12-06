@@ -160,13 +160,14 @@ instructions or glossary change, the step translates the rule again but the deck
 
 ## Points
 
-Turns the items of each rule's pattern section (its quote, bullets and paragraphs; tables are left out) into cloze cards,
-and links each question case to the item it applies, with Claude Sonnet 5.5. It gets the rule's items and three sample
-questions per case. A result is accepted only when every card copies its item exactly, apart from the
-`{{c1::…}}` markers, and every case is named; otherwise the step retries once with the problem named. Like Translate,
+Writes question cards from the items of each rule's pattern section (its quote, bullets and paragraphs; tables are
+left out), each answered by one item with its answering part marked, and links each question case to the item it
+applies, with Claude Sonnet 5.5. It gets the rule's items and three sample questions per case. A result is accepted
+only when every question ends in a question mark, every answer copies its item exactly apart from the `{{a::…}}`
+markers, and every case is named; otherwise the step retries once with the problem named. Like Translate,
 it records a hash of what it was made from (the items and the case names) and of the model and instructions, and only
-redoes what changed. With `--language fa`, it carries the cards over to the Persian translation: the same item of the
-translated rule, with the same part hidden.
+redoes what changed. With `--language fa`, it carries the cards over to the Persian translation: the question in
+Persian with its Dutch words unchanged, answered by the same item of the translated rule with the same part marked.
 
 `--export DIR` writes the instructions and one task per rule instead of calling the API, and `--import DIR` reads
 `<rule>.result.json` answers back through the same checks, so the cards can be made in a Claude Code session.
