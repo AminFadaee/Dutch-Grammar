@@ -18,7 +18,7 @@ from dutch_grammar.deck_rules import (
 )
 from dutch_grammar.dutch_fluency import CREDIT, LICENSE, LICENSE_URL, Rule
 from dutch_grammar.markdown import Points, to_html
-from dutch_grammar.points import RulePoints, read_points
+from dutch_grammar.points import ANSWER, RulePoints, read_points
 from dutch_grammar.questions import Question, QuestionType, from_dict
 from dutch_grammar.translate import Localization
 
@@ -31,11 +31,11 @@ FORM_MODEL_ID = 1_764_327_604
 GRID_MODEL_ID = 1_764_327_606
 VOCAB_DECK_ID = 1_764_327_614
 VOCAB_MODEL_ID = 1_764_327_615
-POINT_MODEL_ID = 1_764_327_617
+RULE_QUESTION_MODEL_ID = 1_764_327_618
 VOCAB_FIELDS = ("Word", "Key", "Rule", "Level", "Meaning", "Forms", "Sentence", "SentenceTranslation", "Source", "WordAudio", "SentenceAudio")
 GRID_FIELDS = ("Title", "Key", "Level", "Header", "Prompt", "Meaning", "Cells", "TitleAudio", "TableAudio")
-POINT_FIELDS = ("Text", "Key", "Rule", "Level", "Explanation", "RuleSource")
-POINT_INSTRUCTION = "Complete the rule"
+RULE_QUESTION_FIELDS = ("Question", "Answer", "Key", "Rule", "Level", "Explanation", "RuleSource")
+RULE_QUESTION_INSTRUCTION = "Answer from the rule"
 GUID_NAMESPACE = "dutch-grammar"
 REPOSITORY_URL = "https://github.com/AminFadaee/Dutch-Grammar"
 LEVELS = ("A1", "A2", "B1", "B2", "C1")
@@ -174,22 +174,18 @@ VOCAB_MODEL = genanki.Model(
 )
 
 
-def point_side(name: str) -> str:
-    return (
-        '<div class="dg">' + FORM_HEADER + f'<div class="instruction">{POINT_INSTRUCTION}</div>'
-        '<div class="point-text">{{cloze:Text}}</div>'
-        + ('<div class="explanation">{{Explanation}}</div><div class="source"> · {{RuleSource}}</div>' if name == "back" else "")
-        + "</div>"
-    )
-
-
-POINT_MODEL = genanki.Model(
-    POINT_MODEL_ID,
-    f"{DECK_NAME} rule",
-    fields=[{"name": name} for name in POINT_FIELDS],
-    templates=[{"name": "Rule", "qfmt": point_side("front"), "afmt": point_side("back")}],
+RULE_QUESTION_ASKED = f'<div class="instruction">{RULE_QUESTION_INSTRUCTION}</div><div class="rule-question">{{{{Question}}}}</div>'
+RULE_QUESTION_MODEL = genanki.Model(
+    RULE_QUESTION_MODEL_ID,
+    f"{DECK_NAME} rule question",
+    fields=[{"name": name} for name in RULE_QUESTION_FIELDS],
+    templates=[{
+        "name": "Rule question",
+        "qfmt": f'<div class="dg">{RULE_QUESTION_ASKED}</div>',
+        "afmt": f'<div class="dg">{FORM_HEADER}{RULE_QUESTION_ASKED}<hr id="answer"><div class="rule-answer">{{{{Answer}}}}</div>'
+                '<div class="explanation">{{Explanation}}</div><div class="source"> · {{RuleSource}}</div></div>',
+    }],
     css=template("card.css"),
-    model_type=genanki.Model.CLOZE,
     sort_field_index=0,
 )
 
@@ -501,8 +497,8 @@ def description(localization: Localization | None = None) -> str:
     return f"""
 <p><b>{DECK_NAME}</b>: practise Dutch grammar by applying each rule to real sentences, A1 and A2 for now, B1 and B2 to come.</p>
 <p>One note per rule, with a card for each kind of question that rule is practised with, each card holding up to 100
-questions; every review shows a different one. Next to each rule are a few rule cards, a sentence of the rule with its
-key hidden, for the parts worth knowing by heart. Drills for what must be learned word by word, such as irregular verbs,
+questions; every review shows a different one. Next to each rule are a few rule questions, answered by a sentence
+of the rule, for the parts worth knowing by heart. Drills for what must be learned word by word, such as irregular verbs,
 are in the Forms subdeck. Notes are tagged with their CEFR level, chapter and rule: to study up to A2, use
 <code>tag:DG::Level::A1 or tag:DG::Level::A2</code>. To go rule by rule, suspend everything and unsuspend one lesson
 at a time: <code>tag:DG::Lesson::001*</code>, then 002, and so on. For the article of every noun, see the Duolingo Dutch deck; if you study it too, suspend the cards tagged <code>DG::In_Duolingo_Dutch</code>, which it already covers. Suspend cards rather than deleting them, because deleted cards come back
@@ -512,23 +508,25 @@ translations from Tatoeba, by the authors named on each sentence's page (CC BY 2
 written for the deck by Claude where Tatoeba has none, marked as such; verb forms and articles from
 Wiktionary; audio by Supertonic, and the letter names recorded by Marcel Coenders, GerardM and Jcwf on Wikimedia Commons
 (CC BY-SA 3.0, CC BY 2.5); the word levels from NT2Lex (Tack, François, Desmet &amp; Fairon, 2018). The explanations are
-sections of the Dutch Fluency rules, converted from Markdown with their links removed; the rule cards are made from
-them by Claude (Anthropic).{translated}
+sections of the Dutch Fluency rules, converted from Markdown with their links removed; the rule questions are written
+from them by Claude (Anthropic).{translated}
 Shared under CC BY-SA 4.0.</p>
 <p>Source code, data and new releases: <a href="{REPOSITORY_URL}">{REPOSITORY_URL.removeprefix("https://")}</a>.</p>
 """
 
 
-def point_notes(
+def rule_question_notes(
     deck_rule: DeckRule, sources: list[Rule], points: RulePoints, aliases: dict[str, str], localization: Localization | None = None,
 ) -> list[tuple[str, genanki.Note]]:
     first = sources[0]
     translated = localization.points.get(deck_rule.id, {}) if localization else {}
     notes = []
     for point in points.points:
-        key = f"{deck_rule.id}/point/{point.key}"
+        key = f"{deck_rule.id}/question/{point.key}"
+        card = translated.get(point.key)
         fields = {
-            "Text": point_text(point.cloze, translated.get(point.key), localization),
+            "Question": in_language(rule_markdown(card.question if card else point.question), localization if card else None),
+            "Answer": in_language(rule_markdown(card.answer if card else point.answer), localization if card else None),
             "Key": key,
             "Rule": html.escape(first.title),
             "Level": first.level,
@@ -536,15 +534,20 @@ def point_notes(
             "RuleSource": rule_source(sources, localization),
         }
         tags = [tag(LEVEL_TAGS, first.level), tag(CHAPTER_TAGS, first.chapter), tag(RULE_TAGS, deck_rule.id)]
-        notes.append((key, genanki.Note(model=POINT_MODEL, fields=[fields[name] for name in POINT_FIELDS], guid=note_guid(key, aliases), tags=tags)))
+        note = genanki.Note(model=RULE_QUESTION_MODEL, fields=[fields[name] for name in RULE_QUESTION_FIELDS], guid=note_guid(key, aliases), tags=tags)
+        notes.append((key, note))
     return notes
 
 
-def point_text(cloze: str, translated: str | None, localization: Localization | None) -> str:
-    if translated is None:
-        return to_html(cloze).removeprefix("<p>").removesuffix("</p>")
+def rule_markdown(text: str) -> str:
+    return ANSWER.sub(r'<span class="answer">\1</span>', to_html(text).removeprefix("<p>").removesuffix("</p>"))
+
+
+def in_language(text: str, localization: Localization | None) -> str:
+    if localization is None:
+        return text
     language = localization.language
-    return f'<div class="translated" lang="{language.code}" dir="{language.direction}">{to_html(translated)}</div>'
+    return f'<div class="translated" lang="{language.code}" dir="{language.direction}">{text}</div>'
 
 
 def tag(prefix: str, text: str) -> str:
@@ -654,7 +657,7 @@ def build_deck(data_dir: Path, build_dir: Path, output: Path, localization: Loca
             tags += lessons.tags([deck_rule.id], first.level)
             deck.add_note(genanki.Note(model=MODEL, fields=fields, guid=note_guid(deck_rule.id, aliases), tags=tags, due=len(keys)))
             keys.append(deck_rule.id)
-        for key, note in point_notes(deck_rule, sources, points[deck_rule.id], aliases, localization) if deck_rule.id in points else []:
+        for key, note in rule_question_notes(deck_rule, sources, points[deck_rule.id], aliases, localization) if deck_rule.id in points else []:
             note.tags += lessons.tags([deck_rule.id], first.level)
             note.due = len(keys)
             deck.add_note(note)

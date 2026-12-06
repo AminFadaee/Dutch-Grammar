@@ -137,7 +137,7 @@ def finished(translations: dict[str, Translation], rule: Rule, glossary: str) ->
 class Localization:
     language: Language
     translations: dict[str, Translation]
-    points: dict[str, dict[str, str]] = field(default_factory=dict)
+    points: dict[str, dict] = field(default_factory=dict)
 
     def texts(self, rules: list[Rule]) -> list[Translation] | None:
         found = [current(self.translations, rule) for rule in rules]

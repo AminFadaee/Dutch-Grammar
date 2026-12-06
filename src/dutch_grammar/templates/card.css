@@ -95,5 +95,6 @@ button.play.listen { display: block; margin: 18px auto 8px; width: 64px; height:
 .clues button.play { margin-right: 2px; }
 .explanation .applied { font-weight: 600; color: var(--text); }
 .explanation .point { border-inline-start: 3px solid var(--accent); padding: 4px 10px; margin: 4px 0 10px; color: var(--text); }
-.point-text { font-size: 20px; line-height: 1.6; max-width: 30em; margin: 0 auto; }
-.point-text .cloze { color: var(--accent); font-weight: 600; }
+.rule-question { font-size: 21px; line-height: 1.5; max-width: 28em; margin: 0 auto; }
+.rule-answer { font-size: 19px; line-height: 1.6; max-width: 30em; margin: 0 auto 14px; }
+.rule-answer .answer { color: var(--accent); font-weight: 600; }

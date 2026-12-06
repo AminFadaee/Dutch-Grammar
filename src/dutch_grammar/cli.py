@@ -651,7 +651,12 @@ def run_points(args: argparse.Namespace) -> None:
     else:
         questions = json.loads((args.data_dir / "questions.json").read_text(encoding="utf-8"))["rules"]
         kind = points_kind(args.data_dir)
-        tasks = [Task(rule.id, rules[rule.dutch_fluency[0]], samples(questions.get(rule.id, {}))) for rule in deck_rules]
+        titles = [rules[rule.dutch_fluency[0]].title for rule in read_deck_rules(args.data_dir / "deck_rules.json")]
+        tasks = [
+            Task(rule.id, rules[rule.dutch_fluency[0]], samples(questions.get(rule.id, {})),
+                 tuple(title for title in titles if title != rules[rule.dutch_fluency[0]].title))
+            for rule in deck_rules
+        ]
     if args.export:
         print(f"Wrote {export_tasks(kind, tasks, args.export)} tasks to {args.export}", file=sys.stderr)
         return
@@ -686,7 +691,7 @@ def read_language(data_dir: Path, code: str):
 def run_deck(args: argparse.Namespace) -> None:
     from dutch_grammar.deck import build_deck
     from dutch_grammar.deck_rules import read_deck_rules, read_rules
-    from dutch_grammar.points import translated_clozes
+    from dutch_grammar.points import translated_cards
     from dutch_grammar.translate import Localization, read_translations
 
     localization = None
@@ -695,7 +700,7 @@ def run_deck(args: argparse.Namespace) -> None:
         rules = read_rules(args.data_dir / "rules.json")
         sources = {rule.id: rules[rule.dutch_fluency[0]] for rule in read_deck_rules(args.data_dir / "deck_rules.json")}
         kind, tasks = translated_points(args.data_dir, args.language, sources)
-        localization = Localization(language, read_translations(args.data_dir, language), translated_clozes(kind, tasks))
+        localization = Localization(language, read_translations(args.data_dir, language), translated_cards(kind, tasks))
     output = args.output or BUILD / ("dutch_grammar.apkg" if not args.language else f"dutch_grammar_{args.language}.apkg")
     built = build_deck(args.data_dir, args.build_dir, output, localization)
     report("Removed since the last build", built.removed)
@@ -781,7 +786,7 @@ def parser() -> argparse.ArgumentParser:
     translate_parser.set_defaults(run=run_translate)
 
     points_parser = commands.add_parser(
-        "points", help="make cloze cards from each rule's pattern and link question patterns to it, with Claude (needs ANTHROPIC_API_KEY)",
+        "points", help="write question cards from each rule's pattern and link question patterns to it, with Claude (needs ANTHROPIC_API_KEY)",
     )
     points_parser.add_argument("--data-dir", type=Path, default=DATA)
     points_parser.add_argument("--rules", nargs="+", help="only these deck rules")

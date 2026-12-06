@@ -12,71 +12,91 @@ from dutch_grammar.translate import EFFORT, FALLBACK_BETA, MODEL, TRANSLATIONS, 
 POINTS = "points.json"
 ATTEMPTS = 2
 SAMPLES_PER_PATTERN = 3
-CLOZE = re.compile(r"\{\{c1::(.+?)\}\}")
-ANY_CLOZE = re.compile(r"\{\{c\d+::")
+ANSWER = re.compile(r"\{\{a::(.+?)\}\}")
+MARKER = re.compile(r"\{\{|\}\}")
 KEY = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+){0,5}$")
+DUTCH = re.compile(r"_([^_]+)_")
 
-INSTRUCTIONS = """You turn one Dutch grammar rule into short cloze cards for Anki, and link practice questions to the part of
+INSTRUCTIONS = """You write question cards for Anki from one Dutch grammar rule, and link practice questions to the part of
 the rule they practise. The rule is written in English for learners of Dutch; Dutch words are between underscores.
 
 You get the rule's title, the items of its pattern section numbered from 0 (item 0 is usually the whole rule in one
-sentence), and the question patterns the deck practises the rule with, each with a few sample questions.
+sentence), the question patterns the deck practises the rule with, each with a few sample questions, and the titles of
+the deck's other rules.
 
-1. Cards. Choose the items worth memorising: a rule, a condition, an exception, or a case where something never
+1. Cards. Choose the items worth knowing by heart: a rule, a condition, an exception, or a case where something never
    happens, that a learner can apply to new words. Leave out items that only repeat another item with examples, only
    point to another page, or only describe how something sounds without a rule to apply. Most rules give 2 to 5 cards;
-   give none rather than a weak one.
-   For each card, copy the item exactly, character for character, and wrap the one thing the learner must recall in
-   {{c1::...}}. Use two spans only for a pair that only makes sense together (d becomes _t_ and b becomes _p_). When
-   an item lists several things of the same kind (endings, letters, words, exceptions), hide the whole list in one
-   span: one card for the list, not one per member, since the members left showing would give each other away. When
-   an item holds separate rules, make a card for each, from the same item. Blank the key of the rule (the condition, the
-   ending, the letter or word that changes), not a whole sentence and not an English translation. A Dutch example may
-   be blanked when it is the form the rule produces (_auto's_), but not the only Dutch word the learner would need to
-   work it out. Never change, add or drop any other character.
-   Give each card a key: 2 to 6 lowercase words or numbers joined by hyphens, naming what the card tests. When a
+   give none rather than a weak one. Leave out a point that belongs to one of the other rules; cards stay on what this
+   rule adds.
+   For each card, write a question in English that the item answers, and mark the answer in the item.
+   - The question stands on its own: someone who knows the rule can answer it without seeing the item or the rule's
+     title (the front doesn't show it), and only one answer fits. Name the situation the rule is about, not the
+     item's wording (never _What does the rule say about...?_).
+   - It asks what a learner needs while speaking or writing Dutch: when something happens, before or after what,
+     which form, letter or word to use. Phrase it as the doubt a learner has in the moment (_A word ends in a t sound:
+     how do you know whether to write d or t?_). Not what a grammar term means (not _What is an open syllable?_), and
+     not one word from the item (not _How do you pronounce hondje?_): name the kind of word, ending or sentence
+     instead.
+   - No card whose answer can be guessed: no yes/no questions, and no answers like "no change", "it stays the same" or
+     "the spelling stays the same". When the action is obvious (double it, keep it), ask the condition instead (before
+     which ending, after which vowel, in which clause: _Before which kind of ending does the consonant after a
+     stressed short vowel double?_).
+   - Don't let the question contain its own answer.
+   - Ask about one thing. A list of the same kind (endings, letters, words) is one answer, asked whole. Separate rules
+     in one item make separate cards. Two sides of one contrast (one letter here, two letters there) are one card with
+     two marked parts, never two cards that answer each other.
+   - When the item only gives an example of a group (_a few things, like..._), ask for "one" of them, or leave it out;
+     never ask as if the example were the whole answer.
+   - Use the item's exact scope: if the rule only covers some cases (long _a_, _e_, _o_ and _u_, not every long
+     vowel), the question names that scope.
+   - When two items are the two sides of one rule (the t stays before _hij_; the t drops before _jij_), make one card,
+     on the exception: the side learners get wrong.
+   - No card whose answer is "always", "whatever comes before it", "both" or "everywhere"; ask about the exception
+     instead. No card that follows directly from another card of the same rule.
+   - Ask "which" for a list only when the list is complete; if it leaves members out, ask for "one" of them or leave
+     the card out.
+   - When the learner chooses between two words, name both in the question (_want_ or _omdat_?), so no third word
+     fits.
+   - One question per card. Two parts only for the two sides of one contrast, and both parts the same kind of answer
+     (two letters, two places, two conditions).
+   - Keep Dutch words between underscores, and don't give away the answer in a Dutch example.
+   Mark the answer by copying the item exactly, character for character, and wrapping only the words that answer the
+   question in {{a::...}}: not the words the question already says (in _say d as t_, mark only _t_), and not a whole
+   example sentence when the answer is one part of it (mark _op te bellen_, not the sentence). Use one span, or two
+   only when the answer has two parts in different places (one {{a::_a_}} here, {{a::_aa_}} there). Never change,
+   add or drop any other character.
+   Give each card a key: 2 to 6 lowercase words or numbers joined by hyphens, naming what the card asks. When a
    previous version lists a key for the same idea, reuse it.
 2. Patterns. For each question pattern, give the number of the item that states the rule the questions apply: prefer
    the item that states the rule over one that only lists examples of it. Give null when no item states a rule that
    decides every sample of the pattern."""
 
-TRANSLATED_INSTRUCTIONS = """You carry English cloze cards for Anki over to their {name} translation. Each card blanks part
-of one item of a Dutch grammar rule, written in English for learners of Dutch; you get the English card and the same
-item of the rule's {name} translation. Dutch words are between underscores.
+TRANSLATED_INSTRUCTIONS = """You carry English question cards for Anki over to their {name} translation. Each card asks a
+question about one item of a Dutch grammar rule, written in English for learners of Dutch, and marks the answer in that
+item; you get the English card and the same item of the rule's {name} translation. Dutch words are between underscores.
 
-For each card, copy the {name} item exactly, character for character, and wrap in {{{{c1::...}}}} the part that
-translates what the English card blanks, with as many blanks as the English card. A blanked Dutch word stays the same
-Dutch word. Never change, add or drop any other character. Keep each card's key."""
+For each card:
+- Translate the question into {name}, as a natural question for an adult learner. Keep every Dutch word between
+  underscores exactly as it is in the English question.
+- Copy the {name} item exactly, character for character, and wrap in {{{{a::...}}}} the part that translates what the
+  English card marks, with as many marks as the English card. A marked Dutch word stays the same Dutch word. Never
+  change, add or drop any other character.
+Keep each card's key."""
 
-TRANSLATED_SCHEMA = {
+CARD = {
     "type": "object",
     "properties": {
-        "cards": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {"key": {"type": "string"}, "cloze": {"type": "string"}},
-                "required": ["key", "cloze"],
-                "additionalProperties": False,
-            },
-        },
+        "item": {"type": "integer"}, "key": {"type": "string"}, "question": {"type": "string"}, "answer": {"type": "string"},
     },
-    "required": ["cards"],
+    "required": ["item", "key", "question", "answer"],
     "additionalProperties": False,
 }
 
 SCHEMA = {
     "type": "object",
     "properties": {
-        "cards": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {"item": {"type": "integer"}, "key": {"type": "string"}, "cloze": {"type": "string"}},
-                "required": ["item", "key", "cloze"],
-                "additionalProperties": False,
-            },
-        },
+        "cards": {"type": "array", "items": CARD},
         "patterns": {
             "type": "array",
             "items": {
@@ -91,6 +111,23 @@ SCHEMA = {
     "additionalProperties": False,
 }
 
+TRANSLATED_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "cards": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"key": {"type": "string"}, "question": {"type": "string"}, "answer": {"type": "string"}},
+                "required": ["key", "question", "answer"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["cards"],
+    "additionalProperties": False,
+}
+
 
 class PointsError(Exception):
     pass
@@ -100,7 +137,8 @@ class PointsError(Exception):
 class Point:
     key: str
     item: int
-    cloze: str
+    question: str
+    answer: str
 
 
 @dataclass(frozen=True)
@@ -119,26 +157,35 @@ class RulePoints:
 
 
 @dataclass(frozen=True)
+class TranslatedCard:
+    question: str
+    answer: str
+
+
+@dataclass(frozen=True)
 class TranslatedPoints:
     source: str
     instructions: str
-    clozes: dict[str, str]
+    cards: dict[str, TranslatedCard]
 
     @classmethod
     def from_dict(cls, item: dict) -> "TranslatedPoints":
-        return cls(**item)
+        return cls(item["source"], item["instructions"], {key: TranslatedCard(**card) for key, card in item["cards"].items()})
 
 
-def blanks(cloze: str) -> list[str]:
-    return CLOZE.findall(cloze)
+def marks(answer: str) -> list[str]:
+    return ANSWER.findall(answer)
 
 
-def cloze_problems(key: str, cloze: str, item: str) -> list[str]:
-    if not blanks(cloze) or len(ANY_CLOZE.findall(cloze)) != len(blanks(cloze)):
-        return [f"card {key} needs its blanks written as {{{{c1::...}}}}"]
-    if CLOZE.sub(r"\1", cloze) != item:
-        return [f"card {key} changes its item instead of copying it exactly"]
-    return []
+def card_problems(key: str, question: str, answer: str, item: str) -> list[str]:
+    found = []
+    if not question.strip().endswith(("?", "؟")) or MARKER.search(question):
+        found.append(f"card {key} needs a plain question ending in a question mark")
+    if not marks(answer) or len(MARKER.findall(answer)) != 2 * len(marks(answer)):
+        found.append(f"card {key} needs its answer marked as {{{{a::...}}}}")
+    elif ANSWER.sub(r"\1", answer) != item:
+        found.append(f"card {key} changes its item instead of copying it exactly")
+    return found
 
 
 @dataclass(frozen=True)
@@ -146,6 +193,7 @@ class Task:
     rule_id: str
     rule: Rule
     samples: dict[str, list[dict]]
+    others: tuple[str, ...] = ()
 
     @property
     def items(self) -> list[str]:
@@ -160,9 +208,10 @@ class Task:
             "title": self.rule.title,
             "items": [{"number": number, "text": text} for number, text in enumerate(self.items)],
             "patterns": [{"pattern": pattern, "samples": samples} for pattern, samples in sorted(self.samples.items())],
+            "other_rules": list(self.others),
         }
         if previous:
-            task["previous"] = [{"key": point.key, "cloze": point.cloze} for point in previous.points]
+            task["previous"] = [{"key": point.key, "question": point.question, "answer": point.answer} for point in previous.points]
         return json.dumps(task, ensure_ascii=False, indent=1)
 
     def problems(self, result: dict) -> list[str]:
@@ -175,7 +224,7 @@ class Task:
                 continue
             if not KEY.match(card["key"]):
                 found.append(f"key {card['key']} isn't 2 to 6 lowercase words joined by hyphens")
-            found += cloze_problems(card["key"], card["cloze"], items[card["item"]])
+            found += card_problems(card["key"], card["question"], card["answer"], items[card["item"]])
         named = {entry["pattern"] for entry in result["patterns"]}
         found += [f"pattern {pattern} is missing" for pattern in sorted(set(self.samples) - named)]
         found += [f"pattern {pattern} isn't one of the patterns given" for pattern in sorted(named - set(self.samples))]
@@ -188,7 +237,8 @@ class Task:
     def accepted(self, result: dict, instructions: str) -> RulePoints:
         if found := self.problems(result):
             raise PointsError(f"{self.rule_id}: " + "; ".join(found))
-        points = tuple(Point(card["key"], card["item"], card["cloze"]) for card in sorted(result["cards"], key=lambda card: card["item"]))
+        cards = sorted(result["cards"], key=lambda card: card["item"])
+        points = tuple(Point(card["key"], card["item"], card["question"].strip(), card["answer"]) for card in cards)
         patterns = {entry["pattern"]: entry["item"] for entry in sorted(result["patterns"], key=lambda entry: entry["pattern"])}
         return RulePoints(self.source, instructions, points, patterns)
 
@@ -205,7 +255,10 @@ class TranslationTask:
         return digest(json.dumps({"cards": cards, "items": self.items}, ensure_ascii=False))
 
     def content(self, previous: TranslatedPoints | None) -> str:
-        cards = [{"key": point.key, "english": point.cloze, "translated_item": self.items[point.item]} for point in self.english.points]
+        cards = [
+            {"key": point.key, "question": point.question, "answer": point.answer, "translated_item": self.items[point.item]}
+            for point in self.english.points
+        ]
         return json.dumps({"cards": cards}, ensure_ascii=False, indent=1)
 
     def problems(self, result: dict) -> list[str]:
@@ -216,15 +269,19 @@ class TranslationTask:
             if (point := english.get(card["key"])) is None:
                 found.append(f"card {card['key']} isn't one of the cards given")
                 continue
-            found += cloze_problems(card["key"], card["cloze"], self.items[point.item])
-            if len(blanks(card["cloze"])) != len(blanks(point.cloze)):
-                found.append(f"card {card['key']} needs {len(blanks(point.cloze))} blanks, like the English card")
+            found += card_problems(card["key"], card["question"], card["answer"], self.items[point.item])
+            if len(marks(card["answer"])) != len(marks(point.answer)):
+                found.append(f"card {card['key']} needs {len(marks(point.answer))} marked answers, like the English card")
+            missing = Counter(DUTCH.findall(point.question)) - Counter(DUTCH.findall(card["question"]))
+            if missing:
+                found.append(f"card {card['key']} changes or drops Dutch in its question: " + ", ".join(sorted(missing)))
         return found
 
     def accepted(self, result: dict, instructions: str) -> TranslatedPoints:
         if found := self.problems(result):
             raise PointsError(f"{self.rule_id}: " + "; ".join(found))
-        return TranslatedPoints(self.source, instructions, {card["key"]: card["cloze"] for card in result["cards"]})
+        cards = {card["key"]: TranslatedCard(card["question"].strip(), card["answer"]) for card in result["cards"]}
+        return TranslatedPoints(self.source, instructions, cards)
 
 
 @dataclass(frozen=True)
@@ -299,9 +356,9 @@ def translation_tasks(
     return tasks
 
 
-def translated_clozes(kind: Kind, tasks: list[TranslationTask]) -> dict[str, dict[str, str]]:
+def translated_cards(kind: Kind, tasks: list[TranslationTask]) -> dict[str, dict[str, TranslatedCard]]:
     records = kind.read()
-    return {task.rule_id: records[task.rule_id].clozes for task in tasks if kind.current(records.get(task.rule_id), task)}
+    return {task.rule_id: records[task.rule_id].cards for task in tasks if kind.current(records.get(task.rule_id), task)}
 
 
 class Writer:

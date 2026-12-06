@@ -35,15 +35,22 @@ def task() -> Task:
     return Task("plurals-s", RULE, {"apostrophe": [{"question": "drie autos", "marked": "autos", "answer": "auto's"}]})
 
 
-def test_a_cloze_must_copy_its_item_exactly():
+QUESTION = "Which plurals in -s never take an apostrophe?"
+
+
+def test_a_card_asks_a_question_and_marks_its_answer_in_the_exact_item():
     result = {
-        "cards": [{"item": 2, "key": "vowel-combination", "cloze": "No apostrophe after a {{c1::vowel combination}}: _cadeaus_."}],
+        "cards": [{"item": 2, "key": "vowel-combination", "question": QUESTION,
+                   "answer": "No apostrophe after a {{a::vowel combination}}: _cadeaus_."}],
         "patterns": [{"pattern": "apostrophe", "item": 1}],
     }
     points = task().accepted(result, "")
-    assert (points.points[0].key, points.item_for("apostrophe")) == ("vowel-combination", 1)
-    result["cards"][0]["cloze"] = "No {{c1::apostrophe}} after vowels: _cadeaus_."
+    assert (points.points[0].question, points.item_for("apostrophe")) == (QUESTION, 1)
+    result["cards"][0]["answer"] = "No {{a::apostrophe}} after vowels: _cadeaus_."
     with pytest.raises(PointsError, match="instead of copying it exactly"):
+        task().accepted(result, "")
+    result["cards"][0].update(answer="No apostrophe after a {{a::vowel combination}}: _cadeaus_.", question="Vowel combinations")
+    with pytest.raises(PointsError, match="question ending in a question mark"):
         task().accepted(result, "")
 
 
@@ -58,15 +65,18 @@ def test_the_article_comes_from_wiktionary():
 
 
 def translation_task() -> TranslationTask:
-    english = RulePoints("s", "i", (Point("vowel-combination", 1, "No apostrophe after a {{c1::vowel combination}}: _cadeaus_."),), {})
+    english = RulePoints("s", "i", (Point("vowel-combination", 1, "When does _cadeaus_ take no apostrophe?", "No apostrophe after a {{a::vowel combination}}: _cadeaus_."),), {})
     return TranslationTask("plurals-s", english, ["الگو", "بعد از ترکیب دو حرف صدادار، آپاستروف نمی‌آید: _cadeaus_."])
 
 
-def test_a_translated_cloze_copies_the_translated_item_with_as_many_blanks():
-    good = {"cards": [{"key": "vowel-combination", "cloze": "بعد از {{c1::ترکیب دو حرف صدادار}}، آپاستروف نمی‌آید: _cadeaus_."}]}
-    assert translation_task().accepted(good, "f").clozes == {"vowel-combination": good["cards"][0]["cloze"]}
-    two = {"cards": [{"key": "vowel-combination", "cloze": "بعد از {{c1::ترکیب دو حرف صدادار}}، {{c1::آپاستروف}} نمی‌آید: _cadeaus_."}]}
-    assert translation_task().problems(two) == ["card vowel-combination needs 1 blanks, like the English card"]
+def test_a_translated_card_keeps_the_dutch_and_marks_as_many_answers():
+    card = {"key": "vowel-combination", "question": "چرا _cadeaus_ آپاستروف نمی‌گیرد؟",
+            "answer": "بعد از {{a::ترکیب دو حرف صدادار}}، آپاستروف نمی‌آید: _cadeaus_."}
+    assert translation_task().accepted({"cards": [card]}, "f").cards["vowel-combination"].question == card["question"]
+    two = {**card, "answer": "بعد از {{a::ترکیب دو حرف صدادار}}، {{a::آپاستروف}} نمی‌آید: _cadeaus_."}
+    assert translation_task().problems({"cards": [two]}) == ["card vowel-combination needs 1 marked answers, like the English card"]
+    dropped = {**card, "question": "چرا آپاستروف نمی‌آید؟"}
+    assert translation_task().problems({"cards": [dropped]}) == ["card vowel-combination changes or drops Dutch in its question: cadeaus"]
     assert translation_task().problems({"cards": []}) == ["card vowel-combination is missing"]
 
 
