@@ -205,26 +205,14 @@
         {
           "key": "abbreviation-plural",
           "item": 0,
-          "question": "Which abbreviations get an apostrophe before their plural -s?",
+          "question": "An abbreviation is written in small letters, like _cd_ or _vip_. Which ones get an apostrophe before their plural _-s_, whatever letter they end in?",
           "answer": "Use an apostrophe before _-s_ when a word or name ends in one vowel letter (_a_, _i_, _o_, _u_, or _y_ after a consonant), and before the plural ending of abbreviations {{a::you say letter by letter}}. After vowel combinations and after _é_, add a plain _-s_: _cadeaus_, _cafés_."
         },
         {
           "key": "no-apostrophe-vowel-combination",
           "item": 2,
-          "question": "A word ends in a vowel, yet its plural _-s_ gets no apostrophe: after which endings does that happen?",
+          "question": "A word ends in a vowel, yet its plural _-s_ gets no apostrophe: apart from an unstressed final _e_ (_tantes_), after which endings does that happen?",
           "answer": "After {{a::vowel combinations or _é_}}, no apostrophe: _cadeaus_, _essays_, _cowboys_, _cafés_"
-        },
-        {
-          "key": "name-plain-s",
-          "item": 5,
-          "question": "To show whose something is (Peter's bike), how do you add the -s to most names?",
-          "answer": "Most other names get {{a::only _-s_}}: _Peters fiets_, _Daans jas_, _Sannes tas_"
-        },
-        {
-          "key": "name-ending-in-s",
-          "item": 6,
-          "question": "A name ends in an s sound: how do you show whose something is?",
-          "answer": "Names ending in an s sound get {{a::only an apostrophe}}: _Joris' fiets_"
         },
         {
           "key": "s-time-words",
@@ -546,7 +534,7 @@
         {
           "key": "pje-after-m",
           "item": 4,
-          "question": "A noun ends in m after a long vowel, a diphthong or an unstressed syllable: which diminutive ending does it take?",
+          "question": "A noun ends in m, and the vowel before it is long, a diphthong or in an unstressed syllable: which diminutive ending does it take?",
           "answer": "{{a::_-pje_}} after m in the same situations: _boompje_, _bezempje_."
         },
         {
@@ -672,18 +660,6 @@
           "item": 4,
           "question": "The listener already knows the thing (it has _de_, _het_, _mijn_ or is a name): instead of _er is_, where do you put it?",
           "answer": "If the listener already knows the thing (_de_, _het_, _mijn_, a name), you normally {{a::start with it}} instead: _De melk staat in de koelkast._"
-        },
-        {
-          "key": "staan-upright",
-          "item": 6,
-          "question": "Instead of _er is_, which verb do you use for a real object standing upright in a place, like a bottle or a bike?",
-          "answer": "{{a::_staan_}}: standing upright, like a bottle, a bike or a plant"
-        },
-        {
-          "key": "liggen-flat",
-          "item": 7,
-          "question": "Instead of _er is_, which verb do you use for a real object lying flat in a place, like keys or a phone?",
-          "answer": "{{a::_liggen_}}: lying flat, like a letter, keys or a phone"
         },
         {
           "key": "zitten-inside",
@@ -1066,12 +1042,6 @@
           "item": 0,
           "question": "Besides everyday _her-_ verbs, which unstressed prefixes make a verb that never splits?",
           "answer": "A verb with the unstressed prefix {{a::_be-_, _ver-_, _ont-_, _ge-_ or _er-_}} never splits, and its past participle gets no extra _ge-_. Everyday _her-_ verbs such as _herhalen_ and _herkennen_ work the same way."
-        },
-        {
-          "key": "stress-verb-part",
-          "item": 2,
-          "question": "In a verb with an unstressed prefix, like _betalen_ or _vertellen_, which part do you stress?",
-          "answer": "You stress {{a::the verb part}}, not the prefix: _ta_ in _betalen_, _tel_ in _vertellen_, _moe_ in _ontmoeten_."
         },
         {
           "key": "participle-without-ge",
@@ -1994,12 +1964,6 @@
           "answer": "_een paar_ + plural noun: _een paar dagen_. {{a::Words that stay singular after a number}} do so here too: _een paar jaar_, _een paar euro_."
         },
         {
-          "key": "paar-means-pair",
-          "item": 3,
-          "question": "With things that come in twos, such as shoes, what does _een paar_ usually mean?",
-          "answer": "With things that come in twos, _een paar_ usually means {{a::a pair}}: _een paar schoenen_. After a number, _paar_ usually stays singular: _twee paar sokken_."
-        },
-        {
           "key": "paar-after-number",
           "item": 3,
           "question": "After a number, does _paar_ (pair) stay singular or take a plural?",
@@ -2191,12 +2155,6 @@
           "item": 3,
           "question": "In a subordinate clause with an extra verb such as _moet_ or _kan_, what is the simple way to write a separable verb such as _opstaan_ at the end?",
           "answer": "Extra verb, such as _wil_, _moet_, _gaat_ or _kan_: the separable verb is an infinitive (its dictionary form) and {{a::stays whole}}: _dat ik morgen moet opstaan_. You will also see _dat ik morgen op moet staan_. That is correct too, but the whole version is easier."
-        },
-        {
-          "key": "participle-ge-middle",
-          "item": 4,
-          "question": "In the past participle of a separable verb such as _opbellen_, where does _ge-_ go?",
-          "answer": "Perfect: the participle is one word, usually with _ge-_ {{a::in the middle}}. Both _dat hij heeft opgebeld_ and _dat hij opgebeld heeft_ are correct (see The order of verbs at the end)."
         }
       ],
       "patterns": {
@@ -2639,26 +2597,7 @@
     "the-dutch-r": {
       "source": "2655fee301e8344d",
       "instructions": "78b039f9d2538ce4",
-      "points": [
-        {
-          "key": "never-leave-r-out",
-          "item": 0,
-          "question": "Dutch accepts several kinds of r. Whichever one you choose, what must you never do with it?",
-          "answer": "Dutch accepts several kinds of r, and all of them are understood. Pick one, use it consistently, and don't {{a::leave the r out}}."
-        },
-        {
-          "key": "throaty-r-keep-light",
-          "item": 2,
-          "question": "You use a throaty r, made at the back of the mouth. What must you do so it doesn't drift towards the Dutch g?",
-          "answer": "**Throaty r**: made at the back of your mouth, roughly where you gargle, similar to a French or German r. {{a::Keep it light}}, or it drifts towards the Dutch g."
-        },
-        {
-          "key": "soft-r-syllable-end",
-          "item": 3,
-          "question": "Where in a syllable do many people in the Netherlands use a soft r, close to the American r in \"car\"?",
-          "answer": "**Soft r**: {{a::at the end of a syllable}} (one beat of a word: _ja-rig_ has two), many people in the Netherlands use a soft r close to the American r in \"car\": _maar_, _deur_, _water_. It is called the _Gooise r_, and you hear it much less in Flanders."
-        }
-      ],
+      "points": [],
       "patterns": {
         "r after a consonant": 0,
         "r after a vowel": 0,
@@ -2785,7 +2724,7 @@
         {
           "key": "hyphen-where-words-meet",
           "item": 0,
-          "question": "Two vowels would melt into one sound across a syllable break. Where do you write a hyphen instead of a trema?",
+          "question": "Two vowels belong to different syllables, but without a mark they would melt into one sound. Where do you write a hyphen instead of a trema?",
           "answer": "Put a trema on a vowel when it starts a new syllable and would otherwise melt with the vowel before it into one sound. {{a::Where two words of a compound meet}}, use a hyphen instead."
         },
         {
@@ -2803,7 +2742,7 @@
         {
           "key": "prefixes-take-trema",
           "item": 3,
-          "question": "A word starts with a prefix such as _ge-_ or _be-_, and the next vowel would melt with it. Do you write a hyphen or a trema there?",
+          "question": "A word starts with a prefix such as _ge-_ or _be-_, and without a mark the next vowel would melt with the prefix's vowel into one sound. Do you write a hyphen or a trema there?",
           "answer": "Prefixes such as _ge-_ and _be-_ are not words on their own, so words that start with them use {{a::a trema}}: _geëmigreerd_, _beëindigen_."
         }
       ],
@@ -2861,7 +2800,7 @@
         {
           "key": "no-een-no-plural",
           "item": 0,
-          "question": "Which two things does an uncountable noun such as _geld_ or _informatie_ never take?",
+          "question": "Which two things does an uncountable noun such as _geld_ or _informatie_ not take?",
           "answer": "Uncountable nouns take no {{a::_een_}} and no {{a::plural}}. To give an amount, put a measure word (a word for an amount, a container or a piece) directly before the noun, with no _van_ in between."
         },
         {
@@ -3035,12 +2974,6 @@
           "answer": "_Welk_ goes before {{a::one het-word}}, and _welke_ goes before all other nouns. _Wat voor (een)_ asks what kind, not which one."
         },
         {
-          "key": "wat-voor-what-kind",
-          "item": 0,
-          "question": "You want to ask what kind of thing, not which one. Do you use _welk(e)_ or _wat voor (een)_?",
-          "answer": "_Welk_ goes before one het-word, and _welke_ goes before all other nouns. {{a::_Wat voor (een)_}} asks what kind, not which one."
-        },
-        {
           "key": "wat-voor-without-een",
           "item": 4,
           "question": "Before which nouns is it always _wat voor_, never _wat voor een_?",
@@ -3106,7 +3039,7 @@
         {
           "key": "her-stressed-again",
           "item": 3,
-          "question": "The prefix _her-_ is usually unstressed. In which words does it take the stress?",
+          "question": "The prefix _her-_ is usually unstressed. In some words it takes the stress: what does it clearly mean in those words?",
           "answer": "The prefix _her-_ is usually unstressed too: _herHAlen_, _herKENnen_. In some words {{a::where it clearly means 'again'}}, it takes the stress: _HERindelen_ (to redraw, for example the borders of a _gemeente_), _HERbenoemen_ (to reappoint)."
         },
         {
