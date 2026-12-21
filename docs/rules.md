@@ -67,6 +67,20 @@ card's identity is `rule/question/<key>`, and a new run reuses the keys of the p
 Persian deck asks the question in Persian, keeping its Dutch words, and answers with the same bullet of the Persian
 translation; a card whose translation is missing or out of date shows the English.
 
+After the learner found two trema questions that stated the opposite of the rule (the rule's vowels "would *otherwise*
+melt"; the questions said they melt), fresh Claude sessions checked every A2 question, English and Persian, against
+the whole Dutch Fluency text. The two trema questions now say "without a mark", two Persian answers mark the right
+words, and 11 cards were removed: all three cards of *The Dutch r* (pronunciation advice with nothing to decide),
+five whose question gives the answer away, and three that repeat another rule's card. A second, slower pass (six
+sessions of about nine rules each) fixed six questions that misstated their rule's condition or scope (*bezempje*'s m
+is *in* the unstressed syllable, not after it; *kaas* has a plural for kinds) and mistranslations in the Persian
+explanations, which the Persian answers copy. Delete the removed cards in Anki with
+`"note:Dutch Grammar rule question" (Key:the-dutch-r/* OR Key:apostrophe/question/name-plain-s OR
+Key:apostrophe/question/name-ending-in-s OR Key:er-is-er-zijn/question/staan-upright OR
+Key:er-is-er-zijn/question/liggen-flat OR Key:inseparable-verbs/question/stress-verb-part OR
+Key:quantities/question/paar-means-pair OR Key:welk-or-welke/question/wat-voor-what-kind OR
+Key:separable-in-subclauses/question/participle-ge-middle)`.
+
 ## Lessons
 
 `DG::Lesson::NNN_<rule>` numbers the rules in Dutch Fluency's order, for learners who want to go one rule at a time:
