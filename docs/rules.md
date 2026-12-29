@@ -67,6 +67,13 @@ card's identity is `rule/question/<key>`, and a new run reuses the keys of the p
 Persian deck asks the question in Persian, keeping its Dutch words, and answers with the same bullet of the Persian
 translation; a card whose translation is missing or out of date shows the English.
 
+The Persian explanations and rule questions of the 18 B1 rules were made the same way (`translate --export`/`--import`
+and `points --language fa --export`/`--import`), by three fresh sessions of six rules each, since the API key had no
+credit. Four more sessions audited them, three for accuracy against the English and one for consistency with the A1
+and A2 translations (the same rule titles and terms). They fixed six meaning errors (an offer rendered as تعارف,
+_zodat_ as "until", _een andere keer_ as "once more", a dropped "already"), titles of other rules named two ways, and
+stilted wording. A fifth session checked the rule questions.
+
 After the learner found two trema questions that stated the opposite of the rule (the rule's vowels "would *otherwise*
 melt"; the questions said they melt), fresh Claude sessions checked every A2 question, English and Persian, against
 the whole Dutch Fluency text. The two trema questions now say "without a mark", two Persian answers mark the right
@@ -129,9 +136,6 @@ Things deliberately left for the end of the build:
   the deck's scope now the A2 exam, they stay out unless the user wants them.
 - **Er as one topic:** three *er* rules are built (*Er is and er zijn*, *The four jobs of er*, *Er with numbers*); a
   `DG::Topic::er` tag joining them isn't built yet, and a card asking which job an *er* does needs a new card type.
-- **Persian for the B1 rules:** the translate step had no API credit on 2026-12-29, so the B1 explanations and rule
-  questions show in English in the Persian build. Run `translate --language fa` and `points --language fa` when it
-  has credit.
 
 ## The auxiliary on participle drills
 

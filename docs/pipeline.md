@@ -166,6 +166,10 @@ Each translation records two hashes: one of the English it was made from, and on
 the glossary. When the English changes, the deck shows the English until the rule is translated again; when only the
 instructions or glossary change, the step translates the rule again but the deck keeps the old translation meanwhile.
 
+Like Points, `--export DIR` writes the instructions and one task per untranslated rule instead of calling the API, and
+`--import DIR` reads `<slug>.result.json` translations back through the same checks, so a rule can be translated in a
+Claude Code session.
+
 ## Points
 
 Writes question cards from the items of each rule's pattern section (its quote, bullets and paragraphs; tables are

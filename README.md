@@ -164,7 +164,7 @@ does a rule question whose translation is.
 | Audio | `audio` | `questions.json`, `drills.json`, `deck_rules.json` | `audio.json`, `audio/` | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) |
 | Letters | `letters` | `drills.json`, `letter_recordings.json` | `letters.json`, `audio/letters/` | [Wikimedia Commons](https://commons.wikimedia.org/): Wiktionary's recordings of the letter names |
 | Review | `review` | `questions.json`, `audio.json` | `build/review.html`; with `--approve`, `audio_reviews.json` | your ears, for the listening words |
-| Translate | `translate --language fa --name "Persian (Farsi)"` | `rules.json`, `deck_rules.json` | `translations/fa.json` | Claude (Sonnet 5.5), with your `ANTHROPIC_API_KEY` |
+| Translate | `translate --language fa --name "Persian (Farsi)"` | `rules.json`, `deck_rules.json` | `translations/fa.json` | Claude (Sonnet 5.5), with your `ANTHROPIC_API_KEY`; or `--export`/`--import` |
 | Points | `points [--language fa]` | `rules.json`, `deck_rules.json`, `questions.json` (`translations/fa.json`) | `points.json` (`translations/fa.points.json`) | Claude (Sonnet 5.5), with your `ANTHROPIC_API_KEY`; or `--export`/`--import` |
 | Deck | `deck [--language fa]` | all of the above | `build/dutch_grammar.apkg` (`dutch_grammar_fa.apkg`) | |
 
