@@ -38,7 +38,7 @@ the links.
 
 Takes the Tatoeba sentences written by authors who list Dutch as their native language, have an English translation,
 and aren't tagged as Belgian Dutch, flagged for review, or written with a Belgian word (*ge, gij, zijt, gijlie,
-geraken*), with invisible characters such as zero-width spaces removed.
+geraken, wenen, mislopen*), with invisible characters such as zero-width spaces removed.
 Each rule turns them into questions:
 
 - ***De* or *het*:** blanks the article before a singular noun whose article Wiktionary gives, when the sentence
@@ -113,12 +113,12 @@ Each rule turns them into questions:
   subject and ends with its verbs, and shuffles its words. When the clause ends in *hebben* or *zijn* plus a past
   participle, both orders are accepted.
 - **The B1 rules for the A2 exam** work the same way: relative *die/dat* by the noun's article, *toen* clauses put in
-  the perfect, *zou* and *zullen* in their polite and promising uses, *te* and *om te* groups, *worden* against *zijn*
+  the perfect, *zou* in polite requests, *zullen* in offers and promises, *te* and *om te* groups, *worden* against *zijn*
   by the English, fixed prepositions whose wrong options never follow the verb or adjective in Tatoeba, inversion after
   a leading clause or *daarom/toch/dan/daarna*, *als/toen/wanneer* by tense and translation, *er* with numbers and
   prepositions, adverb position, *meer/meest* and *ander/andere/anders*. Each rule's conditions are in
-  [rules.md](rules.md#pronouns-b1). Order cards there accept one movable part before the verb, so a sentence has one
-  right order.
+  [rules.md](rules.md#pronouns-b1). The *zullen* and *om te* order cards take only sentences with one movable part
+  before the verb, so each has one right order.
 
 Every question must turn back into its sentence; the step and the deck build both check it. Among the questions that
 pass, the step prefers words NT2Lex places at or below the rule's level, then sentences of at least four words made

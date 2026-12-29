@@ -92,11 +92,11 @@ per topic was NT2 coursebooks: *Zichtbaar Nederlands*, which labels every topic 
 and *Nederlands in gang* and its sequel *Nederlands in actie* (sources in [sources.md](sources.md#the-b1-rules-for-the-a2-exam)).
 
 With that evidence, three fresh Claude sessions each judged all 48 B1 rules independently, and a rule is in when at
-least two included it. All three chose 17: *elkaar*, *die* and *dat* in speech, relative *die* and *dat*, perfect or
+least two included it. All three chose 16: *elkaar*, *die* and *dat* in speech, relative *die* and *dat*, perfect or
 simple past, *zullen*, *zou*, infinitives with *te*, *om te*, *worden*, verbs with a fixed preposition, the
 subordinate clause first, *als, wanneer* or *toen*, the four jobs of *er*, adverb position, linking adverbs that invert,
 and *meer* and *meest*. Two of three added *er* with numbers, *ander* and *anders*, and adjectives with a fixed
-preposition. Where only part of a rule is A2, the cards practise that part and the explanation stays Dutch Fluency's
+preposition: 19 rules, of which 18 could be built. Where only part of a rule is A2, the cards practise that part and the explanation stays Dutch Fluency's
 whole text: *zou* is asked in polite wishes and requests (*Ik zou graag…*, *Zou je…?*), *worden* as "become" (the
 passive is left out), and the fixed prepositions are the pairs Dutch Fluency lists. *Die and dat instead of hij and
 het in speech* is left out because Tatoeba has almost no pairs of sentences that show the noun *die* or *dat* points
@@ -1253,12 +1253,10 @@ the fixed prepositions are only the pairs Dutch Fluency lists (see below).
 
 ## Perfect or simple past (B1)
 
-**Built: two cards on one case: after *toen*, a past situation takes the simple past.** The rule's other points (a
+**Built: one card on one case: after *toen*, a past situation takes the simple past.** The rule's other points (a
 story opens in the perfect; single facts and news take the perfect) depend on the context around the sentence, which
-a single sentence doesn't give.
-
-1. **Choose** between the simple past of a *toen* clause and the perfect of the same verb (*was* / *ben geweest*).
-2. **Find the mistake:** the perfect in its place (*toen ik klein ben geweest*).
+a single sentence doesn't give. **Find the mistake:** the perfect in place of the simple past (*toen ik klein ben
+geweest*). A choose card was dropped: its answer was always the simple past.
 
 The perfect uses the verb's auxiliary from Wiktionary, or from Tatoeba where Wiktionary only assumes one (as for the
 participle drills); a verb whose assumed auxiliary Tatoeba doesn't confirm is skipped (*vallen*), and so is a verb
@@ -1271,24 +1269,24 @@ with a particle before it (*voorbij reed*).
 1. **Put in order** the rest of an offer (*Zal ik ___?*), a suggestion (*Zullen we ___?*) or a promise or decision
    (*Ik zal ___.*), when it holds one movable part before the infinitive (one phrase, or a short pronoun and an
    adverb), so there is one right order.
-2. **Find the mistake:** *zul* for *zal* after *ik*, a form of *worden* for *zullen* (*Ik word je bellen*), the
-   infinitive before the rest (*Ik zal sturen het morgen*), and *zal* not at the end of a subordinate clause.
+2. **Find the mistake:** *zul* for *zal* after *ik*, a form of *worden* for *zullen* (*Ik word je bellen*), and *zal*
+   not at the end of a subordinate clause. The infinitive before the rest (*Ik zal sturen het morgen*) is left to
+   *Modal verbs*, which already asks it with *zullen*.
 
 ## Zou and zouden: would (B1)
 
-**Built: three cards, on polite wishes and requests only** (*Ik zou graag…*, and *Zou je…?* questions with
-*kunnen*, *willen* or *alsjeblieft*), the part of the rule the A2 exam asks for. Hypothetical and news uses are left out.
-
-1. **Choose** *zou* or *zouden* by the subject (plural only with *we, wij, jullie*).
-2. **Put in order** the words after *graag* or the listener, with one movable part.
-3. **Find the mistake:** the other form (*Ik zouden graag*), and the infinitive before the rest (*Ik zou graag
-   reserveren een tafel*).
+**Built: one card, find the mistake, on polite wishes and requests only** (*Ik zou graag…*, and *Zou je…?*
+questions with *kunnen*, *willen* or *alsjeblieft*), the part of the rule the A2 exam asks for: the other form
+(*Ik zouden graag*, *Zouden je…?*), plural only with *we, wij, jullie*. Hypothetical and news uses are left out. A
+choose card was dropped (*zou* was the answer 93 times in 100, since polite requests are rarely plural), and so was an
+order card (5 sentences with one right order); the infinitive at the end is asked by *Modal verbs* and *The verb
+bracket*.
 
 ## Infinitives with te (B1)
 
 **Built: two cards.** The verbs come from Dutch Fluency's own lists: *te* after *proberen, beginnen, vergeten, hopen,
-weigeren, besluiten*, and *zitten, staan, liggen, lopen* for an action in progress (only when the English has an
-*-ing* form and the position verb is finite); no *te* after the modal verbs, *gaan* and *laten*.
+weigeren, besluiten*; no *te* after the modal verbs, *gaan* and *laten*. *Zitten, staan, liggen, lopen* plus *te* are
+left to *Aan het + infinitive*, which already asks them.
 
 1. **Choose** between the infinitive with and without *te* (*te slapen* / *slapen*), mixing the *te* verbs with modal
    sentences so both answers occur.
@@ -1306,8 +1304,8 @@ weigeren, besluiten*, and *zitten, staan, liggen, lopen* for an action in progre
    sentence, or when the English says "in order to".
 
 The pattern shown on the back follows the word before *om*: a purpose after an adverb or at the start, after an
-adjective, or after Dutch Fluency's nouns (*tijd, zin, geld, kans*). An *om* group after a verb (*Hij besloot om…*) or
-another noun is left out: it belongs to *Infinitives with te* or isn't decided by the rule.
+adjective, or after Dutch Fluency's nouns (*tijd, zin, geld, kans*). An *om* group after a verb, a particle or *er*
+plus a preposition (*Hij besloot om…*, *Hou je ervan om…*) or after another noun is left out: it belongs to *Infinitives with te* or isn't decided by the rule. So is *bedankt om te*, which is Belgian (the Netherlands says *bedankt voor het…*).
 
 ## Worden: become, and the passive (B1)
 
@@ -1352,8 +1350,8 @@ when a noun follows *je, ze* or *het* (*steek je hand op*).
 **Built: two cards, both with the English on the front**, since only the meaning tells one moment in the past from a
 habit.
 
-1. **Choose:** *als* for a present or future clause (when the English says if or when), *toen* for a past clause whose
-   English says "when" and not "whenever", "every time" or "if", and *wanneer* opening a question.
+1. **Choose:** *als* for a present or future clause (when the English says if or when), and *toen* for a past clause
+   whose English says "when" and none of "whenever", "every time", "if", "ever", "would", "often", "usually".
 2. **Find the mistake:** the other word, *Als* opening a question, *als* for *of* after *weten* or *vragen* (Dutch
    Fluency's watch-out), and the verb not at the end of the clause, except before a phrase with a preposition (which is
    acceptable) or with a separable verb.
@@ -1361,7 +1359,7 @@ habit.
 ## The four jobs of er (B1)
 
 **Built: one card, find the mistake:** *er* plus a preposition turned into the preposition plus *het* (*Ik denk over
-het*), when the English says it, them or that, and *ermet* for *ermee*. Fixed phrases (*erop dat*, *eruitzien*) are left
+het*), when the English says it or them, and *ermet* for *ermee*. Fixed phrases (*erop dat*, *eruitzien*) are left
 out. The number job is on its own rule's cards, and the dummy *er* on *Er is and er zijn*. The **Later** list's card
 asking which job an *er* does isn't built: the card types have no way to ask it.
 
@@ -1378,7 +1376,8 @@ before *er*).
 ## Where adverbs go (B1)
 
 **Built: one card, find the mistake** with *al, nog, graag, vaak, ook*: the adverb before a short pronoun (*Ik heb al
-het betaald*), before the verb after the subject (*Ik vaak fiets*), *ook* at the end after a phrase with a preposition,
+het betaald*), *al, nog* or *ook* before the verb after the subject (*Ik ook wil*; *graag* and *vaak* there are the A1
+rules' cards), *ook* at the end after a phrase with a preposition,
 and the verb before the adverb in a subordinate clause (*omdat ik fiets graag*). Not where the adverb belongs to the
 next word (*nog een*, *nog erger*, *al genoeg*).
 
@@ -1424,6 +1423,7 @@ match the Dutch one (*Hij* / *She*) is skipped.
 
 ## Netherlands Dutch
 
-Besides Tatoeba's "Dutch - Belgium" tag, sentences with *ge, gij, zijt, gijlie* or *geraken* are left out. The B1
-reviews found these Belgian words in sentences the tag missed; with this filter five A1 and A2 questions moved to
+Besides Tatoeba's "Dutch - Belgium" tag, sentences with *ge, gij, zijt, gijlie, geraken, wenen* or *mislopen* are left
+out. The B1
+reviews found these Belgian words in sentences the tag missed; with this filter seven A1 and A2 questions moved to
 another sentence.

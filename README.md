@@ -136,7 +136,7 @@ rule (`DG::Rule::present-tense`), which a rule shares with its drills. The B1 ru
 - **What you need:** suspend the whole deck and unsuspend by tag, such as one rule (`tag:DG::Rule::modal-verbs`), a
   chapter (`tag:DG::Chapter::Pronouns`), or everything up to a level (`tag:DG::Level::A1 or tag:DG::Level::A2`).
 - **Just the exam:** the Forms drills also hold irregular verbs and plurals up to B2. To leave those out, suspend the
-  whole deck and unsuspend `tag:DG::Level::A1 or tag:DG::Level::A2 or tag:DG::Lesson::1*` (lessons 100 to 118).
+  whole deck and unsuspend `tag:DG::Level::A1 or tag:DG::Level::A2 or tag:DG::Lesson::1*` (the A1 and A2 rules, and lessons 101 to 118).
 
 Every drill has a CEFR level too. A verb's level is the first level at which
 [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/), a word list built from Dutch textbooks for learners, finds it in
