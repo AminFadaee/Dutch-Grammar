@@ -41,6 +41,47 @@
         "plural": 2
       }
     },
+    "adjective-prepositions": {
+      "source": "458db9daf776a888",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "er-before-clause",
+          "item": 0,
+          "question": "An adjective with a fixed preposition is followed by a clause or _om te_: which word do you add to the main sentence?",
+          "answer": "The preposition belongs to the adjective and is often not the English one. Before a clause, Dutch usually adds {{a::_er_}} to the main sentence and keeps the preposition after the adjective."
+        },
+        {
+          "key": "preposition-op",
+          "item": 1,
+          "question": "Which preposition follows _trots_, _boos_, _jaloers_ and _gek_ (proud, angry, jealous, crazy about)?",
+          "answer": "With {{a::_op_}}: _trots op_ (proud of), _boos op_ (angry with someone), _jaloers op_ (jealous of), _gek op_ (crazy about)"
+        },
+        {
+          "key": "preposition-voor",
+          "item": 2,
+          "question": "Which preposition follows _bang_ and _verantwoordelijk_ (afraid, responsible)?",
+          "answer": "With {{a::_voor_}}: _bang voor_ (afraid of), _verantwoordelijk voor_ (responsible for)"
+        },
+        {
+          "key": "preposition-in",
+          "item": 3,
+          "question": "Which preposition follows _goed_ (good at) and _geïnteresseerd_ (interested)?",
+          "answer": "With {{a::_in_}}: _goed in_ (good at), _geïnteresseerd in_ (interested in)"
+        }
+      ],
+      "patterns": {
+        "bang voor": 2,
+        "blij met": 4,
+        "boos op": 1,
+        "gek op": 1,
+        "geïnteresseerd in": 3,
+        "jaloers op": 1,
+        "tevreden over": 5,
+        "trots op": 1,
+        "verantwoordelijk voor": 2
+      }
+    },
     "adjective-spelling": {
       "source": "e792be4870dfdfa6",
       "instructions": "78b039f9d2538ce4",
@@ -58,6 +99,34 @@
         "long vowel loses a letter": 1,
         "other": null,
         "plain -e": 6
+      }
+    },
+    "adverb-position": {
+      "source": "1b4c14e1a1379065",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "middle-field-position",
+          "item": 0,
+          "question": "In a main clause, where do _al_, _nog_ and _ook_ normally go?",
+          "answer": "In a main clause, _al_, _nog_, _graag_, _vaak_ and _ook_ normally go in the middle field: {{a::after the conjugated verb, after a short pronoun object, and before any verbs at the end}}."
+        },
+        {
+          "key": "ook-al-order",
+          "item": 5,
+          "question": "Two of _al_, _nog_, _graag_, _vaak_ and _ook_ meet in one sentence: which one usually goes first?",
+          "answer": "_Ook_ and _al_ usually come early, before new information such as _een kaartje_ or _naar huis_. When two of these words meet, {{a::_ook_ usually goes first}}: _Lotte is ook al jarig geweest._"
+        }
+      ],
+      "patterns": {
+        "al before a short pronoun": 2,
+        "al before the verb": 0,
+        "graag before a short pronoun": 2,
+        "nog before a short pronoun": 2,
+        "nog before the verb": 0,
+        "ook before a short pronoun": 2,
+        "ook before the verb": 0,
+        "vaak before a short pronoun": 2
       }
     },
     "adverbs-no-ly": {
@@ -191,6 +260,75 @@
         }
       ],
       "patterns": {}
+    },
+    "als-wanneer-toen": {
+      "source": "d2ffac70f4458cb5",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "als-repeated-past",
+          "item": 3,
+          "question": "Talking about the past, when do you say \"when\" with _als_ instead of _toen_?",
+          "answer": "_als_ for \"when\" in the present or future, and {{a::for events that repeat, even in the past}}: _Als het regent, neemt Bas de bus._"
+        }
+      ],
+      "patterns": {
+        "als for of": null,
+        "als for toen": 1,
+        "als: now or later": 0,
+        "toen for als": 0,
+        "toen: one moment in the past": 1,
+        "verb not at the end": 5,
+        "wanneer in a question": 4
+      }
+    },
+    "ander-anders": {
+      "source": "e3f1508d78ddf5b6",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "de-anderen-people",
+          "item": 3,
+          "question": "How do you say 'the others' when you mean people?",
+          "answer": "{{a::_de anderen_}} (with -n): the others, meaning people."
+        },
+        {
+          "key": "anders-with-verb",
+          "item": 4,
+          "question": "With a verb, how do you say 'differently' (I do it differently)?",
+          "answer": "{{a::_anders_}} with a verb: differently (_Ik doe het anders_), or different after verbs like _zijn_ (_Het is hier anders dan thuis_)."
+        },
+        {
+          "key": "anders-otherwise",
+          "item": 5,
+          "question": "Which word opens a clause meaning 'otherwise' or 'or else'?",
+          "answer": "{{a::_anders_}} at the start of a clause: otherwise, or else (_anders mis je de trein_)."
+        },
+        {
+          "key": "iets-anders",
+          "item": 6,
+          "question": "How do you say something else, nothing else, someone else and somewhere else?",
+          "answer": "{{a::_iets anders_, _niets anders_, _iemand anders_, _ergens anders_}}: something, nothing, someone, somewhere else."
+        }
+      ],
+      "patterns": {
+        "after de or het": 2,
+        "ander for andere": 2,
+        "ander for anders": 4,
+        "andere for ander": 1,
+        "andere for anders": 6,
+        "anders after zijn": 4,
+        "de-word": 2,
+        "een or geen with a het-word": 1,
+        "ergens anders": 6,
+        "iemand anders": 6,
+        "iets anders": 6,
+        "nergens anders": 6,
+        "niemand anders": 6,
+        "niets anders": 6,
+        "no inversion after anders": 5,
+        "plural": 2
+      }
     },
     "apostrophe": {
       "source": "4131c55ffa5d78d7",
@@ -620,6 +758,30 @@
         "weather": 0
       }
     },
+    "each-other": {
+      "source": "5159fae4532a0b35",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "elkaar-before-final-verb",
+          "item": 4,
+          "question": "In a sentence with a final verb (a participle or infinitive), where does _elkaar_ without a preposition go, and where can a phrase like _met elkaar_ also go, especially in speech?",
+          "answer": "Without a preposition, _elkaar_ normally comes {{a::before the final verb}}, like other objects: _We hebben elkaar gisteren gezien._ A phrase with a preposition can also {{a::follow the final verb}}, especially in speech: _We hebben lang gepraat met elkaar._"
+        },
+        {
+          "key": "mekaar-in-speech",
+          "item": 5,
+          "question": "In relaxed speech among friends, what word do many Dutch speakers use instead of _elkaar_?",
+          "answer": "In relaxed speech many people say {{a::_mekaar_}}. Same meaning, but keep it for friends and chats, not for formal situations."
+        }
+      ],
+      "patterns": {
+        "elkaar after the final verb": 4,
+        "elkaar before the final verb": 4,
+        "elkaar's with an apostrophe": null,
+        "met for op": 3
+      }
+    },
     "een": {
       "source": "56d4e38961a14054",
       "instructions": "78b039f9d2538ce4",
@@ -673,6 +835,84 @@
         "number": 0,
         "plural": 2,
         "singular": 1
+      }
+    },
+    "er-overview": {
+      "source": "00a9a6a36fd3059f",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "daar-for-contrast",
+          "item": 1,
+          "question": "To point at a place or contrast it, which word do you use instead of unstressed _er_?",
+          "answer": "**Place:** _Ik woon er al drie jaar._ Here _er_ means \"there\" and points back to a place. For pointing or contrast, use stressed {{a::_daar_}}."
+        },
+        {
+          "key": "thing-after-preposition",
+          "item": 4,
+          "question": "Instead of a preposition plus _het_ for a thing (on it, about it), what do you use?",
+          "answer": "**Preposition:** _Ik denk erover._ For things, {{a::_er_ plus the preposition}} means \"it\" or \"them\": _erop_, _erover_, _ermee_ (_met_ becomes _mee_). The two parts often split: _Ik ben er blij mee._ See Erop, ervan, daarmee."
+        },
+        {
+          "key": "met-becomes-mee",
+          "item": 4,
+          "question": "When _met_ joins _er_, what does it become?",
+          "answer": "**Preposition:** _Ik denk erover._ For things, _er_ plus the preposition means \"it\" or \"them\": _erop_, _erover_, _ermee_ (_met_ becomes {{a::_mee_}}). The two parts often split: _Ik ben er blij mee._ See Erop, ervan, daarmee."
+        },
+        {
+          "key": "er-and-subject-order",
+          "item": 5,
+          "question": "In the middle of a sentence, where does _er_ go relative to a known subject, and relative to a new one?",
+          "answer": "**Position:** _er_ comes early in the middle of the sentence. It normally {{a::follows}} a known subject (_Morgen ga ik er weer heen_, _omdat ik er al drie jaar woon_) but comes {{a::before}} a new one (_omdat er een man voor de deur staat_)."
+        }
+      ],
+      "patterns": {
+        "ermet for ermee": 4,
+        "preposition plus het": 4
+      }
+    },
+    "er-with-numbers": {
+      "source": "9043cd3baf768b17",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "er-replaces-left-out-noun",
+          "item": 0,
+          "question": "A number or amount word stands without its noun (I have three): which word do you add to the sentence?",
+          "answer": "If a number or amount word stands without its noun, put {{a::_er_}} in the sentence. _Er_ takes the place of the noun you left out."
+        },
+        {
+          "key": "er-trigger-words",
+          "item": 2,
+          "question": "Besides numbers, which amount words need _er_ when their noun is left out?",
+          "answer": "The trigger words: numbers, {{a::_veel_, _weinig_, _een paar_, _geen_, _genoeg_ and _hoeveel_}}."
+        },
+        {
+          "key": "er-and-amount-position",
+          "item": 3,
+          "question": "In a main clause with _er_ and a number whose noun is left out, where does _er_ go, and where does the number go?",
+          "answer": "_Er_ usually comes early, {{a::right after the verb and the subject}}. The amount stays {{a::where the noun would have been}}: _Ik heb er gisteren drie gekocht._"
+        },
+        {
+          "key": "one-er-for-two-jobs",
+          "item": 5,
+          "question": "The _er_ of _er zijn_ and the _er_ that stands for a left-out noun: when does one _er_ do both jobs?",
+          "answer": "With er is and er zijn you may hear two: _Er zijn er drie._ {{a::If the two would stand side by side}}, one _er_ does both jobs: _Ik denk dat er drie zijn._"
+        },
+        {
+          "key": "no-er-one-word-answer",
+          "item": 6,
+          "question": "A number stands without its noun, yet you add no _er_: in which situation?",
+          "answer": "{{a::A one-word answer}} has no sentence around it, so no _er_: _Hoeveel? Drie._"
+        }
+      ],
+      "patterns": {
+        "drie": 0,
+        "er dropped": 0,
+        "geen": 0,
+        "tien": 0,
+        "twee": 0,
+        "één": 0
       }
     },
     "false-friends": {
@@ -1033,6 +1273,42 @@
         "wees": 7
       }
     },
+    "infinitive-with-te": {
+      "source": "4e9e179d60762ace",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "gaan-laten-no-te",
+          "item": 2,
+          "question": "Besides the modal verbs, which two verbs take an infinitive without _te_?",
+          "answer": "Without _te_: the modal verbs, and also {{a::_gaan_ and _laten_}}: _Ik ga fietsen._"
+        },
+        {
+          "key": "te-after-object",
+          "item": 5,
+          "question": "A verb like _proberen_ has _te_ plus an infinitive with an object: where does _te_ plus the infinitive go?",
+          "answer": "_Te_ + infinitive normally goes to the end, {{a::after the object}}: _Ik probeer elke dag Nederlands te spreken._"
+        },
+        {
+          "key": "te-separable-verb",
+          "item": 6,
+          "question": "Where does _te_ go with a separable verb (one like _opbellen_)?",
+          "answer": "With a separable verb (one that splits in two, like _opbellen_), _te_ goes {{a::in the middle as a separate word}}: _op te bellen_, _mee te nemen_."
+        }
+      ],
+      "patterns": {
+        "no te after a modal": 2,
+        "te after beginnen": 0,
+        "te after besluiten": 1,
+        "te after hopen": 1,
+        "te after proberen": 0,
+        "te after vergeten": 0,
+        "te after weigeren": 1,
+        "te before a separable verb": 6,
+        "te before the object": 5,
+        "te dropped": null
+      }
+    },
     "inseparable-verbs": {
       "source": "01b82d3475f09a89",
       "instructions": "78b039f9d2538ce4",
@@ -1342,6 +1618,48 @@
         "te after kunnen or mogen": 4
       }
     },
+    "linking-adverbs": {
+      "source": "a3fb158896b36048",
+      "instructions": "78b039f9d2538ce4",
+      "points": [],
+      "patterns": {
+        "daarna": 0,
+        "daarom": 0,
+        "dan": 0,
+        "no inversion after the linking word": 0,
+        "toch": 0,
+        "verb at the end": 0
+      }
+    },
+    "meer-meest": {
+      "source": "9f0f9ac250ad38b5",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "participles-take-meer-meest",
+          "item": 0,
+          "question": "Which kind of adjective usually takes _meer_ and _meest_ instead of -er and -st?",
+          "answer": "Ordinary adjectives normally take -er and -st. {{a::Past participles used as adjectives}} usually take _meer_ and _meest_, and you also use _meer_ to compare two qualities of the same person or thing."
+        },
+        {
+          "key": "meer-two-qualities",
+          "item": 0,
+          "question": "Besides with participles, when do you put _meer_ before an ordinary adjective instead of adding -er?",
+          "answer": "Ordinary adjectives normally take -er and -st. Past participles used as adjectives usually take _meer_ and _meest_, and you also use _meer_ {{a::to compare two qualities of the same person or thing}}."
+        },
+        {
+          "key": "meest-without-e",
+          "item": 6,
+          "question": "Before a noun, the adjective after the word for \"most\" gets -e (_gestelde_): what form does the word for \"most\" itself take?",
+          "answer": "The adjective after _meer_ or _meest_ follows the usual -e rules, and _meest_ itself stays {{a::_meest_}}: _de meest gestelde vraag_."
+        }
+      ],
+      "patterns": {
+        "-ste on a participle": 0,
+        "meer and -er together": 1,
+        "meeste before an adjective": 6
+      }
+    },
     "modal-verbs": {
       "source": "90a988c410ece12a",
       "instructions": "78b039f9d2538ce4",
@@ -1571,6 +1889,46 @@
         "after the verb": null
       }
     },
+    "om-te": {
+      "source": "170dac3dd7df2524",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "om-opens-te-closes",
+          "item": 0,
+          "question": "In a Dutch group meaning \"in order to\", which word opens it and what closes it?",
+          "answer": "{{a::_Om_}} opens the group, and {{a::_te_ plus the infinitive}} usually close it. Use it to give a purpose, or to complete an adjective or a noun."
+        },
+        {
+          "key": "objects-between-om-te",
+          "item": 4,
+          "question": "In an _om_ group, where do objects and adverbs go?",
+          "answer": "Objects and adverbs go {{a::between _om_ and _te_}}: _om melk te kopen_."
+        },
+        {
+          "key": "te-before-modal",
+          "item": 6,
+          "question": "In an _om_ group with a modal verb such as _kunnen_, where does _te_ go?",
+          "answer": "A separable verb (a verb whose first part splits off, like _opbellen_) takes _te_ in the middle: _om je op te bellen_. With a modal verb such as _kunnen_, _te_ goes {{a::before the modal}}: _om te kunnen werken_."
+        },
+        {
+          "key": "om-group-after-participle",
+          "item": 7,
+          "question": "A main clause ends in a past participle: where does an _om_ group of purpose usually go?",
+          "answer": "The _om_ group usually comes {{a::after the whole main clause}}, even after a past participle: _Ik ben vroeg vertrokken om de file te vermijden._ Put it first, and the verb follows straight away: _Om de file te vermijden, vertrek ik vroeg._"
+        }
+      ],
+      "patterns": {
+        "after a noun": 3,
+        "after an adjective": 2,
+        "object after the infinitive": 4,
+        "om dropped": 1,
+        "purpose": 1,
+        "purpose first": 7,
+        "te before a separable verb": 6,
+        "voor for om": null
+      }
+    },
     "omdat-or-want": {
       "source": "b255c240064b645a",
       "instructions": "78b039f9d2538ce4",
@@ -1678,6 +2036,40 @@
         "-eren loan verb keeps ge-": 6,
         "separable: ge- in the middle": 0,
         "unstressed prefix, no ge-": 0
+      }
+    },
+    "perfect-or-simple-past": {
+      "source": "da4efcc92523c9ef",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "single-event-news",
+          "item": 1,
+          "question": "Which kinds of past events do you report with the perfect (_hebben_ or _zijn_ plus a participle)?",
+          "answer": "Perfect: a form of _hebben_ or _zijn_ plus a past participle, the form like _gezien_ (see the perfect tense). Use it for {{a::single completed events and news}}: _Ik heb hem gisteren gezien._"
+        },
+        {
+          "key": "story-open-continue",
+          "item": 3,
+          "question": "You tell a story about the past: which tense do you open it with, and which do you continue in?",
+          "answer": "Stories: open with the {{a::perfect}}, continue in the {{a::simple past}}."
+        },
+        {
+          "key": "habits-vroeger",
+          "item": 4,
+          "question": "How do you talk about a habit you used to have: with which time word, and in which tense?",
+          "answer": "Habits: {{a::_vroeger_ plus the simple past}}. _Vroeger rookte ik._"
+        },
+        {
+          "key": "simple-past-single-fact",
+          "item": 5,
+          "question": "Which verbs do speakers often put in the simple past even for a single fact?",
+          "answer": "With {{a::_zijn_, _hebben_ and modal verbs}} (verbs like must and can: _moeten_, _kunnen_), speakers often choose the simple past even for a single fact: _Het was gezellig._ _Ik moest werken._"
+        }
+      ],
+      "patterns": {
+        "event": 2,
+        "state": 5
       }
     },
     "perfect-tense": {
@@ -2104,6 +2496,27 @@
         "v or z": 5
       }
     },
+    "relative-die-dat": {
+      "source": "7f79543c4f254077",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "die-or-dat",
+          "item": 0,
+          "question": "A relative clause (who, which, that) follows a noun: which word starts it after a de-word, and which after a singular het-word?",
+          "answer": "Use {{a::_die_}} after de-words and plurals, and {{a::_dat_}} after singular het-words. The conjugated verb goes to the end of the relative clause."
+        }
+      ],
+      "patterns": {
+        "dat after a de-word": 0,
+        "dat after a plural": 4,
+        "de-word": 0,
+        "die after a het-word": 0,
+        "het-word": 0,
+        "plural": 4,
+        "verb not at the end": 6
+      }
+    },
     "schwa-and-endings": {
       "source": "a4adf4a67da1ab6a",
       "instructions": "78b039f9d2538ce4",
@@ -2440,6 +2853,23 @@
         "je at the end": null,
         "jij as an object": 2,
         "me for mijn": null
+      }
+    },
+    "subclause-first": {
+      "source": "cc1a10c27452e2d0",
+      "instructions": "78b039f9d2538ce4",
+      "points": [],
+      "patterns": {
+        "als": 0,
+        "hoewel": 0,
+        "nadat": 0,
+        "no inversion after the clause": 0,
+        "omdat": 0,
+        "t kept before je": 5,
+        "terwijl": 0,
+        "toen": 0,
+        "wanneer": 0,
+        "zodra": 0
       }
     },
     "subject-pronouns": {
@@ -2915,6 +3345,56 @@
         "v or z": 4
       }
     },
+    "verbs-with-prepositions": {
+      "source": "80d9294014619caf",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "wachten-op",
+          "item": 2,
+          "question": "Which preposition does _wachten_ take when you wait for someone or something?",
+          "answer": "Different from English: _wachten {{a::op}}_ (wait for), _denken aan_ (think of, remember), _kijken naar_ (look at, watch), _zorgen voor_ (take care of, arrange)."
+        },
+        {
+          "key": "denken-aan",
+          "item": 2,
+          "question": "Which preposition does _denken_ take when you think of or remember someone or something?",
+          "answer": "Different from English: _wachten op_ (wait for), _denken {{a::aan}}_ (think of, remember), _kijken naar_ (look at, watch), _zorgen voor_ (take care of, arrange)."
+        },
+        {
+          "key": "zorgen-voor",
+          "item": 2,
+          "question": "Which preposition does _zorgen_ take when you take care of someone or arrange something?",
+          "answer": "Different from English: _wachten op_ (wait for), _denken aan_ (think of, remember), _kijken naar_ (look at, watch), _zorgen {{a::voor}}_ (take care of, arrange)."
+        },
+        {
+          "key": "houden-van",
+          "item": 3,
+          "question": "Which preposition does _houden_ take when it means to love or really like?",
+          "answer": "No preposition in English: _houden {{a::van}}_ (love, really like)."
+        },
+        {
+          "key": "interesseren-voor",
+          "item": 4,
+          "question": "Which preposition does _zich interesseren_ (be interested) take?",
+          "answer": "With the \"self\" word _zich_: _zich interesseren {{a::voor}}_ (be interested in). See reflexive verbs."
+        },
+        {
+          "key": "subclause-preposition-group",
+          "item": 5,
+          "question": "In a subordinate clause, where do the verb and its preposition group (_op de bus_ with _wachten_) go?",
+          "answer": "In a subordinate clause (a part starting with _omdat_, _dat_ and so on), {{a::the verb goes to the end and the preposition group usually stays in front of it}}: _omdat ik op de bus wacht_."
+        }
+      ],
+      "patterns": {
+        "denken aan": 2,
+        "houden van": 3,
+        "interesseren voor": 4,
+        "luisteren naar": 1,
+        "wachten op": 2,
+        "zorgen voor": 2
+      }
+    },
     "vowel-combinations": {
       "source": "4919d19393831800",
       "instructions": "78b039f9d2538ce4",
@@ -3069,6 +3549,43 @@
         "unstressed prefix": 2
       }
     },
+    "worden": {
+      "source": "eaa602f16fb3d770",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "change-or-state",
+          "item": 0,
+          "question": "_Het wordt koud_ and _het is koud_: what does each of the two verbs express?",
+          "answer": "_Worden_ {{a::describes a change}}, while _zijn_ {{a::describes the state itself}}. Combined with a past participle (a form like _gewerkt_ or _bezorgd_), _worden_ forms the passive."
+        },
+        {
+          "key": "passive-verb",
+          "item": 0,
+          "question": "To say that something is being done to a thing (the parcel is being delivered), which verb goes with the past participle?",
+          "answer": "_Worden_ describes a change, while _zijn_ describes the state itself. Combined with a past participle (a form like _gewerkt_ or _bezorgd_), {{a::_worden_}} forms the passive."
+        },
+        {
+          "key": "past-werd-werden",
+          "item": 3,
+          "question": "What is the past tense of _worden_ for one person or thing, and for more than one?",
+          "answer": "Past: {{a::_werd_}} for one person or thing (_ik werd_, _Sanne werd_), {{a::_werden_}} for more than one (_wij werden_, _de buren werden_)."
+        },
+        {
+          "key": "perfect-passive-drops",
+          "item": 4,
+          "question": "In the perfect passive, which word do you usually leave out?",
+          "answer": "Perfect (the past built with _hebben_ or _zijn_) of _worden_ meaning become: _zijn_ plus _geworden_, as in _Hij is arts geworden._ In the perfect passive, you use _zijn_ plus the other verb's participle and usually leave out {{a::_geworden_}}: _Het pakket is bezorgd._ More in The passive in the perfect."
+        }
+      ],
+      "patterns": {
+        "change": 0,
+        "hebben with geworden": 4,
+        "krijgen for worden": 0,
+        "state": 0,
+        "werdt for werd": 3
+      }
+    },
     "yes-no-questions": {
       "source": "a9e0cbec512942bc",
       "instructions": "78b039f9d2538ce4",
@@ -3102,6 +3619,71 @@
         "3sg": 0,
         "formal": 1,
         "pl": 2
+      }
+    },
+    "zou-would": {
+      "source": "7b72efa8f62de6ea",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "polite-wish-request",
+          "item": 3,
+          "question": "With _zou_, how do you politely say what you would like, and how do you politely ask someone to do something?",
+          "answer": "**Polite wishes and requests:** {{a::_Ik zou graag ..._}} (you can add _willen_: _Ik zou graag een kamer willen reserveren_) and {{a::_Zou je ... kunnen ...?_}}"
+        },
+        {
+          "key": "als-simple-past",
+          "item": 4,
+          "question": "In an imagined situation (if I had more time, I would ...), which tense is the lightest choice for the verb in the _als_ clause?",
+          "answer": "**Hypothetical (imagined) situations:** _als_ with {{a::the simple past}}, then _zou_ in the main clause. _Als ik meer tijd zou hebben_ is also correct, just heavier. For \"would have\", see the unreal past."
+        },
+        {
+          "key": "advice",
+          "item": 5,
+          "question": "With _zou_, how do you give advice as \"if I were you, I would ...\", and how do you say \"you should ...\"?",
+          "answer": "**Advice:** {{a::_Ik zou ..._}} means \"if I were you\". {{a::_Je zou ... moeten_}} means \"you should\"."
+        }
+      ],
+      "patterns": {
+        "request": 1,
+        "wish": 1
+      }
+    },
+    "zullen": {
+      "source": "8c21733be51df274",
+      "instructions": "78b039f9d2538ce4",
+      "points": [
+        {
+          "key": "neutral-future-formal",
+          "item": 0,
+          "question": "Where is _zullen_ mostly used as a plain, neutral future?",
+          "answer": "_Zullen_ plus an infinitive at the end of the clause. In speech it usually adds a promise, an offer, a suggestion or a guess; as a neutral future it mostly belongs to {{a::formal and written Dutch}}."
+        },
+        {
+          "key": "zal-before-infinitive",
+          "item": 3,
+          "question": "In a subordinate clause with _zal_ and an infinitive, where does _zal_ go?",
+          "answer": "In a subordinate clause (a side clause starting with a word like _dat_ or _omdat_), _zal_ {{a::moves to the end as well, usually right before the infinitive}}: _dat ik het morgen zal sturen_."
+        },
+        {
+          "key": "offer-suggestion",
+          "item": 5,
+          "question": "With _zullen_, how do you offer to do something for someone, and how do you suggest doing something together?",
+          "answer": "Offer: {{a::_Zal ik ...?_}} Suggestion: {{a::_Zullen we ...?_}}"
+        },
+        {
+          "key": "guess-zal-wel",
+          "item": 6,
+          "question": "How do you use _zullen_ to guess that something is probably so?",
+          "answer": "Guess: {{a::_zal wel_ or _zullen wel_}} plus an infinitive."
+        }
+      ],
+      "patterns": {
+        "offer": 5,
+        "promise or decision": 4,
+        "suggestion": 5,
+        "worden for zullen": null,
+        "zul for zal": 1
       }
     }
   }
