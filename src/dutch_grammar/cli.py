@@ -681,13 +681,22 @@ def run_samples(args: argparse.Namespace) -> None:
 
 def run_translate(args: argparse.Namespace) -> None:
     from dutch_grammar.deck_rules import read_deck_rules, read_rules
-    from dutch_grammar.translate import Language, load_key, translate
+    from dutch_grammar.translate import Language, export_tasks, import_results, load_key, translate
 
-    load_key(args.env_file)
     rules = read_rules(args.data_dir / "rules.json")
     slugs = dict.fromkeys(slug for rule in read_deck_rules(args.data_dir / "deck_rules.json") for slug in rule.dutch_fluency)
     chosen = [rules[slug] for slug in (args.rules or slugs)]
-    done, failed, usage = translate(args.data_dir, Language(args.language, args.name), chosen, args.limit)
+    language = Language(args.language, args.name)
+    if args.export:
+        print(f"Wrote {export_tasks(args.data_dir, language, chosen, args.export)} tasks to {args.export}", file=sys.stderr)
+        return
+    if args.import_:
+        done, failed = import_results(args.data_dir, language, chosen, args.import_)
+        report("Not imported", failed)
+        print(f"Imported {done} translations", file=sys.stderr)
+        return
+    load_key(args.env_file)
+    done, failed, usage = translate(args.data_dir, language, chosen, args.limit)
     report("Not translated", failed)
     print(f"Translated {done} rules into {args.name} ({usage['input']} input and {usage['output']} output tokens)", file=sys.stderr)
 
@@ -835,6 +844,8 @@ def parser() -> argparse.ArgumentParser:
     translate_parser.add_argument("--name", required=True, help="language name in English, such as Persian (Farsi)")
     translate_parser.add_argument("--rules", nargs="+", help="only these Dutch Fluency slugs")
     translate_parser.add_argument("--limit", type=int, help="translate at most this many rules")
+    translate_parser.add_argument("--export", type=Path, help="write the untranslated rules' tasks to this folder instead of calling Claude")
+    translate_parser.add_argument("--import", dest="import_", type=Path, help="read <slug>.result.json translations from this folder")
     translate_parser.add_argument("--env-file", type=Path, default=Path(".env"))
     translate_parser.set_defaults(run=run_translate)
 

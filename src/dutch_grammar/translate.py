@@ -153,6 +153,18 @@ def load_key(env_file: Path) -> None:
             os.environ["ANTHROPIC_API_KEY"] = value.strip().strip("'\"")
 
 
+def system_prompt(language: Language, glossary: str) -> str:
+    return INSTRUCTIONS.format(name=language.name) + (f"\n\n{glossary}" if glossary else "")
+
+
+def task_content(rule: Rule) -> str:
+    return json.dumps({"summary": plain(rule.summary), "details": plain(rule.details)}, ensure_ascii=False)
+
+
+def result_problems(rule: Rule, result: dict) -> list[str]:
+    return problems(plain(rule.summary), result["summary"]) + problems(plain(rule.details), result["details"])
+
+
 class Translator:
     def __init__(self, language: Language, glossary: str):
         import anthropic
@@ -160,11 +172,11 @@ class Translator:
         self.client = anthropic.Anthropic()
         self.language = language
         self.glossary = glossary
-        self.system = INSTRUCTIONS.format(name=language.name) + (f"\n\n{glossary}" if glossary else "")
+        self.system = system_prompt(language, glossary)
         self.usage = Counter()
 
     def request(self, rule: Rule, feedback: list[str]) -> dict:
-        content = json.dumps({"summary": plain(rule.summary), "details": plain(rule.details)}, ensure_ascii=False)
+        content = task_content(rule)
         if feedback:
             content += "\n\nA previous translation had these problems; avoid them:\n" + "\n".join(feedback)
         response = self.client.beta.messages.create(
@@ -185,7 +197,7 @@ class Translator:
         feedback = []
         for _ in range(ATTEMPTS):
             result = self.request(rule, feedback)
-            feedback = problems(plain(rule.summary), result["summary"]) + problems(plain(rule.details), result["details"])
+            feedback = result_problems(rule, result)
             if not feedback:
                 return Translation(fingerprint(rule), instructions_fingerprint(self.glossary), result["summary"], result["details"])
         raise TranslationError(f"{rule.slug}: " + "; ".join(feedback))
@@ -205,6 +217,42 @@ def translate(data_dir: Path, language: Language, rules: list[Rule], limit: int 
             else:
                 failed.append(outcome)
     return len(wanted) - len(failed), failed, translator.usage
+
+
+def export_tasks(data_dir: Path, language: Language, rules: list[Rule], directory: Path) -> int:
+    translations = read_translations(data_dir, language)
+    glossary = read_glossary(data_dir, language)
+    wanted = [rule for rule in rules if not finished(translations, rule, glossary)]
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "instructions.md").write_text(
+        system_prompt(language, glossary) + "\n\nAnswer with JSON matching this schema:\n" + json.dumps(SCHEMA, indent=1) + "\n",
+        encoding="utf-8",
+    )
+    for rule in wanted:
+        (directory / f"{rule.slug}.task.json").write_text(task_content(rule) + "\n", encoding="utf-8")
+    return len(wanted)
+
+
+def import_results(data_dir: Path, language: Language, rules: list[Rule], directory: Path) -> tuple[int, list[str]]:
+    translations = read_translations(data_dir, language)
+    glossary = read_glossary(data_dir, language)
+    done, failed = 0, []
+    for rule in rules:
+        path = directory / f"{rule.slug}.result.json"
+        if not path.exists():
+            continue
+        try:
+            result = json.loads(path.read_text(encoding="utf-8"))
+            if found := result_problems(rule, result):
+                failed.append(f"{rule.slug}: " + "; ".join(found))
+                continue
+        except (json.JSONDecodeError, KeyError, TypeError) as error:
+            failed.append(f"{rule.slug}: {error}")
+            continue
+        translations[rule.slug] = Translation(fingerprint(rule), instructions_fingerprint(glossary), result["summary"], result["details"])
+        done += 1
+    write_translations(data_dir, language, translations)
+    return done, failed
 
 
 def attempt(translator: Translator, rule: Rule) -> Translation | str:
