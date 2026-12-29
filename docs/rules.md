@@ -107,10 +107,11 @@ The B1 rules keep Dutch Fluency's level tag (`DG::Level::B1`), so the levels sta
 ## Lessons
 
 `DG::Lesson::NNN_<rule>` numbers the rules in Dutch Fluency's order, for learners who want to go one rule at a time:
-001–047 for A1, 048–100 for A2 and 101–118 for the B1 rules above. A drill note goes to a lesson by rule: of the rules it is tagged with, the most
-specific (*present tense*, *perfect tense* and *hebben or zijn* are umbrellas, used only when nothing more specific
-applies), and only at that rule's level. So the 81 regular A1 verbs are in the present tense lesson, *zijn* and *hebben*
-in theirs, and B1–B2 drills wait for their levels.
+001–047 for A1, 048–100 for A2 and 101–118 for the B1 rules above. A drill note goes to a lesson by rule: of the rules
+it is tagged with, the most specific (*present tense*, *perfect tense* and *hebben or zijn* are umbrellas, used only
+when nothing more specific applies), and only at that rule's level. So the 81 regular A1 verbs are in the present
+tense lesson, *zijn* and *hebben* in theirs, and a drill above its rule's level (a B1 irregular verb of an A2 rule) has
+no lesson.
 
 A rule can adopt a lower rule's drills at its own level (`"adopts"` in `deck_rules.json`): *D, t or dt* (069) adopts
 the *present tense* drills at A2, so the A2 conjugation grids, whose rules are all A1 rules, land in the A2 lesson
@@ -124,10 +125,13 @@ Things deliberately left for the end of the build:
   (docs/audit.md).
 - **Size:** the package (about 160 MB at the end of A2) is checked against AnkiWeb's 100 MB limit at the end. The fallbacks are audio only on the
   Forms drills, or fewer questions per card.
-- **Separable verbs at B1 and B2:** the vocabulary notes stop at A2 for now (NT2Lex has 115 more at B1 and 48 at B2);
-  widen the level range when those levels are built.
-- **Er as one topic:** at B1, tag the six *er* rules together (`DG::Topic::er`) and give *The four jobs of er* a card
-  that asks which job an underlined *er* is doing.
+- **Separable verbs at B1 and B2:** the vocabulary notes stop at A2 (NT2Lex has 115 more at B1 and 48 at B2); with
+  the deck's scope now the A2 exam, they stay out unless the user wants them.
+- **Er as one topic:** three *er* rules are built (*Er is and er zijn*, *The four jobs of er*, *Er with numbers*); a
+  `DG::Topic::er` tag joining them isn't built yet, and a card asking which job an *er* does needs a new card type.
+- **Persian for the B1 rules:** the translate step had no API credit on 2026-12-29, so the B1 explanations and rule
+  questions show in English in the Persian build. Run `translate --language fa` and `points --language fa` when it
+  has credit.
 
 ## The auxiliary on participle drills
 
@@ -1325,7 +1329,8 @@ so it never appears). *Praten over*, *beginnen met* and *kijken naar* get no que
 seen after them.
 
 1. **Choose** the preposition.
-2. **Find the mistake:** one of the wrong prepositions in its place, also with the English on the front, since a wrong preposition can still make sense with another meaning (*Ik denk voor hem*, I think on his behalf).
+2. **Find the mistake:** one of the wrong prepositions in its place, also with the English on the front, since a
+   wrong preposition can still make sense with another meaning (*Ik denk voor hem*, I think on his behalf).
 
 ## Word order (B1)
 
@@ -1420,4 +1425,5 @@ match the Dutch one (*Hij* / *She*) is skipped.
 ## Netherlands Dutch
 
 Besides Tatoeba's "Dutch - Belgium" tag, sentences with *ge, gij, zijt, gijlie* or *geraken* are left out. The B1
-reviews found these Belgian words in sentences the tag missed; with this filter five A1 and A2 questions moved to another sentence.
+reviews found these Belgian words in sentences the tag missed; with this filter five A1 and A2 questions moved to
+another sentence.
