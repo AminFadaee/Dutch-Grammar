@@ -5,6 +5,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
+from dutch_grammar.text import tokenize
+
 EXPORTS = "https://downloads.tatoeba.org/exports"
 DUTCH_URL = f"{EXPORTS}/per_language/nld/nld_sentences_detailed.tsv.bz2"
 ENGLISH_URL = f"{EXPORTS}/per_language/eng/eng_sentences_detailed.tsv.bz2"
@@ -15,6 +17,7 @@ URLS = (DUTCH_URL, ENGLISH_URL, LINKS_URL, USER_LANGUAGES_URL, TAGS_URL)
 SENTENCE_PAGE = "https://tatoeba.org/en/sentences/show/{}"
 NATIVE = "5"
 BELGIAN = "Dutch - Belgium"
+BELGIAN_WORDS = frozenset({"ge", "gij", "zijt", "gijlie", "geraken"})
 MAINTENANCE_PREFIX = "@"
 NULL = "\\N"
 INVISIBLE = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"))
@@ -80,6 +83,10 @@ def excluded(tags: set[str]) -> bool:
     return BELGIAN in tags or any(tag.startswith(MAINTENANCE_PREFIX) for tag in tags)
 
 
+def belgian_words(text: str) -> bool:
+    return any(token.lower in BELGIAN_WORDS for token in tokenize(text))
+
+
 def english_links(path: Path, dutch_ids: set[int]) -> dict[int, list[int]]:
     links = defaultdict(list)
     with bz2.open(path, "rt") as file:
@@ -94,7 +101,7 @@ def pairs(files: Files) -> list[Pair]:
     natives = native_speakers(files.user_languages)
     dutch = {id_: sentence for id_, sentence in read_sentences(files.dutch).items() if sentence.author in natives}
     tags = sentence_tags(files.tags, set(dutch))
-    dutch = {id_: sentence for id_, sentence in dutch.items() if not excluded(tags.get(id_, set()))}
+    dutch = {id_: sentence for id_, sentence in dutch.items() if not excluded(tags.get(id_, set())) and not belgian_words(sentence.text)}
     links = english_links(files.links, set(dutch))
     english = read_sentences(files.english, {target for targets in links.values() for target in targets})
     found = []

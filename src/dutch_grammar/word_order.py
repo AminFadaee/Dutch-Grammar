@@ -26,7 +26,7 @@ FRONT_WORD_TYPES = {"adv", "prep"}
 
 
 def chips(tokens: list[Token]) -> list[str]:
-    return [token.text if index or token.text != token.text.capitalize() else token.lower for index, token in enumerate(tokens)]
+    return [token.lower if token.start == 0 and token.text == token.text.capitalize() else token.text for token in tokens]
 
 
 class WordOrder:
