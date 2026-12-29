@@ -25,6 +25,28 @@
         }
       }
     },
+    "adjective-prepositions": {
+      "source": "5ae0f29df1599c05",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "er-before-clause": {
+          "question": "بعد از صفتی با حرف اضافه‌ی ثابت، یک جمله‌ی پیرو یا _om te_ می‌آید: کدام واژه را به جمله‌ی پایه اضافه می‌کنید؟",
+          "answer": "حرف اضافه به صفت تعلق دارد و اغلب همانی نیست که در انگلیسی است. پیش از یک جمله‌ی پیرو، هلندی معمولاً {{a::_er_}} را به جمله‌ی پایه اضافه می‌کند و حرف اضافه را بعد از صفت نگه می‌دارد."
+        },
+        "preposition-op": {
+          "question": "بعد از _trots_، _boos_، _jaloers_ و _gek_ (مفتخر، عصبانی، حسود، شیفته) کدام حرف اضافه می‌آید؟",
+          "answer": "با {{a::_op_}}: _trots op_ (مفتخر به)، _boos op_ (عصبانی از دست کسی)، _jaloers op_ (حسود نسبت به)، _gek op_ (شیفته‌ی)"
+        },
+        "preposition-voor": {
+          "question": "بعد از _bang_ و _verantwoordelijk_ (ترسیده، مسئول) کدام حرف اضافه می‌آید؟",
+          "answer": "با {{a::_voor_}}: _bang voor_ (ترسیده از)، _verantwoordelijk voor_ (مسئولِ)"
+        },
+        "preposition-in": {
+          "question": "بعد از _goed_ (ماهر) و _geïnteresseerd_ (علاقه‌مند) کدام حرف اضافه می‌آید؟",
+          "answer": "با {{a::_in_}}: _goed in_ (خوب در)، _geïnteresseerd in_ (علاقه‌مند به)"
+        }
+      }
+    },
     "adjective-spelling": {
       "source": "01d0a21c74110ff2",
       "instructions": "5c566da8f4a83369",
@@ -32,6 +54,20 @@
         "unstressed-en-no-e": {
           "question": "کدام پایانه‌ی بدون تکیه باعث می‌شود صفت حتی پیش از اسم بدون -e بماند؟",
           "answer": "{{a::_-en_}} بدون تکیه: نه _-e_ می‌گیرد و نه تغییر می‌کند: _open_، _eigen_، _gouden_، _houten_، _tevreden_."
+        }
+      }
+    },
+    "adverb-position": {
+      "source": "a8f1c720460ade21",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "middle-field-position": {
+          "question": "در جمله‌ی پایه، _al_، _nog_ و _ook_ معمولاً کجا می‌آیند؟",
+          "answer": "در جمله‌ی پایه، _al_، _nog_، _graag_، _vaak_ و _ook_ معمولاً در میدان میانی می‌آیند: {{a::بعد از فعل صرف‌شده، بعد از ضمیر مفعولی کوتاه، و پیش از فعل‌های پایان جمله}}."
+        },
+        "ook-al-order": {
+          "question": "دو تا از _al_، _nog_، _graag_، _vaak_ و _ook_ در یک جمله به هم می‌رسند: معمولاً کدام اول می‌آید؟",
+          "answer": "_Ook_ و _al_ معمولاً زود می‌آیند، پیش از اطلاعات تازه‌ای مثل _een kaartje_ یا _naar huis_. وقتی دو تا از این واژه‌ها به هم برسند، {{a::_ook_ معمولاً اول می‌آید}}: _Lotte is ook al jarig geweest._"
         }
       }
     },
@@ -116,6 +152,38 @@
         "lange-ij-korte-ei": {
           "question": "پشت تلفن، هنگام هجی کردن، _ij_ و _ei_ را چطور از هم جدا می‌کنید؟",
           "answer": "پشت تلفن، {{a::_lange ij_}} یعنی i به‌علاوه‌ی j و {{a::_korte ei_}} یعنی e به‌علاوه‌ی i، چون این دو یک‌جور تلفظ می‌شوند. برای وضوح بیشتر، یک نام اضافه کنید: _p van Pieter_."
+        }
+      }
+    },
+    "als-wanneer-toen": {
+      "source": "92630355e5db11b0",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "als-repeated-past": {
+          "question": "وقتی درباره‌ی گذشته حرف می‌زنید، چه زمانی برای «وقتی» به‌جای _toen_ از _als_ استفاده می‌کنید؟",
+          "answer": "_als_ برای «وقتی» (when) در زمان حال یا آینده، و {{a::برای رویدادهای تکراری، حتی در گذشته}}: _Als het regent, neemt Bas de bus._"
+        }
+      }
+    },
+    "ander-anders": {
+      "source": "ffa5f7610904fb0d",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "de-anderen-people": {
+          "question": "وقتی منظورتان آدم‌هاست، «دیگران» را چطور می‌گویید؟",
+          "answer": "{{a::_de anderen_}} (با -n): دیگران، یعنی آدم‌ها."
+        },
+        "anders-with-verb": {
+          "question": "همراه فعل، «به شکل دیگر» را چطور می‌گویید (من آن را به شکل دیگری انجام می‌دهم)؟",
+          "answer": "{{a::_anders_}} با فعل: به شکل دیگر (_Ik doe het anders_)، یا متفاوت بعد از فعل‌هایی مثل _zijn_ (_Het is hier anders dan thuis_)."
+        },
+        "anders-otherwise": {
+          "question": "کدام واژه در آغاز جمله می‌آید و معنی «وگرنه» یا «در غیر این صورت» می‌دهد؟",
+          "answer": "{{a::_anders_}} در آغاز جمله: وگرنه، در غیر این صورت (_anders mis je de trein_)."
+        },
+        "iets-anders": {
+          "question": "«چیز دیگری»، «هیچ چیز دیگری»، «کس دیگری» و «جای دیگری» را چطور می‌گویید؟",
+          "answer": "{{a::_iets anders_، _niets anders_، _iemand anders_، _ergens anders_}}: چیز دیگری، هیچ چیز دیگری، کس دیگری، جای دیگری."
         }
       }
     },
@@ -382,6 +450,20 @@
       "instructions": "5c566da8f4a83369",
       "cards": {}
     },
+    "each-other": {
+      "source": "f52d0d0e77f6e322",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "elkaar-before-final-verb": {
+          "question": "در جمله‌ای با فعل پایانی (اسم مفعول یا مصدر)، _elkaar_ بدون حرف اضافه کجا می‌آید، و گروهی مثل _met elkaar_ به‌ویژه در گفتار کجای دیگر هم می‌تواند بیاید؟",
+          "answer": "بدون حرف اضافه، _elkaar_ معمولاً مثل مفعول‌های دیگر {{a::پیش از فعل پایانی}} می‌آید: _We hebben elkaar gisteren gezien._ گروهی که حرف اضافه دارد می‌تواند {{a::بعد از فعل پایانی}} هم بیاید، به‌ویژه در گفتار: _We hebben lang gepraat met elkaar._"
+        },
+        "mekaar-in-speech": {
+          "question": "در گفتار خودمانی میان دوستان، بسیاری از هلندی‌زبانان به‌جای _elkaar_ چه واژه‌ای می‌گویند؟",
+          "answer": "در گفتار خودمانی بسیاری از مردم {{a::_mekaar_}} می‌گویند. معنایش همان است، اما آن را برای دوستان و گپ‌ها نگه دارید، نه برای موقعیت‌های رسمی."
+        }
+      }
+    },
     "een": {
       "source": "acae0e7fde2afc2a",
       "instructions": "5c566da8f4a83369",
@@ -415,6 +497,54 @@
         "zitten-inside": {
           "question": "به‌جای _er is_، برای شیئی واقعی که درون چیزی است، مثل پول در کیف پول، از کدام فعل استفاده می‌کنید؟",
           "answer": "{{a::_zitten_}}: درون چیزی، مثل پول در کیف پول یا سیب در کیسه"
+        }
+      }
+    },
+    "er-overview": {
+      "source": "647c8fd2ef0dbade",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "daar-for-contrast": {
+          "question": "برای اشاره به یک مکان یا تقابل آن با مکانی دیگر، به جای _er_ بی‌تکیه از کدام واژه استفاده می‌کنید؟",
+          "answer": "**مکان:** _Ik woon er al drie jaar._ اینجا _er_ یعنی «آنجا» و به مکانی برمی‌گردد. برای اشاره یا تقابل، از {{a::_daar_}} تکیه‌دار استفاده کنید."
+        },
+        "thing-after-preposition": {
+          "question": "برای یک چیز، به جای حرف اضافه به‌اضافه‌ی _het_ (روی آن، درباره‌ی آن) از چه استفاده می‌کنید؟",
+          "answer": "**حرف اضافه:** _Ik denk erover._ برای چیزها، {{a::_er_ به‌اضافه‌ی حرف اضافه}} یعنی «آن» یا «آن‌ها»: _erop_، _erover_، _ermee_ (_met_ به _mee_ تبدیل می‌شود). این دو بخش اغلب از هم جدا می‌شوند: _Ik ben er blij mee._ «Erop، ervan، daarmee» را ببینید."
+        },
+        "met-becomes-mee": {
+          "question": "وقتی _met_ به _er_ می‌پیوندد، به چه تبدیل می‌شود؟",
+          "answer": "**حرف اضافه:** _Ik denk erover._ برای چیزها، _er_ به‌اضافه‌ی حرف اضافه یعنی «آن» یا «آن‌ها»: _erop_، _erover_، _ermee_ (_met_ به {{a::_mee_}} تبدیل می‌شود). این دو بخش اغلب از هم جدا می‌شوند: _Ik ben er blij mee._ «Erop، ervan، daarmee» را ببینید."
+        },
+        "er-and-subject-order": {
+          "question": "در میانه‌ی جمله، _er_ نسبت به فاعلِ شناخته‌شده کجا می‌آید و نسبت به فاعلِ تازه کجا؟",
+          "answer": "**جایگاه:** _er_ در میانه‌ی جمله، در بخش‌های اول آن، می‌آید. معمولاً {{a::بعد از}} فاعلِ شناخته‌شده می‌آید (_Morgen ga ik er weer heen_، _omdat ik er al drie jaar woon_)، اما {{a::پیش از}} فاعلِ تازه (_omdat er een man voor de deur staat_)."
+        }
+      }
+    },
+    "er-with-numbers": {
+      "source": "b41cc22d0c43afad",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "er-replaces-left-out-noun": {
+          "question": "یک عدد یا واژه‌ی مقدار بدون اسمش می‌آید (من سه تا دارم): کدام واژه را به جمله اضافه می‌کنید؟",
+          "answer": "اگر یک عدد یا واژه‌ی مقدار بدون اسمش بیاید، {{a::_er_}} را در جمله بگذارید. _Er_ جای اسمی را می‌گیرد که حذف کرده‌اید."
+        },
+        "er-trigger-words": {
+          "question": "به‌جز عددها، کدام واژه‌های مقدار وقتی اسمشان حذف شود _er_ لازم دارند؟",
+          "answer": "واژه‌هایی که این قاعده را فعال می‌کنند: عددها، {{a::_veel_، _weinig_، _een paar_، _geen_، _genoeg_ و _hoeveel_}}."
+        },
+        "er-and-amount-position": {
+          "question": "در جمله‌ی پایه‌ای با _er_ و عددی که اسمش حذف شده، _er_ کجا می‌آید و عدد کجا؟",
+          "answer": "_Er_ معمولاً زود می‌آید، {{a::درست بعد از فعل و فاعل}}. مقدار {{a::همان جایی می‌ماند که اسم می‌آمد}}: _Ik heb er gisteren drie gekocht._"
+        },
+        "one-er-for-two-jobs": {
+          "question": "_er_ در _er zijn_ و _er_ که جای اسم حذف‌شده را می‌گیرد: چه وقت یک _er_ هر دو کار را انجام می‌دهد؟",
+          "answer": "با er is و er zijn ممکن است دو er بشنوید: _Er zijn er drie._ {{a::اگر این دو کنار هم بیفتند}}، یک _er_ هر دو کار را انجام می‌دهد: _Ik denk dat er drie zijn._"
+        },
+        "no-er-one-word-answer": {
+          "question": "عددی بدون اسمش می‌آید، ولی _er_ اضافه نمی‌کنید: در چه موقعیتی؟",
+          "answer": "{{a::جواب یک‌کلمه‌ای}} جمله‌ای دورش ندارد، پس _er_ هم ندارد: _Hoeveel? Drie._"
         }
       }
     },
@@ -640,6 +770,24 @@
         }
       }
     },
+    "infinitive-with-te": {
+      "source": "e79ea3c86280650d",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "gaan-laten-no-te": {
+          "question": "به‌جز فعل‌های وجهی، کدام دو فعل مصدر را بدون _te_ می‌گیرند؟",
+          "answer": "بدون _te_: فعل‌های وجهی، و همچنین {{a::_gaan_ و _laten_}}: _Ik ga fietsen._"
+        },
+        "te-after-object": {
+          "question": "فعلی مثل _proberen_ با _te_ به‌اضافه‌ی مصدری می‌آید که مفعول دارد: _te_ به‌اضافه‌ی مصدر کجا می‌رود؟",
+          "answer": "_Te_ + مصدر معمولاً به آخر می‌رود، {{a::بعد از مفعول}}: _Ik probeer elke dag Nederlands te spreken._"
+        },
+        "te-separable-verb": {
+          "question": "در فعل جداشدنی (فعلی مثل _opbellen_)، _te_ کجا می‌آید؟",
+          "answer": "در فعل جداشدنی (فعلی که دو بخش می‌شود، مثل _opbellen_)، _te_ {{a::به‌صورت واژه‌ای جدا در وسط}} می‌آید: _op te bellen_، _mee te nemen_."
+        }
+      }
+    },
     "inseparable-verbs": {
       "source": "6dc376ba5abe2c4b",
       "instructions": "5c566da8f4a83369",
@@ -826,6 +974,29 @@
         }
       }
     },
+    "linking-adverbs": {
+      "source": "81bc692ce3989126",
+      "instructions": "5c566da8f4a83369",
+      "cards": {}
+    },
+    "meer-meest": {
+      "source": "2c7ae268e869370f",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "participles-take-meer-meest": {
+          "question": "کدام نوع صفت معمولاً به‌جای -er و -st، _meer_ و _meest_ می‌گیرد؟",
+          "answer": "صفت‌های معمولی معمولاً -er و -st می‌گیرند. {{a::اسم مفعول‌هایی که نقش صفت دارند}} معمولاً _meer_ و _meest_ می‌گیرند، و برای مقایسه‌ی دو ویژگیِ یک شخص یا یک چیز هم از _meer_ استفاده می‌کنید."
+        },
+        "meer-two-qualities": {
+          "question": "جدا از اسم مفعول‌ها، چه وقت به‌جای افزودن -er، _meer_ را پیش از یک صفت معمولی می‌گذارید؟",
+          "answer": "صفت‌های معمولی معمولاً -er و -st می‌گیرند. اسم مفعول‌هایی که نقش صفت دارند معمولاً _meer_ و _meest_ می‌گیرند، و {{a::برای مقایسه‌ی دو ویژگیِ یک شخص یا یک چیز}} هم از _meer_ استفاده می‌کنید."
+        },
+        "meest-without-e": {
+          "question": "پیش از اسم، صفتِ بعد از واژه‌ی «بیشترین» -e می‌گیرد (_gestelde_): خود واژه‌ی «بیشترین» چه شکلی دارد؟",
+          "answer": "صفتِ بعد از _meer_ یا _meest_ از قاعده‌های معمول -e پیروی می‌کند، و خود _meest_ همان {{a::_meest_}} می‌ماند: _de meest gestelde vraag_."
+        }
+      }
+    },
     "modal-verbs": {
       "source": "70db53110bb1d257",
       "instructions": "5c566da8f4a83369",
@@ -970,6 +1141,28 @@
         }
       }
     },
+    "om-te": {
+      "source": "b3236fc521c88367",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "om-opens-te-closes": {
+          "question": "در هلندی، گروهی که معنای «برای اینکه» دارد با کدام واژه باز می‌شود و با چه چیزی بسته می‌شود؟",
+          "answer": "{{a::_Om_}} گروه را باز می‌کند و {{a::_te_ به‌اضافه‌ی مصدر}} معمولاً آن را می‌بندند. از آن برای بیان هدف، یا برای کامل کردن یک صفت یا یک اسم استفاده کنید."
+        },
+        "objects-between-om-te": {
+          "question": "در گروه _om_، مفعول‌ها و قیدها کجا می‌آیند؟",
+          "answer": "مفعول‌ها و قیدها {{a::بین _om_ و _te_}} می‌آیند: _om melk te kopen_."
+        },
+        "te-before-modal": {
+          "question": "در گروه _om_ با فعل وجهی مانند _kunnen_، _te_ کجا می‌آید؟",
+          "answer": "در فعل جداشدنی (فعلی که بخش اولش جدا می‌شود، مثل _opbellen_)، _te_ وسط فعل می‌آید: _om je op te bellen_. با فعل وجهی مانند _kunnen_، _te_ {{a::پیش از فعل وجهی}} می‌آید: _om te kunnen werken_."
+        },
+        "om-group-after-participle": {
+          "question": "جمله‌ی پایه به اسم مفعول ختم می‌شود: گروه _om_ که هدف را بیان می‌کند معمولاً کجا می‌آید؟",
+          "answer": "گروه _om_ معمولاً {{a::بعد از کل جمله‌ی پایه}} می‌آید، حتی بعد از اسم مفعول: _Ik ben vroeg vertrokken om de file te vermijden._ اگر آن را اول بیاورید، فعل بلافاصله بعد از آن می‌آید: _Om de file te vermijden, vertrek ik vroeg._"
+        }
+      }
+    },
     "omdat-or-want": {
       "source": "acfbed4e12339d7b",
       "instructions": "5c566da8f4a83369",
@@ -1035,6 +1228,28 @@
         "loan-verbs-keep-ge": {
           "question": "کدام فعل‌ها با هجایی بدون تکیه شروع می‌شوند اما باز هم در اسم مفعول _ge-_ می‌گیرند؟",
           "answer": "{{a::فعل‌های وام‌واژه}} مانند _studeren_، _proberen_ و _reserveren_ هم با هجایی بدون تکیه شروع می‌شوند، اما این هجا یکی از آن پیشوندها نیست، پس _ge-_ را به‌طور عادی می‌گیرند: _gestudeerd_، _geprobeerd_، _gereserveerd_."
+        }
+      }
+    },
+    "perfect-or-simple-past": {
+      "source": "79df05c11812b226",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "single-event-news": {
+          "question": "کدام نوع رویدادهای گذشته را با ماضی نقلی (_hebben_ یا _zijn_ به‌اضافه‌ی اسم مفعول) بیان می‌کنید؟",
+          "answer": "ماضی نقلی: شکلی از _hebben_ یا _zijn_ به‌اضافه‌ی اسم مفعول، یعنی شکلی مثل _gezien_ («ماضی نقلی» را ببینید). آن را برای {{a::رویدادهای تکیِ تمام‌شده و خبرها}} به کار ببرید: _Ik heb hem gisteren gezien._"
+        },
+        "story-open-continue": {
+          "question": "داستانی درباره‌ی گذشته تعریف می‌کنید: با کدام زمان شروعش می‌کنید و با کدام ادامه می‌دهید؟",
+          "answer": "داستان‌ها: با {{a::ماضی نقلی}} شروع کنید و با {{a::ماضی ساده}} ادامه دهید."
+        },
+        "habits-vroeger": {
+          "question": "درباره‌ی عادتی که قبلاً داشتید چطور حرف می‌زنید: با کدام واژه‌ی زمانی و در کدام زمان؟",
+          "answer": "عادت‌ها: {{a::_vroeger_ به‌اضافه‌ی ماضی ساده}}. _Vroeger rookte ik._"
+        },
+        "simple-past-single-fact": {
+          "question": "گوینده‌ها کدام فعل‌ها را اغلب حتی برای یک واقعیت تکی هم به ماضی ساده می‌آورند؟",
+          "answer": "با {{a::_zijn_، _hebben_ و فعل‌های وجهی}} (فعل‌هایی مثل باید و توانستن: _moeten_، _kunnen_)، گوینده‌ها اغلب حتی برای یک واقعیت تکی هم ماضی ساده را انتخاب می‌کنند: _Het was gezellig._ _Ik moest werken._"
         }
       }
     },
@@ -1296,6 +1511,16 @@
         }
       }
     },
+    "relative-die-dat": {
+      "source": "7933fe926866cb01",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "die-or-dat": {
+          "question": "جمله‌ی موصولی (که، کسی که، چیزی که) بعد از اسم می‌آید: بعد از اسم de با کدام واژه شروع می‌شود، و بعد از اسم het مفرد با کدام؟",
+          "answer": "بعد از اسم‌های de و جمع‌ها {{a::_die_}} بیاورید، و بعد از اسم‌های het مفرد {{a::_dat_}}. فعل صرف‌شده به آخر جمله‌ی موصولی می‌رود."
+        }
+      }
+    },
     "schwa-and-endings": {
       "source": "8831a1c4229d9379",
       "instructions": "5c566da8f4a83369",
@@ -1477,6 +1702,11 @@
           "answer": "{{a::_ik_، _hij_، _jullie_ و شکل محترمانه‌ی _u_}} در نوشتار معیار شکل کوتاه جداگانه ندارند (درباره‌ی _u_ بیشتر در «u یا jij» بخوانید)."
         }
       }
+    },
+    "subclause-first": {
+      "source": "a5c2edc870ea26de",
+      "instructions": "5c566da8f4a83369",
+      "cards": {}
     },
     "subject-pronouns": {
       "source": "dc1c4bee9940137c",
@@ -1765,6 +1995,36 @@
         }
       }
     },
+    "verbs-with-prepositions": {
+      "source": "72271b1d728127b6",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "wachten-op": {
+          "question": "وقتی منتظر کسی یا چیزی هستید، _wachten_ کدام حرف اضافه را می‌گیرد؟",
+          "answer": "متفاوت با انگلیسی: _wachten {{a::op}}_ (wait for، منتظر بودن)، _denken aan_ (think of، remember؛ فکر کردن به، به یاد داشتن)، _kijken naar_ (look at، watch؛ نگاه کردن به، تماشا کردن)، _zorgen voor_ (take care of، arrange؛ مراقبت کردن از، ترتیب دادن)."
+        },
+        "denken-aan": {
+          "question": "وقتی به کسی یا چیزی فکر می‌کنید یا آن را به یاد دارید، _denken_ کدام حرف اضافه را می‌گیرد؟",
+          "answer": "متفاوت با انگلیسی: _wachten op_ (wait for، منتظر بودن)، _denken {{a::aan}}_ (think of، remember؛ فکر کردن به، به یاد داشتن)، _kijken naar_ (look at، watch؛ نگاه کردن به، تماشا کردن)، _zorgen voor_ (take care of، arrange؛ مراقبت کردن از، ترتیب دادن)."
+        },
+        "zorgen-voor": {
+          "question": "وقتی از کسی مراقبت می‌کنید یا چیزی را ترتیب می‌دهید، _zorgen_ کدام حرف اضافه را می‌گیرد؟",
+          "answer": "متفاوت با انگلیسی: _wachten op_ (wait for، منتظر بودن)، _denken aan_ (think of، remember؛ فکر کردن به، به یاد داشتن)، _kijken naar_ (look at، watch؛ نگاه کردن به، تماشا کردن)، _zorgen {{a::voor}}_ (take care of، arrange؛ مراقبت کردن از، ترتیب دادن)."
+        },
+        "houden-van": {
+          "question": "وقتی _houden_ به معنای دوست داشتن یا خیلی دوست داشتن است، کدام حرف اضافه را می‌گیرد؟",
+          "answer": "بدون حرف اضافه در انگلیسی: _houden {{a::van}}_ (love، really like؛ دوست داشتن، خیلی دوست داشتن)."
+        },
+        "interesseren-voor": {
+          "question": "_zich interesseren_ (علاقه داشتن) کدام حرف اضافه را می‌گیرد؟",
+          "answer": "با واژه‌ی «خود»، یعنی _zich_: _zich interesseren {{a::voor}}_ (be interested in، علاقه داشتن به). «فعل‌های بازتابی» را ببینید."
+        },
+        "subclause-preposition-group": {
+          "question": "در جمله‌ی پیرو، فعل و گروه حرف اضافه‌ای آن (_op de bus_ با _wachten_) کجا می‌آیند؟",
+          "answer": "در جمله‌ی پیرو (بخشی که با _omdat_، _dat_ و مانند آن‌ها شروع می‌شود)، {{a::فعل به آخر می‌رود و گروه حرف اضافه‌ای معمولاً پیش از آن می‌ماند}}: _omdat ik op de bus wacht_."
+        }
+      }
+    },
     "vowel-combinations": {
       "source": "a72f5d95dc7fca84",
       "instructions": "5c566da8f4a83369",
@@ -1845,6 +2105,28 @@
         }
       }
     },
+    "worden": {
+      "source": "88d92c6aff78992b",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "change-or-state": {
+          "question": "_Het wordt koud_ و _het is koud_: هر یک از این دو فعل چه چیزی را بیان می‌کند؟",
+          "answer": "_Worden_ {{a::تغییر را توصیف می‌کند}}، در حالی که _zijn_ {{a::خودِ حالت را توصیف می‌کند}}. _worden_ همراه با اسم مفعول (شکلی مثل _gewerkt_ یا _bezorgd_) مجهول را می‌سازد."
+        },
+        "passive-verb": {
+          "question": "برای گفتن اینکه کاری روی چیزی انجام می‌شود (بسته تحویل داده می‌شود)، کدام فعل همراه اسم مفعول می‌آید؟",
+          "answer": "_Worden_ تغییر را توصیف می‌کند، در حالی که _zijn_ خودِ حالت را توصیف می‌کند. {{a::_worden_}} همراه با اسم مفعول (شکلی مثل _gewerkt_ یا _bezorgd_) مجهول را می‌سازد."
+        },
+        "past-werd-werden": {
+          "question": "ماضی ساده‌ی _worden_ برای یک شخص یا یک چیز، و برای بیش از یکی چیست؟",
+          "answer": "ماضی ساده: {{a::_werd_}} برای یک شخص یا یک چیز (_ik werd_، _Sanne werd_)، {{a::_werden_}} برای بیش از یکی (_wij werden_، _de buren werden_)."
+        },
+        "perfect-passive-drops": {
+          "question": "در ماضی نقلیِ مجهول، معمولاً کدام واژه را نمی‌آورید؟",
+          "answer": "ماضی نقلی (گذشته‌ای که با _hebben_ یا _zijn_ ساخته می‌شود) از _worden_ به معنای «شدن»: _zijn_ به‌اضافه‌ی _geworden_، مثل _Hij is arts geworden._ در ماضی نقلیِ مجهول، از _zijn_ به‌اضافه‌ی اسم مفعولِ فعل دیگر استفاده می‌کنید و معمولاً {{a::_geworden_}} را نمی‌آورید: _Het pakket is bezorgd._ بیشتر در «مجهول در ماضی نقلی»."
+        }
+      }
+    },
     "yes-no-questions": {
       "source": "d52b33fa69ff233e",
       "instructions": "5c566da8f4a83369",
@@ -1861,6 +2143,46 @@
         "hebben-forms": {
           "question": "شکل‌های زمان حال _hebben_ برای همه‌ی اشخاص، از _ik_ تا _zij_ (جمع)، کدام‌اند؟",
           "answer": "_hebben_: {{a::_ik heb_، _jij hebt_، _u hebt_ یا _u heeft_، _hij heeft_، _zij heeft_، _het heeft_، _wij hebben_، _jullie hebben_، _zij hebben_}}"
+        }
+      }
+    },
+    "zou-would": {
+      "source": "85ed92a37b2dffa7",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "polite-wish-request": {
+          "question": "با _zou_ چطور مؤدبانه می‌گویید چه می‌خواهید، و چطور مؤدبانه از کسی می‌خواهید کاری انجام دهد؟",
+          "answer": "**خواسته‌ها و درخواست‌های مؤدبانه:** {{a::_Ik zou graag ..._}} (می‌توانید _willen_ را اضافه کنید: _Ik zou graag een kamer willen reserveren_) و {{a::_Zou je ... kunnen ...?_}}"
+        },
+        "als-simple-past": {
+          "question": "در یک موقعیت خیالی (اگر وقت بیشتری داشتم، ... می‌کردم)، سبک‌ترین انتخاب زمان برای فعل جمله‌ی _als_ کدام است؟",
+          "answer": "**موقعیت‌های فرضی (خیالی):** _als_ با {{a::ماضی ساده}}، سپس _zou_ در جمله‌ی پایه. _Als ik meer tijd zou hebben_ هم درست است، فقط سنگین‌تر. برای \"would have\"، «گذشته‌ی غیرواقعی» را ببینید."
+        },
+        "advice": {
+          "question": "با _zou_ چطور به شکل «اگر جای شما بودم، ... می‌کردم» توصیه می‌کنید، و چطور می‌گویید «بهتر است ...»؟",
+          "answer": "**توصیه:** {{a::_Ik zou ..._}} یعنی «اگر جای شما بودم». {{a::_Je zou ... moeten_}} یعنی «بهتر است...»."
+        }
+      }
+    },
+    "zullen": {
+      "source": "672bdd1aac7e98e4",
+      "instructions": "5c566da8f4a83369",
+      "cards": {
+        "neutral-future-formal": {
+          "question": "_zullen_ به‌عنوان آینده‌ی ساده و خنثی بیشتر کجا به کار می‌رود؟",
+          "answer": "_Zullen_ به‌اضافه‌ی یک مصدر در آخر جمله. در گفتار معمولاً یک قول، یک پیشنهاد کمک، یک پیشنهاد یا یک حدس اضافه می‌کند؛ به‌عنوان آینده‌ی خنثی بیشتر به {{a::هلندی رسمی و نوشتاری}} تعلق دارد."
+        },
+        "zal-before-infinitive": {
+          "question": "در جمله‌ی پیرو با _zal_ و یک مصدر، _zal_ کجا می‌رود؟",
+          "answer": "در جمله‌ی پیرو (جمله‌ای فرعی که با واژه‌ای مثل _dat_ یا _omdat_ شروع می‌شود)، _zal_ {{a::هم به آخر می‌رود، معمولاً درست پیش از مصدر}}: _dat ik het morgen zal sturen_."
+        },
+        "offer-suggestion": {
+          "question": "با _zullen_ چطور پیشنهاد می‌کنید کاری را برای کسی انجام دهید، و چطور پیشنهاد می‌کنید کاری را با هم انجام دهید؟",
+          "answer": "پیشنهاد کمک: {{a::_Zal ik ...?_}} پیشنهاد: {{a::_Zullen we ...?_}}"
+        },
+        "guess-zal-wel": {
+          "question": "چطور با _zullen_ حدس می‌زنید که چیزی احتمالاً این‌طور است؟",
+          "answer": "حدس: {{a::_zal wel_ یا _zullen wel_}} به‌اضافه‌ی یک مصدر."
         }
       }
     }
