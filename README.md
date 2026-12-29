@@ -1,14 +1,20 @@
 # Dutch Grammar
 
-An Anki deck for practising Dutch grammar by applying each rule to real sentences, and the pipeline that builds it.
-A companion to the vocabulary deck [Duolingo Dutch](https://github.com/AminFadaee/Duolingo-Dutch).
+An Anki deck with the grammar for the Dutch civic integration exam at A2 (*inburgeringsexamen*), practised by
+applying each rule to real sentences, and the pipeline that builds it. A companion to the vocabulary deck
+[Duolingo Dutch](https://github.com/AminFadaee/Duolingo-Dutch).
 
 **Get the deck:** download `dutch_grammar.apkg` from the
 [latest release](https://github.com/AminFadaee/Dutch-Grammar/releases/latest).
 
-**Status: in progress.** A1 and A2 are complete. A1 has all 47 of its rules (Dutch Fluency's three study-advice pages
-are left out) and A2 has 53 of its 56: *How to learn de and het* is study advice, and *it for things* and *jawel* are left
-out because the sentences available can't support them. Drills cover conjugation, the simple past, past participles,
+**Status: complete for the A2 exam.** The deck has every A1 and A2 rule of Dutch Fluency's grammar and the 18 B1 rules
+an A2 candidate needs. A1 has all 47 of its rules (Dutch Fluency's three study-advice pages are left out) and A2 has 53
+of its 56: *How to learn de and het* is study advice, and *it for things* and *jawel* are left out because the sentences
+available can't support them. The B1 rules were chosen for the exam (how, in [docs/rules.md](docs/rules.md#the-b1-rules-for-the-a2-exam)):
+*elkaar*, relative *die* and *dat*, perfect or simple past, *zullen*, *zou* for polite wishes and requests, infinitives
+with *te*, *om te*, *worden* as "become", verbs and adjectives with a fixed preposition, the subordinate clause first,
+*als, wanneer* or *toen*, the jobs of *er*, *er* with numbers, where adverbs go, *daarom, toch, dan, daarna*, *meer* and
+*meest*, and *ander* and *anders*. Drills cover conjugation, the simple past, past participles,
 conjunctions, numbers, the calendar, the clock, pronouns, the alphabet, irregular plurals, d-stem verbs, separable
 verbs and adjective forms.
 
@@ -94,8 +100,8 @@ or not is in [docs/rules.md](docs/rules.md).
 - **Alphabet** (`Forms::Alphabet`): grids of the letter names, and two cards that rotate daily: spell a name, and spell
   the letters of a postcode. The letter names are recordings of people, from Wikimedia Commons.
 - **Adjective forms** (`Forms::Adjectives`): a grid per adjective with its *-e* form, comparative and superlative
-  (*groot → grote, groter, grootst*); regular ones only at A1, and those with a *meest* superlative (*meest logisch*)
-  left for B1. Plus one grid for *goed, veel, weinig, graag*.
+  (*groot → grote, groter, grootst*); regular ones only at A1, and none with a *meest* superlative (*meest logisch*),
+  whose one-word forms in Wiktionary are unreliable. Plus one grid for *goed, veel, weinig, graag*.
 - **Separable verbs** (`Forms::Separable verbs`): one note per separable verb up to A2, with its meaning, both shapes
   (*ik denk … na*, *omdat ik nadenk*) and a real sentence. The 27 that Duolingo Dutch also teaches as words are tagged
   `DG::In_Duolingo_Dutch`.
@@ -109,23 +115,28 @@ The deck doesn't drill the article of every noun: the vocabulary deck
 [Duolingo Dutch](https://github.com/AminFadaee/Duolingo-Dutch) does, with every noun. If you also study Duolingo
 Dutch, the cards tagged `DG::In_Duolingo_Dutch` ask what it already asks: suspend them (`tag:DG::In_Duolingo_Dutch`)
 and practise those words there. It teaches the Dutch of the
-Netherlands: sentences Tatoeba tags as Belgian Dutch are left out.
+Netherlands: sentences Tatoeba tags as Belgian Dutch are left out, and so are sentences with Belgian words such as *ge*
+and *gij*.
 
 ## How to use the deck
 
 Every note is tagged three ways: its CEFR level (`DG::Level::A1`), its chapter (`DG::Chapter::Verbs_in_time`) and its
-rule (`DG::Rule::present-tense`), which a rule shares with its drills. A1 and A2 also have numbered lessons, one rule
-each, in Dutch Fluency's order: `DG::Lesson::001_alphabet` to `DG::Lesson::047_days-months-dates` for A1, and
-`DG::Lesson::048_false-friends` to `DG::Lesson::100_transport-prepositions` for A2.
+rule (`DG::Rule::present-tense`), which a rule shares with its drills. The B1 rules keep Dutch Fluency's level,
+`DG::Level::B1`. Every rule also has a numbered lesson, one rule each, in Dutch Fluency's order:
+`DG::Lesson::001_alphabet` to `DG::Lesson::047_days-months-dates` for A1, `DG::Lesson::048_false-friends` to
+`DG::Lesson::100_transport-prepositions` for A2, and `DG::Lesson::101_each-other` to
+`DG::Lesson::118_adjective-prepositions` for the B1 rules.
 
 - **Everything at once:** study the deck as it comes. The rules arrive in Dutch Fluency's order; the drills come from
   their own subdeck, `Dutch Grammar::Forms`, which you can give its own daily limit for new cards.
 - **Lesson by lesson:** suspend the whole deck, then unsuspend one lesson when you're ready for it: search
   `tag:DG::Lesson::001*` in the browser, select all, and unsuspend. A lesson holds its rule and the drills for exactly
   that rule at that level: lesson 022 (the present tense) has the conjugation of 81 regular verbs, lesson 024 (*zijn*
-  and *hebben*) those two. Lessons for B1 and up will come with those levels.
+  and *hebben*) those two.
 - **What you need:** suspend the whole deck and unsuspend by tag, such as one rule (`tag:DG::Rule::modal-verbs`), a
   chapter (`tag:DG::Chapter::Pronouns`), or everything up to a level (`tag:DG::Level::A1 or tag:DG::Level::A2`).
+- **Just the exam:** the Forms drills also hold irregular verbs and plurals up to B2. To leave those out, suspend the
+  whole deck and unsuspend `tag:DG::Level::A1 or tag:DG::Level::A2 or tag:DG::Lesson::1*` (lessons 100 to 118).
 
 Every drill has a CEFR level too. A verb's level is the first level at which
 [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/), a word list built from Dutch textbooks for learners, finds it in

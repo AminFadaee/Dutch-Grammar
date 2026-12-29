@@ -1,12 +1,15 @@
 # Working on Dutch Grammar
 
-An Anki deck that practises the rules of [Dutch Fluency's grammar](https://www.dutchfluency.com/grammar) on real
-Tatoeba sentences. The README explains the deck, `docs/pipeline.md` how each step works, `docs/rules.md` every rule
-decision made so far (and the **Later** list), and `docs/sources.md` why each source was chosen. Read those first.
+An Anki deck with the grammar for the Dutch A2 civic integration exam: it practises the rules of
+[Dutch Fluency's grammar](https://www.dutchfluency.com/grammar) on real Tatoeba sentences. The README explains the
+deck, `docs/pipeline.md` how each step works, `docs/rules.md` every rule decision made so far (and the **Later**
+list), and `docs/sources.md` why each source was chosen. Read those first.
 
 ## Status
 
-A1 (lessons 001–047) and A2 (048–100) are built. B1 and B2 are next, chapter by chapter in Dutch Fluency's order.
+A1 (lessons 001–047), A2 (048–100) and the 18 B1 rules chosen for the A2 exam (101–118) are built. The deck's scope
+is the A2 exam's grammar, not all of B1: a further B1 rule is added only by agreement with the user, and
+`docs/rules.md` says how the B1 rules were chosen.
 
 **The deck is in use.** From the A2 release on, people study it, so their progress must survive every update:
 
@@ -14,7 +17,9 @@ A1 (lessons 001–047) and A2 (048–100) are built. B1 and B2 are next, chapter
   change a key, a GUID namespace, a deck ID or a model ID. To rename a rule, map the old key in
   `data/guid_aliases.json`.
 - Adding fields to a note type is allowed (Anki's Merge note types handles it); removing or reordering fields is not.
-- Lesson numbers are part of the tags people filter on: B1 continues from 101, and A1/A2 numbers stay as they are.
+- Lesson numbers are part of the tags people filter on: A1/A2 numbers and B1's 101–118 stay as they are. Lessons are
+  numbered in Dutch Fluency's order, so adding a B1 rule in an earlier chapter would renumber later lessons; number
+  any new rule after 118 instead (the `Lessons` class needs a change for that).
 - The deck step lists notes that disappeared since the last build. Treat any entry there as a bug unless it was
   agreed with the user.
 

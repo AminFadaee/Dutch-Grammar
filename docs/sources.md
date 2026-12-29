@@ -79,6 +79,22 @@ with no named author, and their style (uniform, answer-first) could mean they we
 suggests they were copied from elsewhere, and since we use only the rule list and levels, plus our own fresh
 explanations, this matters little.
 
+### The B1 rules for the A2 exam
+
+Checked on 2026-12-29, when the deck became the grammar for the A2 civic integration exam (how the rules were chosen
+is in [rules.md](rules.md#the-b1-rules-for-the-a2-exam)). No source gives the exam's grammar as a list:
+
+| Source | What it says about grammar | Used as |
+|---|---|---|
+| DUO, [Beoordelingsmodel Spreken A2](https://duo.nl/zakelijk/images/beoordelingsmodel-spreekvaardigheid.pdf) (10 August 2026) | Grammar scored 0–2 by the number of errors; coherence asks for "eenvoudige voegwoorden (zoals en, maar, want en omdat) en/of verwijswoorden (zoals hij, zij, die of dat)" | the only structures an official A2 document names |
+| inburgeren.nl, [Taalexamens](https://www.inburgeren.nl/examen-doen/inhoud-taalexamens-a2-b1-b2.jsp) and the [practice writing exam](https://www.inburgeren.nl/images/oefenexamen-schrijven-1.pdf) | Writing: four tasks in 40 minutes, two short emails (with reasons and a new date), a few sentences, a form; greeting and closing printed. Speaking: answers to videos on a computer | what candidates produce |
+| SLO, [Doorlopende leerlijnen](https://www.slo.nl/publish/pages/21273/doorlopende-leerlijnen-nederlands-als-sterke-vreemde-taal.pdf) (the Taalunie's Dutch CEFR descriptors) | A2: simple constructions, still basic errors with tense and agreement; cohesion with *en, maar, omdat*; A2+: "the most common linking words" | the level of accuracy expected |
+| *Zichtbaar Nederlands* (Coutinho, [preview](https://www.nt2.nl/media/60/9789046906484_inkijk_zichtbaar_nederlands.pdf)) | Labels every topic A1–B2, e.g. *om … te* A2, *zou* A2, past perfect B1, *laten* B1 | evidence per topic |
+| *KlasNL* books 1 and 2 (Coutinho, [1](https://www.boom.nl/media/60/9789046907368_inkijk_klasnl_cursusboek_1_a2.pdf), [2](https://www.boom.nl/media/60/9789046908020_inkijk_klasnl_cursusboek_2_a2(1).pdf)) | Written for the A2 exam: *om … te*, *als* and *omdat*, *toen ik…*, inversion | evidence per topic |
+| *Nederlands in gang* ([preview](https://www.nt2.nl/media/60/9789046905609_inkijk_nederlands_in_gang.pdf)) and *Nederlands in actie* ([preview](https://www.boom.nl/media/60/9789046908426_inkijk_nederlands_in_actie.pdf)) | A course to A2 and its A2→B1 sequel: a topic first taught in the sequel is beyond A2 for that series | evidence per topic |
+
+Only the tables of contents were read; the books are consulted, never shipped.
+
 ## 2. Fact-checking the explanations
 
 The explanations on the cards are Dutch Fluency's own, so these sources are for checking them and for any wording we add. They are consulted, not shipped.
