@@ -51,31 +51,26 @@ def known(words):
 
 
 def test_rule_lists_come_from_dutch_fluency():
-    assert te_verbs(TE_RULE) == ({"proberen", "beginnen"}, {"zitten", "staan"})
+    assert te_verbs(TE_RULE) == {"proberen", "beginnen"}
     assert [(item.head, item.preposition) for item in fixed_pairs(PREPOSITION_RULE)] == [("wachten", "op"), ("denken", "aan")]
     assert fixed_pairs(PREPOSITION_RULE)[1].english.search("i often remember it")
 
 
 def test_toen_with_a_perfect_is_the_mistake(words):
     corpus = [pair("Ik heb daar gewoond.", id_) for id_ in range(10, 15)]
-    question = ToenTenseQuestions(words, known(words), corpus, mistakes=True)(pair("Toen ik daar woonde, werkte ik veel.", 1))
+    question = ToenTenseQuestions(words, known(words), corpus)(pair("Toen ik daar woonde, werkte ik veel.", 1))
     assert question.question == "Toen ik daar heb gewoond, werkte ik veel." and question.accept == ("woonde",)
 
 
 def test_zullen_mistakes(words):
     make = ZullenQuestions(words, known(words), mistakes=True)
-    assert make(pair("Ik zal je helpen.", 1)).question in {"Ik zul je helpen.", "Ik word je helpen.", "Ik zal helpen je."}
+    assert make(pair("Ik zal je helpen.", 1)).question in {"Ik zul je helpen.", "Ik word je helpen."}
 
 
 def test_zou_follows_its_subject(words):
-    question = ZouQuestions(words, known(words), "choose")(pair("Ik zou graag melk kopen."))
-    assert question.accept == ("zou",) and set(question.options) == {"zou", "zouden"}
-    assert ZouQuestions(words, known(words), "choose")(pair("Hij zou het kopen.")) is None
-
-
-def test_zou_puts_the_infinitive_last(words):
-    question = ZouQuestions(words, known(words), "order")(pair("Ik zou graag de melk kopen."))
-    assert question.question == "Ik zou graag ___." and question.accept == ("de melk kopen",)
+    make = ZouQuestions(words, known(words), mistakes=True)
+    assert make(pair("Ik zou graag melk kopen.", 1)).question == "Ik zouden graag melk kopen."
+    assert make(pair("Hij zou het kopen.", 1)) is None
 
 
 def test_te_after_proberen_and_none_after_a_modal(words):

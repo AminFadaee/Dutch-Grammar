@@ -1533,10 +1533,6 @@
     ],
     "questions": [
       {
-        "type": "choose",
-        "instruction": "Simple past or perfect?"
-      },
-      {
         "type": "find-mistake",
         "instruction": "Is the underlined part right?"
       }
@@ -1564,10 +1560,6 @@
       "zou-would"
     ],
     "questions": [
-      {
-        "type": "choose",
-        "instruction": "Zou or zouden?"
-      },
       {
         "type": "find-mistake",
         "instruction": "Is the underlined part right?"
@@ -1631,7 +1623,7 @@
     "questions": [
       {
         "type": "choose",
-        "instruction": "Which preposition?",
+        "instruction": "Which preposition fits the translation?",
         "translated": true
       },
       {
@@ -1665,7 +1657,7 @@
     "questions": [
       {
         "type": "choose",
-        "instruction": "Which word fits? Use the translation.",
+        "instruction": "Which word fits the translation?",
         "translated": true
       },
       {
@@ -1768,7 +1760,7 @@
     "questions": [
       {
         "type": "choose",
-        "instruction": "Which preposition?",
+        "instruction": "Which preposition fits the translation?",
         "translated": true
       },
       {

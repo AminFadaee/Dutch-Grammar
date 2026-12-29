@@ -1,6 +1,6 @@
 import dataclasses
-import re
 
+from dutch_grammar.clauses import clause_end, cluster_orders
 from dutch_grammar.past import DETERMINERS, SUBJECTS
 from dutch_grammar.questions import Question
 from dutch_grammar.tatoeba import Pair
@@ -8,16 +8,10 @@ from dutch_grammar.text import Token, tokenize
 from dutch_grammar.word_order import WordOrder
 from dutch_grammar.word_order_a2 import mistake_of
 
-CLAUSE_END = re.compile(r"[,.!?;:]")
 NOT_NOUNS = {"verb", "adj", "adv", "pron", "det", "prep", "conj", "num"}
 FIXED_WITH_ELKAAR = {"verliefd": ("op", "met"), "wachten": ("op", "voor")}
 MAX_BRACKET = 6
 MAX_RELATIVE = 6
-
-
-def clause_end(text: str, start: int) -> int:
-    found = CLAUSE_END.search(text, start)
-    return found.start() if found else len(text)
 
 
 class EachOtherQuestions(WordOrder):
@@ -37,13 +31,6 @@ class EachOtherQuestions(WordOrder):
             return None
         return words
 
-    def cluster_orders(self, words: list[Token]) -> list[str]:
-        first, second = words[-2].lower, words[-1].lower
-        auxiliaries = {reading.verb.infinitive for reading in self.lexicon.presents.get(second, []) + self.lexicon.pasts.get(second, [])}
-        if first not in self.lexicon.participles or not auxiliaries & {"hebben", "zijn"}:
-            return []
-        return [" ".join(word.text for word in [*words[:-2], words[-1], words[-2]])]
-
     def __call__(self, pair: Pair) -> Question | None:
         text = pair.dutch.text
         tokens = tokenize(text)
@@ -57,7 +44,7 @@ class EachOtherQuestions(WordOrder):
             if not words or len(words) < 3:
                 return None
             question = self.order(pair, words, words[-1].lower, {"pattern": "elkaar before the final verb"})
-            return question and dataclasses.replace(question, accept=(*question.accept, *self.cluster_orders(words)))
+            return question and dataclasses.replace(question, accept=(*question.accept, *cluster_orders(self.lexicon, words)))
         options = []
         if words:
             moved = " ".join([*(word.text for word in words[1:]), token.text])

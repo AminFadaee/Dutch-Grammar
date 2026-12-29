@@ -5,7 +5,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from dutch_grammar.clauses import ClauseFinder
+from dutch_grammar.clauses import ClauseFinder, clause_words
 from dutch_grammar.drills import drill_auxiliaries, observed_auxiliaries
 from dutch_grammar.dutch_fluency import Rule
 from dutch_grammar.lexicon import Clause, Lexicon, Number, Person, Reading, Verb
@@ -16,10 +16,10 @@ from dutch_grammar.text import Token, capitalized_like, replace, tokenize
 from dutch_grammar.verb_order import MODALS
 from dutch_grammar.vocabulary import Vocabulary
 from dutch_grammar.word_order import WordOrder
-from dutch_grammar.word_order_a2 import mistake_of
+from dutch_grammar.word_order_a2 import joined, mistake_of
 
-CLAUSE_END = re.compile(r"[,.!?;:]")
 PAIR_ITEM = re.compile(r"_(?:zich )?([^\W\d_]+) ([^\W\d_]+)_ \(([^)]+)\)")
+WITH_TE = "- With _te_:"
 LISTED = re.compile(r"_([^\W\d_]+)_")
 WITHOUT_TE = frozenset(MODALS | {"gaan", "laten"})
 PLURAL_SUBJECTS = {"wij", "we", "jullie"}
@@ -29,7 +29,7 @@ REQUEST_WORDS = {"kunnen", "willen", "alsjeblieft", "alstublieft"}
 OFFERS = {("zal", "ik"): "offer", ("zullen", "we"): "suggestion", ("zullen", "wij"): "suggestion"}
 PROMISES = {("ik", "zal"), ("we", "zullen"), ("wij", "zullen")}
 IN_ORDER_TO = re.compile(r"\b(in order to|so as to)\b")
-PROGRESSIVE = re.compile(r"\b\w+ing\b")
+BELGIAN_BEFORE_OM = {"bedankt", "dank"}
 OM_NOUNS = {"tijd", "zin", "geld", "kans"}
 BECOME = re.compile(r"\b(become|becomes|became|becoming|get|gets|got|getting|gotten|grow|grows|grew|growing|grown|turn|turns|turned|turning)\b")
 STATE = re.compile(r"\b(is|are|was|were|am|be|been)\b|'s\b|'re\b|'m\b")
@@ -44,27 +44,6 @@ ATTESTED_WINDOW = 2
 MAX_DISTRACTORS = 2
 
 
-def clause_end(text: str, start: int) -> int:
-    found = CLAUSE_END.search(text, start)
-    return found.start() if found else len(text)
-
-
-def in_clause(text: str, tokens: list[Token], start: int) -> list[Token]:
-    if start >= len(tokens):
-        return []
-    end = clause_end(text, tokens[start].start)
-    return [token for token in tokens[start:] if token.end <= end]
-
-
-def joined(text: str, tokens: list[Token]) -> str:
-    return text[tokens[0].start:tokens[-1].end]
-
-
-def infinitive_of(lexicon: Lexicon, word: str) -> Verb | None:
-    found = lexicon.verbs.get(word, [])
-    return found[0] if len(found) == 1 else None
-
-
 def units(lexicon: Lexicon, words: list[Token]) -> list[str] | None:
     found, index = [], 0
     while index < len(words):
@@ -77,7 +56,9 @@ def units(lexicon: Lexicon, words: list[Token]) -> list[str] | None:
         if "prep" in kinds or word in DETERMINERS or word == "het" or "noun" in kinds or words[index].text[:1].isupper():
             kind = "phrase with a preposition" if "prep" in kinds and word not in DETERMINERS else "phrase"
             index += 1
-            while index < len(words) and (words[index].lower in DETERMINERS | {"het"} or lexicon.parts_of_speech.get(words[index].lower, set()) & {"adj", "noun", "num"}):
+            while index < len(words) and "prep" not in lexicon.parts_of_speech.get(words[index].lower, set()) and (
+                words[index].lower in DETERMINERS | {"het"} or lexicon.parts_of_speech.get(words[index].lower, set()) & {"adj", "noun", "num"}
+            ):
                 index += 1
             found.append(kind)
             continue
@@ -110,8 +91,8 @@ class Verbs(WordOrder):
 
 
 class ToenTenseQuestions(Verbs):
-    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, corpus: list[Pair], mistakes: bool = False):
-        super().__init__(lexicon, vocabulary, mistakes)
+    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, corpus: list[Pair]):
+        super().__init__(lexicon, vocabulary, mistakes=True)
         self.finder = ClauseFinder(lexicon, ("toen",))
         unsure = {
             verb.participle: infinitive for infinitive, verbs in lexicon.verbs.items() for verb in verbs[:1]
@@ -149,9 +130,7 @@ class ToenTenseQuestions(Verbs):
         verb, wrong = found
         finite = clause.finite
         facts = {"pattern": "state" if verb.infinitive in ("zijn", "hebben") else "event", "verb": verb.infinitive}
-        if self.mistakes:
-            return self.mistake(pair, finite.start, finite.end, wrong, verb.infinitive, facts)
-        return self.choice(pair, finite.start, finite.end, wrong, verb.infinitive, facts)
+        return self.mistake(pair, finite.start, finite.end, wrong, verb.infinitive, facts)
 
 
 class ZullenQuestions(Verbs):
@@ -170,7 +149,7 @@ class ZullenQuestions(Verbs):
             pattern = "promise or decision"
         else:
             return None
-        words = in_clause(text, tokens, 2)
+        words = clause_words(text, tokens, 2)
         if words != tokens[2:] or not 3 <= len(words) <= 6 or words[-1].lower not in self.lexicon.verbs:
             return None
         if any(token.lower in self.lexicon.verbs or self.lexicon.is_finite(token.lower) for token in words[:-1]) or not orderable(self.lexicon, words[:-1]):
@@ -185,7 +164,7 @@ class ZullenQuestions(Verbs):
             if not readings:
                 continue
             neighbours = {tokens[index - 1].lower if index else "", tokens[index + 1].lower if index + 1 < len(tokens) else ""}
-            words = in_clause(text, tokens, index)
+            words = clause_words(text, tokens, index)
             last = words[-1]
             if len(words) < 2 or last.lower not in self.lexicon.verbs or any(self.lexicon.is_finite(word.lower) or word.lower in self.lexicon.verbs for word in words[1:-1]):
                 continue
@@ -196,9 +175,6 @@ class ZullenQuestions(Verbs):
             form = worden.present_form(person, Clause.MAIN) if worden and person and len({reading.person for reading in readings}) == 1 else None
             if form:
                 options.append((token.start, token.end, capitalized_like(form, token.text), token.lower, "worden for zullen"))
-            middle = words[1:-1]
-            if index == 1 and self.subject(tokens[0]) and middle and len(middle) <= MAX_MIDDLE and "prep" not in self.lexicon.parts_of_speech.get(middle[0].lower, set()) and middle[-1].lower not in self.lexicon.participles:
-                options.append((middle[0].start, last.end, f"{last.text} {joined(text, middle)}", token.lower, "infinitive before the rest"))
             break
         clause = self.finder.find(pair)
         if clause and len(clause.words) >= 4 and [word.lower for word in clause.words[-2:]][0] in ("zal", "zullen") and clause.words[-1].lower in self.lexicon.verbs:
@@ -216,10 +192,6 @@ class ZullenQuestions(Verbs):
 
 
 class ZouQuestions(Verbs):
-    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, kind: str):
-        super().__init__(lexicon, vocabulary, kind == "mistake")
-        self.kind = kind
-
     def polite(self, text: str, tokens: list[Token], index: int) -> Token | None:
         if index == 0 and len(tokens) > 2 and tokens[1].lower in POLITE_LISTENERS and text.rstrip().endswith("?"):
             if "noun" in self.lexicon.parts_of_speech.get(tokens[2].lower, set()) or not {token.lower for token in tokens} & REQUEST_WORDS:
@@ -242,29 +214,14 @@ class ZouQuestions(Verbs):
         found = [index for index, token in enumerate(tokens) if token.lower in ("zou", "zouden")]
         if len(found) != 1 or len([token for token in tokens[found[0] + 1:] if token.lower in self.lexicon.verbs]) >= 3:
             return None
-        index = found[0]
-        zou = tokens[index]
-        subject = self.polite(text, tokens, index)
+        zou = tokens[found[0]]
+        subject = self.polite(text, tokens, found[0])
         plural = self.plural(subject) if subject else None
         if plural is None or (zou.lower == "zouden") != plural:
             return None
         other = capitalized_like("zou" if plural else "zouden", zou.text)
-        pattern = "request" if index == 0 else "wish"
-        facts = {"pattern": pattern, "subject": subject.lower}
-        words = in_clause(text, tokens, index + 2)
-        last = words[-1] if words else None
-        middle = words[:-1]
-        tail = bool(last) and last.lower in self.lexicon.verbs and 1 <= len(middle) <= MAX_MIDDLE and not any(
-            word.lower in self.lexicon.verbs or self.lexicon.is_finite(word.lower) for word in middle
-        )
-        if self.kind == "choose":
-            return self.choice(pair, zou.start, zou.end, other, subject.lower, facts)
-        if self.kind == "order":
-            return self.order(pair, words, last.lower, facts) if tail and len(words) >= 3 and orderable(self.lexicon, middle) else None
-        options = [(zou.start, zou.end, other, subject.lower, "zou or zouden")]
-        if tail and "prep" not in self.lexicon.parts_of_speech.get(middle[0].lower, set()):
-            options.append((middle[0].start, last.end, f"{last.text} {joined(text, middle)}", last.lower, "infinitive before the rest"))
-        return mistake_of(self, pair, options)
+        pattern = "request" if found[0] == 0 else "wish"
+        return self.mistake(pair, zou.start, zou.end, other, subject.lower, {"pattern": pattern})
 
 
 @dataclass(frozen=True)
@@ -279,18 +236,16 @@ class TeGroup:
 class TeInfinitiveQuestions(Verbs):
     def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, rule: Rule, mistakes: bool = False):
         super().__init__(lexicon, vocabulary, mistakes)
-        self.te_verbs, self.position_verbs = te_verbs(rule)
+        self.te_verbs = te_verbs(rule)
 
     def group(self, text: str, tokens: list[Token]) -> tuple[str, TeGroup] | None:
         for index, token in enumerate(tokens):
-            verb = self.forms_of(token.lower, self.te_verbs | self.position_verbs)
+            verb = self.forms_of(token.lower, self.te_verbs)
             if verb is None or not self.lexicon.is_finite(token.lower) and token.lower not in self.lexicon.participles:
                 continue
             if index and "prep" in self.lexicon.parts_of_speech.get(tokens[index - 1].lower, set()):
                 continue
-            if verb in self.position_verbs and (not self.lexicon.is_finite(token.lower) or token.lower in self.lexicon.verbs or index and "noun" in self.lexicon.parts_of_speech.get(tokens[index - 1].lower, set())):
-                continue
-            words = in_clause(text, tokens, index + 1)
+            words = clause_words(text, tokens, index + 1)
             tes = [position for position, word in enumerate(words) if word.lower == "te"]
             if not words or len(tes) != 1 or tes[0] + 2 != len(words) or any(word.lower in ("om", "te") for word in words[:tes[0]]):
                 return None
@@ -310,7 +265,7 @@ class TeInfinitiveQuestions(Verbs):
             verb = self.forms_of(token.lower, WITHOUT_TE)
             if verb is None:
                 return None
-            words = in_clause(text, tokens, index + 1)
+            words = clause_words(text, tokens, index + 1)
             if not words or words[-1].lower not in self.lexicon.verbs or any(verb.particle for verb in self.lexicon.verbs[words[-1].lower]):
                 return None
             if any(word.lower in ("te", "om") or word.lower in self.lexicon.verbs or self.lexicon.is_finite(word.lower) for word in words[:-1]):
@@ -328,9 +283,7 @@ class TeInfinitiveQuestions(Verbs):
             infinitive, verb = bare
             return self.choice(pair, infinitive.start, infinitive.end, f"te {infinitive.text}", infinitive.lower, {"pattern": "no te after a modal", "verb": verb})
         verb, group = found
-        if verb in self.position_verbs and not PROGRESSIVE.search(pair.translation.text.lower()):
-            return None
-        pattern = "te after a position verb" if verb in self.position_verbs else f"te after {verb}"
+        pattern = f"te after {verb}"
         start = (group.particle or group.te).start
         real = text[start:group.infinitive.end]
         bare = f"{group.particle.text}{group.infinitive.text}" if group.particle else group.infinitive.text
@@ -347,14 +300,9 @@ class TeInfinitiveQuestions(Verbs):
         return mistake_of(self, pair, options)
 
 
-def te_verbs(rule: Rule) -> tuple[frozenset[str], frozenset[str]]:
-    with_te, position = set(), set()
-    for line in rule.details.splitlines():
-        if line.startswith("- With _te_:"):
-            with_te = {word.lower() for word in LISTED.findall(line.removeprefix("- With _te_:"))}
-        elif "+ _te_ shows" in line:
-            position = {word.lower() for word in LISTED.findall(line.split("+ _te_")[0])}
-    return frozenset(with_te), frozenset(position)
+def te_verbs(rule: Rule) -> frozenset[str]:
+    line = next((line for line in rule.details.splitlines() if line.startswith(WITH_TE)), "")
+    return frozenset(word.lower() for word in LISTED.findall(line.removeprefix(WITH_TE)))
 
 
 class OmTeQuestions(Verbs):
@@ -363,7 +311,7 @@ class OmTeQuestions(Verbs):
         if len(oms) != 1 or oms[0] == 0 and tokens[0].text != "Om":
             return None
         index = oms[0]
-        words = in_clause(text, tokens, index + 1)
+        words = clause_words(text, tokens, index + 1)
         if len(words) < 2 or words[-2].lower != "te" or [word.lower for word in words].count("te") != 1:
             return None
         infinitive = words[-1]
@@ -378,14 +326,17 @@ class OmTeQuestions(Verbs):
         before = tokens[index - 1] if index else None
         if before is None:
             return "purpose first"
-        kinds = self.lexicon.parts_of_speech.get(before.lower, set())
-        if before.lower in OM_NOUNS:
+        word = before.lower
+        kinds = self.lexicon.parts_of_speech.get(word, set())
+        if word in OM_NOUNS:
             return "after a noun"
-        if "noun" in kinds or self.lexicon.is_finite(before.lower) or before.lower in self.lexicon.participles or before.lower in self.lexicon.verbs:
+        if word in BELGIAN_BEFORE_OM or kinds & {"noun", "prep", "pron", "particle"} or word.startswith(("er", "daar", "hier", "waar")) and len(word) > 4:
             return ""
-        if before.lower == "genoeg" or "adj" in kinds:
+        if self.lexicon.is_finite(word) or word in self.lexicon.participles or word in self.lexicon.verbs:
+            return ""
+        if word == "genoeg" or "adj" in kinds and "adv" not in kinds:
             return "after an adjective"
-        return "purpose" if "adv" in kinds or "particle" in kinds else ""
+        return "purpose" if "adv" in kinds else ""
 
     def __call__(self, pair: Pair) -> Question | None:
         text = pair.dutch.text
@@ -397,7 +348,7 @@ class OmTeQuestions(Verbs):
         kind = self.kind(tokens, index)
         if not kind:
             return None
-        om, te, infinitive = tokens[index], words[-2], words[-1]
+        om, infinitive = tokens[index], words[-1]
         middle = words[:-3] if particle else words[:-2]
         facts = {"pattern": kind}
         if not self.mistakes:
@@ -434,7 +385,7 @@ class WordenQuestions(Verbs):
         return forms.pop() if len(forms) == 1 and None not in forms else None
 
     def plain_link(self, text: str, tokens: list[Token], index: int) -> bool:
-        words = in_clause(text, tokens, index + 1)
+        words = clause_words(text, tokens, index + 1)
         if not words or len(words) > MAX_MIDDLE + 1:
             return False
         if any(self.participle_like(word.lower) or word.lower in self.lexicon.verbs or word.lower in ("te", "aan", "er") for word in words):
@@ -447,7 +398,7 @@ class WordenQuestions(Verbs):
     def only_adjectives(self, text: str, tokens: list[Token], index: int) -> bool:
         return not any(
             self.lexicon.parts_of_speech.get(word.lower, set()) & {"noun", "pron", "det", "num"} or self.is_name(word)
-            for word in in_clause(text, tokens, index + 1)
+            for word in clause_words(text, tokens, index + 1)
         )
 
     def link(self, tokens: list[Token]) -> list[tuple[int, str]]:
@@ -482,9 +433,9 @@ class WordenQuestions(Verbs):
             return self.choice(pair, token.start, token.end, capitalized_like(other, token.text), token.lower, facts)
         options = []
         for index, token in enumerate(tokens):
-            if token.lower == "werd" and not any(self.participle_like(word.lower) for word in in_clause(text, tokens, index + 1)):
+            if token.lower == "werd" and not any(self.participle_like(word.lower) for word in clause_words(text, tokens, index + 1)):
                 options.append((token.start, token.end, capitalized_like("werdt", token.text), "werd", "werdt for werd"))
-            if self.readings(token.lower, "zijn") and any(word.lower == "geworden" for word in in_clause(text, tokens, index + 1)):
+            if self.readings(token.lower, "zijn") and any(word.lower == "geworden" for word in clause_words(text, tokens, index + 1)):
                 other = self.counterpart(token.lower, "zijn", "hebben")
                 if other:
                     options.append((token.start, token.end, capitalized_like(other, token.text), "geworden", "hebben with geworden"))

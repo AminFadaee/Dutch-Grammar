@@ -173,6 +173,26 @@ class OrderChoices(ClauseFinder):
         )
 
 
+def clause_end(text: str, start: int) -> int:
+    found = CLAUSE_END.search(text, start)
+    return found.start() if found else len(text)
+
+
+def clause_words(text: str, tokens: list[Token], start: int) -> list[Token]:
+    if start >= len(tokens):
+        return []
+    end = clause_end(text, tokens[start].start)
+    return [token for token in tokens[start:] if token.end <= end]
+
+
+def cluster_orders(lexicon: Lexicon, words: list[Token]) -> list[str]:
+    first, second = words[-2].lower, words[-1].lower
+    auxiliaries = {reading.verb.infinitive for reading in lexicon.presents.get(first, []) + lexicon.presents.get(second, [])}
+    if not auxiliaries & PERFECT_AUXILIARIES or not {first, second} & set(lexicon.participles):
+        return []
+    return [" ".join(word.text for word in [*words[:-2], words[-1], words[-2]])]
+
+
 def shuffle(words: list[str], accepted: set[str], seed: int) -> list[str] | None:
     generator = random.Random(seed)
     for _ in range(SHUFFLES):

@@ -69,7 +69,7 @@ def test_als_for_now_and_toen_for_one_past_moment(words):
     make = AlsToenQuestions(words, known(words))
     assert make(translated("Ik blijf thuis als ik het kind zie.", "I stay home when I see the child.")).accept == ("als",)
     assert make(translated("Ik bleef thuis toen ik het kind zag.", "I stayed home when I saw the child.")).accept == ("toen",)
-    assert make(translated("Wanneer kom je?", "When are you coming?")).options
+    assert make(translated("Wanneer kom je?", "When are you coming?")) is None
 
 
 def test_number_er_is_dropped_in_the_mistake(words):

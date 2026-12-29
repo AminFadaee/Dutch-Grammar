@@ -1,17 +1,15 @@
 import dataclasses
 import re
 
-from dutch_grammar.clauses import ClauseFinder
+from dutch_grammar.clauses import ClauseFinder, clause_words, cluster_orders
 from dutch_grammar.lexicon import Clause, Lexicon, Person
-from dutch_grammar.past import SUBJECTS
 from dutch_grammar.questions import Question
 from dutch_grammar.tatoeba import Pair
 from dutch_grammar.text import Token, capitalized_like, tokenize
 from dutch_grammar.vocabulary import Vocabulary
 from dutch_grammar.word_order import WordOrder
-from dutch_grammar.word_order_a2 import mistake_of
+from dutch_grammar.word_order_a2 import joined, mistake_of
 
-CLAUSE_END = re.compile(r"[,.!?;:]")
 OPENERS = ("als", "omdat", "toen", "wanneer", "terwijl", "voordat", "nadat", "zodra", "hoewel", "sinds", "zodat", "totdat")
 LINKERS = ("daarom", "toch", "dan", "daarna")
 GLUE = {"en", "maar", "of"}
@@ -20,39 +18,16 @@ ER_PREPOSITIONS = {"op", "aan", "in", "over", "van", "voor", "naar", "uit", "bij
 SPLIT_ER = {"mee": "met", "toe": "tot"}
 SHORT_PRONOUNS = {"het", "hem", "ze", "me", "je"}
 MIDDLE_ADVERBS = {"al", "nog", "graag", "vaak", "ook"}
+A1_ADVERBS = {"graag", "vaak"}
 WHEN = re.compile(r"\bwhen\b")
 IF_OR_WHEN = re.compile(r"\b(if|when|whenever|once)\b")
-NOT_ONE_MOMENT = re.compile(r"\b(whenever|every time|if|always|used to)\b")
+NOT_ONE_MOMENT = re.compile(r"\b(whenever|every time|if|always|used to|ever|would|often|usually)\b")
 WHETHER_VERBS = {"weten", "vragen", "zien", "kijken", "twijfelen"}
 STANDALONE_AMOUNTS = {"veel", "weinig", "genoeg"}
 DUMMY_VERBS = {"is", "zijn", "was", "waren"}
-IT = re.compile(r"\b(it|them|that)\b")
+IT = re.compile(r"\b(it|them)\b")
 ENGLISH_SUBJECTS = {"i", "i'll", "i'd", "i'm", "you", "you'll", "you'd", "you're", "he", "he'll", "he's", "she", "she'll", "she's", "it", "it's", "it'll", "we", "we'll", "we're", "they", "they'll", "they're", "there", "there's", "that", "this", "nobody", "everyone", "everybody", "someone", "somebody", "the", "my", "our", "your", "his", "her", "their"}
 MAX_MAIN = 6
-
-
-def clause_end(text: str, start: int) -> int:
-    found = CLAUSE_END.search(text, start)
-    return found.start() if found else len(text)
-
-
-def words_until(text: str, tokens: list[Token], start: int) -> list[Token]:
-    if start >= len(tokens):
-        return []
-    end = clause_end(text, tokens[start].start)
-    return [token for token in tokens[start:] if token.end <= end]
-
-
-def cluster_orders(lexicon: Lexicon, words: list[Token]) -> list[str]:
-    first, second = words[-2].lower, words[-1].lower
-    auxiliaries = {reading.verb.infinitive for reading in lexicon.presents.get(first, []) + lexicon.presents.get(second, [])}
-    if not auxiliaries & {"hebben", "zijn"} or not ({first, second} & set(lexicon.participles)):
-        return []
-    return [" ".join(word.text for word in [*words[:-2], words[-1], words[-2]])]
-
-
-def joined(text: str, tokens: list[Token]) -> str:
-    return text[tokens[0].start:tokens[-1].end]
 
 
 class Inverted(WordOrder):
@@ -145,7 +120,7 @@ class LinkingAdverbQuestions(Inverted):
         if not self.mistakes:
             return self.choice(pair, verb.start, subject.end, wrong, linker, facts)
         options = [(verb.start, subject.end, wrong, linker, "no inversion after the linking word")]
-        rest = words_until(text, tokens, index + 3)
+        rest = clause_words(text, tokens, index + 3)
         if rest and len(rest) <= MAX_MAIN and not any(self.lexicon.is_finite(token.lower) or token.lower in self.lexicon.verbs for token in rest):
             moved = " ".join([subject.lower if not self.is_name(subject) else subject.text, *(token.text for token in rest), self.regular_jij(verb, subject) or verb.text])
             options.append((verb.start, rest[-1].end, moved, linker, "verb at the end"))
@@ -167,9 +142,7 @@ class AlsToenQuestions(Inverted):
         tokens = tokenize(text)
         english = pair.translation.text.lower()
         if tokens and tokens[0].text == "Wanneer" and text.rstrip().endswith("?") and len(tokens) > 2 and self.finite(tokens[1]):
-            if self.mistakes:
-                return self.mistake(pair, tokens[0].start, tokens[0].end, "Als", "wanneer", {"pattern": "wanneer in a question"})
-            return self.choice(pair, tokens[0].start, tokens[0].end, "Als", "wanneer", {"pattern": "wanneer in a question"})
+            return self.mistake(pair, tokens[0].start, tokens[0].end, "Als", "wanneer", {"pattern": "wanneer in a question"}) if self.mistakes else None
         clause = self.finder.find(pair)
         if clause is None or len(clause.accept) > 1:
             return None
@@ -192,7 +165,10 @@ class AlsToenQuestions(Inverted):
             return self.choice(pair, conjunction.start, conjunction.end, capitalized_like(other, conjunction.text), pattern, facts)
         options = [(conjunction.start, conjunction.end, capitalized_like(other, conjunction.text), pattern, f"{other} for {conjunction.lower}")]
         subject, *rest = clause.words
-        separable = any(reading.verb.particle for reading in self.lexicon.presents.get(clause.finite.lower, []) + self.lexicon.pasts.get(clause.finite.lower, []))
+        separable = any(
+            reading.verb.particle and reading.clause is Clause.SUBORDINATE and clause.finite.lower.startswith(reading.verb.particle)
+            for reading in self.lexicon.presents.get(clause.finite.lower, []) + self.lexicon.pasts.get(clause.finite.lower, [])
+        )
         jumped = rest[:-1]
         if len(clause.words) >= 3 and clause.words[-1] is clause.finite and not separable and jumped and "prep" not in self.lexicon.parts_of_speech.get(jumped[0].lower, set()):
             moved = " ".join([subject.text, clause.finite.text, *(token.text for token in rest[:-1])])
@@ -206,7 +182,7 @@ class ErJobQuestions(WordOrder):
             return None
         if not any(self.subject(token) for token in tokens[:index]) or not any(self.finite(token) for token in tokens[:index]):
             return None
-        words = words_until(text, tokens, index + 1)
+        words = clause_words(text, tokens, index + 1)
         for position, token in enumerate(words):
             if not (token.lower in COUNTERS or token.text.isdigit()):
                 if self.lexicon.parts_of_speech.get(token.lower, set()) - {"adv"} or token.lower not in self.lexicon.parts_of_speech:
@@ -250,7 +226,7 @@ class ErNumberQuestions(ErJobQuestions):
             counter = self.number_gap(text, tokens, index)
             if counter is None:
                 continue
-            words = words_until(text, tokens, index)
+            words = clause_words(text, tokens, index)
             if not self.mistakes:
                 if not 3 <= len(words) <= MAX_MAIN:
                     return None
@@ -264,6 +240,10 @@ class ErNumberQuestions(ErJobQuestions):
 
 
 class AdverbPositionQuestions(WordOrder):
+    def __init__(self, lexicon: Lexicon, vocabulary: Vocabulary, mistakes: bool = False):
+        super().__init__(lexicon, vocabulary, mistakes)
+        self.finder = ClauseFinder(lexicon, ("omdat", "dat", "als", "toen", "terwijl", "hoewel"))
+
     def bound(self, tokens: list[Token], index: int) -> bool:
         token = tokens[index]
         following = tokens[index + 1].lower if index + 1 < len(tokens) else ""
@@ -283,13 +263,13 @@ class AdverbPositionQuestions(WordOrder):
                 continue
             if token.lower in SHORT_PRONOUNS and following.lower in MIDDLE_ADVERBS and index and self.finite(tokens[index - 1]) and index > 1:
                 options.append((token.start, following.end, f"{following.text} {token.text}", following.lower, f"{following.lower} before a short pronoun"))
-            if token.lower in MIDDLE_ADVERBS and index >= 2 and self.subject(tokens[index - 2]) and self.finite(tokens[index - 1]) and index - 2 == 0:
+            if token.lower in MIDDLE_ADVERBS - A1_ADVERBS and index >= 2 and self.subject(tokens[index - 2]) and self.finite(tokens[index - 1]) and index - 2 == 0:
                 options.append((tokens[index - 1].start, token.end, f"{token.text} {tokens[index - 1].text}", token.lower, f"{token.lower} before the verb"))
             if token.lower == "ook" and index >= 2 and self.finite(tokens[index - 1]):
-                rest = words_until(text, tokens, index + 1)
+                rest = clause_words(text, tokens, index + 1)
                 if 2 <= len(rest) <= 4 and "prep" in self.lexicon.parts_of_speech.get(rest[0].lower, set()) and not any(self.lexicon.is_finite(word.lower) or word.lower in self.lexicon.verbs or word.lower in self.lexicon.participles for word in rest):
                     options.append((token.start, rest[-1].end, f"{joined(text, rest)} {token.text}", "ook", "ook at the end"))
-        clause = ClauseFinder(self.lexicon, ("omdat", "dat", "als", "toen", "terwijl", "hoewel")).find(pair)
+        clause = self.finder.find(pair)
         if clause and len(clause.words) >= 3 and clause.words[-1] is clause.finite and clause.words[-2].lower in MIDDLE_ADVERBS:
             adverb, verb = clause.words[-2], clause.words[-1]
             options.append((adverb.start, verb.end, f"{verb.text} {adverb.text}", adverb.lower, f"verb before {adverb.lower} in a subordinate clause"))

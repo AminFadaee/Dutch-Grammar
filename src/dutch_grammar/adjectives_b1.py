@@ -101,7 +101,7 @@ class AnderQuestions(WordOrder):
                 random.Random(pair.dutch.id).shuffle(options)
                 question = replace(text, token.start, token.end, GAP)
                 return Question(pair.dutch, pair.translation, question, (token.start, token.start + len(GAP)), (token.text,), group, options=tuple(options), facts=facts)
-            wrong = {"ander": "andere", "andere": "ander", "anders": "andere"}[form]
+            wrong = {"ander": "andere", "andere": "ander", "anders": "ander" if pattern == "anders after zijn" else "andere"}[form]
             options = [(token.start, token.end, wrong, group, f"{wrong} for {form}")]
             return mistake_of(self, pair, options)
         if self.mistakes and len(tokens) > 3:
