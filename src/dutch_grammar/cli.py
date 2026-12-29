@@ -85,6 +85,7 @@ def run_questions(args: argparse.Namespace) -> None:
         QuantityQuestions,
         irregular_forms,
     )
+    from dutch_grammar.adjectives_b1 import AnderQuestions, MeestQuestions
     from dutch_grammar.articles import (
         ArticleQuestions,
         compound_clue,
@@ -142,6 +143,7 @@ def run_questions(args: argparse.Namespace) -> None:
         SubjectPronounQuestions,
         WelkQuestions,
     )
+    from dutch_grammar.pronouns_b1 import EachOtherQuestions, RelativeQuestions
     from dutch_grammar.questions import (
         OrderIndex,
         QuestionType,
@@ -200,6 +202,16 @@ def run_questions(args: argparse.Namespace) -> None:
         PerfectumQuestions,
         ProgressiveQuestions,
     )
+    from dutch_grammar.verbs_b1 import (
+        FixedPrepositionQuestions,
+        OmTeQuestions,
+        TeInfinitiveQuestions,
+        ToenTenseQuestions,
+        WordenQuestions,
+        ZouQuestions,
+        ZullenQuestions,
+        fixed_pairs,
+    )
     from dutch_grammar.word_order import (
         GeenNietQuestions,
         InversionQuestions,
@@ -217,6 +229,14 @@ def run_questions(args: argparse.Namespace) -> None:
         SeparableSubclauseQuestions,
         TimeMannerPlaceQuestions,
     )
+    from dutch_grammar.word_order_b1 import (
+        AdverbPositionQuestions,
+        AlsToenQuestions,
+        ErJobQuestions,
+        ErNumberQuestions,
+        LinkingAdverbQuestions,
+        SubclauseFirstQuestions,
+    )
 
     deck_rules = read_deck_rules(args.deck_rules)
     rules = read_rules(args.rules)
@@ -229,6 +249,8 @@ def run_questions(args: argparse.Namespace) -> None:
     written = frozenset(token.lower for pair in corpus for token in tokenize(pair.dutch.text))
     order_index = OrderIndex(corpus)
     irregular = irregular_forms(rules["irregular-comparison"])
+    verb_pairs = fixed_pairs(rules["verbs-with-prepositions"])
+    adjective_pairs = fixed_pairs(rules["adjective-prepositions"])
     generators = {
         ("de-or-het", QuestionType.CHOOSE): articles,
         ("een", QuestionType.FIND_MISTAKE): EenQuestions(lexicon, vocabulary),
@@ -374,6 +396,40 @@ def run_questions(args: argparse.Namespace) -> None:
         ("perfectum-imperfectum", QuestionType.CHOOSE): PerfectumQuestions(lexicon, vocabulary),
         ("perfectum-imperfectum", QuestionType.FIND_MISTAKE): PerfectumQuestions(lexicon, vocabulary, True, written),
         ("subordinate-clauses", QuestionType.ORDER): ClauseQuestions(lexicon),
+        ("each-other", QuestionType.ORDER): EachOtherQuestions(lexicon, vocabulary),
+        ("each-other", QuestionType.FIND_MISTAKE): EachOtherQuestions(lexicon, vocabulary, mistakes=True),
+        ("relative-die-dat", QuestionType.CHOOSE): RelativeQuestions(lexicon, vocabulary),
+        ("relative-die-dat", QuestionType.FIND_MISTAKE): RelativeQuestions(lexicon, vocabulary, mistakes=True),
+        ("perfect-or-simple-past", QuestionType.CHOOSE): ToenTenseQuestions(lexicon, vocabulary, corpus),
+        ("perfect-or-simple-past", QuestionType.FIND_MISTAKE): ToenTenseQuestions(lexicon, vocabulary, corpus, mistakes=True),
+        ("zullen", QuestionType.ORDER): ZullenQuestions(lexicon, vocabulary),
+        ("zullen", QuestionType.FIND_MISTAKE): ZullenQuestions(lexicon, vocabulary, mistakes=True),
+        ("zou-would", QuestionType.CHOOSE): ZouQuestions(lexicon, vocabulary, "choose"),
+        ("zou-would", QuestionType.ORDER): ZouQuestions(lexicon, vocabulary, "order"),
+        ("zou-would", QuestionType.FIND_MISTAKE): ZouQuestions(lexicon, vocabulary, "mistake"),
+        ("infinitive-with-te", QuestionType.CHOOSE): TeInfinitiveQuestions(lexicon, vocabulary, rules["infinitive-with-te"]),
+        ("infinitive-with-te", QuestionType.FIND_MISTAKE): TeInfinitiveQuestions(lexicon, vocabulary, rules["infinitive-with-te"], mistakes=True),
+        ("om-te", QuestionType.ORDER): OmTeQuestions(lexicon, vocabulary),
+        ("om-te", QuestionType.FIND_MISTAKE): OmTeQuestions(lexicon, vocabulary, mistakes=True),
+        ("worden", QuestionType.CHOOSE): WordenQuestions(lexicon, vocabulary),
+        ("worden", QuestionType.FIND_MISTAKE): WordenQuestions(lexicon, vocabulary, mistakes=True),
+        ("verbs-with-prepositions", QuestionType.CHOOSE): FixedPrepositionQuestions(lexicon, vocabulary, verb_pairs, corpus),
+        ("verbs-with-prepositions", QuestionType.FIND_MISTAKE): FixedPrepositionQuestions(lexicon, vocabulary, verb_pairs, corpus, mistakes=True),
+        ("subclause-first", QuestionType.CHOOSE): SubclauseFirstQuestions(lexicon, vocabulary),
+        ("subclause-first", QuestionType.FIND_MISTAKE): SubclauseFirstQuestions(lexicon, vocabulary, mistakes=True),
+        ("als-wanneer-toen", QuestionType.CHOOSE): AlsToenQuestions(lexicon, vocabulary),
+        ("als-wanneer-toen", QuestionType.FIND_MISTAKE): AlsToenQuestions(lexicon, vocabulary, mistakes=True),
+        ("er-overview", QuestionType.FIND_MISTAKE): ErJobQuestions(lexicon, vocabulary, mistakes=True),
+        ("er-with-numbers", QuestionType.ORDER): ErNumberQuestions(lexicon, vocabulary),
+        ("er-with-numbers", QuestionType.FIND_MISTAKE): ErNumberQuestions(lexicon, vocabulary, mistakes=True),
+        ("adverb-position", QuestionType.FIND_MISTAKE): AdverbPositionQuestions(lexicon, vocabulary, mistakes=True),
+        ("linking-adverbs", QuestionType.CHOOSE): LinkingAdverbQuestions(lexicon, vocabulary),
+        ("linking-adverbs", QuestionType.FIND_MISTAKE): LinkingAdverbQuestions(lexicon, vocabulary, mistakes=True),
+        ("meer-meest", QuestionType.FIND_MISTAKE): MeestQuestions(lexicon, vocabulary, mistakes=True),
+        ("ander-anders", QuestionType.CHOOSE): AnderQuestions(lexicon, vocabulary),
+        ("ander-anders", QuestionType.FIND_MISTAKE): AnderQuestions(lexicon, vocabulary, mistakes=True),
+        ("adjective-prepositions", QuestionType.CHOOSE): FixedPrepositionQuestions(lexicon, vocabulary, adjective_pairs, corpus),
+        ("adjective-prepositions", QuestionType.FIND_MISTAKE): FixedPrepositionQuestions(lexicon, vocabulary, adjective_pairs, corpus, mistakes=True),
     }
     common = common_words(corpus, lexicon)
     generated = {

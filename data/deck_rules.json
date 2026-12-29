@@ -1489,5 +1489,293 @@
         "instruction": "Is the underlined part right?"
       }
     ]
+  },
+  {
+    "id": "each-other",
+    "dutch_fluency": [
+      "each-other"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order.",
+        "max_per_group": 5
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?",
+        "max_per_group": 5
+      }
+    ]
+  },
+  {
+    "id": "relative-die-dat",
+    "dutch_fluency": [
+      "relative-die-dat"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Die or dat?",
+        "given": "article"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?",
+        "given": "article"
+      }
+    ]
+  },
+  {
+    "id": "perfect-or-simple-past",
+    "dutch_fluency": [
+      "perfect-or-simple-past"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Simple past or perfect?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "zullen",
+    "dutch_fluency": [
+      "zullen"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "zou-would",
+    "dutch_fluency": [
+      "zou-would"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Zou or zouden?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "infinitive-with-te",
+    "dutch_fluency": [
+      "infinitive-with-te"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "With or without te?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "om-te",
+    "dutch_fluency": [
+      "om-te"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "worden",
+    "dutch_fluency": [
+      "worden"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Worden or zijn? Use the translation.",
+        "translated": true
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "verbs-with-prepositions",
+    "dutch_fluency": [
+      "verbs-with-prepositions"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which preposition?",
+        "translated": true
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right? Use the translation.",
+        "translated": true
+      }
+    ]
+  },
+  {
+    "id": "subclause-first",
+    "dutch_fluency": [
+      "subclause-first"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which order is right?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "als-wanneer-toen",
+    "dutch_fluency": [
+      "als-wanneer-toen"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which word fits? Use the translation.",
+        "translated": true
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right? Use the translation.",
+        "translated": true
+      }
+    ]
+  },
+  {
+    "id": "er-overview",
+    "dutch_fluency": [
+      "er-overview"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "er-with-numbers",
+    "dutch_fluency": [
+      "er-with-numbers"
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "instruction": "Put the words in order."
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "adverb-position",
+    "dutch_fluency": [
+      "adverb-position"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "linking-adverbs",
+    "dutch_fluency": [
+      "linking-adverbs"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which order is right?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "meer-meest",
+    "dutch_fluency": [
+      "meer-meest"
+    ],
+    "questions": [
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?",
+        "max_per_group": 30
+      }
+    ]
+  },
+  {
+    "id": "ander-anders",
+    "dutch_fluency": [
+      "ander-anders"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Ander, andere or anders?"
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right?"
+      }
+    ]
+  },
+  {
+    "id": "adjective-prepositions",
+    "dutch_fluency": [
+      "adjective-prepositions"
+    ],
+    "questions": [
+      {
+        "type": "choose",
+        "instruction": "Which preposition?",
+        "translated": true
+      },
+      {
+        "type": "find-mistake",
+        "instruction": "Is the underlined part right? Use the translation.",
+        "translated": true
+      }
+    ]
   }
 ]

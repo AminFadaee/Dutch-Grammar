@@ -52,7 +52,7 @@ LEVEL_TAGS = "DG::Level::"
 CHAPTER_TAGS = "DG::Chapter::"
 RULE_TAGS = "DG::Rule::"
 LESSON_TAGS = "DG::Lesson::"
-LESSON_LEVELS = ("A1", "A2")
+LESSON_LEVELS = ("A1", "A2", "B1")
 UMBRELLA_RULES = {"present-tense", "perfect-tense", "hebben-or-zijn"}
 
 
@@ -495,12 +495,14 @@ def description(localization: Localization | None = None) -> str:
         if localization else ""
     )
     return f"""
-<p><b>{DECK_NAME}</b>: practise Dutch grammar by applying each rule to real sentences, A1 and A2 for now, B1 and B2 to come.</p>
+<p><b>{DECK_NAME}</b>: the grammar for the Dutch civic integration exam at A2 (inburgeringsexamen), practised by applying
+each rule to real sentences: every A1 and A2 rule, and the B1 rules an A2 candidate needs.</p>
 <p>One note per rule, with a card for each kind of question that rule is practised with, each card holding up to 100
 questions; every review shows a different one. Next to each rule are a few rule questions, answered by a sentence
 of the rule, for the parts worth knowing by heart. Drills for what must be learned word by word, such as irregular verbs,
-are in the Forms subdeck. Notes are tagged with their CEFR level, chapter and rule: to study up to A2, use
-<code>tag:DG::Level::A1 or tag:DG::Level::A2</code>. To go rule by rule, suspend everything and unsuspend one lesson
+are in the Forms subdeck. Notes are tagged with their CEFR level, chapter and rule. The Forms drills also hold irregular
+verbs and plurals up to B2; for just the exam, use <code>tag:DG::Level::A1 or tag:DG::Level::A2 or tag:DG::Lesson::1*</code>.
+To go rule by rule, suspend everything and unsuspend one lesson
 at a time: <code>tag:DG::Lesson::001*</code>, then 002, and so on. For the article of every noun, see the Duolingo Dutch deck; if you study it too, suspend the cards tagged <code>DG::In_Duolingo_Dutch</code>, which it already covers. Suspend cards rather than deleting them, because deleted cards come back
 when you import an update.</p>
 <p>Rules, levels and chapters from the {html.escape(CREDIT)} (<a href="{LICENSE_URL}">{LICENSE}</a>); sentences and
